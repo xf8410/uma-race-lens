@@ -15,6 +15,9 @@ def evaluate(root):
         raise ValueError('Benchmark course needs review')
     stats = Counter(total=len(data['skills']))
     for sid, skill in data['skills'].items():
+        if lens.excluded(skill):
+            stats['excluded'] += 1
+            continue
         if check.missing(skill):
             stats['empty_condition'] += 1
             continue

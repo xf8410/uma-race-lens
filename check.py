@@ -45,9 +45,13 @@ def apply_style(row, course, runners, style):
 def inspect(data, third, sid, cid, runners=9, style=None):
     if not 1 <= runners <= 18:
         raise ValueError('人数应在 1–18 之间')
+    if lens.excluded(data['skills'][sid]):
+        return dict(skill=sid, blocked=['purple_or_review'], evidence=[lens.PS])
     evidence = [lens.PS, lens.REF, SNAP]
     issues = compare(data, third)['comparison_differences']
     blocked = [k for k, ids in issues.items() if cid in ids]
+    if cid not in data['courses']:
+        blocked.append('missing_primary')
     if cid not in third:
         blocked.append('missing_third')
     if missing(data['skills'][sid]):

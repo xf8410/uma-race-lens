@@ -80,10 +80,16 @@ def normalize(text):
     return sorted(terms)
 
 
+def excluded(skill):
+    # Conservative denylist for this snapshot; not every negative effect is purple.
+    return (skill['gradeValue'] < 0 or skill['groupRate'] < 0 or
+            skill['iconId'] in {10014, 10024, 10034, 10044, 10054, 20014, 20024, 20044, 20064})
+
+
 def search(data, text):
     terms = normalize(text)
     return [(i, s['skillName'], s['rarity']) for i, s in data['skills'].items()
-            if any(sorted(expression(g).split('&')) == terms
+            if not excluded(s) and any(sorted(expression(g).split('&')) == terms
                    for p in s['effectPatterns'] for g in p['conditions'])]
 
 
@@ -130,12 +136,15 @@ def window(text, course, runners):
 
 
 def report(data, sid, cid, runners):
-    s, c = data['skills'][sid], data['courses'][cid]
+    s = data['skills'][sid]
+    if excluded(s):
+        return dict(skill=sid, blocked=['purple_or_review'], evidence=[PS])
+    c = data['courses'][cid]
     ref = data['course_data'].get(cid)
     issues = conflicts(c, ref) if ref else ['missing_reference']
     out = dict(skill=sid, name=s['skillName'], rarity=s['rarity'], group=s['groupId'],
                members=[(k, v['skillName'], v['rarity']) for k, v in data['skills'].items()
-                        if v['groupId'] == s['groupId']], pt=s.get('needSkillPoint'),
+                        if v['groupId'] == s['groupId'] and not excluded(v)], pt=s.get('needSkillPoint'),
                course=cid, distance=c['distance'], conflicts=issues, runners=runners,
                patterns=s['effectPatterns'], evidence=[PS, REF])
     if issues:
