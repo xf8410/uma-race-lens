@@ -17,3 +17,8 @@ local/
 *.zip
 *.pt
 *.safetensors
+!track_model/generator/horses/*.json
+!track_model/validation/results.json
+!track_model/exhaustive/*.json
+!track_model/optimizer/results/*.json
+!track_model/BASELINE5-MANIFEST.json

@@ -1,0 +1,31 @@
+{
+ "frozen_at_utc": "20261222T110415Z",
+ "hashes": {
+  "engine/__init__.py": "6096820c724cc4428b7b7d79b8ec1d0049b653a1d83ce517d75a6ed5c54ab9b6",
+  "engine/course.py": "3a6ebfa9d38e8f16887eb2b701d74e5a1286332f5a20826f9f57119658c91cac",
+  "engine/params.py": "130746fde365758bb6acb13be58cab9b32b17787974304843e47712a02b1789a",
+  "engine/rng.py": "dedd98c184734637a120e397870fa534f69bee6b19d5590255c99e4ab3be63c0",
+  "engine/sim.py": "e95ddbb7e9edb5f58fc81bac6a2ff586e205c28cdb7eabd336472ed3e4e3183a",
+  "engine/skills.py": "4dd4e15a277c02886da4a9551c5659f6945fc6a1397f135532da43f9e53f7d17",
+  "engine/wizbuff.py": "d38bffbcd49122d855ddac9f48a8e5e96efd700462f18f5b3a5c0614d0230320",
+  "simulate.py": "2e5d4f16bb4bdca4851c34b05d5b7fbc28bfeb008e8f57cbcdb407c868622101",
+  "exhaustive/exhaustive.py": "06a6cb207b0ca2f7cb3009b34b4978b4743611cff89083c6e833a1a31723752a",
+  "exhaustive/matrix/matrix.py": "ca2f93c4a04bf973f9874c66403e1a7ad41bd8168b8d8ea85189c37ad330459a",
+  "validation/validate.py": "4f859ba92f22b6f37012ede621b8194979c392baf0080e83ee2b2e1ac7f0dfbd",
+  "optimizer/optimizer.py": "30ad97c4d5828e31911c86ad1dcd49c65596719088fc40f6da12695b00d8c11c"
+ },
+ "stages": {
+  "tests": [
+   12.486984252929688,
+   0.2797410488128662,
+   1.5445139408111572,
+   340.2259638309479
+  ],
+  "exhaustive": [
+   516.986444234848
+  ],
+  "validation": [
+   519.8546590805054
+  ]
+ }
+}

@@ -1,0 +1,9261 @@
+{
+ "schema": "uma-optimizer/1",
+ "scenario": {
+  "ground_type": 1,
+  "ground_label": "草(芝)",
+  "distance_type": 2,
+  "distance_label": "マイル/英里",
+  "style": 3,
+  "style_label": "差",
+  "course": {
+   "course_id": 10602,
+   "title": "東京レース場 1600m（芝）",
+   "distance_m": 1600,
+   "surface": "芝",
+   "rotation": "左回り",
+   "track_id": 10006
+  },
+  "stats": {
+   "speed": 2200,
+   "stamina": 1700,
+   "power": 1700,
+   "guts": 1300,
+   "wiz": 1700
+  },
+  "budget": 1500,
+  "field": "焦点+固定8对手(逃2先2差2追2,同属性速度±20微扰,焦点槽位固定,对手无技能)"
+ },
+ "seed_registry": {
+  "screen": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "confirm": [
+   2100,
+   2101,
+   2102,
+   2103,
+   2104,
+   2105,
+   2106,
+   2107,
+   2108,
+   2109
+  ],
+  "holdout": [
+   2200,
+   2201,
+   2202,
+   2203,
+   2204,
+   2205,
+   2206,
+   2207,
+   2208,
+   2209
+  ]
+ },
+ "protocol": {
+  "objective_J": "0.7*Δ中位+0.3*Δ均值（force口径，模型内相对量，非真实胜率）",
+  "lot_probability": 0.9471,
+  "lot_note": "发动率=社区公式100-9000/智力（STUB）；单技期望Δ另乘发动率与发动稳定性折扣，组合J为force口径未乘",
+  "wiz_buff_types": [
+   27,
+   22
+  ],
+  "wiz_buff_note": "智力增幅对象以paramdefine WizLimitBreakBuff.TargetAbilityTypeArray=[27,22]实物为准",
+  "knee_lambda_per_pt": 0.0002,
+  "sources": {
+   "skill_data": "data/master-cdn/skill_data.json",
+   "need_point": "data/master-cdn/single_mode_skill_need_point.json",
+   "courses": "data/courses.json + race_course_set对账",
+   "paramdefine": "data/race-paramdefine.json WizLimitBreakBuff"
+  }
+ },
+ "pool_audit": {
+  "compatible": 538,
+  "dedup_groups": 389,
+  "specific_pool": 90,
+  "generic_pool": 299,
+  "evolved_specific_pool": 143,
+  "filter_stats": {
+   "稀有度非白/金(固有/继承/进化等)": 1005,
+   "静态条件不满足:组合": 7,
+   "紫技/负面(自身负效果)": 94,
+   "静态条件不满足:track_id": 34,
+   "无正向自身效果": 14,
+   "静态条件不满足:running_style": 158,
+   "静态条件不满足:distance_type": 199,
+   "妨害类(目标为他人,本池排除)": 59,
+   "静态条件不满足:ground_type": 52,
+   "静态条件不满足:running_style+distance_type": 55,
+   "无技能点成本记录": 4,
+   "静态条件不满足:ground_type+running_style": 2,
+   "非通用技能(is_general_skill=0)": 34
+  },
+  "ctx": {
+   "ground_type": 1,
+   "running_style": 3,
+   "distance_type": 2,
+   "track_id": 10006,
+   "course_distance": 1600,
+   "rotation": 2
+  },
+  "specific_tokens": [
+   "running_style==3",
+   "distance_type==2",
+   "ground_type==1",
+   "track_id==10006"
+  ],
+  "pool_size": 104,
+  "pool_specific": 72,
+  "pool_generic": 24,
+  "pool_evolved": 8,
+  "pool_inherited": 39,
+  "pool_rarity": {
+   "2": 48,
+   "1": 48,
+   "6": 8
+  },
+  "sample_strata_specific": {
+   "普通/2/常驻绿技型": 1,
+   "普通/2/随机相位型": 25,
+   "普通/2/弯道随机型": 6,
+   "普通/2/直线/终直型": 2,
+   "普通/2/顺序/位置型": 3,
+   "普通/2/目标速度型": 1,
+   "普通/2/其他": 1,
+   "普通/2/坡道型": 1,
+   "普通/1/常驻绿技型": 1,
+   "普通/2/距离率型": 3,
+   "普通/1/随机相位型": 5,
+   "普通/2/冲刺型": 1,
+   "普通/1/距离率型": 1,
+   "继承固有/1/随机相位型": 3,
+   "继承固有/1/目标速度型": 2,
+   "继承固有/1/弯道随机型": 2,
+   "继承固有/1/顺序/位置型": 9,
+   "继承固有/1/冲刺型": 2,
+   "继承固有/1/距离率型": 1,
+   "继承固有/1/坡道型": 1,
+   "继承固有/1/回复型": 1
+  },
+  "sample_strata_generic": {
+   "普通/2/常驻绿技型": 1,
+   "普通/1/常驻绿技型": 2,
+   "普通/2/随机相位型": 2,
+   "普通/2/目标速度型": 1,
+   "继承固有/1/顺序/位置型": 8,
+   "继承固有/1/直线/终直型": 2,
+   "继承固有/1/弯道随机型": 4,
+   "继承固有/1/坡道型": 1,
+   "继承固有/1/目标速度型": 1,
+   "继承固有/1/随机相位型": 1,
+   "继承固有/1/距离率型": 1
+  },
+  "sample_strata_evolved": {
+   "进化/6/随机相位型": 4,
+   "进化/6/顺序/位置型": 1,
+   "进化/6/弯道随机型": 1,
+   "进化/6/距离率型": 1,
+   "进化/6/直线/终直型": 1
+  },
+  "sampling": "专项分层抽样72 + 通用分层抽样24 + 进化分层抽样8（种类/稀有度/条件类，层内id哈希）；专项/进化口径与矩阵一致，通用为本原型新增。仍为抽样池、非全集（通用全集见 audit.generic_pool）。"
+ },
+ "baselines_s": {
+  "screen": {
+   "2000": 75.161,
+   "2001": 75.031,
+   "2002": 75.219,
+   "2003": 75.2,
+   "2004": 75.699
+  },
+  "confirm": {
+   "2100": 75.133,
+   "2101": 75.471,
+   "2102": 75.127,
+   "2103": 75.417,
+   "2104": 75.109,
+   "2105": 75.229,
+   "2106": 75.354,
+   "2107": 75.202,
+   "2108": 75.103,
+   "2109": 75.027
+  },
+  "holdout": {
+   "2200": 75.265,
+   "2201": 75.18,
+   "2202": 75.313,
+   "2203": 75.156,
+   "2204": 75.152,
+   "2205": 75.381,
+   "2206": 75.419,
+   "2207": 75.08,
+   "2208": 75.165,
+   "2209": 75.514
+  }
+ },
+ "verdict_counts": {
+  "有效": 44,
+  "有效(常驻)": 3,
+  "能发动但无效": 42,
+  "能发动但无效(常驻无收益)": 1,
+  "不能发动(条件窗口不存在/未满足)": 14
+ },
+ "invalid_reason_counts_by_skill": {
+  "发动后用时无改善(位置/封堵/进程稀释)": 14,
+  "放缓PaseDown稀释": 5,
+  "封堵稀释": 10,
+  "常驻属性未转化为用时收益(体力/属性非瓶颈)": 1,
+  "持续期与冲刺错位": 18,
+  "加速未完成打折": 10,
+  "条件窗口不存在或本场进程未满足": 14,
+  "目标速度已达上限": 1,
+  "回复溢出": 1
+ },
+ "singles": [
+  {
+   "id": 901361,
+   "name": "(ura无名 id=901361)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90136,
+   "cost": 200,
+   "class": "冲刺型",
+   "precondition": "distance_type==2@distance_type==3",
+   "condition": "phase==2&lastspurt==2&order_rate>=40",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.259,
+   "delta_mean_s": 0.2508,
+   "deltas_s": [
+    0.259,
+    0.28,
+    -0.033,
+    0.228,
+    0.52
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1128.4,
+   "benefit_m_median": 2.066,
+   "expected_delta_s": 0.2453,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.12265
+  },
+  {
+   "id": 203851,
+   "name": "(ura无名 id=203851)",
+   "pool_layer": "通用",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20385,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "phase_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.215,
+   "delta_mean_s": 0.2302,
+   "deltas_s": [
+    0.215,
+    0.001,
+    0.146,
+    0.28,
+    0.509
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 876.4,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.2036,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.11311
+  },
+  {
+   "id": 113101111,
+   "name": "(ura无名 id=113101111)",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": null,
+   "cost_source": "推断200(无need_point记录)",
+   "rarity": 6,
+   "group_id": 11310111,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_firsthalf_random==2",
+   "duration_s": 6.4,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.45,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.213,
+   "delta_mean_s": 0.1966,
+   "deltas_s": [
+    -0.163,
+    0.298,
+    0.213,
+    0.114,
+    0.521
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1110.9,
+   "benefit_m_median": 7.973,
+   "expected_delta_s": 0.2017,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.10085
+  },
+  {
+   "id": 203541,
+   "name": "(ura无名 id=203541)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20354,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_firsthalf_random==2&order_rate>=40",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.4,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.197,
+   "delta_mean_s": 0.187,
+   "deltas_s": [
+    0.236,
+    0.178,
+    0.012,
+    0.197,
+    0.312
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1124.3,
+   "benefit_m_median": 1.152,
+   "expected_delta_s": 0.1866,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.11662
+  },
+  {
+   "id": 204431,
+   "name": "(ura无名 id=204431)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20443,
+   "cost": 180,
+   "class": "冲刺型",
+   "precondition": "",
+   "condition": "running_style==3&is_lastspurt==1&corner==0",
+   "duration_s": 1.44,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.4,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.181,
+   "delta_mean_s": 0.1752,
+   "deltas_s": [
+    0.204,
+    0.181,
+    0.011,
+    0.168,
+    0.312
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1128.4,
+   "benefit_m_median": 0.576,
+   "expected_delta_s": 0.1714,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.09522
+  },
+  {
+   "id": 204351,
+   "name": "(ura无名 id=204351)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20435,
+   "cost": 180,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "running_style==3&phase_corner_random==1&order_rate>=40",
+   "duration_s": 6.4,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.177,
+   "delta_mean_s": 0.1566,
+   "deltas_s": [
+    0.191,
+    0.002,
+    0.126,
+    0.177,
+    0.287
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 916.7,
+   "benefit_m_median": 1.845,
+   "expected_delta_s": 0.1676,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.09311
+  },
+  {
+   "id": 201393,
+   "name": "鋭脚円刃",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20139,
+   "cost": 150,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "running_style==3&all_corner_random==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.173,
+   "delta_mean_s": 0.205,
+   "deltas_s": [
+    0.236,
+    0.003,
+    0.01,
+    0.173,
+    0.603
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 740.6,
+   "benefit_m_median": 1.937,
+   "expected_delta_s": 0.1638,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.1092
+  },
+  {
+   "id": 202611,
+   "name": "(ura无名 id=202611)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20261,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_laterhalf_random==0&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.156,
+   "delta_mean_s": 0.1946,
+   "deltas_s": [
+    0.211,
+    -0.024,
+    0.149,
+    0.156,
+    0.481
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 185.7,
+   "benefit_m_median": 1.561,
+   "expected_delta_s": 0.1477,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.08206
+  },
+  {
+   "id": 202961,
+   "name": "熱情",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20296,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_laterhalf_random==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.148,
+   "delta_mean_s": 0.2026,
+   "deltas_s": [
+    0.209,
+    0.047,
+    0.112,
+    0.148,
+    0.497
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 920.0,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.1402,
+   "verdict": "有效",
+   "reasons": {
+    "加速未完成打折": 1
+   },
+   "efficiency_per_100pt": 0.07789
+  },
+  {
+   "id": 204442,
+   "name": "(ura无名 id=204442)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 20444,
+   "cost": 190,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1&distance_diff_top>=15",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.138,
+   "delta_mean_s": 0.1682,
+   "deltas_s": [
+    0.206,
+    0.0,
+    0.0,
+    0.138,
+    0.497
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 4,
+   "effective_events": 4,
+   "trigger_pos_median": 582.3,
+   "benefit_m_median": 0.899,
+   "expected_delta_s": 0.1307,
+   "verdict": "有效",
+   "reasons": {
+    "放缓PaseDown稀释": 2
+   },
+   "efficiency_per_100pt": 0.06879
+  },
+  {
+   "id": 910841,
+   "name": "(ura无名 id=910841)",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91084,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase>=2&order_rate>=50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.133,
+   "delta_mean_s": 0.1872,
+   "deltas_s": [
+    0.231,
+    0.058,
+    -0.004,
+    0.133,
+    0.518
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1067.4,
+   "benefit_m_median": 0.689,
+   "expected_delta_s": 0.126,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.063
+  },
+  {
+   "id": 202621,
+   "name": "突撃魂",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20262,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_laterhalf_random==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.125,
+   "delta_mean_s": 0.1072,
+   "deltas_s": [
+    0.215,
+    0.007,
+    0.012,
+    0.177,
+    0.125
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 879.5,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.1184,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.06578
+  },
+  {
+   "id": 200184,
+   "name": "青嵐",
+   "pool_layer": "通用",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20018,
+   "cost": 130,
+   "class": "常驻绿技型",
+   "precondition": "",
+   "condition": "season==2",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 1,
+     "kind": "速度属性",
+     "value": 60.0,
+     "wiz_boost_eligible": false
+    },
+    {
+     "type": 3,
+     "kind": "力量属性",
+     "value": 60.0,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.118,
+   "delta_mean_s": 0.161,
+   "deltas_s": [
+    0.118,
+    -0.055,
+    0.048,
+    0.199,
+    0.495
+   ],
+   "stub_hits": [],
+   "passive": true,
+   "fired_seeds": 5,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.118,
+   "verdict": "有效(常驻)",
+   "reasons": {},
+   "efficiency_per_100pt": 0.09077
+  },
+  {
+   "id": 202651,
+   "name": "雲蒸竜変",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20265,
+   "cost": 180,
+   "class": "常驻绿技型",
+   "precondition": "",
+   "condition": "base_speed>=1000&base_power>=1000&distance_type==2@base_speed>=1000&base_power>=1000&distance_type==3",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 1,
+     "kind": "速度属性",
+     "value": 60.0,
+     "wiz_boost_eligible": false
+    },
+    {
+     "type": 3,
+     "kind": "力量属性",
+     "value": 60.0,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.118,
+   "delta_mean_s": 0.161,
+   "deltas_s": [
+    0.118,
+    -0.055,
+    0.048,
+    0.199,
+    0.495
+   ],
+   "stub_hits": [],
+   "passive": true,
+   "fired_seeds": 5,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.118,
+   "verdict": "有效(常驻)",
+   "reasons": {},
+   "efficiency_per_100pt": 0.06556
+  },
+  {
+   "id": 412051,
+   "name": "(ura无名 id=412051)",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": null,
+   "cost_source": "推断200(无need_point记录)",
+   "rarity": 6,
+   "group_id": 41205,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1@running_style==4&phase_random==1",
+   "duration_s": 6.4,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.122,
+   "delta_mean_s": 0.1942,
+   "deltas_s": [
+    0.122,
+    -0.007,
+    0.039,
+    0.159,
+    0.658
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 770.6,
+   "benefit_m_median": 2.583,
+   "expected_delta_s": 0.1155,
+   "verdict": "有效",
+   "reasons": {
+    "封堵稀释": 1,
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.05775
+  },
+  {
+   "id": 204372,
+   "name": "(ura无名 id=204372)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 20437,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "running_style==2@running_style==3",
+   "condition": "phase_laterhalf_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.111,
+   "delta_mean_s": 0.1472,
+   "deltas_s": [
+    0.111,
+    -0.003,
+    0.009,
+    0.129,
+    0.49
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 841.4,
+   "benefit_m_median": 0.664,
+   "expected_delta_s": 0.1051,
+   "verdict": "有效",
+   "reasons": {
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.05839
+  },
+  {
+   "id": 204771,
+   "name": "(ura无名 id=204771)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20477,
+   "cost": 140,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.105,
+   "delta_mean_s": 0.1318,
+   "deltas_s": [
+    0.105,
+    0.017,
+    0.087,
+    0.139,
+    0.311
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 859.4,
+   "benefit_m_median": 1.162,
+   "expected_delta_s": 0.0994,
+   "verdict": "有效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.071
+  },
+  {
+   "id": 204462,
+   "name": "(ura无名 id=204462)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 20446,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_laterhalf_random==0&order_rate>=40",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.104,
+   "delta_mean_s": 0.1566,
+   "deltas_s": [
+    0.104,
+    -0.054,
+    0.087,
+    0.198,
+    0.448
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 162.7,
+   "benefit_m_median": 0.836,
+   "expected_delta_s": 0.0985,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.06156
+  },
+  {
+   "id": 204911,
+   "name": "(ura无名 id=204911)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20491,
+   "cost": 190,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_laterhalf_random==1&order_rate>=40",
+   "duration_s": 6.4,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.099,
+   "delta_mean_s": 0.1132,
+   "deltas_s": [
+    0.21,
+    0.055,
+    0.028,
+    0.174,
+    0.099
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 876.8,
+   "benefit_m_median": 1.845,
+   "expected_delta_s": 0.0938,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.04937
+  },
+  {
+   "id": 200281,
+   "name": "対抗意識◎",
+   "pool_layer": "通用",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 20028,
+   "cost": 110,
+   "class": "常驻绿技型",
+   "precondition": "",
+   "condition": "running_style_count_same_rate>=40",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 3,
+     "kind": "力量属性",
+     "value": 60.0,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.087,
+   "delta_mean_s": 0.1398,
+   "deltas_s": [
+    0.087,
+    -0.074,
+    0.013,
+    0.178,
+    0.495
+   ],
+   "stub_hits": [],
+   "passive": true,
+   "fired_seeds": 5,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.087,
+   "verdict": "有效(常驻)",
+   "reasons": {},
+   "efficiency_per_100pt": 0.07909
+  },
+  {
+   "id": 203021,
+   "name": "風翔",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20302,
+   "cost": 140,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_random==1",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.088,
+   "delta_mean_s": 0.0896,
+   "deltas_s": [
+    0.209,
+    -0.035,
+    0.088,
+    0.132,
+    0.054
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 593.5,
+   "benefit_m_median": 1.162,
+   "expected_delta_s": 0.0833,
+   "verdict": "有效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.0595
+  },
+  {
+   "id": 202111,
+   "name": "破竹の勢い",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20211,
+   "cost": 160,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "distance_type==2&is_finalcorner_random==1&order_rate>=40",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.086,
+   "delta_mean_s": 0.0952,
+   "deltas_s": [
+    0.086,
+    0.064,
+    0.127,
+    0.139,
+    0.06
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 961.7,
+   "benefit_m_median": 1.162,
+   "expected_delta_s": 0.0814,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.05087
+  },
+  {
+   "id": 204921,
+   "name": "(ura无名 id=204921)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20492,
+   "cost": 180,
+   "class": "距离率型",
+   "precondition": "",
+   "condition": "running_style==3&distance_rate_after_random==50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.084,
+   "delta_mean_s": 0.1752,
+   "deltas_s": [
+    0.0,
+    0.003,
+    0.15,
+    0.084,
+    0.639
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 4,
+   "trigger_pos_median": 1255.2,
+   "benefit_m_median": 4.82,
+   "expected_delta_s": 0.0796,
+   "verdict": "有效",
+   "reasons": {
+    "持续期与冲刺错位": 1
+   },
+   "efficiency_per_100pt": 0.04422
+  },
+  {
+   "id": 901351,
+   "name": "(ura无名 id=901351)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90135,
+   "cost": 200,
+   "class": "距离率型",
+   "precondition": "running_style==3@running_style==4",
+   "condition": "distance_rate>=50",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.082,
+   "delta_mean_s": 0.1304,
+   "deltas_s": [
+    0.082,
+    -0.037,
+    0.002,
+    0.099,
+    0.506
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 801.0,
+   "benefit_m_median": 0.332,
+   "expected_delta_s": 0.0777,
+   "verdict": "有效",
+   "reasons": {
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.03885
+  },
+  {
+   "id": 107901111,
+   "name": "(ura无名 id=107901111)",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": null,
+   "cost_source": "推断200(无need_point记录)",
+   "rarity": 6,
+   "group_id": 10790111,
+   "cost": 200,
+   "class": "直线/终直型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_straight_random==1@distance_type==3&phase_straight_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.08,
+   "delta_mean_s": 0.0768,
+   "deltas_s": [
+    0.134,
+    0.01,
+    0.08,
+    0.109,
+    0.051
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 4,
+   "trigger_pos_median": 451.4,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0758,
+   "verdict": "有效",
+   "reasons": {
+    "放缓PaseDown稀释": 1,
+    "目标速度已达上限": 1
+   },
+   "efficiency_per_100pt": 0.0379
+  },
+  {
+   "id": 900931,
+   "name": "幸せの青い光",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90093,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_firsthalf_random==2&order_rate<=50&order_rate>=20@distance_type==2&phase_firsthalf_random==2&order_rate<=50&order_rate>=20",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.087,
+   "delta_mean_s": 0.1082,
+   "deltas_s": [
+    0.22,
+    0.234,
+    0.0,
+    0.0,
+    0.087
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 1149.0,
+   "benefit_m_median": 2.066,
+   "expected_delta_s": 0.0742,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.0371
+  },
+  {
+   "id": 203331,
+   "name": "(ura无名 id=203331)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20333,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_firsthalf_random==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.078,
+   "delta_mean_s": 0.0414,
+   "deltas_s": [
+    0.213,
+    0.008,
+    0.078,
+    -0.267,
+    0.175
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 474.4,
+   "benefit_m_median": 0.93,
+   "expected_delta_s": 0.0739,
+   "verdict": "有效",
+   "reasons": {
+    "放缓PaseDown稀释": 1,
+    "加速未完成打折": 2,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.04619
+  },
+  {
+   "id": 204111,
+   "name": "(ura无名 id=204111)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20411,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==2&phase_random==1@running_style==3&phase_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.078,
+   "delta_mean_s": 0.0836,
+   "deltas_s": [
+    0.092,
+    0.013,
+    0.078,
+    -0.242,
+    0.477
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 552.5,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0739,
+   "verdict": "有效",
+   "reasons": {
+    "放缓PaseDown稀释": 1,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.04106
+  },
+  {
+   "id": 201043,
+   "name": "豪風円刃",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20104,
+   "cost": 150,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "distance_type==2&all_corner_random==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.077,
+   "delta_mean_s": 0.1644,
+   "deltas_s": [
+    0.233,
+    0.014,
+    0.077,
+    0.0,
+    0.498
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 864.8,
+   "benefit_m_median": 1.937,
+   "expected_delta_s": 0.0729,
+   "verdict": "有效",
+   "reasons": {
+    "加速未完成打折": 1
+   },
+   "efficiency_per_100pt": 0.0486
+  },
+  {
+   "id": 201401,
+   "name": "努力家",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20140,
+   "cost": 120,
+   "class": "其他",
+   "precondition": "",
+   "condition": "running_style==3&is_overtake==1&accumulatetime>=5",
+   "duration_s": 6.4,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.3,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.073,
+   "delta_mean_s": 0.0858,
+   "deltas_s": [
+    0.033,
+    -0.001,
+    0.073,
+    0.153,
+    0.171
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 284.3,
+   "benefit_m_median": 1.92,
+   "expected_delta_s": 0.0691,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.05758
+  },
+  {
+   "id": 203941,
+   "name": "(ura无名 id=203941)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20394,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_random==1@distance_type==2&phase_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.072,
+   "delta_mean_s": 0.0904,
+   "deltas_s": [
+    0.216,
+    0.002,
+    0.01,
+    0.152,
+    0.072
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 4,
+   "trigger_pos_median": 792.5,
+   "benefit_m_median": 1.24,
+   "expected_delta_s": 0.0682,
+   "verdict": "有效",
+   "reasons": {
+    "加速未完成打折": 1,
+    "封堵稀释": 1,
+    "目标速度已达上限": 1
+   },
+   "efficiency_per_100pt": 0.03789
+  },
+  {
+   "id": 201071,
+   "name": "姉御肌",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20107,
+   "cost": 120,
+   "class": "目标速度型",
+   "precondition": "",
+   "condition": "distance_type==2&is_overtake==1&accumulatetime>=5",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.07,
+   "delta_mean_s": 0.1198,
+   "deltas_s": [
+    0.065,
+    0.008,
+    0.086,
+    0.07,
+    0.37
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 284.3,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0663,
+   "verdict": "有效",
+   "reasons": {
+    "放缓PaseDown稀释": 2
+   },
+   "efficiency_per_100pt": 0.05525
+  },
+  {
+   "id": 203591,
+   "name": "(ura无名 id=203591)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20359,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&is_lastspurt==1&phase_firsthalf_random==3",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.068,
+   "delta_mean_s": -0.0004,
+   "deltas_s": [
+    -0.158,
+    -0.061,
+    0.074,
+    0.075,
+    0.068
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1343.2,
+   "benefit_m_median": 1.214,
+   "expected_delta_s": 0.0644,
+   "verdict": "有效",
+   "reasons": {
+    "加速未完成打折": 3
+   },
+   "efficiency_per_100pt": 0.03578
+  },
+  {
+   "id": 202401,
+   "name": "電光石火",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20240,
+   "cost": 180,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_type==1&phase>=2&order_rate>=40&is_overtake==1@distance_type==2&phase>=2&order_rate>=40&is_overtake==1",
+   "duration_s": 3.2,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.4,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.061,
+   "delta_mean_s": 0.1588,
+   "deltas_s": [
+    0.12,
+    0.061,
+    -0.002,
+    0.005,
+    0.61
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1115.6,
+   "benefit_m_median": 1.28,
+   "expected_delta_s": 0.0578,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.03211
+  },
+  {
+   "id": 200511,
+   "name": "全身全霊",
+   "pool_layer": "通用",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20051,
+   "cost": 170,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "is_lastspurt==1&phase_firsthalf_random==3",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.06,
+   "delta_mean_s": 0.0214,
+   "deltas_s": [
+    -0.089,
+    0.065,
+    0.071,
+    0.06,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1405.2,
+   "benefit_m_median": 1.618,
+   "expected_delta_s": 0.0568,
+   "verdict": "有效",
+   "reasons": {
+    "加速未完成打折": 2,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.03341
+  },
+  {
+   "id": 910851,
+   "name": "蒼炎",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91085,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_rate<=50&distance_rate>=45&order_rate<=90&order_rate>=40&distance_type==2",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.056,
+   "delta_mean_s": 0.0604,
+   "deltas_s": [
+    0.135,
+    -0.032,
+    -0.002,
+    0.145,
+    0.056
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 720.8,
+   "benefit_m_median": 0.996,
+   "expected_delta_s": 0.053,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.0265
+  },
+  {
+   "id": 201383,
+   "name": "鋭脚一閃",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20138,
+   "cost": 150,
+   "class": "直线/终直型",
+   "precondition": "",
+   "condition": "running_style==3&straight_random==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.053,
+   "delta_mean_s": 0.0434,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.089,
+    0.075,
+    0.053
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1200.9,
+   "benefit_m_median": 1.205,
+   "expected_delta_s": 0.0502,
+   "verdict": "有效",
+   "reasons": {
+    "加速未完成打折": 2,
+    "封堵稀释": 1,
+    "持续期与冲刺错位": 1,
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.03347
+  },
+  {
+   "id": 201051,
+   "name": "ギアチェンジ",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20105,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_random==1&order_rate<=50",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.056,
+   "delta_mean_s": 0.134,
+   "deltas_s": [
+    0.204,
+    0.056,
+    0.0,
+    0.0,
+    0.41
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 407.4,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0477,
+   "verdict": "有效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.02981
+  },
+  {
+   "id": 910081,
+   "name": "Into High Gear!",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91008,
+   "cost": 200,
+   "class": "坡道型",
+   "precondition": "phase>=1&slope==2&order_rate>=50&order_rate<=80&track_id==10006",
+   "condition": "slope==0@slope==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.05,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.05,
+   "delta_mean_s": 0.0552,
+   "deltas_s": [
+    0.082,
+    0.011,
+    -0.004,
+    0.137,
+    0.05
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 700.3,
+   "benefit_m_median": 1.07,
+   "expected_delta_s": 0.0474,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.0237
+  },
+  {
+   "id": 900751,
+   "name": "(ura无名 id=900751)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90075,
+   "cost": 200,
+   "class": "目标速度型",
+   "precondition": "",
+   "condition": "phase_laterhalf==1&ground_type==1",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.04,
+   "delta_mean_s": 0.0328,
+   "deltas_s": [
+    0.04,
+    -0.037,
+    -0.001,
+    0.096,
+    0.066
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 667.0,
+   "benefit_m_median": 0.166,
+   "expected_delta_s": 0.0379,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.01895
+  },
+  {
+   "id": 201541,
+   "name": "差しのコツ◎",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 20154,
+   "cost": 130,
+   "class": "常驻绿技型",
+   "precondition": "",
+   "condition": "running_style==3",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 5,
+     "kind": "智力属性",
+     "value": 60.0,
+     "wiz_boost_eligible": false
+    },
+    {
+     "type": 8,
+     "kind": "视野?",
+     "value": 10.0,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.033,
+   "delta_mean_s": 0.0516,
+   "deltas_s": [
+    0.071,
+    -0.007,
+    0.007,
+    0.033,
+    0.154
+   ],
+   "stub_hits": [
+    "effect-type:8"
+   ],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 0.0,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0313,
+   "verdict": "有效",
+   "reasons": {
+    "效果类型未映射(STUB)": 5,
+    "放缓PaseDown中发动": 5
+   },
+   "efficiency_per_100pt": 0.02408
+  },
+  {
+   "id": 910881,
+   "name": "(ura无名 id=910881)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91088,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "running_style==3&phase_firsthalf==1&change_order_onetime<0",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.017,
+   "delta_mean_s": 0.0262,
+   "deltas_s": [
+    0.022,
+    0.0,
+    0.017,
+    0.0,
+    0.092
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 4,
+   "effective_events": 3,
+   "trigger_pos_median": 332.9,
+   "benefit_m_median": 1.994,
+   "expected_delta_s": 0.0161,
+   "verdict": "有效",
+   "reasons": {
+    "持续期与冲刺错位": 1,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.00805
+  },
+  {
+   "id": 202121,
+   "name": "大胆不敵",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20212,
+   "cost": 180,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "running_style==3&distance_rate_after_random==50&order_rate>=30&order_rate<=80",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.1,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.015,
+   "delta_mean_s": 0.0234,
+   "deltas_s": [
+    0.024,
+    0.015,
+    0.012,
+    0.062,
+    0.004
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1288.5,
+   "benefit_m_median": 1.934,
+   "expected_delta_s": 0.0142,
+   "verdict": "有效",
+   "reasons": {
+    "加速未完成打折": 2,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.00789
+  },
+  {
+   "id": 204131,
+   "name": "(ura无名 id=204131)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20413,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.012,
+   "delta_mean_s": 0.0262,
+   "deltas_s": [
+    0.207,
+    0.012,
+    0.077,
+    -0.149,
+    -0.016
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 683.4,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0114,
+   "verdict": "有效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.00633
+  },
+  {
+   "id": 901051,
+   "name": "アド・アストラ",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90105,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_rate>=50&distance_rate<=55&order_rate>=40&order_rate<=80",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.012,
+   "delta_mean_s": 0.0562,
+   "deltas_s": [
+    0.124,
+    0.012,
+    0.011,
+    0.132,
+    0.002
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 801.0,
+   "benefit_m_median": 0.83,
+   "expected_delta_s": 0.0114,
+   "verdict": "有效",
+   "reasons": {
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0057
+  },
+  {
+   "id": 202641,
+   "name": "千里の道",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20264,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1&order_rate>=40",
+   "duration_s": 6.4,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.011,
+   "delta_mean_s": 0.0928,
+   "deltas_s": [
+    0.221,
+    0.006,
+    0.011,
+    0.227,
+    -0.001
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 649.3,
+   "benefit_m_median": 1.845,
+   "expected_delta_s": 0.0104,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.00578
+  },
+  {
+   "id": 203041,
+   "name": "トキメキハート",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20304,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_firsthalf_random==2@distance_type==2&phase_firsthalf_random==2",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.01,
+   "delta_mean_s": -0.045,
+   "deltas_s": [
+    -0.793,
+    0.513,
+    0.001,
+    0.01,
+    0.044
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1123.3,
+   "benefit_m_median": 3.085,
+   "expected_delta_s": 0.0095,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.00528
+  },
+  {
+   "id": 203552,
+   "name": "(ura无名 id=203552)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 20355,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_random==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.01,
+   "delta_mean_s": 0.1118,
+   "deltas_s": [
+    0.081,
+    -0.034,
+    0.01,
+    0.0,
+    0.502
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 432.9,
+   "benefit_m_median": 0.199,
+   "expected_delta_s": 0.0095,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 3,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.00594
+  },
+  {
+   "id": 901241,
+   "name": "ふくらむ夢、先駆の途",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90124,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "phase_laterhalf_random==1&order_rate<=50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.011,
+   "delta_mean_s": 0.118,
+   "deltas_s": [
+    0.066,
+    0.011,
+    0.0,
+    0.0,
+    0.513
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 931.7,
+   "benefit_m_median": 0.277,
+   "expected_delta_s": 0.0094,
+   "verdict": "有效",
+   "reasons": {},
+   "efficiency_per_100pt": 0.0047
+  },
+  {
+   "id": 200211,
+   "name": "晴れの日◎",
+   "pool_layer": "通用",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 20021,
+   "cost": 110,
+   "class": "常驻绿技型",
+   "precondition": "",
+   "condition": "weather==1",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 4,
+     "kind": "根性属性",
+     "value": 60.0,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.0196,
+   "deltas_s": [
+    0.041,
+    -0.08,
+    0.009,
+    -0.084,
+    0.212
+   ],
+   "stub_hits": [],
+   "passive": true,
+   "fired_seeds": 5,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.009,
+   "verdict": "能发动但无效(常驻无收益)",
+   "reasons": {
+    "常驻属性未转化为用时收益(体力/属性非瓶颈)": 1
+   },
+   "efficiency_per_100pt": 0.00818
+  },
+  {
+   "id": 200591,
+   "name": "迅速果断",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20059,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.1378,
+   "deltas_s": [
+    0.209,
+    -0.002,
+    0.009,
+    0.0,
+    0.473
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 537.6,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0085,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.00472
+  },
+  {
+   "id": 204711,
+   "name": "(ura无名 id=204711)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20471,
+   "cost": 190,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.0394,
+   "deltas_s": [
+    0.081,
+    0.009,
+    0.0,
+    0.104,
+    0.003
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 2,
+   "trigger_pos_median": 443.6,
+   "benefit_m_median": 0.545,
+   "expected_delta_s": 0.0085,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 3,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.00447
+  },
+  {
+   "id": 901091,
+   "name": "繋ぐ・繋がる×夢・未来",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90109,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_type==1&distance_rate<=50&corner!=0&order>=3&order_rate<=70@distance_type==2&distance_rate<=50&corner!=0&order>=3&order_rate<=70",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.108,
+   "deltas_s": [
+    0.06,
+    0.009,
+    0.0,
+    -0.035,
+    0.506
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 550.8,
+   "benefit_m_median": 0.332,
+   "expected_delta_s": 0.0085,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.00425
+  },
+  {
+   "id": 910291,
+   "name": "いっぱいおあげんしぇ！",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91029,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_rate>=45&distance_rate<=55&order_rate>=20&order_rate<=50&is_overtake==1&distance_type==2",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.0434,
+   "deltas_s": [
+    0.196,
+    0.012,
+    0.0,
+    0.0,
+    0.009
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 720.8,
+   "benefit_m_median": 1.107,
+   "expected_delta_s": 0.0077,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.00385
+  },
+  {
+   "id": 210331,
+   "name": "食の極意",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 21033,
+   "cost": 170,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_random==1&base_power>=1200@distance_type==2&phase_random==1&base_power>=1200",
+   "duration_s": 1.92,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.003,
+   "delta_mean_s": 0.0288,
+   "deltas_s": [
+    0.0,
+    0.007,
+    0.0,
+    0.134,
+    0.003
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 845.8,
+   "benefit_m_median": 0.531,
+   "expected_delta_s": 0.0028,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4
+   },
+   "efficiency_per_100pt": 0.00165
+  },
+  {
+   "id": 900561,
+   "name": "来ます来てます来させます！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90056,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase>=2&order>=3&blocked_front==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.05,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.003,
+   "delta_mean_s": 0.0062,
+   "deltas_s": [
+    -0.031,
+    0.01,
+    0.003,
+    0.048,
+    0.001
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1229.9,
+   "benefit_m_median": 0.756,
+   "expected_delta_s": 0.0028,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 3,
+    "持续期与冲刺错位": 1
+   },
+   "efficiency_per_100pt": 0.0014
+  },
+  {
+   "id": 901491,
+   "name": "(ura无名 id=901491)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90149,
+   "cost": 200,
+   "class": "目标速度型",
+   "precondition": "running_style==2@running_style==3",
+   "condition": "phase==1&corner!=0&is_overtake==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.035,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.003,
+   "delta_mean_s": 0.0062,
+   "deltas_s": [
+    0.016,
+    0.003,
+    -0.001,
+    -0.031,
+    0.044
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 551.1,
+   "benefit_m_median": 0.194,
+   "expected_delta_s": 0.0028,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.0014
+  },
+  {
+   "id": 210311,
+   "name": "アスリート魂",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 21031,
+   "cost": 170,
+   "class": "距离率型",
+   "precondition": "",
+   "condition": "distance_type==2&distance_rate_after_random==50&base_guts>=1200@distance_type==3&distance_rate_after_random==50&base_guts>=1200",
+   "duration_s": 1.92,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.002,
+   "delta_mean_s": 0.0806,
+   "deltas_s": [
+    0.002,
+    0.0,
+    -0.007,
+    0.097,
+    0.311
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 3,
+   "trigger_pos_median": 1098.5,
+   "benefit_m_median": 0.551,
+   "expected_delta_s": 0.0019,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "封堵稀释": 1,
+    "持续期与冲刺错位": 2
+   },
+   "efficiency_per_100pt": 0.00112
+  },
+  {
+   "id": 210321,
+   "name": "私たちの走る道程",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 21032,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&is_lastspurt==1&phase_random==3@distance_type==2&is_lastspurt==1&phase_random==3",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.001,
+   "delta_mean_s": 0.0046,
+   "deltas_s": [
+    0.001,
+    0.008,
+    0.0,
+    0.0,
+    0.014
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 2,
+   "trigger_pos_median": 1451.3,
+   "benefit_m_median": 1.94,
+   "expected_delta_s": 0.0009,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 3,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.00045
+  },
+  {
+   "id": 200611,
+   "name": "昇り龍",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20061,
+   "cost": 180,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "running_style==3&is_finalcorner==1&corner!=0&is_behind_in==1&change_order_onetime<0",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [
+    "cond-var:is_behind_in"
+   ],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 200681,
+   "name": "マイルの支配者",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20068,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_laterhalf_random==0&order_rate<=50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0358,
+   "deltas_s": [
+    0.0,
+    0.01,
+    0.0,
+    0.0,
+    0.169
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 176.1,
+   "benefit_m_median": 1.951,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 200701,
+   "name": "豪脚",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20070,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_random==2&order_rate>50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.4,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.002,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.01,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 1,
+   "effective_events": 1,
+   "trigger_pos_median": 1153.7,
+   "benefit_m_median": 1.92,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 201411,
+   "name": "百万バリキ",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20141,
+   "cost": 120,
+   "class": "坡道型",
+   "precondition": "",
+   "condition": "running_style==3&up_slope_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.042,
+   "deltas_s": [
+    0.218,
+    0.008,
+    -0.016,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 4,
+   "trigger_pos_median": 325.6,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 1,
+    "目标速度已达上限": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 201421,
+   "name": "リラックス",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20142,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1&order_rate>=40",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.055,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 578.2,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 201652,
+   "name": "いいとこ入った！",
+   "pool_layer": "通用",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20165,
+   "cost": 160,
+   "class": "目标速度型",
+   "precondition": "",
+   "condition": "infront_near_lane_time>=3&accumulatetime>=10",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0038,
+   "deltas_s": [
+    0.0,
+    0.01,
+    0.009,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 790.0,
+   "benefit_m_median": 1.937,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 201691,
+   "name": "潜伏態勢",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20169,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_laterhalf_random==0&order_rate>=40",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.055,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 193.3,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "回复溢出": 5
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 202451,
+   "name": "トップギア",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20245,
+   "cost": 180,
+   "class": "直线/终直型",
+   "precondition": "",
+   "condition": "running_style==3&is_last_straight==1&order>=2&distance_diff_top<=10",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.45,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": -0.0108,
+   "deltas_s": [
+    -0.052,
+    0.0,
+    -0.003,
+    0.001,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1435.5,
+   "benefit_m_median": 1.239,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 2,
+    "持续期与冲刺错位": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 202501,
+   "name": "遮二無二",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20250,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_laterhalf_random==1&order_rate<=50",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.052,
+   "deltas_s": [
+    0.195,
+    -0.007,
+    0.0,
+    0.0,
+    0.072
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 1021.1,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 202711,
+   "name": "王手",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20271,
+   "cost": 180,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "running_style==2&phase>=2&is_finalcorner==1&corner!=0&remain_distance>=600&order_rate<=70@running_style==3&phase>=2&is_finalcorner==1&corner!=0&remain_distance>=600&order_rate<=70",
+   "duration_s": 1.44,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.4,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 203151,
+   "name": "本能の解放",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20315,
+   "cost": 180,
+   "class": "距离率型",
+   "precondition": "compete_fight_count>0",
+   "condition": "running_style==3&remain_distance<=200@running_style==4&remain_distance<=200",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": -0.0036,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.018
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 1400.7,
+   "benefit_m_median": 0.768,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 203671,
+   "name": "(ura无名 id=203671)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20367,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": -0.0016,
+   "deltas_s": [
+    0.0,
+    -0.027,
+    0.019,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 840.9,
+   "benefit_m_median": 0.72,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 204171,
+   "name": "(ura无名 id=204171)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20417,
+   "cost": 170,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&is_lastspurt==1&phase_firsthalf_random==3",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0082,
+   "deltas_s": [
+    -0.044,
+    0.013,
+    -0.003,
+    0.075,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1430.4,
+   "benefit_m_median": 2.023,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 1,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 204691,
+   "name": "(ura无名 id=204691)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20469,
+   "cost": 180,
+   "class": "顺序/位置型",
+   "precondition": "distance_type==2@distance_type==3",
+   "condition": "phase==1&order_rate<=50&blocked_side_continuetime>=2",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 0,
+   "trigger_pos_median": 590.1,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 2
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900201,
+   "name": "アングリング×スキーミング",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90020,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase>=2&corner!=0&order==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.2,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900211,
+   "name": "白い稲妻、見せたるで！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90021,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_rate>=50&corner==0&order_rate>=70&order_rate<=75&is_overtake==1@distance_rate>=50&corner==0&order_rate<=30&order_rate>=20",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.05,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0028,
+   "deltas_s": [
+    0.0,
+    0.004,
+    -0.004,
+    0.0,
+    0.014
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 1400.1,
+   "benefit_m_median": 0.38,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 2,
+    "持续期与冲刺错位": 1,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900441,
+   "name": "いただき☆ストレリチア！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90044,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "order_rate_out50_continue==1&temptation_count==0&is_finalcorner==1",
+   "condition": "remain_distance<=300",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0046,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.023,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 1,
+   "effective_events": 1,
+   "trigger_pos_median": 1300.8,
+   "benefit_m_median": 0.62,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900521,
+   "name": "ワクワククライマックス",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90052,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "is_finalcorner==1&corner!=0&order_rate>50&near_count>=1",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.015,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 825.6,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900571,
+   "name": "叙情、旅路の果てに",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90057,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_laterhalf_random==1&order_rate>50@distance_type==2&phase_laterhalf_random==1&order_rate>50",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.021,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.006,
+    0.099,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 865.0,
+   "benefit_m_median": 0.332,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900581,
+   "name": "I Never Goof Up!",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90058,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase>=2&change_order_onetime<0",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.1,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.002,
+   "deltas_s": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.009
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 1483.3,
+   "benefit_m_median": 0.263,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 2,
+    "封堵稀释": 2,
+    "持续期与冲刺错位": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900651,
+   "name": "アゲてアゲてぷちょへんざ！",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90065,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_laterhalf_random==1&order_rate<=50@distance_type==2&phase_laterhalf_random==1&order_rate<=50",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.1136,
+   "deltas_s": [
+    0.081,
+    -0.019,
+    0.0,
+    0.0,
+    0.506
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 893.5,
+   "benefit_m_median": 0.332,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900681,
+   "name": "勝ち鬨ワッショイ！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90068,
+   "cost": 200,
+   "class": "直线/终直型",
+   "precondition": "",
+   "condition": "phase==2&straight_front_type==2&order<=2",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.1,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [
+    "cond-var:straight_front_type"
+   ],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900821,
+   "name": "Shining Runway",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90082,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "distance_type==2&is_finalcorner==1&corner!=0&order_rate<=50&order_rate>=20",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.1428,
+   "deltas_s": [
+    0.118,
+    -0.009,
+    0.0,
+    0.0,
+    0.605
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 825.8,
+   "benefit_m_median": 0.83,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900871,
+   "name": "Silent letter",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90087,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "remain_distance<=400&order<=2&overtake_target_time>=1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.1,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0032,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.016
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 1498.7,
+   "benefit_m_median": 0.188,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 1,
+    "加速未完成打折": 1,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901041,
+   "name": "暁の御旗『葛城栄主』！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90104,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "corner==3&order==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.005,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901111,
+   "name": "(ura无名 id=901111)",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90111,
+   "cost": 200,
+   "class": "坡道型",
+   "precondition": "",
+   "condition": "distance_rate>=49&distance_rate<=50&order_rate>=40&order_rate<=90&slope==1",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901211,
+   "name": "Lame de vent",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90121,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "is_finalcorner==1&corner!=0&change_order_onetime<0",
+   "condition": "is_lastspurt==1&phase==3&order_rate>=40&order_rate<=80&distance_type==1@is_lastspurt==1&phase==3&order_rate>=40&order_rate<=80&distance_type==2",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901291,
+   "name": "(ura无名 id=901291)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90129,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase==1&corner!=0&order_rate<=50&ground_type==1",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.008,
+   "deltas_s": [
+    0.034,
+    -0.034,
+    -0.004,
+    0.0,
+    0.044
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 4,
+   "effective_events": 1,
+   "trigger_pos_median": 550.6,
+   "benefit_m_median": 1.195,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 3
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901311,
+   "name": "(ura无名 id=901311)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90131,
+   "cost": 200,
+   "class": "冲刺型",
+   "precondition": "",
+   "condition": "distance_type==1&is_activate_other_skill_detail==1&phase==3&is_lastspurt==1@distance_type==2&is_activate_other_skill_detail==1&phase==3&is_lastspurt==1",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901431,
+   "name": "(ura无名 id=901431)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90143,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "distance_rate>=16&distance_rate<=18&order_rate>=50",
+   "condition": "running_style==3&phase_laterhalf==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0018,
+   "deltas_s": [
+    0.0,
+    0.003,
+    0.0,
+    0.0,
+    0.006
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 667.0,
+   "benefit_m_median": 0.31,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910171,
+   "name": "翳り退く、さざめきの矢",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91017,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "phase>=2&order_rate<=50&overtake_target_time>=2",
+   "condition": "is_finalcorner==1",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.008,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 4,
+   "effective_events": 4,
+   "trigger_pos_median": 1113.8,
+   "benefit_m_median": 0.62,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 3
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910211,
+   "name": "火神鳴",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91021,
+   "cost": 200,
+   "class": "目标速度型",
+   "precondition": "",
+   "condition": "activate_count_middle>=2",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.025,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910451,
+   "name": "ぐるぐるマミートリック♡",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91045,
+   "cost": 200,
+   "class": "直线/终直型",
+   "precondition": "",
+   "condition": "is_last_straight==1&order<=4&bashin_diff_infront<=1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.1,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0276,
+   "deltas_s": [
+    0.0,
+    0.002,
+    0.0,
+    0.0,
+    0.136
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 1429.2,
+   "benefit_m_median": 0.661,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 1,
+    "加速未完成打折": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910801,
+   "name": "(ura无名 id=910801)",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91080,
+   "cost": 200,
+   "class": "距离率型",
+   "precondition": "",
+   "condition": "is_activate_other_skill_detail==1&distance_rate>=40&distance_rate<=50&overtake_target_time>=2",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910821,
+   "name": "(ura无名 id=910821)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91082,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_rate>=50&order_rate>=40&distance_type==2&order_rate_out50_continue==1",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0278,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.139,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 1,
+   "effective_events": 1,
+   "trigger_pos_median": 800.2,
+   "benefit_m_median": 0.996,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 920041,
+   "name": "(ura无名 id=920041)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 92004,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase_firsthalf==1&is_overtake==1&order_rate<=30&distance_type==2@phase_firsthalf==1&overtake_target_time>=1&order_rate<=30&distance_type==2",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 920171,
+   "name": "(ura无名 id=920171)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 92017,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "running_style==2@running_style==3",
+   "condition": "phase==2&order_rate<=70&remain_distance>=600",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.035,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.05,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 920251,
+   "name": "(ura无名 id=920251)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 92025,
+   "cost": 200,
+   "class": "回复型",
+   "precondition": "",
+   "condition": "phase==1&running_style==3",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.015,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 267.1,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 920601,
+   "name": "もちっと・ハレハレ",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 92060,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "phase>=2&is_finalcorner==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1067.4,
+   "benefit_m_median": 0.689,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 5
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 100401211,
+   "name": "紅蓮のオーバーレブ",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": 201061,
+   "cost_source": "原技need_point",
+   "rarity": 6,
+   "group_id": 10040121,
+   "cost": 160,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_type==2&distance_rate>=50&order==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.45,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 103901211,
+   "name": "暴れ龍",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": 200611,
+   "cost_source": "原技need_point",
+   "rarity": 6,
+   "group_id": 10390121,
+   "cost": 180,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "running_style==3&is_finalcorner==1&corner!=0&is_behind_in==1&change_order_onetime<0",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.2,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [
+    "cond-var:is_behind_in"
+   ],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 110802111,
+   "name": "(ura无名 id=110802111)",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": null,
+   "cost_source": "推断200(无need_point记录)",
+   "rarity": 6,
+   "group_id": 11080211,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "running_style==3@running_style==4",
+   "condition": "phase_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0524,
+   "deltas_s": [
+    0.0,
+    -0.008,
+    0.0,
+    0.228,
+    0.042
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 582.2,
+   "benefit_m_median": 2.975,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 110901111,
+   "name": "未来を拓け！",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": 202501,
+   "cost_source": "原技need_point",
+   "rarity": 6,
+   "group_id": 11090111,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_laterhalf_random==1&order_rate<=50",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.45,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.1376,
+   "deltas_s": [
+    0.192,
+    -0.032,
+    0.0,
+    0.0,
+    0.528
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 924.9,
+   "benefit_m_median": 1.992,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 111102111,
+   "name": "(ura无名 id=111102111)",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": null,
+   "cost_source": "推断200(无need_point记录)",
+   "rarity": 6,
+   "group_id": 11110211,
+   "cost": 200,
+   "class": "距离率型",
+   "precondition": "",
+   "condition": "running_style==3&distance_rate_after_random==50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.45,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": -0.0032,
+   "deltas_s": [
+    -0.371,
+    0.0,
+    0.0,
+    0.177,
+    0.178
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 4,
+   "trigger_pos_median": 1191.9,
+   "benefit_m_median": 5.036,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 2,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 203721,
+   "name": "(ura无名 id=203721)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20372,
+   "cost": 360,
+   "class": "距离率型",
+   "precondition": "",
+   "condition": "distance_type==2&distance_rate_after_random==50@distance_type==3&distance_rate_after_random==50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.015,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": -0.226,
+   "delta_mean_s": -0.319,
+   "deltas_s": [
+    -1.208,
+    0.509,
+    -0.011,
+    -0.659,
+    -0.226
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1179.9,
+   "benefit_m_median": 4.82,
+   "expected_delta_s": -0.214,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 3
+   },
+   "efficiency_per_100pt": -0.05944
+  }
+ ],
+ "invalid_skills": [
+  {
+   "id": 203041,
+   "name": "トキメキハート",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20304,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_firsthalf_random==2@distance_type==2&phase_firsthalf_random==2",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.01,
+   "delta_mean_s": -0.045,
+   "deltas_s": [
+    -0.793,
+    0.513,
+    0.001,
+    0.01,
+    0.044
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1123.3,
+   "benefit_m_median": 3.085,
+   "expected_delta_s": 0.0095,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.00528
+  },
+  {
+   "id": 203552,
+   "name": "(ura无名 id=203552)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 20355,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_random==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.01,
+   "delta_mean_s": 0.1118,
+   "deltas_s": [
+    0.081,
+    -0.034,
+    0.01,
+    0.0,
+    0.502
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 432.9,
+   "benefit_m_median": 0.199,
+   "expected_delta_s": 0.0095,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 3,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.00594
+  },
+  {
+   "id": 200211,
+   "name": "晴れの日◎",
+   "pool_layer": "通用",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 20021,
+   "cost": 110,
+   "class": "常驻绿技型",
+   "precondition": "",
+   "condition": "weather==1",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 4,
+     "kind": "根性属性",
+     "value": 60.0,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.0196,
+   "deltas_s": [
+    0.041,
+    -0.08,
+    0.009,
+    -0.084,
+    0.212
+   ],
+   "stub_hits": [],
+   "passive": true,
+   "fired_seeds": 5,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.009,
+   "verdict": "能发动但无效(常驻无收益)",
+   "reasons": {
+    "常驻属性未转化为用时收益(体力/属性非瓶颈)": 1
+   },
+   "efficiency_per_100pt": 0.00818
+  },
+  {
+   "id": 200591,
+   "name": "迅速果断",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20059,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.1378,
+   "deltas_s": [
+    0.209,
+    -0.002,
+    0.009,
+    0.0,
+    0.473
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 537.6,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0085,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.00472
+  },
+  {
+   "id": 204711,
+   "name": "(ura无名 id=204711)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20471,
+   "cost": 190,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.0394,
+   "deltas_s": [
+    0.081,
+    0.009,
+    0.0,
+    0.104,
+    0.003
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 2,
+   "trigger_pos_median": 443.6,
+   "benefit_m_median": 0.545,
+   "expected_delta_s": 0.0085,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 3,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.00447
+  },
+  {
+   "id": 901091,
+   "name": "繋ぐ・繋がる×夢・未来",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90109,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_type==1&distance_rate<=50&corner!=0&order>=3&order_rate<=70@distance_type==2&distance_rate<=50&corner!=0&order>=3&order_rate<=70",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.108,
+   "deltas_s": [
+    0.06,
+    0.009,
+    0.0,
+    -0.035,
+    0.506
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 550.8,
+   "benefit_m_median": 0.332,
+   "expected_delta_s": 0.0085,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.00425
+  },
+  {
+   "id": 910291,
+   "name": "いっぱいおあげんしぇ！",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91029,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_rate>=45&distance_rate<=55&order_rate>=20&order_rate<=50&is_overtake==1&distance_type==2",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.009,
+   "delta_mean_s": 0.0434,
+   "deltas_s": [
+    0.196,
+    0.012,
+    0.0,
+    0.0,
+    0.009
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 720.8,
+   "benefit_m_median": 1.107,
+   "expected_delta_s": 0.0077,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.00385
+  },
+  {
+   "id": 210331,
+   "name": "食の極意",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 21033,
+   "cost": 170,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_random==1&base_power>=1200@distance_type==2&phase_random==1&base_power>=1200",
+   "duration_s": 1.92,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.003,
+   "delta_mean_s": 0.0288,
+   "deltas_s": [
+    0.0,
+    0.007,
+    0.0,
+    0.134,
+    0.003
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 845.8,
+   "benefit_m_median": 0.531,
+   "expected_delta_s": 0.0028,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4
+   },
+   "efficiency_per_100pt": 0.00165
+  },
+  {
+   "id": 900561,
+   "name": "来ます来てます来させます！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90056,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase>=2&order>=3&blocked_front==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.05,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.003,
+   "delta_mean_s": 0.0062,
+   "deltas_s": [
+    -0.031,
+    0.01,
+    0.003,
+    0.048,
+    0.001
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1229.9,
+   "benefit_m_median": 0.756,
+   "expected_delta_s": 0.0028,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 3,
+    "持续期与冲刺错位": 1
+   },
+   "efficiency_per_100pt": 0.0014
+  },
+  {
+   "id": 901491,
+   "name": "(ura无名 id=901491)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90149,
+   "cost": 200,
+   "class": "目标速度型",
+   "precondition": "running_style==2@running_style==3",
+   "condition": "phase==1&corner!=0&is_overtake==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.035,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.003,
+   "delta_mean_s": 0.0062,
+   "deltas_s": [
+    0.016,
+    0.003,
+    -0.001,
+    -0.031,
+    0.044
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 551.1,
+   "benefit_m_median": 0.194,
+   "expected_delta_s": 0.0028,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 1
+   },
+   "efficiency_per_100pt": 0.0014
+  },
+  {
+   "id": 210311,
+   "name": "アスリート魂",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 21031,
+   "cost": 170,
+   "class": "距离率型",
+   "precondition": "",
+   "condition": "distance_type==2&distance_rate_after_random==50&base_guts>=1200@distance_type==3&distance_rate_after_random==50&base_guts>=1200",
+   "duration_s": 1.92,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.002,
+   "delta_mean_s": 0.0806,
+   "deltas_s": [
+    0.002,
+    0.0,
+    -0.007,
+    0.097,
+    0.311
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 3,
+   "trigger_pos_median": 1098.5,
+   "benefit_m_median": 0.551,
+   "expected_delta_s": 0.0019,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "封堵稀释": 1,
+    "持续期与冲刺错位": 2
+   },
+   "efficiency_per_100pt": 0.00112
+  },
+  {
+   "id": 210321,
+   "name": "私たちの走る道程",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 21032,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&is_lastspurt==1&phase_random==3@distance_type==2&is_lastspurt==1&phase_random==3",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.001,
+   "delta_mean_s": 0.0046,
+   "deltas_s": [
+    0.001,
+    0.008,
+    0.0,
+    0.0,
+    0.014
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 2,
+   "trigger_pos_median": 1451.3,
+   "benefit_m_median": 1.94,
+   "expected_delta_s": 0.0009,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 3,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.00045
+  },
+  {
+   "id": 200611,
+   "name": "昇り龍",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20061,
+   "cost": 180,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "running_style==3&is_finalcorner==1&corner!=0&is_behind_in==1&change_order_onetime<0",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [
+    "cond-var:is_behind_in"
+   ],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 200681,
+   "name": "マイルの支配者",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20068,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_laterhalf_random==0&order_rate<=50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0358,
+   "deltas_s": [
+    0.0,
+    0.01,
+    0.0,
+    0.0,
+    0.169
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 176.1,
+   "benefit_m_median": 1.951,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 200701,
+   "name": "豪脚",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20070,
+   "cost": 160,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_random==2&order_rate>50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.4,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.002,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.01,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 1,
+   "effective_events": 1,
+   "trigger_pos_median": 1153.7,
+   "benefit_m_median": 1.92,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 201411,
+   "name": "百万バリキ",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20141,
+   "cost": 120,
+   "class": "坡道型",
+   "precondition": "",
+   "condition": "running_style==3&up_slope_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.042,
+   "deltas_s": [
+    0.218,
+    0.008,
+    -0.016,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 4,
+   "trigger_pos_median": 325.6,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "放缓PaseDown稀释": 1,
+    "目标速度已达上限": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 201421,
+   "name": "リラックス",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20142,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1&order_rate>=40",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.055,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 578.2,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 201652,
+   "name": "いいとこ入った！",
+   "pool_layer": "通用",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20165,
+   "cost": 160,
+   "class": "目标速度型",
+   "precondition": "",
+   "condition": "infront_near_lane_time>=3&accumulatetime>=10",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0038,
+   "deltas_s": [
+    0.0,
+    0.01,
+    0.009,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 790.0,
+   "benefit_m_median": 1.937,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 201691,
+   "name": "潜伏態勢",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20169,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_laterhalf_random==0&order_rate>=40",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.055,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 193.3,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "回复溢出": 5
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 202451,
+   "name": "トップギア",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20245,
+   "cost": 180,
+   "class": "直线/终直型",
+   "precondition": "",
+   "condition": "running_style==3&is_last_straight==1&order>=2&distance_diff_top<=10",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.45,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": -0.0108,
+   "deltas_s": [
+    -0.052,
+    0.0,
+    -0.003,
+    0.001,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1435.5,
+   "benefit_m_median": 1.239,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 2,
+    "持续期与冲刺错位": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 202501,
+   "name": "遮二無二",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20250,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_laterhalf_random==1&order_rate<=50",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.052,
+   "deltas_s": [
+    0.195,
+    -0.007,
+    0.0,
+    0.0,
+    0.072
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 1021.1,
+   "benefit_m_median": 1.55,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 202711,
+   "name": "王手",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20271,
+   "cost": 180,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "running_style==2&phase>=2&is_finalcorner==1&corner!=0&remain_distance>=600&order_rate<=70@running_style==3&phase>=2&is_finalcorner==1&corner!=0&remain_distance>=600&order_rate<=70",
+   "duration_s": 1.44,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.4,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 203151,
+   "name": "本能の解放",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20315,
+   "cost": 180,
+   "class": "距离率型",
+   "precondition": "compete_fight_count>0",
+   "condition": "running_style==3&remain_distance<=200@running_style==4&remain_distance<=200",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": -0.0036,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.018
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 1400.7,
+   "benefit_m_median": 0.768,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 203671,
+   "name": "(ura无名 id=203671)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20367,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "running_style==3&phase_random==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": -0.0016,
+   "deltas_s": [
+    0.0,
+    -0.027,
+    0.019,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 840.9,
+   "benefit_m_median": 0.72,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 204171,
+   "name": "(ura无名 id=204171)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20417,
+   "cost": 170,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&is_lastspurt==1&phase_firsthalf_random==3",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0082,
+   "deltas_s": [
+    -0.044,
+    0.013,
+    -0.003,
+    0.075,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1430.4,
+   "benefit_m_median": 2.023,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 1,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 204691,
+   "name": "(ura无名 id=204691)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20469,
+   "cost": 180,
+   "class": "顺序/位置型",
+   "precondition": "distance_type==2@distance_type==3",
+   "condition": "phase==1&order_rate<=50&blocked_side_continuetime>=2",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 0,
+   "trigger_pos_median": 590.1,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 2
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900201,
+   "name": "アングリング×スキーミング",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90020,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase>=2&corner!=0&order==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.2,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900211,
+   "name": "白い稲妻、見せたるで！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90021,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_rate>=50&corner==0&order_rate>=70&order_rate<=75&is_overtake==1@distance_rate>=50&corner==0&order_rate<=30&order_rate>=20",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.05,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0028,
+   "deltas_s": [
+    0.0,
+    0.004,
+    -0.004,
+    0.0,
+    0.014
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 1400.1,
+   "benefit_m_median": 0.38,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 2,
+    "持续期与冲刺错位": 1,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900441,
+   "name": "いただき☆ストレリチア！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90044,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "order_rate_out50_continue==1&temptation_count==0&is_finalcorner==1",
+   "condition": "remain_distance<=300",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0046,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.023,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 1,
+   "effective_events": 1,
+   "trigger_pos_median": 1300.8,
+   "benefit_m_median": 0.62,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900521,
+   "name": "ワクワククライマックス",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90052,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "is_finalcorner==1&corner!=0&order_rate>50&near_count>=1",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.015,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 825.6,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900571,
+   "name": "叙情、旅路の果てに",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90057,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_laterhalf_random==1&order_rate>50@distance_type==2&phase_laterhalf_random==1&order_rate>50",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.021,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.006,
+    0.099,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 865.0,
+   "benefit_m_median": 0.332,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900581,
+   "name": "I Never Goof Up!",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90058,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase>=2&change_order_onetime<0",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.1,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.002,
+   "deltas_s": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.009
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 1483.3,
+   "benefit_m_median": 0.263,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 2,
+    "封堵稀释": 2,
+    "持续期与冲刺错位": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900651,
+   "name": "アゲてアゲてぷちょへんざ！",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90065,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==1&phase_laterhalf_random==1&order_rate<=50@distance_type==2&phase_laterhalf_random==1&order_rate<=50",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.1136,
+   "deltas_s": [
+    0.081,
+    -0.019,
+    0.0,
+    0.0,
+    0.506
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 893.5,
+   "benefit_m_median": 0.332,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900681,
+   "name": "勝ち鬨ワッショイ！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90068,
+   "cost": 200,
+   "class": "直线/终直型",
+   "precondition": "",
+   "condition": "phase==2&straight_front_type==2&order<=2",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.1,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [
+    "cond-var:straight_front_type"
+   ],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900821,
+   "name": "Shining Runway",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90082,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "distance_type==2&is_finalcorner==1&corner!=0&order_rate<=50&order_rate>=20",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.1428,
+   "deltas_s": [
+    0.118,
+    -0.009,
+    0.0,
+    0.0,
+    0.605
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 825.8,
+   "benefit_m_median": 0.83,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 900871,
+   "name": "Silent letter",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90087,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "remain_distance<=400&order<=2&overtake_target_time>=1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.1,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0032,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.016
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 1498.7,
+   "benefit_m_median": 0.188,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 1,
+    "加速未完成打折": 1,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901041,
+   "name": "暁の御旗『葛城栄主』！",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90104,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "corner==3&order==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.005,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901111,
+   "name": "(ura无名 id=901111)",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90111,
+   "cost": 200,
+   "class": "坡道型",
+   "precondition": "",
+   "condition": "distance_rate>=49&distance_rate<=50&order_rate>=40&order_rate<=90&slope==1",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901211,
+   "name": "Lame de vent",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90121,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "is_finalcorner==1&corner!=0&change_order_onetime<0",
+   "condition": "is_lastspurt==1&phase==3&order_rate>=40&order_rate<=80&distance_type==1@is_lastspurt==1&phase==3&order_rate>=40&order_rate<=80&distance_type==2",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901291,
+   "name": "(ura无名 id=901291)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90129,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase==1&corner!=0&order_rate<=50&ground_type==1",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.008,
+   "deltas_s": [
+    0.034,
+    -0.034,
+    -0.004,
+    0.0,
+    0.044
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 4,
+   "effective_events": 1,
+   "trigger_pos_median": 550.6,
+   "benefit_m_median": 1.195,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 3
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901311,
+   "name": "(ura无名 id=901311)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90131,
+   "cost": 200,
+   "class": "冲刺型",
+   "precondition": "",
+   "condition": "distance_type==1&is_activate_other_skill_detail==1&phase==3&is_lastspurt==1@distance_type==2&is_activate_other_skill_detail==1&phase==3&is_lastspurt==1",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 901431,
+   "name": "(ura无名 id=901431)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 90143,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "distance_rate>=16&distance_rate<=18&order_rate>=50",
+   "condition": "running_style==3&phase_laterhalf==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0018,
+   "deltas_s": [
+    0.0,
+    0.003,
+    0.0,
+    0.0,
+    0.006
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 667.0,
+   "benefit_m_median": 0.31,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910171,
+   "name": "翳り退く、さざめきの矢",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91017,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "phase>=2&order_rate<=50&overtake_target_time>=2",
+   "condition": "is_finalcorner==1",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.008,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 4,
+   "effective_events": 4,
+   "trigger_pos_median": 1113.8,
+   "benefit_m_median": 0.62,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 3
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910211,
+   "name": "火神鳴",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91021,
+   "cost": 200,
+   "class": "目标速度型",
+   "precondition": "",
+   "condition": "activate_count_middle>=2",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.025,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910451,
+   "name": "ぐるぐるマミートリック♡",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91045,
+   "cost": 200,
+   "class": "直线/终直型",
+   "precondition": "",
+   "condition": "is_last_straight==1&order<=4&bashin_diff_infront<=1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.1,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0276,
+   "deltas_s": [
+    0.0,
+    0.002,
+    0.0,
+    0.0,
+    0.136
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 2,
+   "effective_events": 2,
+   "trigger_pos_median": 1429.2,
+   "benefit_m_median": 0.661,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 1,
+    "加速未完成打折": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910801,
+   "name": "(ura无名 id=910801)",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91080,
+   "cost": 200,
+   "class": "距离率型",
+   "precondition": "",
+   "condition": "is_activate_other_skill_detail==1&distance_rate>=40&distance_rate<=50&overtake_target_time>=2",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.05,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 910821,
+   "name": "(ura无名 id=910821)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 91082,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_rate>=50&order_rate>=40&distance_type==2&order_rate_out50_continue==1",
+   "duration_s": 5.76,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.15,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0278,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.139,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 1,
+   "effective_events": 1,
+   "trigger_pos_median": 800.2,
+   "benefit_m_median": 0.996,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 920041,
+   "name": "(ura无名 id=920041)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 92004,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "phase_firsthalf==1&is_overtake==1&order_rate<=30&distance_type==2@phase_firsthalf==1&overtake_target_time>=1&order_rate<=30&distance_type==2",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 920171,
+   "name": "(ura无名 id=920171)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 92017,
+   "cost": 200,
+   "class": "顺序/位置型",
+   "precondition": "running_style==2@running_style==3",
+   "condition": "phase==2&order_rate<=70&remain_distance>=600",
+   "duration_s": 2.88,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.035,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.05,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 920251,
+   "name": "(ura无名 id=920251)",
+   "pool_layer": "专项",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 92025,
+   "cost": 200,
+   "class": "回复型",
+   "precondition": "",
+   "condition": "phase==1&running_style==3",
+   "duration_s": 0.0,
+   "effects": [
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.015,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 267.1,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 920601,
+   "name": "もちっと・ハレハレ",
+   "pool_layer": "通用",
+   "kind": "继承固有",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 1,
+   "group_id": 92060,
+   "cost": 200,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "phase>=2&is_finalcorner==1&order_rate>=40",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.25,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1067.4,
+   "benefit_m_median": 0.689,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "加速未完成打折": 5
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 100401211,
+   "name": "紅蓮のオーバーレブ",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": 201061,
+   "cost_source": "原技need_point",
+   "rarity": 6,
+   "group_id": 10040121,
+   "cost": 160,
+   "class": "顺序/位置型",
+   "precondition": "",
+   "condition": "distance_type==2&distance_rate>=50&order==1",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.45,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 103901211,
+   "name": "暴れ龍",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": 200611,
+   "cost_source": "原技need_point",
+   "rarity": 6,
+   "group_id": 10390121,
+   "cost": 180,
+   "class": "弯道随机型",
+   "precondition": "",
+   "condition": "running_style==3&is_finalcorner==1&corner!=0&is_behind_in==1&change_order_onetime<0",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 31,
+     "kind": "即时速度",
+     "value": 0.2,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stub_hits": [
+    "cond-var:is_behind_in"
+   ],
+   "passive": false,
+   "fired_seeds": 0,
+   "effective_events": 0,
+   "trigger_pos_median": null,
+   "benefit_m_median": null,
+   "expected_delta_s": 0.0,
+   "verdict": "不能发动(条件窗口不存在/未满足)",
+   "reasons": {
+    "条件窗口不存在或本场进程未满足": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 110802111,
+   "name": "(ura无名 id=110802111)",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": null,
+   "cost_source": "推断200(无need_point记录)",
+   "rarity": 6,
+   "group_id": 11080211,
+   "cost": 200,
+   "class": "随机相位型",
+   "precondition": "running_style==3@running_style==4",
+   "condition": "phase_random==1",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0524,
+   "deltas_s": [
+    0.0,
+    -0.008,
+    0.0,
+    0.228,
+    0.042
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 1,
+   "trigger_pos_median": 582.2,
+   "benefit_m_median": 2.975,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 4
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 110901111,
+   "name": "未来を拓け！",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": 202501,
+   "cost_source": "原技need_point",
+   "rarity": 6,
+   "group_id": 11090111,
+   "cost": 180,
+   "class": "随机相位型",
+   "precondition": "",
+   "condition": "distance_type==2&phase_laterhalf_random==1&order_rate<=50",
+   "duration_s": 3.84,
+   "effects": [
+    {
+     "type": 27,
+     "kind": "目标速度",
+     "value": 0.45,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.1376,
+   "deltas_s": [
+    0.192,
+    -0.032,
+    0.0,
+    0.0,
+    0.528
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 3,
+   "effective_events": 3,
+   "trigger_pos_median": 924.9,
+   "benefit_m_median": 1.992,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "发动后用时无改善(位置/封堵/进程稀释)": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 111102111,
+   "name": "(ura无名 id=111102111)",
+   "pool_layer": "进化",
+   "kind": "进化固有/进化技",
+   "base_skill_id": null,
+   "cost_source": "推断200(无need_point记录)",
+   "rarity": 6,
+   "group_id": 11110211,
+   "cost": 200,
+   "class": "距离率型",
+   "precondition": "",
+   "condition": "running_style==3&distance_rate_after_random==50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.45,
+     "wiz_boost_eligible": true
+    }
+   ],
+   "delta_median_s": 0.0,
+   "delta_mean_s": -0.0032,
+   "deltas_s": [
+    -0.371,
+    0.0,
+    0.0,
+    0.177,
+    0.178
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 4,
+   "trigger_pos_median": 1191.9,
+   "benefit_m_median": 5.036,
+   "expected_delta_s": 0.0,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 2,
+    "封堵稀释": 1
+   },
+   "efficiency_per_100pt": 0.0
+  },
+  {
+   "id": 203721,
+   "name": "(ura无名 id=203721)",
+   "pool_layer": "专项",
+   "kind": "普通白/金",
+   "base_skill_id": null,
+   "cost_source": "need_point实物",
+   "rarity": 2,
+   "group_id": 20372,
+   "cost": 360,
+   "class": "距离率型",
+   "precondition": "",
+   "condition": "distance_type==2&distance_rate_after_random==50@distance_type==3&distance_rate_after_random==50",
+   "duration_s": 4.8,
+   "effects": [
+    {
+     "type": 22,
+     "kind": "加速度",
+     "value": 0.35,
+     "wiz_boost_eligible": true
+    },
+    {
+     "type": 9,
+     "kind": "体力回复",
+     "value": 0.015,
+     "wiz_boost_eligible": false
+    }
+   ],
+   "delta_median_s": -0.226,
+   "delta_mean_s": -0.319,
+   "deltas_s": [
+    -1.208,
+    0.509,
+    -0.011,
+    -0.659,
+    -0.226
+   ],
+   "stub_hits": [],
+   "passive": false,
+   "fired_seeds": 5,
+   "effective_events": 5,
+   "trigger_pos_median": 1179.9,
+   "benefit_m_median": 4.82,
+   "expected_delta_s": -0.214,
+   "verdict": "能发动但无效",
+   "reasons": {
+    "持续期与冲刺错位": 3
+   },
+   "efficiency_per_100pt": -0.05944
+  }
+ ],
+ "search_candidates": [
+  901361,
+  203851,
+  113101111,
+  203541,
+  204431,
+  204351,
+  201393,
+  202611,
+  202961,
+  204442,
+  910841,
+  202621,
+  200184,
+  202651,
+  412051,
+  204372,
+  204771,
+  204462,
+  204911,
+  200281,
+  203021,
+  202111,
+  204921,
+  901351
+ ],
+ "searches": {
+  "greedy_eff": {
+   "ids": [
+    202621,
+    204431,
+    204911,
+    204921,
+    901361,
+    113101111
+   ],
+   "eval": {
+    "ids": [
+     202621,
+     204431,
+     204911,
+     204921,
+     901361,
+     113101111
+    ],
+    "cost": 1130,
+    "delta_median_s": 0.69,
+    "delta_mean_s": 0.5446,
+    "delta_min_s": -0.056,
+    "delta_max_s": 1.093,
+    "J": 0.6464,
+    "deltas_s": [
+     0.761,
+     -0.056,
+     0.235,
+     0.69,
+     1.093
+    ],
+    "ranks": [
+     1,
+     3,
+     2,
+     1,
+     1
+    ],
+    "rank_median": 1,
+    "stub_hits": []
+   },
+   "path": [
+    {
+     "step": 1,
+     "added": 901361,
+     "marginal_J": 0.2565,
+     "cost": 200,
+     "J": 0.2565,
+     "delta_median_s": 0.259
+    },
+    {
+     "step": 2,
+     "added": 204911,
+     "marginal_J": 0.0819,
+     "cost": 390,
+     "J": 0.3384,
+     "delta_median_s": 0.336
+    },
+    {
+     "step": 3,
+     "added": 113101111,
+     "marginal_J": 0.0835,
+     "cost": 590,
+     "J": 0.4219,
+     "delta_median_s": 0.423
+    },
+    {
+     "step": 4,
+     "added": 204431,
+     "marginal_J": 0.0954,
+     "cost": 770,
+     "J": 0.5173,
+     "delta_median_s": 0.542
+    },
+    {
+     "step": 5,
+     "added": 204921,
+     "marginal_J": 0.0475,
+     "cost": 950,
+     "J": 0.5648,
+     "delta_median_s": 0.595
+    },
+    {
+     "step": 6,
+     "added": 202621,
+     "marginal_J": 0.0816,
+     "cost": 1130,
+     "J": 0.6464,
+     "delta_median_s": 0.69
+    }
+   ]
+  },
+  "greedy_abs": {
+   "ids": [
+    202621,
+    204431,
+    204911,
+    204921,
+    901361,
+    113101111
+   ],
+   "eval": {
+    "ids": [
+     202621,
+     204431,
+     204911,
+     204921,
+     901361,
+     113101111
+    ],
+    "cost": 1130,
+    "delta_median_s": 0.69,
+    "delta_mean_s": 0.5446,
+    "delta_min_s": -0.056,
+    "delta_max_s": 1.093,
+    "J": 0.6464,
+    "deltas_s": [
+     0.761,
+     -0.056,
+     0.235,
+     0.69,
+     1.093
+    ],
+    "ranks": [
+     1,
+     3,
+     2,
+     1,
+     1
+    ],
+    "rank_median": 1,
+    "stub_hits": []
+   },
+   "path": [
+    {
+     "step": 1,
+     "added": 901361,
+     "marginal_J": 0.2565,
+     "cost": 200,
+     "J": 0.2565,
+     "delta_median_s": 0.259
+    },
+    {
+     "step": 2,
+     "added": 204911,
+     "marginal_J": 0.0819,
+     "cost": 390,
+     "J": 0.3384,
+     "delta_median_s": 0.336
+    },
+    {
+     "step": 3,
+     "added": 113101111,
+     "marginal_J": 0.0835,
+     "cost": 590,
+     "J": 0.4219,
+     "delta_median_s": 0.423
+    },
+    {
+     "step": 4,
+     "added": 204431,
+     "marginal_J": 0.0954,
+     "cost": 770,
+     "J": 0.5173,
+     "delta_median_s": 0.542
+    },
+    {
+     "step": 5,
+     "added": 204921,
+     "marginal_J": 0.0475,
+     "cost": 950,
+     "J": 0.5648,
+     "delta_median_s": 0.595
+    },
+    {
+     "step": 6,
+     "added": 202621,
+     "marginal_J": 0.0816,
+     "cost": 1130,
+     "J": 0.6464,
+     "delta_median_s": 0.69
+    }
+   ]
+  },
+  "local_from_greedy_eff": {
+   "ids": [
+    202961,
+    203851,
+    204351,
+    204431,
+    204921,
+    901361,
+    113101111
+   ],
+   "eval": {
+    "ids": [
+     202961,
+     203851,
+     204351,
+     204431,
+     204921,
+     901361,
+     113101111
+    ],
+    "cost": 1300,
+    "delta_median_s": 0.768,
+    "delta_mean_s": 0.693,
+    "delta_min_s": 0.406,
+    "delta_max_s": 1.053,
+    "J": 0.7455,
+    "deltas_s": [
+     0.768,
+     0.469,
+     0.769,
+     0.406,
+     1.053
+    ],
+    "ranks": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank_median": 1,
+    "stub_hits": []
+   },
+   "history": [
+    {
+     "iter": 1,
+     "neighbors_evaluated": 41,
+     "best_move": "换204911->203851",
+     "best_J": 0.6871,
+     "cur_J": 0.6464
+    },
+    {
+     "iter": 2,
+     "neighbors_evaluated": 40,
+     "best_move": "换202621->202961",
+     "best_J": 0.7044,
+     "cur_J": 0.6871
+    },
+    {
+     "iter": 3,
+     "neighbors_evaluated": 40,
+     "best_move": "加204351",
+     "best_J": 0.7455,
+     "cur_J": 0.7044
+    }
+   ]
+  },
+  "local_from_greedy_abs": {
+   "ids": [
+    202961,
+    203851,
+    204351,
+    204431,
+    204921,
+    901361,
+    113101111
+   ],
+   "eval": {
+    "ids": [
+     202961,
+     203851,
+     204351,
+     204431,
+     204921,
+     901361,
+     113101111
+    ],
+    "cost": 1300,
+    "delta_median_s": 0.768,
+    "delta_mean_s": 0.693,
+    "delta_min_s": 0.406,
+    "delta_max_s": 1.053,
+    "J": 0.7455,
+    "deltas_s": [
+     0.768,
+     0.469,
+     0.769,
+     0.406,
+     1.053
+    ],
+    "ranks": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank_median": 1,
+    "stub_hits": []
+   },
+   "history": [
+    {
+     "iter": 1,
+     "neighbors_evaluated": 41,
+     "best_move": "换204911->203851",
+     "best_J": 0.6871,
+     "cur_J": 0.6464
+    },
+    {
+     "iter": 2,
+     "neighbors_evaluated": 40,
+     "best_move": "换202621->202961",
+     "best_J": 0.7044,
+     "cur_J": 0.6871
+    },
+    {
+     "iter": 3,
+     "neighbors_evaluated": 40,
+     "best_move": "加204351",
+     "best_J": 0.7455,
+     "cur_J": 0.7044
+    }
+   ]
+  }
+ },
+ "screen_pareto": [
+  {
+   "ids": [],
+   "cost": 0,
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "delta_min_s": 0.0,
+   "delta_max_s": 0.0,
+   "J": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ranks": [
+    6,
+    2,
+    6,
+    5,
+    9
+   ],
+   "rank_median": 6,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix0",
+   "names": []
+  },
+  {
+   "ids": [
+    901361
+   ],
+   "cost": 200,
+   "delta_median_s": 0.259,
+   "delta_mean_s": 0.2508,
+   "delta_min_s": -0.033,
+   "delta_max_s": 0.52,
+   "J": 0.2565,
+   "deltas_s": [
+    0.259,
+    0.28,
+    -0.033,
+    0.228,
+    0.52
+   ],
+   "ranks": [
+    2,
+    1,
+    6,
+    5,
+    4
+   ],
+   "rank_median": 4,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix1",
+   "names": [
+    "(ura无名 id=901361)"
+   ]
+  },
+  {
+   "ids": [
+    204911,
+    901361
+   ],
+   "cost": 390,
+   "delta_median_s": 0.336,
+   "delta_mean_s": 0.344,
+   "delta_min_s": 0.146,
+   "delta_max_s": 0.583,
+   "J": 0.3384,
+   "deltas_s": [
+    0.209,
+    0.446,
+    0.146,
+    0.336,
+    0.583
+   ],
+   "ranks": [
+    3,
+    1,
+    4,
+    3,
+    2
+   ],
+   "rank_median": 3,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix2",
+   "names": [
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)"
+   ]
+  },
+  {
+   "ids": [
+    204911,
+    901361,
+    113101111
+   ],
+   "cost": 590,
+   "delta_median_s": 0.423,
+   "delta_mean_s": 0.4194,
+   "delta_min_s": 0.343,
+   "delta_max_s": 0.534,
+   "J": 0.4219,
+   "deltas_s": [
+    0.343,
+    0.534,
+    0.362,
+    0.435,
+    0.423
+   ],
+   "ranks": [
+    2,
+    1,
+    1,
+    1,
+    3
+   ],
+   "rank_median": 1,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix3",
+   "names": [
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  {
+   "ids": [
+    204431,
+    204911,
+    901361,
+    113101111
+   ],
+   "cost": 770,
+   "delta_median_s": 0.542,
+   "delta_mean_s": 0.4596,
+   "delta_min_s": 0.234,
+   "delta_max_s": 0.607,
+   "J": 0.5173,
+   "deltas_s": [
+    0.344,
+    0.607,
+    0.234,
+    0.542,
+    0.571
+   ],
+   "ranks": [
+    2,
+    1,
+    3,
+    1,
+    1
+   ],
+   "rank_median": 1,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix4",
+   "names": [
+    "(ura无名 id=204431)",
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  {
+   "ids": [
+    204431,
+    204911,
+    204921,
+    901361,
+    113101111
+   ],
+   "cost": 950,
+   "delta_median_s": 0.595,
+   "delta_mean_s": 0.4942,
+   "delta_min_s": 0.234,
+   "delta_max_s": 0.691,
+   "J": 0.5648,
+   "deltas_s": [
+    0.344,
+    0.607,
+    0.234,
+    0.595,
+    0.691
+   ],
+   "ranks": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ],
+   "rank_median": 1,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix5",
+   "names": [
+    "(ura无名 id=204431)",
+    "(ura无名 id=204911)",
+    "(ura无名 id=204921)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  {
+   "ids": [
+    202961,
+    203851,
+    204431,
+    204921,
+    901361,
+    113101111
+   ],
+   "cost": 1120,
+   "delta_median_s": 0.757,
+   "delta_mean_s": 0.5818,
+   "delta_min_s": 0.256,
+   "delta_max_s": 0.803,
+   "J": 0.7044,
+   "deltas_s": [
+    0.768,
+    0.325,
+    0.757,
+    0.256,
+    0.803
+   ],
+   "ranks": [
+    1,
+    1,
+    1,
+    4,
+    1
+   ],
+   "rank_median": 1,
+   "stub_hits": [],
+   "source": "local-from-greedy-abs-iter2",
+   "names": [
+    "熱情",
+    "(ura无名 id=203851)",
+    "(ura无名 id=204431)",
+    "(ura无名 id=204921)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  {
+   "ids": [
+    202961,
+    203851,
+    204351,
+    204431,
+    204921,
+    901361,
+    113101111
+   ],
+   "cost": 1300,
+   "delta_median_s": 0.768,
+   "delta_mean_s": 0.693,
+   "delta_min_s": 0.406,
+   "delta_max_s": 1.053,
+   "J": 0.7455,
+   "deltas_s": [
+    0.768,
+    0.469,
+    0.769,
+    0.406,
+    1.053
+   ],
+   "ranks": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank_median": 1,
+   "stub_hits": [],
+   "source": "local-from-greedy-abs-iter3",
+   "names": [
+    "熱情",
+    "(ura无名 id=203851)",
+    "(ura无名 id=204351)",
+    "(ura无名 id=204431)",
+    "(ura无名 id=204921)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  }
+ ],
+ "confirm_points": [
+  {
+   "ids": [],
+   "cost": 0,
+   "delta_median_s": 0.0,
+   "delta_mean_s": 0.0,
+   "delta_min_s": 0.0,
+   "delta_max_s": 0.0,
+   "J": 0.0,
+   "deltas_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ranks": [
+    8,
+    8,
+    3,
+    8,
+    6,
+    6,
+    7,
+    7,
+    5,
+    3
+   ],
+   "rank_median": 6.5,
+   "stub_hits": [],
+   "source": "empty-baseline",
+   "names": []
+  },
+  {
+   "ids": [
+    901361
+   ],
+   "cost": 200,
+   "delta_median_s": 0.16,
+   "delta_mean_s": 0.145,
+   "delta_min_s": -0.068,
+   "delta_max_s": 0.399,
+   "J": 0.1555,
+   "deltas_s": [
+    0.029,
+    0.228,
+    -0.068,
+    0.399,
+    0.017,
+    0.221,
+    0.166,
+    -0.002,
+    0.154,
+    0.306
+   ],
+   "ranks": [
+    7,
+    6,
+    5,
+    2,
+    6,
+    5,
+    4,
+    6,
+    4,
+    1
+   ],
+   "rank_median": 5.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix1",
+   "names": [
+    "(ura无名 id=901361)"
+   ],
+   "on_pareto_front": true
+  },
+  {
+   "ids": [
+    204911,
+    901361
+   ],
+   "cost": 390,
+   "delta_median_s": 0.329,
+   "delta_mean_s": 0.2308,
+   "delta_min_s": -0.218,
+   "delta_max_s": 0.423,
+   "J": 0.2995,
+   "deltas_s": [
+    0.056,
+    0.325,
+    0.358,
+    0.404,
+    0.022,
+    0.333,
+    0.423,
+    0.268,
+    -0.218,
+    0.337
+   ],
+   "ranks": [
+    7,
+    6,
+    1,
+    2,
+    6,
+    2,
+    1,
+    1,
+    4,
+    1
+   ],
+   "rank_median": 2.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix2",
+   "names": [
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)"
+   ],
+   "on_pareto_front": true
+  },
+  {
+   "ids": [
+    204911,
+    901361,
+    113101111
+   ],
+   "cost": 590,
+   "delta_median_s": 0.4065,
+   "delta_mean_s": 0.4046,
+   "delta_min_s": 0.111,
+   "delta_max_s": 0.868,
+   "J": 0.4059,
+   "deltas_s": [
+    0.111,
+    0.181,
+    0.527,
+    0.376,
+    0.116,
+    0.568,
+    0.868,
+    0.437,
+    0.361,
+    0.501
+   ],
+   "ranks": [
+    5,
+    5,
+    1,
+    3,
+    4,
+    1,
+    1,
+    1,
+    3,
+    1
+   ],
+   "rank_median": 2.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix3",
+   "names": [
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ],
+   "on_pareto_front": true
+  },
+  {
+   "ids": [
+    204431,
+    204911,
+    901361,
+    113101111
+   ],
+   "cost": 770,
+   "delta_median_s": 0.527,
+   "delta_mean_s": 0.4968,
+   "delta_min_s": 0.212,
+   "delta_max_s": 0.912,
+   "J": 0.5179,
+   "deltas_s": [
+    0.214,
+    0.212,
+    0.599,
+    0.544,
+    0.283,
+    0.684,
+    0.912,
+    0.51,
+    0.438,
+    0.572
+   ],
+   "ranks": [
+    3,
+    5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "rank_median": 1.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix4",
+   "names": [
+    "(ura无名 id=204431)",
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ],
+   "on_pareto_front": true
+  },
+  {
+   "ids": [
+    204431,
+    204911,
+    204921,
+    901361,
+    113101111
+   ],
+   "cost": 950,
+   "delta_median_s": 0.524,
+   "delta_mean_s": 0.5096,
+   "delta_min_s": 0.265,
+   "delta_max_s": 0.912,
+   "J": 0.5197,
+   "deltas_s": [
+    0.295,
+    0.265,
+    0.599,
+    0.517,
+    0.283,
+    0.684,
+    0.912,
+    0.531,
+    0.438,
+    0.572
+   ],
+   "ranks": [
+    3,
+    5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "rank_median": 1.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix5",
+   "names": [
+    "(ura无名 id=204431)",
+    "(ura无名 id=204911)",
+    "(ura无名 id=204921)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ],
+   "on_pareto_front": true
+  },
+  {
+   "ids": [
+    202961,
+    203851,
+    204431,
+    204921,
+    901361,
+    113101111
+   ],
+   "cost": 1120,
+   "delta_median_s": 0.329,
+   "delta_mean_s": 0.2906,
+   "delta_min_s": -0.442,
+   "delta_max_s": 0.663,
+   "J": 0.3175,
+   "deltas_s": [
+    0.054,
+    0.137,
+    0.597,
+    0.379,
+    0.293,
+    0.663,
+    -0.442,
+    0.315,
+    0.343,
+    0.567
+   ],
+   "ranks": [
+    7,
+    5,
+    1,
+    3,
+    1,
+    1,
+    8,
+    1,
+    4,
+    1
+   ],
+   "rank_median": 2.0,
+   "stub_hits": [],
+   "source": "local-from-greedy-abs-iter2",
+   "names": [
+    "熱情",
+    "(ura无名 id=203851)",
+    "(ura无名 id=204431)",
+    "(ura无名 id=204921)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  {
+   "ids": [
+    202961,
+    203851,
+    204351,
+    204431,
+    204921,
+    901361,
+    113101111
+   ],
+   "cost": 1300,
+   "delta_median_s": 0.4455,
+   "delta_mean_s": 0.3531,
+   "delta_min_s": -0.134,
+   "delta_max_s": 0.653,
+   "J": 0.4178,
+   "deltas_s": [
+    0.294,
+    0.508,
+    0.554,
+    0.383,
+    -0.134,
+    0.137,
+    0.595,
+    0.614,
+    -0.073,
+    0.653
+   ],
+   "ranks": [
+    3,
+    3,
+    1,
+    3,
+    4,
+    4,
+    1,
+    1,
+    4,
+    1
+   ],
+   "rank_median": 3.0,
+   "stub_hits": [],
+   "source": "local_from_greedy_abs",
+   "names": [
+    "熱情",
+    "(ura无名 id=203851)",
+    "(ura无名 id=204351)",
+    "(ura无名 id=204431)",
+    "(ura无名 id=204921)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  {
+   "ids": [
+    202621,
+    204431,
+    204911,
+    204921,
+    901361,
+    113101111
+   ],
+   "cost": 1130,
+   "delta_median_s": 0.432,
+   "delta_mean_s": 0.4653,
+   "delta_min_s": 0.139,
+   "delta_max_s": 0.997,
+   "J": 0.442,
+   "deltas_s": [
+    0.302,
+    0.207,
+    0.63,
+    0.37,
+    0.273,
+    0.139,
+    0.997,
+    0.625,
+    0.494,
+    0.616
+   ],
+   "ranks": [
+    3,
+    5,
+    1,
+    3,
+    1,
+    4,
+    1,
+    1,
+    2,
+    1
+   ],
+   "rank_median": 1.5,
+   "stub_hits": [],
+   "source": "greedy_abs",
+   "names": [
+    "突撃魂",
+    "(ura无名 id=204431)",
+    "(ura无名 id=204911)",
+    "(ura无名 id=204921)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  {
+   "ids": [
+    201401,
+    201411,
+    202641,
+    203021,
+    204351,
+    204442,
+    204462,
+    107901111,
+    113101111
+   ],
+   "cost": 1490,
+   "delta_median_s": 0.5085,
+   "delta_mean_s": 0.5323,
+   "delta_min_s": -0.482,
+   "delta_max_s": 1.063,
+   "J": 0.5156,
+   "deltas_s": [
+    0.766,
+    0.609,
+    0.469,
+    1.003,
+    0.519,
+    1.063,
+    0.395,
+    0.498,
+    -0.482,
+    0.483
+   ],
+   "ranks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    9,
+    1
+   ],
+   "rank_median": 1.0,
+   "stub_hits": [],
+   "source": "matrix-beam",
+   "names": [
+    "努力家",
+    "百万バリキ",
+    "千里の道",
+    "風翔",
+    "(ura无名 id=204351)",
+    "(ura无名 id=204442)",
+    "(ura无名 id=204462)",
+    "(ura无名 id=107901111)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  {
+   "ids": [
+    201043,
+    201401,
+    201411,
+    202641,
+    203331,
+    204351,
+    204442,
+    107901111,
+    113101111
+   ],
+   "cost": 1500,
+   "delta_median_s": 0.334,
+   "delta_mean_s": 0.2484,
+   "delta_min_s": -0.86,
+   "delta_max_s": 1.02,
+   "J": 0.3083,
+   "deltas_s": [
+    -0.86,
+    0.401,
+    0.233,
+    1.02,
+    0.338,
+    0.684,
+    0.145,
+    0.33,
+    -0.356,
+    0.549
+   ],
+   "ranks": [
+    8,
+    5,
+    1,
+    1,
+    1,
+    1,
+    4,
+    1,
+    8,
+    1
+   ],
+   "rank_median": 1.0,
+   "stub_hits": [],
+   "source": "matrix-greedy",
+   "names": [
+    "豪風円刃",
+    "努力家",
+    "百万バリキ",
+    "千里の道",
+    "(ura无名 id=203331)",
+    "(ura无名 id=204351)",
+    "(ura无名 id=204442)",
+    "(ura无名 id=107901111)",
+    "(ura无名 id=113101111)"
+   ]
+  }
+ ],
+ "pareto_front_confirm": [
+  {
+   "ids": [
+    901361
+   ],
+   "cost": 200,
+   "delta_median_s": 0.16,
+   "delta_mean_s": 0.145,
+   "delta_min_s": -0.068,
+   "delta_max_s": 0.399,
+   "J": 0.1555,
+   "deltas_s": [
+    0.029,
+    0.228,
+    -0.068,
+    0.399,
+    0.017,
+    0.221,
+    0.166,
+    -0.002,
+    0.154,
+    0.306
+   ],
+   "ranks": [
+    7,
+    6,
+    5,
+    2,
+    6,
+    5,
+    4,
+    6,
+    4,
+    1
+   ],
+   "rank_median": 5.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix1",
+   "names": [
+    "(ura无名 id=901361)"
+   ],
+   "on_pareto_front": true
+  },
+  {
+   "ids": [
+    204911,
+    901361
+   ],
+   "cost": 390,
+   "delta_median_s": 0.329,
+   "delta_mean_s": 0.2308,
+   "delta_min_s": -0.218,
+   "delta_max_s": 0.423,
+   "J": 0.2995,
+   "deltas_s": [
+    0.056,
+    0.325,
+    0.358,
+    0.404,
+    0.022,
+    0.333,
+    0.423,
+    0.268,
+    -0.218,
+    0.337
+   ],
+   "ranks": [
+    7,
+    6,
+    1,
+    2,
+    6,
+    2,
+    1,
+    1,
+    4,
+    1
+   ],
+   "rank_median": 2.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix2",
+   "names": [
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)"
+   ],
+   "on_pareto_front": true
+  },
+  {
+   "ids": [
+    204911,
+    901361,
+    113101111
+   ],
+   "cost": 590,
+   "delta_median_s": 0.4065,
+   "delta_mean_s": 0.4046,
+   "delta_min_s": 0.111,
+   "delta_max_s": 0.868,
+   "J": 0.4059,
+   "deltas_s": [
+    0.111,
+    0.181,
+    0.527,
+    0.376,
+    0.116,
+    0.568,
+    0.868,
+    0.437,
+    0.361,
+    0.501
+   ],
+   "ranks": [
+    5,
+    5,
+    1,
+    3,
+    4,
+    1,
+    1,
+    1,
+    3,
+    1
+   ],
+   "rank_median": 2.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix3",
+   "names": [
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ],
+   "on_pareto_front": true
+  },
+  {
+   "ids": [
+    204431,
+    204911,
+    901361,
+    113101111
+   ],
+   "cost": 770,
+   "delta_median_s": 0.527,
+   "delta_mean_s": 0.4968,
+   "delta_min_s": 0.212,
+   "delta_max_s": 0.912,
+   "J": 0.5179,
+   "deltas_s": [
+    0.214,
+    0.212,
+    0.599,
+    0.544,
+    0.283,
+    0.684,
+    0.912,
+    0.51,
+    0.438,
+    0.572
+   ],
+   "ranks": [
+    3,
+    5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "rank_median": 1.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix4",
+   "names": [
+    "(ura无名 id=204431)",
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ],
+   "on_pareto_front": true
+  },
+  {
+   "ids": [
+    204431,
+    204911,
+    204921,
+    901361,
+    113101111
+   ],
+   "cost": 950,
+   "delta_median_s": 0.524,
+   "delta_mean_s": 0.5096,
+   "delta_min_s": 0.265,
+   "delta_max_s": 0.912,
+   "J": 0.5197,
+   "deltas_s": [
+    0.295,
+    0.265,
+    0.599,
+    0.517,
+    0.283,
+    0.684,
+    0.912,
+    0.531,
+    0.438,
+    0.572
+   ],
+   "ranks": [
+    3,
+    5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "rank_median": 1.0,
+   "stub_hits": [],
+   "source": "greedy-abs-prefix5",
+   "names": [
+    "(ura无名 id=204431)",
+    "(ura无名 id=204911)",
+    "(ura无名 id=204921)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ],
+   "on_pareto_front": true
+  }
+ ],
+ "recommended_knee": {
+  "ids": [
+   204431,
+   204911,
+   901361,
+   113101111
+  ],
+  "cost": 770,
+  "delta_median_s": 0.527,
+  "delta_mean_s": 0.4968,
+  "delta_min_s": 0.212,
+  "delta_max_s": 0.912,
+  "J": 0.5179,
+  "deltas_s": [
+   0.214,
+   0.212,
+   0.599,
+   0.544,
+   0.283,
+   0.684,
+   0.912,
+   0.51,
+   0.438,
+   0.572
+  ],
+  "ranks": [
+   3,
+   5,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1
+  ],
+  "rank_median": 1.0,
+  "stub_hits": [],
+  "source": "greedy-abs-prefix4",
+  "names": [
+   "(ura无名 id=204431)",
+   "(ura无名 id=204911)",
+   "(ura无名 id=901361)",
+   "(ura无名 id=113101111)"
+  ],
+  "on_pareto_front": true
+ },
+ "confirm_best_J": {
+  "ids": [
+   204431,
+   204911,
+   204921,
+   901361,
+   113101111
+  ],
+  "cost": 950,
+  "delta_median_s": 0.524,
+  "delta_mean_s": 0.5096,
+  "delta_min_s": 0.265,
+  "delta_max_s": 0.912,
+  "J": 0.5197,
+  "deltas_s": [
+   0.295,
+   0.265,
+   0.599,
+   0.517,
+   0.283,
+   0.684,
+   0.912,
+   0.531,
+   0.438,
+   0.572
+  ],
+  "ranks": [
+   3,
+   5,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1
+  ],
+  "rank_median": 1.0,
+  "stub_hits": [],
+  "source": "greedy-abs-prefix5",
+  "names": [
+   "(ura无名 id=204431)",
+   "(ura无名 id=204911)",
+   "(ura无名 id=204921)",
+   "(ura无名 id=901361)",
+   "(ura无名 id=113101111)"
+  ],
+  "on_pareto_front": true
+ },
+ "holdout": {
+  "knee_recommended": {
+   "ids": [
+    204431,
+    204911,
+    901361,
+    113101111
+   ],
+   "cost": 770,
+   "delta_median_s": 0.327,
+   "delta_mean_s": 0.3308,
+   "delta_min_s": -0.03,
+   "delta_max_s": 0.66,
+   "J": 0.3281,
+   "deltas_s": [
+    0.66,
+    0.35,
+    0.398,
+    0.371,
+    0.516,
+    -0.03,
+    0.253,
+    0.274,
+    0.212,
+    0.304
+   ],
+   "ranks": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    9,
+    6,
+    1,
+    4,
+    4
+   ],
+   "rank_median": 1.5,
+   "stub_hits": [],
+   "names": [
+    "(ura无名 id=204431)",
+    "(ura无名 id=204911)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  "confirm_best_J": {
+   "ids": [
+    204431,
+    204911,
+    204921,
+    901361,
+    113101111
+   ],
+   "cost": 950,
+   "delta_median_s": 0.34,
+   "delta_mean_s": 0.3486,
+   "delta_min_s": 0.007,
+   "delta_max_s": 0.66,
+   "J": 0.3426,
+   "deltas_s": [
+    0.66,
+    0.463,
+    0.397,
+    0.371,
+    0.516,
+    0.007,
+    0.275,
+    0.274,
+    0.214,
+    0.309
+   ],
+   "ranks": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    9,
+    5,
+    1,
+    4,
+    4
+   ],
+   "rank_median": 1.5,
+   "stub_hits": [],
+   "names": [
+    "(ura无名 id=204431)",
+    "(ura无名 id=204911)",
+    "(ura无名 id=204921)",
+    "(ura无名 id=901361)",
+    "(ura无名 id=113101111)"
+   ]
+  },
+  "matrix_beam": {
+   "ids": [
+    201401,
+    201411,
+    202641,
+    203021,
+    204351,
+    204442,
+    204462,
+    107901111,
+    113101111
+   ],
+   "cost": 1490,
+   "delta_median_s": 0.5895,
+   "delta_mean_s": 0.5803,
+   "delta_min_s": 0.035,
+   "delta_max_s": 1.05,
+   "J": 0.5867,
+   "deltas_s": [
+    1.05,
+    0.183,
+    0.515,
+    0.677,
+    0.53,
+    0.86,
+    0.035,
+    0.649,
+    0.448,
+    0.856
+   ],
+   "ranks": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    5,
+    1,
+    1,
+    1
+   ],
+   "rank_median": 1.0,
+   "stub_hits": [],
+   "names": [
+    "努力家",
+    "百万バリキ",
+    "千里の道",
+    "風翔",
+    "(ura无名 id=204351)",
+    "(ura无名 id=204442)",
+    "(ura无名 id=204462)",
+    "(ura无名 id=107901111)",
+    "(ura无名 id=113101111)"
+   ]
+  }
+ },
+ "matrix_comparison": {
+  "cell_key": "g1-d2-s3",
+  "matrix_protocol": "矩阵: 专项72+进化8池, seeds0-4, 代理束搜索/贪心+引擎复核",
+  "optimizer_protocol": "本原型: 专项72+通用24+进化8池, screen2000-2004搜索, confirm2100-2109复核, holdout2200-2209终审",
+  "combos": {
+   "beam": {
+    "ids": [
+     201401,
+     201411,
+     202641,
+     203021,
+     204351,
+     204442,
+     204462,
+     107901111,
+     113101111
+    ],
+    "names": [
+     "努力家",
+     "百万バリキ",
+     "千里の道",
+     "風翔",
+     "(ura无名 id=204351)",
+     "(ura无名 id=204442)",
+     "(ura无名 id=204462)",
+     "(ura无名 id=107901111)",
+     "(ura无名 id=113101111)"
+    ],
+    "cost": 1490,
+    "matrix_paired_delta_median_s": 0.251,
+    "matrix_paired_deltas_s": [
+     0.201,
+     0.251,
+     0.727,
+     0.446,
+     -0.003
+    ],
+    "overlap_with_knee": [
+     113101111
+    ],
+    "only_in_matrix": [
+     201401,
+     201411,
+     202641,
+     203021,
+     204351,
+     204442,
+     204462,
+     107901111
+    ],
+    "only_in_knee": [
+     204431,
+     204911,
+     901361
+    ],
+    "confirm_J": 0.5156,
+    "confirm_delta_median_s": 0.5085
+   },
+   "greedy": {
+    "ids": [
+     201043,
+     201401,
+     201411,
+     202641,
+     203331,
+     204351,
+     204442,
+     107901111,
+     113101111
+    ],
+    "names": [
+     "豪風円刃",
+     "努力家",
+     "百万バリキ",
+     "千里の道",
+     "(ura无名 id=203331)",
+     "(ura无名 id=204351)",
+     "(ura无名 id=204442)",
+     "(ura无名 id=107901111)",
+     "(ura无名 id=113101111)"
+    ],
+    "cost": 1500,
+    "matrix_paired_delta_median_s": 0.423,
+    "matrix_paired_deltas_s": [
+     0.202,
+     0.956,
+     1.069,
+     0.423,
+     0.241
+    ],
+    "overlap_with_knee": [
+     113101111
+    ],
+    "only_in_matrix": [
+     201043,
+     201401,
+     201411,
+     202641,
+     203331,
+     204351,
+     204442,
+     107901111
+    ],
+    "only_in_knee": [
+     204431,
+     204911,
+     901361
+    ],
+    "confirm_J": 0.3083,
+    "confirm_delta_median_s": 0.334
+   }
+  },
+  "knee_confirm_J": 0.5179,
+  "knee_cost": 770,
+  "holdout_matrix_beam_J": 0.5867,
+  "holdout_knee_J": 0.3281,
+  "single_verdict_agreement": {
+   "overlap": 80,
+   "agree_effective_or_not": 58,
+   "note": "有效/非有效二分一致数；种子块不同(screen2000-2004 vs 矩阵0-4)，阈值附近可翻转"
+  }
+ },
+ "n_sims": 1780,
+ "elapsed_s": 503.4
+}

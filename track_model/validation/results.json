@@ -1,0 +1,2611 @@
+{
+  "generated_at_utc": "2026-12-22T11:18:47.546018+00:00",
+  "caliber_version": "batch5-patches01-06+gallop-2026-12-22",
+  "caliber_note": "口径 batch5-patches01-06+gallop-2026-12-22：patches01-06 全合并+Gallop实物修正（效果映射21当前/22当前自然减速/31加速、封堵上限随gap线性、减速度hp地板最后、初始跑道1/18道宽/闸；见 il2cpp/gallop-slice/）（含随机10m发动区/领头豁免/冲刺起点修正/S-24子集4键清零；S-13反事实与积蓄/全开为opt-in默认关）+ paramdefine白名单119/119放开。本文件（results.json/VALIDATION.md）为第五批统一重录；第四批及更早基线（有效28/无效61/不能11等）仅对照、不得混比。矩阵/优化器第五批重录见 DELIVERY.md 第五批章节登记状态。模型内相对量，非真实胜率。",
+  "order_rate_mode": "rank_round",
+  "status": "ok",
+  "root": ".",
+  "inputs": {
+    "field9": {
+      "path": "generator/horses/field9.json",
+      "size_bytes": 37449,
+      "sha256": "e2061fb0a3c378fa8dd14d2738c89b19b2dc85ad0df4a66e5900c633450cec3e"
+    },
+    "engine": {
+      "path": "simulate.py",
+      "size_bytes": 3987,
+      "sha256": "2e5d4f16bb4bdca4851c34b05d5b7fbc28bfeb008e8f57cbcdb407c868622101"
+    },
+    "data_manifest": {
+      "path": "data/MANIFEST.md",
+      "size_bytes": 12805,
+      "sha256": "83c33aa4ddf4ef55aaffe4b769fdace4555743a394f5282721a481c39c702fd1"
+    },
+    "engine_sim": {
+      "path": "engine/sim.py",
+      "size_bytes": 120202,
+      "sha256": "e95ddbb7e9edb5f58fc81bac6a2ff586e205c28cdb7eabd336472ed3e4e3183a"
+    },
+    "engine_skills": {
+      "path": "engine/skills.py",
+      "size_bytes": 13864,
+      "sha256": "4dd4e15a277c02886da4a9551c5659f6945fc6a1397f135532da43f9e53f7d17"
+    }
+  },
+  "blockers": [],
+  "notes": [],
+  "caveats": [
+    "Simulator-internal numbers only; not measured in-game activation or win rates. [推断级结论]",
+    "能发动 != 效果生效 != 产生收益; benefit_m is an in-simulator estimate (engine STUB S-13), cross-checked by paired CRN. [推断]",
+    "Mechanism formulas from community theory are [社区参考]; parameter/course/skill values actually loaded are [代码实物] per engine meta sources; conflicts resolve to code."
+  ],
+  "field": {
+    "runners": 9,
+    "labels": [
+      "field9-1-逃げ",
+      "field9-2-逃げ",
+      "field9-3-先行",
+      "field9-4-先行",
+      "field9-5-先行",
+      "field9-6-差し",
+      "field9-7-差し",
+      "field9-8-追込",
+      "field9-9-追込"
+    ],
+    "skills_per_runner": {
+      "field9-1-逃げ": 5,
+      "field9-2-逃げ": 5,
+      "field9-3-先行": 5,
+      "field9-4-先行": 5,
+      "field9-5-先行": 5,
+      "field9-6-差し": 5,
+      "field9-7-差し": 5,
+      "field9-8-追込": 5,
+      "field9-9-追込": 5
+    },
+    "course_hint": null
+  },
+  "course_used": 10602,
+  "course_note": "engine demo default 东京芝1600",
+  "engine_strategy": "package:engine.simulate(race_config,horses,seed)",
+  "race_failures": 0,
+  "distribution": {
+    "races_completed": 100,
+    "per_horse": {
+      "field9-1-逃げ": {
+        "races": 100,
+        "rank_distribution": {
+          "1": 54,
+          "2": 12,
+          "3": 7,
+          "4": 11,
+          "5": 9,
+          "6": 1,
+          "7": 0,
+          "8": 2,
+          "9": 4
+        },
+        "mean_rank": 2.46,
+        "win_rate": 0.54,
+        "top3_rate": 0.73,
+        "mean_finish_time": 74.4344,
+        "finish_time_stdev": 0.4586
+      },
+      "field9-2-逃げ": {
+        "races": 100,
+        "rank_distribution": {
+          "1": 28,
+          "2": 14,
+          "3": 19,
+          "4": 24,
+          "5": 7,
+          "6": 0,
+          "7": 1,
+          "8": 4,
+          "9": 3
+        },
+        "mean_rank": 3.1,
+        "win_rate": 0.28,
+        "top3_rate": 0.61,
+        "mean_finish_time": 74.6398,
+        "finish_time_stdev": 0.3304
+      },
+      "field9-3-先行": {
+        "races": 100,
+        "rank_distribution": {
+          "1": 9,
+          "2": 12,
+          "3": 16,
+          "4": 19,
+          "5": 21,
+          "6": 11,
+          "7": 1,
+          "8": 4,
+          "9": 7
+        },
+        "mean_rank": 4.3,
+        "win_rate": 0.09,
+        "top3_rate": 0.37,
+        "mean_finish_time": 74.8189,
+        "finish_time_stdev": 0.3365
+      },
+      "field9-4-先行": {
+        "races": 100,
+        "rank_distribution": {
+          "1": 3,
+          "2": 29,
+          "3": 22,
+          "4": 17,
+          "5": 17,
+          "6": 1,
+          "7": 4,
+          "8": 2,
+          "9": 5
+        },
+        "mean_rank": 3.75,
+        "win_rate": 0.03,
+        "top3_rate": 0.54,
+        "mean_finish_time": 74.7454,
+        "finish_time_stdev": 0.3641
+      },
+      "field9-5-先行": {
+        "races": 100,
+        "rank_distribution": {
+          "1": 5,
+          "2": 20,
+          "3": 25,
+          "4": 12,
+          "5": 24,
+          "6": 1,
+          "7": 3,
+          "8": 2,
+          "9": 8
+        },
+        "mean_rank": 4.03,
+        "win_rate": 0.05,
+        "top3_rate": 0.5,
+        "mean_finish_time": 74.8041,
+        "finish_time_stdev": 0.3589
+      },
+      "field9-6-差し": {
+        "races": 100,
+        "rank_distribution": {
+          "1": 1,
+          "2": 7,
+          "3": 5,
+          "4": 3,
+          "5": 7,
+          "6": 42,
+          "7": 18,
+          "8": 14,
+          "9": 3
+        },
+        "mean_rank": 5.94,
+        "win_rate": 0.01,
+        "top3_rate": 0.13,
+        "mean_finish_time": 75.0079,
+        "finish_time_stdev": 0.1844
+      },
+      "field9-7-差し": {
+        "races": 100,
+        "rank_distribution": {
+          "1": 0,
+          "2": 5,
+          "3": 3,
+          "4": 7,
+          "5": 5,
+          "6": 28,
+          "7": 34,
+          "8": 15,
+          "9": 3
+        },
+        "mean_rank": 6.25,
+        "win_rate": 0.0,
+        "top3_rate": 0.08,
+        "mean_finish_time": 75.0574,
+        "finish_time_stdev": 0.2347
+      },
+      "field9-8-追込": {
+        "races": 100,
+        "rank_distribution": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 6,
+          "5": 4,
+          "6": 8,
+          "7": 25,
+          "8": 30,
+          "9": 25
+        },
+        "mean_rank": 7.37,
+        "win_rate": 0.0,
+        "top3_rate": 0.02,
+        "mean_finish_time": 75.1419,
+        "finish_time_stdev": 0.1752
+      },
+      "field9-9-追込": {
+        "races": 100,
+        "rank_distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 1,
+          "5": 6,
+          "6": 8,
+          "7": 14,
+          "8": 27,
+          "9": 42
+        },
+        "mean_rank": 7.8,
+        "win_rate": 0.0,
+        "top3_rate": 0.02,
+        "mean_finish_time": 75.1804,
+        "finish_time_stdev": 0.1952
+      }
+    },
+    "skill_events": {
+      "total": 1388,
+      "mean_per_race": 13.88,
+      "races_with_any_event": 100,
+      "by_horse": {
+        "field9-4-先行": 268,
+        "field9-5-先行": 249,
+        "field9-3-先行": 211,
+        "field9-1-逃げ": 156,
+        "field9-7-差し": 110,
+        "field9-2-逃げ": 105,
+        "field9-6-差し": 98,
+        "field9-8-追込": 98,
+        "field9-9-追込": 93
+      },
+      "by_skill": {
+        "200511:全身全霊": 863,
+        "201351:食いしん坊": 289,
+        "100501:Nemesis": 76,
+        "101001:Never Say Never": 57,
+        "100201:アングリング×スキーミング": 57,
+        "100301:ブルーローズチェイサー": 21,
+        "100601:きっとその先へ…！": 12,
+        "100401:KEEP IT REAL.": 9,
+        "100701:セイリオス": 2,
+        "100101:ヴィクトリーショット！": 2
+      },
+      "by_horse_skill": {
+        "field9-1-逃げ :: 200511:全身全霊": 99,
+        "field9-4-先行 :: 201351:食いしん坊": 98,
+        "field9-7-差し :: 200511:全身全霊": 98,
+        "field9-5-先行 :: 201351:食いしん坊": 97,
+        "field9-3-先行 :: 200511:全身全霊": 96,
+        "field9-2-逃げ :: 200511:全身全霊": 96,
+        "field9-6-差し :: 200511:全身全霊": 96,
+        "field9-8-追込 :: 200511:全身全霊": 96,
+        "field9-5-先行 :: 200511:全身全霊": 95,
+        "field9-3-先行 :: 201351:食いしん坊": 94,
+        "field9-4-先行 :: 200511:全身全霊": 94,
+        "field9-9-追込 :: 200511:全身全霊": 93,
+        "field9-4-先行 :: 100501:Nemesis": 76,
+        "field9-5-先行 :: 101001:Never Say Never": 57,
+        "field9-1-逃げ :: 100201:アングリング×スキーミング": 57,
+        "field9-3-先行 :: 100301:ブルーローズチェイサー": 21,
+        "field9-7-差し :: 100601:きっとその先へ…！": 12,
+        "field9-2-逃げ :: 100401:KEEP IT REAL.": 9,
+        "field9-8-追込 :: 100701:セイリオス": 2,
+        "field9-6-差し :: 100101:ヴィクトリーショット！": 2
+      },
+      "sample_events": [
+        {
+          "type": "skill",
+          "horse": "field9-3-先行",
+          "skill_id": 201351,
+          "skill": "skill201351",
+          "branch": 1,
+          "time": 15.067,
+          "pos": 288.54,
+          "order": 3,
+          "phase": 1,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 0.0,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 9,
+              "kind": "heal",
+              "base_value": 0.055,
+              "wiz_boost_pct": 0.0,
+              "value": 0.055,
+              "effective": true,
+              "benefit_m": null
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-5-先行",
+          "skill_id": 201351,
+          "skill": "skill201351",
+          "branch": 1,
+          "time": 22.333,
+          "pos": 436.67,
+          "order": 3,
+          "phase": 1,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 0.0,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 9,
+              "kind": "heal",
+              "base_value": 0.055,
+              "wiz_boost_pct": 0.0,
+              "value": 0.055,
+              "effective": true,
+              "benefit_m": null
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-4-先行",
+          "skill_id": 201351,
+          "skill": "skill201351",
+          "branch": 1,
+          "time": 27.467,
+          "pos": 539.56,
+          "order": 5,
+          "phase": 1,
+          "mode": "paceup",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 0.0,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 9,
+              "kind": "heal",
+              "base_value": 0.055,
+              "wiz_boost_pct": 0.0,
+              "value": 0.055,
+              "effective": true,
+              "benefit_m": null
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-5-先行",
+          "skill_id": 101001,
+          "skill": "skill101001",
+          "branch": 2,
+          "time": 63.267,
+          "pos": 1299.22,
+          "order": 3,
+          "phase": 2,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.402,
+          "ineffective_reasons": [
+            "加速未完成:目标速度收益打折"
+          ],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.25,
+              "wiz_boost_pct": 16.8,
+              "value": 0.292,
+              "effective": true,
+              "benefit_m": 1.402
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-3-先行",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 65.8,
+          "pos": 1361.5,
+          "order": 5,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 0.944,
+          "ineffective_reasons": [
+            "加速未完成:目标速度收益打折"
+          ],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 17.01,
+              "value": 0.4095,
+              "effective": true,
+              "benefit_m": 0.944
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-1-逃げ",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 65.933,
+          "pos": 1373.3,
+          "order": 2,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.522,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 13.28,
+              "value": 0.3965,
+              "effective": true,
+              "benefit_m": 1.522
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-4-先行",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 66.0,
+          "pos": 1357.35,
+          "order": 9,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.573,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 17.01,
+              "value": 0.4095,
+              "effective": true,
+              "benefit_m": 1.573
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-2-逃げ",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 66.267,
+          "pos": 1388.98,
+          "order": 1,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.518,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 12.96,
+              "value": 0.3954,
+              "effective": true,
+              "benefit_m": 1.518
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-6-差し",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 66.733,
+          "pos": 1381.51,
+          "order": 6,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.628,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 21.12,
+              "value": 0.4239,
+              "effective": true,
+              "benefit_m": 1.628
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-7-差し",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 66.733,
+          "pos": 1388.69,
+          "order": 4,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.625,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 20.88,
+              "value": 0.4231,
+              "effective": true,
+              "benefit_m": 1.625
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-7-差し",
+          "skill_id": 100601,
+          "skill": "skill100601",
+          "branch": 1,
+          "time": 67.333,
+          "pos": 1404.89,
+          "order": 3,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 3.037,
+          "ineffective_reasons": [
+            "持续期错位:冲线截断"
+          ],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 20.88,
+              "value": 0.4231,
+              "effective": true,
+              "benefit_m": 3.037
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-5-先行",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 68.4,
+          "pos": 1433.27,
+          "order": 4,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.57,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 16.8,
+              "value": 0.4088,
+              "effective": true,
+              "benefit_m": 1.57
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-8-追込",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 68.667,
+          "pos": 1431.55,
+          "order": 7,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.667,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 24.03,
+              "value": 0.4341,
+              "effective": true,
+              "benefit_m": 1.667
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-9-追込",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 68.867,
+          "pos": 1435.23,
+          "order": 8,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.649,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 22.68,
+              "value": 0.4294,
+              "effective": true,
+              "benefit_m": 1.649
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-5-先行",
+          "skill_id": 201351,
+          "skill": "skill201351",
+          "branch": 1,
+          "time": 28.2,
+          "pos": 560.27,
+          "order": 3,
+          "phase": 1,
+          "mode": "paceup",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 0.0,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 9,
+              "kind": "heal",
+              "base_value": 0.055,
+              "wiz_boost_pct": 0.0,
+              "value": 0.055,
+              "effective": true,
+              "benefit_m": null
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-3-先行",
+          "skill_id": 201351,
+          "skill": "skill201351",
+          "branch": 1,
+          "time": 34.0,
+          "pos": 676.02,
+          "order": 5,
+          "phase": 1,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 0.0,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 9,
+              "kind": "heal",
+              "base_value": 0.055,
+              "wiz_boost_pct": 0.0,
+              "value": 0.055,
+              "effective": true,
+              "benefit_m": null
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-4-先行",
+          "skill_id": 100501,
+          "skill": "skill100501",
+          "branch": 1,
+          "time": 41.2,
+          "pos": 825.51,
+          "order": 4,
+          "phase": 1,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 3.276,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 17.01,
+              "value": 0.4095,
+              "effective": true,
+              "benefit_m": 3.276
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-4-先行",
+          "skill_id": 201351,
+          "skill": "skill201351",
+          "branch": 1,
+          "time": 45.933,
+          "pos": 923.42,
+          "order": 4,
+          "phase": 1,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 0.0,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 9,
+              "kind": "heal",
+              "base_value": 0.055,
+              "wiz_boost_pct": 0.0,
+              "value": 0.055,
+              "effective": true,
+              "benefit_m": null
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-5-先行",
+          "skill_id": 101001,
+          "skill": "skill101001",
+          "branch": 2,
+          "time": 63.2,
+          "pos": 1300.65,
+          "order": 2,
+          "phase": 2,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.402,
+          "ineffective_reasons": [
+            "加速未完成:目标速度收益打折"
+          ],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.25,
+              "wiz_boost_pct": 16.8,
+              "value": 0.292,
+              "effective": true,
+              "benefit_m": 1.402
+            }
+          ]
+        },
+        {
+          "type": "skill",
+          "horse": "field9-4-先行",
+          "skill_id": 200511,
+          "skill": "skill200511",
+          "branch": 1,
+          "time": 66.933,
+          "pos": 1397.2,
+          "order": 4,
+          "phase": 3,
+          "mode": "normal",
+          "triggered": true,
+          "effective": true,
+          "benefit_m": 1.573,
+          "ineffective_reasons": [],
+          "effects": [
+            {
+              "type": 27,
+              "kind": "target_speed",
+              "base_value": 0.35,
+              "wiz_boost_pct": 17.01,
+              "value": 0.4095,
+              "effective": true,
+              "benefit_m": 1.573
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "effectiveness": {
+    "per_horse_skill": [
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "100201:アングリング×スキーミング",
+        "races": 100,
+        "trigger_rate": 0.57,
+        "activations": 57,
+        "effective_activations": 57,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 466.944,
+        "mean_benefit_m_per_effective": 8.192,
+        "never_triggered_reasons": {
+          "条件未满足": 43
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [
+          "accel"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "200511:全身全霊",
+        "races": 100,
+        "trigger_rate": 0.99,
+        "activations": 99,
+        "effective_activations": 99,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 142.614,
+        "mean_benefit_m_per_effective": 1.4405,
+        "never_triggered_reasons": {
+          "智力判定未通过": 1
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 8,
+          "封堵受限": 7
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-2-逃げ",
+        "skill": "100401:KEEP IT REAL.",
+        "races": 100,
+        "trigger_rate": 0.09,
+        "activations": 9,
+        "effective_activations": 9,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 6.559,
+        "mean_benefit_m_per_effective": 0.7288,
+        "never_triggered_reasons": {
+          "条件未满足": 91
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 6,
+          "封堵受限": 4,
+          "持续期错位": 8
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-2-逃げ",
+        "skill": "200511:全身全霊",
+        "races": 100,
+        "trigger_rate": 0.96,
+        "activations": 96,
+        "effective_activations": 96,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 128.876,
+        "mean_benefit_m_per_effective": 1.3425,
+        "never_triggered_reasons": {
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {
+          "封堵受限": 13,
+          "加速未完成打折": 16
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-2-逃げ",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 93,
+          "智力判定未通过": 7
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-2-逃げ",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 94,
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-2-逃げ",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 93,
+          "智力判定未通过": 7
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-3-先行",
+        "skill": "100301:ブルーローズチェイサー",
+        "races": 100,
+        "trigger_rate": 0.21,
+        "activations": 21,
+        "effective_activations": 20,
+        "effective_rate_of_activations": 0.9524,
+        "benefit_m_total": 28.754,
+        "mean_benefit_m_per_effective": 1.4377,
+        "never_triggered_reasons": {
+          "条件未满足": 79
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 15,
+          "封堵受限": 11,
+          "持续期错位": 12
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-3-先行",
+        "skill": "200511:全身全霊",
+        "races": 100,
+        "trigger_rate": 0.96,
+        "activations": 96,
+        "effective_activations": 96,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 120.653,
+        "mean_benefit_m_per_effective": 1.2568,
+        "never_triggered_reasons": {
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 32,
+          "封堵受限": 21
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-3-先行",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 92,
+          "智力判定未通过": 8
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-3-先行",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 94,
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-3-先行",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.94,
+        "activations": 94,
+        "effective_activations": 94,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": 0.0,
+        "never_triggered_reasons": {
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [
+          "heal"
+        ],
+        "verdict": "生效:回复类(收益以体力计,不折米)"
+      },
+      {
+        "horse": "field9-4-先行",
+        "skill": "100501:Nemesis",
+        "races": 100,
+        "trigger_rate": 0.76,
+        "activations": 76,
+        "effective_activations": 76,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 220.903,
+        "mean_benefit_m_per_effective": 2.9066,
+        "never_triggered_reasons": {
+          "条件未满足": 24
+        },
+        "ineffective_reasons": {
+          "持续期错位": 5,
+          "加速未完成打折": 15,
+          "封堵受限": 2
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-4-先行",
+        "skill": "200511:全身全霊",
+        "races": 100,
+        "trigger_rate": 0.94,
+        "activations": 94,
+        "effective_activations": 94,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 121.753,
+        "mean_benefit_m_per_effective": 1.2952,
+        "never_triggered_reasons": {
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 27,
+          "封堵受限": 18
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-4-先行",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-4-先行",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 91,
+          "智力判定未通过": 9
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-4-先行",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.98,
+        "activations": 98,
+        "effective_activations": 98,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": 0.0,
+        "never_triggered_reasons": {
+          "智力判定未通过": 2
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [
+          "heal"
+        ],
+        "verdict": "生效:回复类(收益以体力计,不折米)"
+      },
+      {
+        "horse": "field9-5-先行",
+        "skill": "101001:Never Say Never",
+        "races": 100,
+        "trigger_rate": 0.57,
+        "activations": 57,
+        "effective_activations": 57,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 76.875,
+        "mean_benefit_m_per_effective": 1.3487,
+        "never_triggered_reasons": {
+          "限制不满足:地面(草/泥)": 43
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 55,
+          "封堵受限": 7
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-5-先行",
+        "skill": "200511:全身全霊",
+        "races": 100,
+        "trigger_rate": 0.95,
+        "activations": 95,
+        "effective_activations": 95,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 114.296,
+        "mean_benefit_m_per_effective": 1.2031,
+        "never_triggered_reasons": {
+          "智力判定未通过": 5
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 35,
+          "封堵受限": 26
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-5-先行",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 96,
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-5-先行",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 96,
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-5-先行",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.97,
+        "activations": 97,
+        "effective_activations": 97,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": 0.0,
+        "never_triggered_reasons": {
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [
+          "heal"
+        ],
+        "verdict": "生效:回复类(收益以体力计,不折米)"
+      },
+      {
+        "horse": "field9-6-差し",
+        "skill": "100101:ヴィクトリーショット！",
+        "races": 100,
+        "trigger_rate": 0.02,
+        "activations": 2,
+        "effective_activations": 0,
+        "effective_rate_of_activations": 0.0,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "条件未满足": 98
+        },
+        "ineffective_reasons": {
+          "持续期错位": 2
+        },
+        "effect_kinds_seen": [
+          "accel"
+        ],
+        "verdict": "无效:能发动但效果不生效"
+      },
+      {
+        "horse": "field9-6-差し",
+        "skill": "200511:全身全霊",
+        "races": 100,
+        "trigger_rate": 0.96,
+        "activations": 96,
+        "effective_activations": 96,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 140.173,
+        "mean_benefit_m_per_effective": 1.4601,
+        "never_triggered_reasons": {
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 20,
+          "封堵受限": 5
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-6-差し",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "条件未满足": 98,
+          "智力判定未通过": 2
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "未发动:条件未满足"
+      },
+      {
+        "horse": "field9-6-差し",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 95,
+          "智力判定未通过": 5
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-6-差し",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 96,
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-7-差し",
+        "skill": "100601:きっとその先へ…！",
+        "races": 100,
+        "trigger_rate": 0.12,
+        "activations": 12,
+        "effective_activations": 12,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 13.0,
+        "mean_benefit_m_per_effective": 1.0833,
+        "never_triggered_reasons": {
+          "条件未满足": 88
+        },
+        "ineffective_reasons": {
+          "持续期错位": 10,
+          "加速未完成打折": 8,
+          "封堵受限": 9
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-7-差し",
+        "skill": "200511:全身全霊",
+        "races": 100,
+        "trigger_rate": 0.98,
+        "activations": 98,
+        "effective_activations": 98,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 141.045,
+        "mean_benefit_m_per_effective": 1.4392,
+        "never_triggered_reasons": {
+          "智力判定未通过": 2
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 19,
+          "封堵受限": 10
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-7-差し",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "智力判定未通过": 6,
+          "条件未满足": 94
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "未发动:条件未满足"
+      },
+      {
+        "horse": "field9-7-差し",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 93,
+          "智力判定未通过": 7
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-7-差し",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 94,
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-8-追込",
+        "skill": "100701:セイリオス",
+        "races": 100,
+        "trigger_rate": 0.02,
+        "activations": 2,
+        "effective_activations": 1,
+        "effective_rate_of_activations": 0.5,
+        "benefit_m_total": 2.048,
+        "mean_benefit_m_per_effective": 2.048,
+        "never_triggered_reasons": {
+          "条件未满足": 98
+        },
+        "ineffective_reasons": {
+          "持续期错位": 1,
+          "封堵受限": 1
+        },
+        "effect_kinds_seen": [
+          "accel"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-8-追込",
+        "skill": "200511:全身全霊",
+        "races": 100,
+        "trigger_rate": 0.96,
+        "activations": 96,
+        "effective_activations": 96,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 142.357,
+        "mean_benefit_m_per_effective": 1.4829,
+        "never_triggered_reasons": {
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 23,
+          "封堵受限": 4
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-8-追込",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 93,
+          "智力判定未通过": 7
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-8-追込",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 94,
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-8-追込",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-9-追込",
+        "skill": "101201:無二無三なる一条の路",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "条件未满足": 100
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "未发动:条件未满足"
+      },
+      {
+        "horse": "field9-9-追込",
+        "skill": "200511:全身全霊",
+        "races": 100,
+        "trigger_rate": 0.93,
+        "activations": 93,
+        "effective_activations": 93,
+        "effective_rate_of_activations": 1.0,
+        "benefit_m_total": 135.708,
+        "mean_benefit_m_per_effective": 1.4592,
+        "never_triggered_reasons": {
+          "智力判定未通过": 7
+        },
+        "ineffective_reasons": {
+          "加速未完成打折": 21,
+          "封堵受限": 7
+        },
+        "effect_kinds_seen": [
+          "target_speed"
+        ],
+        "verdict": "有效:发动/生效/有收益"
+      },
+      {
+        "horse": "field9-9-追込",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 95,
+          "智力判定未通过": 5
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-9-追込",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 95,
+          "智力判定未通过": 5
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-9-追込",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 95,
+          "智力判定未通过": 5
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      }
+    ],
+    "invalid_skills": [
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-2-逃げ",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 93,
+          "智力判定未通过": 7
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-2-逃げ",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 94,
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-2-逃げ",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 93,
+          "智力判定未通过": 7
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-3-先行",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 92,
+          "智力判定未通过": 8
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-3-先行",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 94,
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-4-先行",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-4-先行",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 91,
+          "智力判定未通过": 9
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-5-先行",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 96,
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-5-先行",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 96,
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-6-差し",
+        "skill": "100101:ヴィクトリーショット！",
+        "races": 100,
+        "trigger_rate": 0.02,
+        "activations": 2,
+        "effective_activations": 0,
+        "effective_rate_of_activations": 0.0,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "条件未满足": 98
+        },
+        "ineffective_reasons": {
+          "持续期错位": 2
+        },
+        "effect_kinds_seen": [
+          "accel"
+        ],
+        "verdict": "无效:能发动但效果不生效"
+      },
+      {
+        "horse": "field9-6-差し",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 95,
+          "智力判定未通过": 5
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-6-差し",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 96,
+          "智力判定未通过": 4
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-7-差し",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 93,
+          "智力判定未通过": 7
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-7-差し",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 94,
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-8-追込",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 93,
+          "智力判定未通过": 7
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-8-追込",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 94,
+          "智力判定未通过": 6
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-8-追込",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-9-追込",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 95,
+          "智力判定未通过": 5
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-9-追込",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 95,
+          "智力判定未通过": 5
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-9-追込",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 95,
+          "智力判定未通过": 5
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      }
+    ],
+    "invalid_examples": [
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "200612:外差し準備",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "200732:食い下がり",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:距离": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:距离)"
+      },
+      {
+        "horse": "field9-1-逃げ",
+        "skill": "201351:食いしん坊",
+        "races": 100,
+        "trigger_rate": 0.0,
+        "activations": 0,
+        "effective_activations": 0,
+        "effective_rate_of_activations": null,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "限制不满足:跑法": 97,
+          "智力判定未通过": 3
+        },
+        "ineffective_reasons": {},
+        "effect_kinds_seen": [],
+        "verdict": "无效:不能发动(限制不满足:跑法)"
+      },
+      {
+        "horse": "field9-6-差し",
+        "skill": "100101:ヴィクトリーショット！",
+        "races": 100,
+        "trigger_rate": 0.02,
+        "activations": 2,
+        "effective_activations": 0,
+        "effective_rate_of_activations": 0.0,
+        "benefit_m_total": 0.0,
+        "mean_benefit_m_per_effective": null,
+        "never_triggered_reasons": {
+          "条件未满足": 98
+        },
+        "ineffective_reasons": {
+          "持续期错位": 2
+        },
+        "effect_kinds_seen": [
+          "accel"
+        ],
+        "verdict": "无效:能发动但效果不生效"
+      }
+    ],
+    "verdict_counts": {
+      "有效:发动/生效/有收益": 16,
+      "无效:不能发动(限制不满足:跑法)": 13,
+      "无效:不能发动(限制不满足:距离)": 9,
+      "生效:回复类(收益以体力计,不折米)": 3,
+      "无效:能发动但效果不生效": 1,
+      "未发动:条件未满足": 3
+    },
+    "engine_meta_sample": {
+      "seed": 20261222,
+      "distance": 1600.0,
+      "course_id": 10602,
+      "race_track_id": 10006,
+      "course_title": "東京レース場 1600m（芝）",
+      "course_source": "courses.json:10602",
+      "course_stub": false,
+      "param_source": "paramdefine:race-paramdefine.json (version=20180828, keys=119/119)",
+      "skill_db_source": "skill_data:skill_data.json(2255 rows)",
+      "base_speed": 20.4,
+      "tick_rate": 15,
+      "distance_type": 2,
+      "ground_type": 1,
+      "ground_condition": 1,
+      "order_rate_mode": "rank_round",
+      "benefit_mode": "estimate",
+      "ground_modifier": {
+        "addSpeed": 0,
+        "addPower": 0,
+        "multiHpSub": 1
+      },
+      "stub_hits": [
+        "cond-var:is_behind_in"
+      ]
+    },
+    "stub_hits_across_races": {
+      "cond-var:is_behind_in": 100
+    },
+    "tiers_note": "能发动=triggered; 效果生效=effective; 产生收益=benefit_m 估算(引擎 STUB S-13,推断级),配对 CRN 差为模拟内反事实校验"
+  },
+  "source_grades": [
+    {
+      "grade": "代码实物",
+      "items": "race-paramdefine 数值、courses 赛道几何、skill_data 条件/效果数值、master 表字段;以引擎 meta 的 param_source/course_source/skill_db_source 实际加载路径为准"
+    },
+    {
+      "grade": "社区参考",
+      "items": "《大赛理论 5.1》公式、POSITION-KEEP 文档、1马身=2.5m 等惯例;与代码/参数表冲突时以代码为准"
+    },
+    {
+      "grade": "推断",
+      "items": "benefit_m 收益估算模型(STUB S-13)、未映射效果类型、STUBS.md 登记的占位机制、meta.stub_hits 命中的简化;结论仅作模拟内比较"
+    }
+  ],
+  "seeds": {
+    "base": 20261222,
+    "count": 100,
+    "distribution_seeds": [
+      20261222,
+      20261223,
+      20261224,
+      20261225,
+      20261226,
+      20261227,
+      20261228,
+      20261229,
+      20261230,
+      20261231,
+      20261232,
+      20261233,
+      20261234,
+      20261235,
+      20261236,
+      20261237,
+      20261238,
+      20261239,
+      20261240,
+      20261241,
+      20261242,
+      20261243,
+      20261244,
+      20261245,
+      20261246,
+      20261247,
+      20261248,
+      20261249,
+      20261250,
+      20261251,
+      20261252,
+      20261253,
+      20261254,
+      20261255,
+      20261256,
+      20261257,
+      20261258,
+      20261259,
+      20261260,
+      20261261,
+      20261262,
+      20261263,
+      20261264,
+      20261265,
+      20261266,
+      20261267,
+      20261268,
+      20261269,
+      20261270,
+      20261271,
+      20261272,
+      20261273,
+      20261274,
+      20261275,
+      20261276,
+      20261277,
+      20261278,
+      20261279,
+      20261280,
+      20261281,
+      20261282,
+      20261283,
+      20261284,
+      20261285,
+      20261286,
+      20261287,
+      20261288,
+      20261289,
+      20261290,
+      20261291,
+      20261292,
+      20261293,
+      20261294,
+      20261295,
+      20261296,
+      20261297,
+      20261298,
+      20261299,
+      20261300,
+      20261301,
+      20261302,
+      20261303,
+      20261304,
+      20261305,
+      20261306,
+      20261307,
+      20261308,
+      20261309,
+      20261310,
+      20261311,
+      20261312,
+      20261313,
+      20261314,
+      20261315,
+      20261316,
+      20261317,
+      20261318,
+      20261319,
+      20261320,
+      20261321
+    ],
+    "paired_base": 20361222,
+    "paired_count": 100,
+    "rng": "CRN子流(engine/rng.py)，配对两臂同seed"
+  },
+  "paired_crn": {
+    "target": "field9-1-逃げ",
+    "pairs": 100,
+    "mean_rank_gain": 0.73,
+    "median_rank_gain": 0.0,
+    "rank_better_with_skills": 34,
+    "rank_same": 66,
+    "rank_worse_with_skills": 0,
+    "mean_time_gain_s": 0.2263,
+    "median_time_gain_s": 0.134,
+    "time_gain_stdev_s": 0.2105,
+    "rows_sample": [
+      {
+        "seed": 20361222,
+        "rank_with_skills": 1,
+        "rank_without_skills": 1,
+        "rank_gain": 0,
+        "time_with_skills": 74.196,
+        "time_without_skills": 74.648,
+        "time_gain_s": 0.452,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361223,
+        "rank_with_skills": 1,
+        "rank_without_skills": 3,
+        "rank_gain": 2,
+        "time_with_skills": 74.258,
+        "time_without_skills": 74.645,
+        "time_gain_s": 0.387,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361224,
+        "rank_with_skills": 1,
+        "rank_without_skills": 2,
+        "rank_gain": 1,
+        "time_with_skills": 74.296,
+        "time_without_skills": 74.425,
+        "time_gain_s": 0.129,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361225,
+        "rank_with_skills": 1,
+        "rank_without_skills": 3,
+        "rank_gain": 2,
+        "time_with_skills": 74.54,
+        "time_without_skills": 74.666,
+        "time_gain_s": 0.126,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361226,
+        "rank_with_skills": 1,
+        "rank_without_skills": 1,
+        "rank_gain": 0,
+        "time_with_skills": 74.138,
+        "time_without_skills": 74.417,
+        "time_gain_s": 0.279,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361227,
+        "rank_with_skills": 4,
+        "rank_without_skills": 4,
+        "rank_gain": 0,
+        "time_with_skills": 74.456,
+        "time_without_skills": 74.561,
+        "time_gain_s": 0.105,
+        "target_skill_events_with": 1
+      },
+      {
+        "seed": 20361228,
+        "rank_with_skills": 1,
+        "rank_without_skills": 1,
+        "rank_gain": 0,
+        "time_with_skills": 74.056,
+        "time_without_skills": 74.483,
+        "time_gain_s": 0.427,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361229,
+        "rank_with_skills": 9,
+        "rank_without_skills": 9,
+        "rank_gain": 0,
+        "time_with_skills": 75.246,
+        "time_without_skills": 75.304,
+        "time_gain_s": 0.058,
+        "target_skill_events_with": 1
+      },
+      {
+        "seed": 20361230,
+        "rank_with_skills": 1,
+        "rank_without_skills": 1,
+        "rank_gain": 0,
+        "time_with_skills": 73.954,
+        "time_without_skills": 74.588,
+        "time_gain_s": 0.634,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361231,
+        "rank_with_skills": 5,
+        "rank_without_skills": 5,
+        "rank_gain": 0,
+        "time_with_skills": 74.946,
+        "time_without_skills": 74.79,
+        "time_gain_s": -0.156,
+        "target_skill_events_with": 1
+      },
+      {
+        "seed": 20361232,
+        "rank_with_skills": 1,
+        "rank_without_skills": 4,
+        "rank_gain": 3,
+        "time_with_skills": 74.914,
+        "time_without_skills": 75.049,
+        "time_gain_s": 0.135,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361233,
+        "rank_with_skills": 2,
+        "rank_without_skills": 2,
+        "rank_gain": 0,
+        "time_with_skills": 74.326,
+        "time_without_skills": 74.393,
+        "time_gain_s": 0.067,
+        "target_skill_events_with": 1
+      },
+      {
+        "seed": 20361234,
+        "rank_with_skills": 7,
+        "rank_without_skills": 7,
+        "rank_gain": 0,
+        "time_with_skills": 75.499,
+        "time_without_skills": 75.499,
+        "time_gain_s": 0.0,
+        "target_skill_events_with": 1
+      },
+      {
+        "seed": 20361235,
+        "rank_with_skills": 2,
+        "rank_without_skills": 2,
+        "rank_gain": 0,
+        "time_with_skills": 74.109,
+        "time_without_skills": 74.356,
+        "time_gain_s": 0.247,
+        "target_skill_events_with": 1
+      },
+      {
+        "seed": 20361236,
+        "rank_with_skills": 2,
+        "rank_without_skills": 3,
+        "rank_gain": 1,
+        "time_with_skills": 74.404,
+        "time_without_skills": 74.677,
+        "time_gain_s": 0.273,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361237,
+        "rank_with_skills": 1,
+        "rank_without_skills": 1,
+        "rank_gain": 0,
+        "time_with_skills": 74.174,
+        "time_without_skills": 74.301,
+        "time_gain_s": 0.127,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361238,
+        "rank_with_skills": 3,
+        "rank_without_skills": 3,
+        "rank_gain": 0,
+        "time_with_skills": 74.718,
+        "time_without_skills": 74.733,
+        "time_gain_s": 0.015,
+        "target_skill_events_with": 1
+      },
+      {
+        "seed": 20361239,
+        "rank_with_skills": 1,
+        "rank_without_skills": 1,
+        "rank_gain": 0,
+        "time_with_skills": 74.086,
+        "time_without_skills": 74.211,
+        "time_gain_s": 0.125,
+        "target_skill_events_with": 2
+      },
+      {
+        "seed": 20361240,
+        "rank_with_skills": 3,
+        "rank_without_skills": 3,
+        "rank_gain": 0,
+        "time_with_skills": 74.567,
+        "time_without_skills": 74.624,
+        "time_gain_s": 0.057,
+        "target_skill_events_with": 1
+      },
+      {
+        "seed": 20361241,
+        "rank_with_skills": 3,
+        "rank_without_skills": 3,
+        "rank_gain": 0,
+        "time_with_skills": 74.747,
+        "time_without_skills": 74.796,
+        "time_gain_s": 0.049,
+        "target_skill_events_with": 1
+      }
+    ],
+    "note": "Common random numbers: identical seed in both arms. Pairing only cancels shared randomness to the extent the engine consumes its RNG stream identically in both arms.",
+    "target_skills_removed": [
+      "100201",
+      "200511",
+      "201351",
+      "200732",
+      "200612"
+    ]
+  }
+}

@@ -1,0 +1,1399 @@
+{
+  "schema": "uma-field/1",
+  "seed": 42,
+  "style_distribution": {
+    "逃げ": 2,
+    "先行": 3,
+    "差し": 2,
+    "追込": 2
+  },
+  "note": "test field; stats perturbed deterministically, skills are the shared example set",
+  "horses": [
+    {
+      "schema": "uma-horse/1",
+      "name": "field9-1-逃げ",
+      "card_id": 100201,
+      "chara_id": 1002,
+      "card_note": "card_id from config",
+      "talent_bonus_from_card_data": {
+        "speed": 20,
+        "stamina": 0,
+        "power": 0,
+        "guts": 10,
+        "intelligence": 0
+      },
+      "stats": {
+        "speed": 2210,
+        "stamina": 1677,
+        "power": 1671,
+        "guts": 1317,
+        "intelligence": 1670
+      },
+      "intelligence_range": [
+        1600,
+        1800
+      ],
+      "intelligence_bonus": {
+        "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+        "intelligence": 1670,
+        "table_tier": 1600,
+        "coefficient": 0.8,
+        "running_style": {
+          "id": 1,
+          "name": "逃げ"
+        },
+        "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+        "phase_bonus_percent": {
+          "early": 20.8,
+          "middle": 18.4,
+          "late": 15.2,
+          "final": 12.8
+        },
+        "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+      },
+      "unknowns": [
+        "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+        "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+      ],
+      "aptitudes": {
+        "distance": {
+          "short": "A",
+          "mile": "A",
+          "middle": "S",
+          "long": "A"
+        },
+        "surface": {
+          "turf": "S",
+          "dirt": "A"
+        },
+        "style": {
+          "逃げ": "A",
+          "先行": "A",
+          "差し": "S",
+          "追込": "A"
+        }
+      },
+      "running_style": {
+        "id": 1,
+        "name": "逃げ"
+      },
+      "skills": [
+        {
+          "skill_id": 100201,
+          "name": "アングリング×スキーミング",
+          "kind": "unique",
+          "rarity": 5,
+          "grade": 340,
+          "cost": 0,
+          "cost_source": "ura Cost",
+          "group_id": 10020
+        },
+        {
+          "skill_id": 200511,
+          "name": "全身全霊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 170,
+          "cost_source": "ura Cost",
+          "group_id": 20051
+        },
+        {
+          "skill_id": 201351,
+          "name": "食いしん坊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20135
+        },
+        {
+          "skill_id": 200732,
+          "name": "食い下がり",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 160,
+          "cost_source": "ura Cost",
+          "group_id": 20073
+        },
+        {
+          "skill_id": 200612,
+          "name": "外差し準備",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20061
+        }
+      ],
+      "skill_cost_total": 690,
+      "skill_point_budget": 1500,
+      "skill_point_remaining": 810,
+      "talent_skill_ids_for_card": [
+        200432,
+        200552,
+        200712,
+        200022,
+        200431,
+        200542,
+        200551
+      ],
+      "factors": {
+        "example_only": true,
+        "parents": [
+          {
+            "role": "parent1",
+            "card_id": null,
+            "factors": [
+              {
+                "factor_id": 2005103,
+                "name": "末脚★★★",
+                "note": "EXAMPLE white factor placeholder, not a real parent record"
+              }
+            ]
+          },
+          {
+            "role": "parent2",
+            "card_id": null,
+            "factors": []
+          }
+        ]
+      }
+    },
+    {
+      "schema": "uma-horse/1",
+      "name": "field9-2-逃げ",
+      "card_id": 100401,
+      "chara_id": 1004,
+      "card_note": "card_id from config",
+      "talent_bonus_from_card_data": {
+        "speed": 10,
+        "stamina": 0,
+        "power": 0,
+        "guts": 0,
+        "intelligence": 20
+      },
+      "stats": {
+        "speed": 2185,
+        "stamina": 1684,
+        "power": 1678,
+        "guts": 1317,
+        "intelligence": 1626
+      },
+      "intelligence_range": [
+        1600,
+        1800
+      ],
+      "intelligence_bonus": {
+        "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+        "intelligence": 1626,
+        "table_tier": 1600,
+        "coefficient": 0.8,
+        "running_style": {
+          "id": 1,
+          "name": "逃げ"
+        },
+        "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+        "phase_bonus_percent": {
+          "early": 20.8,
+          "middle": 18.4,
+          "late": 15.2,
+          "final": 12.8
+        },
+        "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+      },
+      "unknowns": [
+        "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+        "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+      ],
+      "aptitudes": {
+        "distance": {
+          "short": "A",
+          "mile": "A",
+          "middle": "S",
+          "long": "A"
+        },
+        "surface": {
+          "turf": "S",
+          "dirt": "A"
+        },
+        "style": {
+          "逃げ": "A",
+          "先行": "A",
+          "差し": "S",
+          "追込": "A"
+        }
+      },
+      "running_style": {
+        "id": 1,
+        "name": "逃げ"
+      },
+      "skills": [
+        {
+          "skill_id": 100401,
+          "name": "KEEP IT REAL.",
+          "kind": "unique",
+          "rarity": 5,
+          "grade": 340,
+          "cost": 0,
+          "cost_source": "ura Cost",
+          "group_id": 10040
+        },
+        {
+          "skill_id": 200511,
+          "name": "全身全霊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 170,
+          "cost_source": "ura Cost",
+          "group_id": 20051
+        },
+        {
+          "skill_id": 201351,
+          "name": "食いしん坊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20135
+        },
+        {
+          "skill_id": 200732,
+          "name": "食い下がり",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 160,
+          "cost_source": "ura Cost",
+          "group_id": 20073
+        },
+        {
+          "skill_id": 200612,
+          "name": "外差し準備",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20061
+        }
+      ],
+      "skill_cost_total": 690,
+      "skill_point_budget": 1500,
+      "skill_point_remaining": 810,
+      "talent_skill_ids_for_card": [
+        200362,
+        201052,
+        200532,
+        201062,
+        201051,
+        200432,
+        201061
+      ],
+      "factors": {
+        "example_only": true,
+        "parents": [
+          {
+            "role": "parent1",
+            "card_id": null,
+            "factors": [
+              {
+                "factor_id": 2005103,
+                "name": "末脚★★★",
+                "note": "EXAMPLE white factor placeholder, not a real parent record"
+              }
+            ]
+          },
+          {
+            "role": "parent2",
+            "card_id": null,
+            "factors": []
+          }
+        ]
+      }
+    },
+    {
+      "schema": "uma-horse/1",
+      "name": "field9-3-先行",
+      "card_id": 100301,
+      "chara_id": 1003,
+      "card_note": "card_id from config",
+      "talent_bonus_from_card_data": {
+        "speed": 20,
+        "stamina": 10,
+        "power": 0,
+        "guts": 0,
+        "intelligence": 0
+      },
+      "stats": {
+        "speed": 2213,
+        "stamina": 1717,
+        "power": 1727,
+        "guts": 1304,
+        "intelligence": 1622
+      },
+      "intelligence_range": [
+        1600,
+        1800
+      ],
+      "intelligence_bonus": {
+        "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+        "intelligence": 1622,
+        "table_tier": 1600,
+        "coefficient": 0.8,
+        "running_style": {
+          "id": 2,
+          "name": "先行"
+        },
+        "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+        "phase_bonus_percent": {
+          "early": 16.8,
+          "middle": 16.8,
+          "late": 16.8,
+          "final": 16.8
+        },
+        "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+      },
+      "unknowns": [
+        "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+        "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+      ],
+      "aptitudes": {
+        "distance": {
+          "short": "A",
+          "mile": "A",
+          "middle": "S",
+          "long": "A"
+        },
+        "surface": {
+          "turf": "S",
+          "dirt": "A"
+        },
+        "style": {
+          "逃げ": "A",
+          "先行": "A",
+          "差し": "S",
+          "追込": "A"
+        }
+      },
+      "running_style": {
+        "id": 2,
+        "name": "先行"
+      },
+      "skills": [
+        {
+          "skill_id": 100301,
+          "name": "ブルーローズチェイサー",
+          "kind": "unique",
+          "rarity": 5,
+          "grade": 340,
+          "cost": 0,
+          "cost_source": "ura Cost",
+          "group_id": 10030
+        },
+        {
+          "skill_id": 200511,
+          "name": "全身全霊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 170,
+          "cost_source": "ura Cost",
+          "group_id": 20051
+        },
+        {
+          "skill_id": 201351,
+          "name": "食いしん坊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20135
+        },
+        {
+          "skill_id": 200732,
+          "name": "食い下がり",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 160,
+          "cost_source": "ura Cost",
+          "group_id": 20073
+        },
+        {
+          "skill_id": 200612,
+          "name": "外差し準備",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20061
+        }
+      ],
+      "skill_cost_total": 690,
+      "skill_point_budget": 1500,
+      "skill_point_remaining": 810,
+      "talent_skill_ids_for_card": [
+        200452,
+        201132,
+        201332,
+        200502,
+        201331,
+        201142,
+        201131
+      ],
+      "factors": {
+        "example_only": true,
+        "parents": [
+          {
+            "role": "parent1",
+            "card_id": null,
+            "factors": [
+              {
+                "factor_id": 2005103,
+                "name": "末脚★★★",
+                "note": "EXAMPLE white factor placeholder, not a real parent record"
+              }
+            ]
+          },
+          {
+            "role": "parent2",
+            "card_id": null,
+            "factors": []
+          }
+        ]
+      }
+    },
+    {
+      "schema": "uma-horse/1",
+      "name": "field9-4-先行",
+      "card_id": 100501,
+      "chara_id": 1005,
+      "card_note": "card_id from config",
+      "talent_bonus_from_card_data": {
+        "speed": 0,
+        "stamina": 0,
+        "power": 20,
+        "guts": 0,
+        "intelligence": 10
+      },
+      "stats": {
+        "speed": 2207,
+        "stamina": 1697,
+        "power": 1672,
+        "guts": 1271,
+        "intelligence": 1623
+      },
+      "intelligence_range": [
+        1600,
+        1800
+      ],
+      "intelligence_bonus": {
+        "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+        "intelligence": 1623,
+        "table_tier": 1600,
+        "coefficient": 0.8,
+        "running_style": {
+          "id": 2,
+          "name": "先行"
+        },
+        "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+        "phase_bonus_percent": {
+          "early": 16.8,
+          "middle": 16.8,
+          "late": 16.8,
+          "final": 16.8
+        },
+        "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+      },
+      "unknowns": [
+        "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+        "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+      ],
+      "aptitudes": {
+        "distance": {
+          "short": "A",
+          "mile": "A",
+          "middle": "S",
+          "long": "A"
+        },
+        "surface": {
+          "turf": "S",
+          "dirt": "A"
+        },
+        "style": {
+          "逃げ": "A",
+          "先行": "A",
+          "差し": "S",
+          "追込": "A"
+        }
+      },
+      "running_style": {
+        "id": 2,
+        "name": "先行"
+      },
+      "skills": [
+        {
+          "skill_id": 100501,
+          "name": "Nemesis",
+          "kind": "unique",
+          "rarity": 5,
+          "grade": 340,
+          "cost": 0,
+          "cost_source": "ura Cost",
+          "group_id": 10050
+        },
+        {
+          "skill_id": 200511,
+          "name": "全身全霊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 170,
+          "cost_source": "ura Cost",
+          "group_id": 20051
+        },
+        {
+          "skill_id": 201351,
+          "name": "食いしん坊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20135
+        },
+        {
+          "skill_id": 200732,
+          "name": "食い下がり",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 160,
+          "cost_source": "ura Cost",
+          "group_id": 20073
+        },
+        {
+          "skill_id": 200612,
+          "name": "外差し準備",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20061
+        }
+      ],
+      "skill_cost_total": 690,
+      "skill_point_budget": 1500,
+      "skill_point_remaining": 810,
+      "talent_skill_ids_for_card": [
+        200771,
+        201072,
+        200572,
+        201052,
+        201071,
+        201042,
+        200571
+      ],
+      "factors": {
+        "example_only": true,
+        "parents": [
+          {
+            "role": "parent1",
+            "card_id": null,
+            "factors": [
+              {
+                "factor_id": 2005103,
+                "name": "末脚★★★",
+                "note": "EXAMPLE white factor placeholder, not a real parent record"
+              }
+            ]
+          },
+          {
+            "role": "parent2",
+            "card_id": null,
+            "factors": []
+          }
+        ]
+      }
+    },
+    {
+      "schema": "uma-horse/1",
+      "name": "field9-5-先行",
+      "card_id": 101001,
+      "chara_id": 1010,
+      "card_note": "card_id from config",
+      "talent_bonus_from_card_data": {
+        "speed": 20,
+        "stamina": 0,
+        "power": 0,
+        "guts": 0,
+        "intelligence": 10
+      },
+      "stats": {
+        "speed": 2183,
+        "stamina": 1684,
+        "power": 1702,
+        "guts": 1308,
+        "intelligence": 1606
+      },
+      "intelligence_range": [
+        1600,
+        1800
+      ],
+      "intelligence_bonus": {
+        "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+        "intelligence": 1606,
+        "table_tier": 1600,
+        "coefficient": 0.8,
+        "running_style": {
+          "id": 2,
+          "name": "先行"
+        },
+        "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+        "phase_bonus_percent": {
+          "early": 16.8,
+          "middle": 16.8,
+          "late": 16.8,
+          "final": 16.8
+        },
+        "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+      },
+      "unknowns": [
+        "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+        "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+      ],
+      "aptitudes": {
+        "distance": {
+          "short": "A",
+          "mile": "A",
+          "middle": "S",
+          "long": "A"
+        },
+        "surface": {
+          "turf": "S",
+          "dirt": "A"
+        },
+        "style": {
+          "逃げ": "A",
+          "先行": "A",
+          "差し": "S",
+          "追込": "A"
+        }
+      },
+      "running_style": {
+        "id": 2,
+        "name": "先行"
+      },
+      "skills": [
+        {
+          "skill_id": 101001,
+          "name": "Never Say Never",
+          "kind": "unique",
+          "rarity": 5,
+          "grade": 340,
+          "cost": 0,
+          "cost_source": "ura Cost",
+          "group_id": 10100
+        },
+        {
+          "skill_id": 200511,
+          "name": "全身全霊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 170,
+          "cost_source": "ura Cost",
+          "group_id": 20051
+        },
+        {
+          "skill_id": 201351,
+          "name": "食いしん坊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20135
+        },
+        {
+          "skill_id": 200732,
+          "name": "食い下がり",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 160,
+          "cost_source": "ura Cost",
+          "group_id": 20073
+        },
+        {
+          "skill_id": 200612,
+          "name": "外差し準備",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20061
+        }
+      ],
+      "skill_cost_total": 690,
+      "skill_point_budget": 1500,
+      "skill_point_remaining": 810,
+      "talent_skill_ids_for_card": [
+        200362,
+        201052,
+        201532,
+        200682,
+        201051,
+        201032,
+        200681
+      ],
+      "factors": {
+        "example_only": true,
+        "parents": [
+          {
+            "role": "parent1",
+            "card_id": null,
+            "factors": [
+              {
+                "factor_id": 2005103,
+                "name": "末脚★★★",
+                "note": "EXAMPLE white factor placeholder, not a real parent record"
+              }
+            ]
+          },
+          {
+            "role": "parent2",
+            "card_id": null,
+            "factors": []
+          }
+        ]
+      }
+    },
+    {
+      "schema": "uma-horse/1",
+      "name": "field9-6-差し",
+      "card_id": 100101,
+      "chara_id": 1001,
+      "card_note": "card_id from config",
+      "talent_bonus_from_card_data": {
+        "speed": 0,
+        "stamina": 20,
+        "power": 0,
+        "guts": 0,
+        "intelligence": 10
+      },
+      "stats": {
+        "speed": 2205,
+        "stamina": 1682,
+        "power": 1715,
+        "guts": 1311,
+        "intelligence": 1779
+      },
+      "intelligence_range": [
+        1600,
+        1800
+      ],
+      "intelligence_bonus": {
+        "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+        "intelligence": 1779,
+        "table_tier": 1700,
+        "coefficient": 0.85,
+        "running_style": {
+          "id": 3,
+          "name": "差し"
+        },
+        "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+        "phase_bonus_percent": {
+          "early": 16.2,
+          "middle": 15.3,
+          "late": 19.6,
+          "final": 20.4
+        },
+        "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+      },
+      "unknowns": [
+        "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+        "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+      ],
+      "aptitudes": {
+        "distance": {
+          "short": "A",
+          "mile": "A",
+          "middle": "S",
+          "long": "A"
+        },
+        "surface": {
+          "turf": "S",
+          "dirt": "A"
+        },
+        "style": {
+          "逃げ": "A",
+          "先行": "A",
+          "差し": "S",
+          "追込": "A"
+        }
+      },
+      "running_style": {
+        "id": 3,
+        "name": "差し"
+      },
+      "skills": [
+        {
+          "skill_id": 100101,
+          "name": "ヴィクトリーショット！",
+          "kind": "unique",
+          "rarity": 5,
+          "grade": 340,
+          "cost": 0,
+          "cost_source": "ura Cost",
+          "group_id": 10010
+        },
+        {
+          "skill_id": 200511,
+          "name": "全身全霊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 170,
+          "cost_source": "ura Cost",
+          "group_id": 20051
+        },
+        {
+          "skill_id": 201351,
+          "name": "食いしん坊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20135
+        },
+        {
+          "skill_id": 200732,
+          "name": "食い下がり",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 160,
+          "cost_source": "ura Cost",
+          "group_id": 20073
+        },
+        {
+          "skill_id": 200612,
+          "name": "外差し準備",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20061
+        }
+      ],
+      "skill_cost_total": 690,
+      "skill_point_budget": 1500,
+      "skill_point_remaining": 810,
+      "talent_skill_ids_for_card": [
+        200512,
+        201352,
+        200732,
+        200162,
+        201351,
+        200612,
+        200511
+      ],
+      "factors": {
+        "example_only": true,
+        "parents": [
+          {
+            "role": "parent1",
+            "card_id": null,
+            "factors": [
+              {
+                "factor_id": 2005103,
+                "name": "末脚★★★",
+                "note": "EXAMPLE white factor placeholder, not a real parent record"
+              }
+            ]
+          },
+          {
+            "role": "parent2",
+            "card_id": null,
+            "factors": []
+          }
+        ]
+      }
+    },
+    {
+      "schema": "uma-horse/1",
+      "name": "field9-7-差し",
+      "card_id": 100601,
+      "chara_id": 1006,
+      "card_note": "card_id from config",
+      "talent_bonus_from_card_data": {
+        "speed": 20,
+        "stamina": 0,
+        "power": 10,
+        "guts": 0,
+        "intelligence": 0
+      },
+      "stats": {
+        "speed": 2204,
+        "stamina": 1696,
+        "power": 1684,
+        "guts": 1298,
+        "intelligence": 1750
+      },
+      "intelligence_range": [
+        1600,
+        1800
+      ],
+      "intelligence_bonus": {
+        "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+        "intelligence": 1750,
+        "table_tier": 1700,
+        "coefficient": 0.85,
+        "running_style": {
+          "id": 3,
+          "name": "差し"
+        },
+        "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+        "phase_bonus_percent": {
+          "early": 16.2,
+          "middle": 15.3,
+          "late": 19.6,
+          "final": 20.4
+        },
+        "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+      },
+      "unknowns": [
+        "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+        "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+      ],
+      "aptitudes": {
+        "distance": {
+          "short": "A",
+          "mile": "A",
+          "middle": "S",
+          "long": "A"
+        },
+        "surface": {
+          "turf": "S",
+          "dirt": "A"
+        },
+        "style": {
+          "逃げ": "A",
+          "先行": "A",
+          "差し": "S",
+          "追込": "A"
+        }
+      },
+      "running_style": {
+        "id": 3,
+        "name": "差し"
+      },
+      "skills": [
+        {
+          "skill_id": 100601,
+          "name": "きっとその先へ…！",
+          "kind": "unique",
+          "rarity": 4,
+          "grade": 340,
+          "cost": 0,
+          "cost_source": "ura Cost",
+          "group_id": 10060
+        },
+        {
+          "skill_id": 200511,
+          "name": "全身全霊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 170,
+          "cost_source": "ura Cost",
+          "group_id": 20051
+        },
+        {
+          "skill_id": 201351,
+          "name": "食いしん坊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20135
+        },
+        {
+          "skill_id": 200732,
+          "name": "食い下がり",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 160,
+          "cost_source": "ura Cost",
+          "group_id": 20073
+        },
+        {
+          "skill_id": 200612,
+          "name": "外差し準備",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20061
+        }
+      ],
+      "skill_cost_total": 690,
+      "skill_point_budget": 1500,
+      "skill_point_remaining": 810,
+      "talent_skill_ids_for_card": [
+        200342,
+        201062,
+        201352,
+        200222,
+        201351,
+        200492,
+        200341
+      ],
+      "factors": {
+        "example_only": true,
+        "parents": [
+          {
+            "role": "parent1",
+            "card_id": null,
+            "factors": [
+              {
+                "factor_id": 2005103,
+                "name": "末脚★★★",
+                "note": "EXAMPLE white factor placeholder, not a real parent record"
+              }
+            ]
+          },
+          {
+            "role": "parent2",
+            "card_id": null,
+            "factors": []
+          }
+        ]
+      }
+    },
+    {
+      "schema": "uma-horse/1",
+      "name": "field9-8-追込",
+      "card_id": 100701,
+      "chara_id": 1007,
+      "card_note": "card_id from config",
+      "talent_bonus_from_card_data": {
+        "speed": 0,
+        "stamina": 20,
+        "power": 10,
+        "guts": 0,
+        "intelligence": 0
+      },
+      "stats": {
+        "speed": 2187,
+        "stamina": 1721,
+        "power": 1725,
+        "guts": 1270,
+        "intelligence": 1794
+      },
+      "intelligence_range": [
+        1600,
+        1800
+      ],
+      "intelligence_bonus": {
+        "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+        "intelligence": 1794,
+        "table_tier": 1700,
+        "coefficient": 0.85,
+        "running_style": {
+          "id": 4,
+          "name": "追込"
+        },
+        "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+        "phase_bonus_percent": {
+          "early": 12.8,
+          "middle": 14.5,
+          "late": 21.3,
+          "final": 23.0
+        },
+        "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+      },
+      "unknowns": [
+        "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+        "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+      ],
+      "aptitudes": {
+        "distance": {
+          "short": "A",
+          "mile": "A",
+          "middle": "S",
+          "long": "A"
+        },
+        "surface": {
+          "turf": "S",
+          "dirt": "A"
+        },
+        "style": {
+          "逃げ": "A",
+          "先行": "A",
+          "差し": "S",
+          "追込": "A"
+        }
+      },
+      "running_style": {
+        "id": 4,
+        "name": "追込"
+      },
+      "skills": [
+        {
+          "skill_id": 100701,
+          "name": "セイリオス",
+          "kind": "unique",
+          "rarity": 5,
+          "grade": 340,
+          "cost": 0,
+          "cost_source": "ura Cost",
+          "group_id": 10070
+        },
+        {
+          "skill_id": 200511,
+          "name": "全身全霊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 170,
+          "cost_source": "ura Cost",
+          "group_id": 20051
+        },
+        {
+          "skill_id": 201351,
+          "name": "食いしん坊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20135
+        },
+        {
+          "skill_id": 200732,
+          "name": "食い下がり",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 160,
+          "cost_source": "ura Cost",
+          "group_id": 20073
+        },
+        {
+          "skill_id": 200612,
+          "name": "外差し準備",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20061
+        }
+      ],
+      "skill_cost_total": 690,
+      "skill_point_budget": 1500,
+      "skill_point_remaining": 810,
+      "talent_skill_ids_for_card": [
+        201591,
+        201212,
+        201472,
+        201482,
+        201471,
+        200622,
+        201481
+      ],
+      "factors": {
+        "example_only": true,
+        "parents": [
+          {
+            "role": "parent1",
+            "card_id": null,
+            "factors": [
+              {
+                "factor_id": 2005103,
+                "name": "末脚★★★",
+                "note": "EXAMPLE white factor placeholder, not a real parent record"
+              }
+            ]
+          },
+          {
+            "role": "parent2",
+            "card_id": null,
+            "factors": []
+          }
+        ]
+      }
+    },
+    {
+      "schema": "uma-horse/1",
+      "name": "field9-9-追込",
+      "card_id": 101201,
+      "chara_id": 1012,
+      "card_note": "card_id from config",
+      "talent_bonus_from_card_data": {
+        "speed": 0,
+        "stamina": 0,
+        "power": 20,
+        "guts": 10,
+        "intelligence": 0
+      },
+      "stats": {
+        "speed": 2221,
+        "stamina": 1680,
+        "power": 1714,
+        "guts": 1297,
+        "intelligence": 1687
+      },
+      "intelligence_range": [
+        1600,
+        1800
+      ],
+      "intelligence_bonus": {
+        "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+        "intelligence": 1687,
+        "table_tier": 1600,
+        "coefficient": 0.8,
+        "running_style": {
+          "id": 4,
+          "name": "追込"
+        },
+        "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+        "phase_bonus_percent": {
+          "early": 12.0,
+          "middle": 13.6,
+          "late": 20.0,
+          "final": 21.6
+        },
+        "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+      },
+      "unknowns": [
+        "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+        "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+      ],
+      "aptitudes": {
+        "distance": {
+          "short": "A",
+          "mile": "A",
+          "middle": "S",
+          "long": "A"
+        },
+        "surface": {
+          "turf": "S",
+          "dirt": "A"
+        },
+        "style": {
+          "逃げ": "A",
+          "先行": "A",
+          "差し": "S",
+          "追込": "A"
+        }
+      },
+      "running_style": {
+        "id": 4,
+        "name": "追込"
+      },
+      "skills": [
+        {
+          "skill_id": 101201,
+          "name": "無二無三なる一条の路",
+          "kind": "unique",
+          "rarity": 5,
+          "grade": 340,
+          "cost": 0,
+          "cost_source": "ura Cost",
+          "group_id": 10120
+        },
+        {
+          "skill_id": 200511,
+          "name": "全身全霊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 170,
+          "cost_source": "ura Cost",
+          "group_id": 20051
+        },
+        {
+          "skill_id": 201351,
+          "name": "食いしん坊",
+          "kind": "gold",
+          "rarity": 2,
+          "grade": 508,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20135
+        },
+        {
+          "skill_id": 200732,
+          "name": "食い下がり",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 160,
+          "cost_source": "ura Cost",
+          "group_id": 20073
+        },
+        {
+          "skill_id": 200612,
+          "name": "外差し準備",
+          "kind": "normal",
+          "rarity": 1,
+          "grade": 217,
+          "cost": 180,
+          "cost_source": "ura Cost",
+          "group_id": 20061
+        }
+      ],
+      "skill_cost_total": 690,
+      "skill_point_budget": 1500,
+      "skill_point_remaining": 810,
+      "talent_skill_ids_for_card": [
+        200502,
+        200632,
+        200732,
+        201452,
+        200731,
+        201462,
+        200631
+      ],
+      "factors": {
+        "example_only": true,
+        "parents": [
+          {
+            "role": "parent1",
+            "card_id": null,
+            "factors": [
+              {
+                "factor_id": 2005103,
+                "name": "末脚★★★",
+                "note": "EXAMPLE white factor placeholder, not a real parent record"
+              }
+            ]
+          },
+          {
+            "role": "parent2",
+            "card_id": null,
+            "factors": []
+          }
+        ]
+      }
+    }
+  ]
+}

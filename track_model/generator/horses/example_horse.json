@@ -1,0 +1,154 @@
+{
+  "schema": "uma-horse/1",
+  "name": null,
+  "card_id": 100101,
+  "chara_id": 1001,
+  "card_note": "default card_id=100101 (first card_data row) unless configured",
+  "talent_bonus_from_card_data": {
+    "speed": 0,
+    "stamina": 20,
+    "power": 0,
+    "guts": 0,
+    "intelligence": 10
+  },
+  "stats": {
+    "speed": 2200,
+    "stamina": 1700,
+    "power": 1700,
+    "guts": 1300,
+    "intelligence": 1700
+  },
+  "intelligence_range": [
+    1600,
+    1800
+  ],
+  "intelligence_bonus": {
+    "source": "user image workspace/user/files/1001114526_44_kk2y.jpg (赛马娘5周年智力增幅系数一览), 1600/1700/1800 cross-checked against user transcription",
+    "intelligence": 1700,
+    "table_tier": 1700,
+    "coefficient": 0.85,
+    "running_style": {
+      "id": 3,
+      "name": "差し"
+    },
+    "applies_to": "only 3 major skill categories (icons in image; category names unknown, not identified)",
+    "phase_bonus_percent": {
+      "early": 16.2,
+      "middle": 15.3,
+      "late": 19.6,
+      "final": 20.4
+    },
+    "lookup_rule": "floor to highest 100-point table tier <= intelligence; in-between handling is a modeling assumption, not in image"
+  },
+  "unknowns": [
+    "intelligence_bonus.applies_to: only 3 major skill categories per image; icon category names unknown, not identified",
+    "intelligence_bonus.lookup_rule: image gives 100-point tiers only; floor-tier handling for in-between intelligence is an assumption pending verification"
+  ],
+  "aptitudes": {
+    "distance": {
+      "short": "A",
+      "mile": "A",
+      "middle": "S",
+      "long": "A"
+    },
+    "surface": {
+      "turf": "S",
+      "dirt": "A"
+    },
+    "style": {
+      "逃げ": "A",
+      "先行": "A",
+      "差し": "S",
+      "追込": "A"
+    }
+  },
+  "running_style": {
+    "id": 3,
+    "name": "差し"
+  },
+  "skills": [
+    {
+      "skill_id": 100101,
+      "name": "ヴィクトリーショット！",
+      "kind": "unique",
+      "rarity": 5,
+      "grade": 340,
+      "cost": 0,
+      "cost_source": "ura Cost",
+      "group_id": 10010
+    },
+    {
+      "skill_id": 200511,
+      "name": "全身全霊",
+      "kind": "gold",
+      "rarity": 2,
+      "grade": 508,
+      "cost": 170,
+      "cost_source": "ura Cost",
+      "group_id": 20051
+    },
+    {
+      "skill_id": 201351,
+      "name": "食いしん坊",
+      "kind": "gold",
+      "rarity": 2,
+      "grade": 508,
+      "cost": 180,
+      "cost_source": "ura Cost",
+      "group_id": 20135
+    },
+    {
+      "skill_id": 200732,
+      "name": "食い下がり",
+      "kind": "normal",
+      "rarity": 1,
+      "grade": 217,
+      "cost": 160,
+      "cost_source": "ura Cost",
+      "group_id": 20073
+    },
+    {
+      "skill_id": 200612,
+      "name": "外差し準備",
+      "kind": "normal",
+      "rarity": 1,
+      "grade": 217,
+      "cost": 180,
+      "cost_source": "ura Cost",
+      "group_id": 20061
+    }
+  ],
+  "skill_cost_total": 690,
+  "skill_point_budget": 1500,
+  "skill_point_remaining": 810,
+  "talent_skill_ids_for_card": [
+    200512,
+    201352,
+    200732,
+    200162,
+    201351,
+    200612,
+    200511
+  ],
+  "factors": {
+    "example_only": true,
+    "parents": [
+      {
+        "role": "parent1",
+        "card_id": null,
+        "factors": [
+          {
+            "factor_id": 2005103,
+            "name": "末脚★★★",
+            "note": "EXAMPLE white factor placeholder, not a real parent record"
+          }
+        ]
+      },
+      {
+        "role": "parent2",
+        "card_id": null,
+        "factors": []
+      }
+    ]
+  }
+}
