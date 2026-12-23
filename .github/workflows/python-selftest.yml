@@ -1,0 +1,33 @@
+name: python-selftest
+# 最小 CI：只跑仓内已有自测/冒烟命令（见各 step 注释出处），失败如实红，不掩盖。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # README「python3 -m unittest -v」；需本地快照的用例在仓内以 skipUnless 标注（无快照时如实显示 skipped）
+      - name: root unittest (README)
+        run: python3 -m unittest -v
+      # track_model/tests/test_engine.py docstring: python3 tests/test_engine.py（无 pytest 依赖）
+      - name: track_model engine selftest
+        run: python3 track_model/tests/test_engine.py
+      # exhaustive/test_exhaustive.py docstring: 自测可直接运行（零依赖）
+      - name: exhaustive selftest
+        run: python3 track_model/exhaustive/test_exhaustive.py
+      # exhaustive/matrix/test_matrix.py docstring: python3 exhaustive/matrix/test_matrix.py
+      - name: matrix selftest
+        run: python3 track_model/exhaustive/matrix/test_matrix.py
+      - name: optimizer selftest
+        run: python3 track_model/optimizer/test_optimizer.py
+      # 注：track_model/replay/test_decoder.py 依赖仓外样本 data/cdn-extra/（仓内只有 DATA_FILES/MANIFEST），
+      # 样本入仓前不纳入 CI，避免把缺样本误报为代码红；样本就绪后应补上该步。
