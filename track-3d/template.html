@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赛道3D图库 · 全140赛道</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee;display:flex;height:100vh}
+#side{width:300px;overflow:auto;border-right:1px solid #333;padding:10px;box-sizing:border-box}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+canvas{flex:1;width:100%;touch-action:none;background:#181818}
+input,select{width:100%;margin:4px 0;padding:7px;background:#222;color:#eee;border:1px solid #444;border-radius:6px;box-sizing:border-box}
+.item{padding:7px 8px;border-radius:6px;cursor:pointer;font-size:14px}
+.item:hover{background:#262626}.item.on{background:#2e4a2e}
+.badge{font-size:11px;padding:1px 6px;border-radius:8px;margin-left:6px}
+.unique{background:#2e7d32}.variant{background:#b8860b}.none{background:#8b2e2e}
+#bar{padding:8px 12px;border-top:1px solid #333;font-size:14px}
+#bar input[type=range]{width:180px;vertical-align:middle}
+button{background:#333;color:#eee;border:1px solid #555;border-radius:6px;padding:5px 12px;cursor:pointer}
+#info{padding:8px 12px;font-size:14px;line-height:1.5}
+@media(max-width:700px){body{flex-direction:column}#side{width:100%;max-height:38vh;border-right:0;border-bottom:1px solid #333}}
+</style></head><body>
+<div id="side">
+<h3 style="margin:4px 0">赛道3D图库（140）</h3>
+<div style="font-size:12px;color:#aaa">唯一121 · 双变体17（两条都画，未消歧）· 无曲线2<br>官方an_pos坐标，高差默认夸张×20，赛道宽18m示意</div>
+<input id="q" placeholder="搜索 赛场/距离/course_id">
+<select id="f"><option value="">全部状态</option><option value="unique">唯一映射</option><option value="variant">双变体候选</option><option value="none">无曲线</option></select>
+<div id="list"></div>
+</div>
+<div id="main">
+<div id="info"></div>
+<canvas id="cv"></canvas>
+<div id="bar">
+<button id="play">▶ 跑一圈</button>
+距离 <input type="range" id="dist" min="0" max="1000" value="0"> <span id="distv"></span>
+高差夸张 <input type="range" id="exg" min="1" max="60" value="20"> <span id="exgv">×20</span>
+<span style="color:#aaa">拖动旋转 · 滚轮/双指缩放 · 橙=弯道 红=上坡 蓝=下坡</span>
+</div>
+</div>
+<script>
+const DATA=__DATA__;
+let cur=DATA.courses.find(c=>c.id==10606)||DATA.courses[0];
+let yaw=0.6,pitch=0.9,zoom=1,playing=false;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const list=document.getElementById('list'),q=document.getElementById('q'),f=document.getElementById('f');
+function badge(s){return s=='unique'?'<span class="badge unique">唯一</span>':s=='variant'?'<span class="badge variant">双变体</span>':'<span class="badge none">无曲线</span>'}
+function renderList(){
+ const kw=q.value.trim(),st=f.value;list.innerHTML='';
+ DATA.courses.filter(c=>(!st||c.status==st)&&(!kw||(c.title+c.id+c.venue).includes(kw))).forEach(c=>{
+  const d=document.createElement('div');d.className='item'+(c.id==cur.id?' on':'');
+  d.innerHTML=c.id+' '+c.title+badge(c.status);
+  d.onclick=()=>{cur=c;location.hash=c.id;renderList();info();draw()};
+  list.appendChild(d)});
+}
+function info(){
+ const seg=[];
+ cur.corners.forEach(c=>seg.push('弯'+c.corner_no+' '+c.from_m+'-'+c.to_m+'m'));
+ cur.slopes.forEach(s=>seg.push((s.slope_raw>0?'上坡':'下坡')+' '+s.from_m+'-'+s.to_m+'m'));
+ document.getElementById('info').innerHTML='<b>'+cur.id+' '+cur.title+'</b> '+cur.rotation+badge(cur.status)+
+  '<br><span style="color:#aaa">'+(cur.curves.join(' / ')||'无an_pos曲线，未知不画错图')+'</span>'+
+  (seg.length?'<br>'+seg.join(' · '):'')+
+  (cur.races.length?'<br><span style="color:#9c9">'+cur.races.join('、')+'</span>':'');
+ document.getElementById('distv').textContent=Math.round(document.getElementById('dist').value/1000*cur.dist)+'m / '+cur.dist+'m';
+}
+function project(pts,exg){
+ let cx=0,cy=0,cz=0;pts.forEach(p=>{cx+=p[0];cy+=p[1];cz+=p[2]});cx/=pts.length;cy/=pts.length;cz/=pts.length;
+ let R=1;pts.forEach(p=>{R=Math.max(R,Math.hypot(p[0]-cx,p[2]-cz))});
+ const W=cv.width,H=cv.height,sc=Math.min(W,H)*0.44/R*zoom;
+ const cyw=Math.cos(yaw),syw=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ return pts.map(p=>{
+  let x=p[0]-cx,y=(p[1]-cy)*exg,z=p[2]-cz;
+  let x1=x*cyw-z*syw,z1=x*syw+z*cyw;
+  let y2=y*cp-z1*sp;
+  return [W/2+x1*sc,H/2-y2*sc]});
+}
+function segColor(c,frac){
+ const m=frac*c.dist;
+ for(const s of c.slopes)if(m>=s.from_m&&m<=s.to_m)return s.slope_raw>0?'#e5534b':'#4b8fe5';
+ for(const k of c.corners)if(m>=k.from_m&&m<=k.to_m)return '#e5a04b';
+ return '#bbb';
+}
+function offsetPts(pts,off){
+ return pts.map((p,i)=>{
+  const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];
+  let dx=b[0]-a[0],dz=b[2]-a[2];const L=Math.hypot(dx,dz)||1;
+  return [p[0]-dz/L*off,p[1],p[2]+dx/L*off]});
+}
+function draw(){
+ const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;
+ ctx.clearRect(0,0,cv.width,cv.height);
+ const exg=+document.getElementById('exg').value;
+ if(!cur.curves.length){
+  ctx.fillStyle='#e5a04b';ctx.font=(18*devicePixelRatio)+'px sans-serif';ctx.textAlign='center';
+  ctx.fillText('无官方an_pos曲线（未知，不画错图）',cv.width/2,cv.height/2);return;
+ }
+ cur.curves.forEach((nm,vi)=>{
+  const pts=DATA.curves[nm];
+  // inner/outer schematic ±9m
+  [-9,9].forEach(off=>{
+   const pr=project(offsetPts(pts,off),exg);
+   ctx.beginPath();pr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+   ctx.strokeStyle=vi?'rgba(120,120,255,.35)':'rgba(160,160,160,.35)';ctx.lineWidth=devicePixelRatio;ctx.stroke();
+  });
+  const pr=project(pts,exg);
+  for(let i=1;i<pr.length;i++){
+   ctx.beginPath();ctx.moveTo(pr[i-1][0],pr[i-1][1]);ctx.lineTo(pr[i][0],pr[i][1]);
+   ctx.strokeStyle=vi?'rgba(120,140,255,.8)':segColor(cur,i/(pr.length-1));
+   ctx.lineWidth=2.2*devicePixelRatio;ctx.setLineDash(vi?[6*devicePixelRatio,5*devicePixelRatio]:[]);ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  if(vi==0){
+   const frac=document.getElementById('dist').value/1000;
+   const i=Math.min(pr.length-1,Math.round(frac*(pr.length-1)));
+   ctx.beginPath();ctx.arc(pr[i][0],pr[i][1],7*devicePixelRatio,0,7);ctx.fillStyle='#ffeb3b';ctx.fill();
+   ctx.beginPath();ctx.arc(pr[0][0],pr[0][1],5*devicePixelRatio,0,7);ctx.fillStyle='#4caf50';ctx.fill();
+   ctx.beginPath();ctx.arc(pr[pr.length-1][0],pr[pr.length-1][1],5*devicePixelRatio,0,7);ctx.fillStyle='#f44336';ctx.fill();
+  }
+ });
+ if(cur.status=='variant'){
+  ctx.fillStyle='#e5c04b';ctx.font=(14*devicePixelRatio)+'px sans-serif';ctx.textAlign='left';
+  ctx.fillText('双变体候选：实线=_0 虚线蓝=_1，未消歧',10*devicePixelRatio,22*devicePixelRatio);
+ }
+}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*0.01;pitch=Math.max(0.1,Math.min(1.5,pitch+(e.clientY-drag[1])*0.01));drag=[e.clientX,e.clientY];draw()});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.4,Math.min(4,zoom*(e.deltaY<0?1.1:0.9)));draw()},{passive:false});
+document.getElementById('dist').oninput=()=>{info();draw()};
+document.getElementById('exg').oninput=e=>{document.getElementById('exgv').textContent='×'+e.target.value;draw()};
+q.oninput=renderList;f.onchange=renderList;
+document.getElementById('play').onclick=e=>{
+ playing=!playing;e.target.textContent=playing?'⏸ 暂停':'▶ 跑一圈';
+ if(playing)(function step(){if(!playing)return;const d=document.getElementById('dist');
+  d.value=(+d.value+4)%1001;info();draw();requestAnimationFrame(step)})();
+};
+const h=parseInt(location.hash.slice(1));
+if(h){const c=DATA.courses.find(c=>c.id==h);if(c)cur=c}
+renderList();info();draw();
+addEventListener('resize',draw);
+</script></body></html>
