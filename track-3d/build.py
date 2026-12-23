@@ -30,6 +30,10 @@ def downsample(name, step=8):
         pts.append([round(c["x"][-1], 1), round(c["y"][-1], 2), round(c["z"][-1], 1)])
     return pts
 
+VENUE_ZH = {"札幌":"札幌","函館":"函馆","新潟":"新潟","福島":"福岛","中山":"中山","東京":"东京","中京":"中京","京都":"京都","阪神":"阪神","小倉":"小仓","大井":"大井","川崎":"川崎","船橋":"船桥","盛岡":"盛冈","ロンシャン":"隆尚","サンタアニタパーク":"圣安妮塔公园","デルマー":"德尔马"}
+SURFACE_ZH = {"芝":"草地","ダート":"泥地"}
+ROTATION_ZH = {"左回り":"左转","右回り":"右转","右回り（外）":"右转（外圈）","右回り（内）":"右转（内圈）","左回り（内）":"左转（内圈）","左回り（外）":"左转（外圈）","直線":"直线","右回り（外→内）":"右转（外圈→内圈）"}
+
 out_courses, curve_pts, mapping = [], {}, []
 for c in courses:
     cid = c["course_id"]
@@ -47,14 +51,20 @@ for c in courses:
         if nm not in curve_pts:
             curve_pts[nm] = downsample(nm)
     sg = seg.get(cid) or {}
+    venue_zh = VENUE_ZH.get(c["venue"], c["venue"])
+    surface_zh = SURFACE_ZH.get(c["surface"], c["surface"])
+    title_zh = f"{venue_zh}赛场 {c['distance_m']}m（{surface_zh}）"
     out_courses.append({
-        "id": cid, "title": c["title"], "venue": c["venue"], "surface": c["surface"],
-        "dist": c["distance_m"], "rotation": c["rotation"], "status": status,
+        "id": cid, "title": c["title"], "title_zh": title_zh,
+        "venue": c["venue"], "venue_zh": venue_zh,
+        "surface": c["surface"], "surface_zh": surface_zh,
+        "dist": c["distance_m"], "rotation": c["rotation"],
+        "rotation_zh": ROTATION_ZH.get(c["rotation"], c["rotation"]), "status": status,
         "curves": names,
         "corners": sg.get("corners", []), "slopes": sg.get("slopes", []),
         "races": [r["name"] for r in c.get("races", [])][:6],
     })
-    mapping.append({"course_id": cid, "title": c["title"], "status": status, "curves": names})
+    mapping.append({"course_id": cid, "title": c["title"], "title_zh": title_zh, "status": status, "curves": names})
 
 payload = {"courses": out_courses, "curves": curve_pts}
 (OUT / "mapping.json").write_text(json.dumps(mapping, ensure_ascii=False, indent=1))
