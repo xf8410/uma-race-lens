@@ -6,7 +6,10 @@ body{margin:0;font-family:system-ui,sans-serif;background:#0b1220;color:#eee;ove
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #hud{position:fixed;left:10px;top:10px;background:rgba(10,16,28,.72);backdrop-filter:blur(8px);
  border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;max-width:min(340px,86vw);font-size:13px}
-#hud h3{margin:0 0 4px;font-size:16px}#board{margin-top:6px;line-height:1.45}
+#hud h3{margin:0 0 4px;font-size:15px;display:inline-block}#board{margin-top:6px;line-height:1.45}
+#hudToggle{float:right;padding:2px 9px;font-size:12px;margin-left:8px}
+#hud.collapsed #hudBody{display:none}
+#hint{position:fixed;right:10px;bottom:64px;background:rgba(10,16,28,.65);padding:5px 9px;border-radius:9px;font-size:12px;color:#dbe7f5}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px}
 #ticker{position:fixed;top:10px;right:10px;color:#ffd54f;background:rgba(10,16,28,.65);
  padding:6px 10px;border-radius:10px;font-size:13px;max-width:46vw}
@@ -23,16 +26,18 @@ input[type=range]{width:min(220px,34vw);vertical-align:middle}
 </style></head><body>
 <div id="loading"><div class="spin"></div><div>加载3D赛道中…</div><div class="small">单文件内嵌，无需联网下载库</div></div>
 <canvas id="cv"></canvas>
-<div id="hud"><h3>东京2400草 · AAA 3D模拟</h3>
-<div class="small">PBR草皮 · 真实光照阴影 · 天空 · 看台观众 · 镜头光晕<br>
+<div id="hud" class="collapsed"><button id="hudToggle">名次 ▸</button><h3>东京2400 · 3D模拟</h3>
+<div id="hudBody"><div class="small">PBR草皮 · 真实光照阴影 · 天空 · 看台观众 · 镜头光晕<br>
 <b class="warn">程序化示意，非游戏资产；模型内模拟，非真实比赛</b><br>
 判定盒=前方2m梯形/横向0.75马宽(代码实物) · 红盒=堵车 · 黄圈=技能</div>
-<div id="board"></div></div>
+<div id="board"></div></div></div>
+<div id="hint">双指缩放 · 单指旋转</div>
 <div id="ticker"></div>
 <div id="bar"><button id="play">▶ 播放</button>
 <select id="rate"><option value="1">×1</option><option value="4" selected>×4</option>
 <option value="10">×10</option><option value="25">×25</option></select>
 <select id="quality" title="画质"><option value="low" selected>流畅</option><option value="mid">均衡</option><option value="high">高画质</option></select>
+<button id="zoomOut" title="缩小">－</button><button id="zoomIn" title="放大">＋</button>
 <label><input type="checkbox" id="follow" checked> 跟随领先</label>
 <label><input type="checkbox" id="boxes" checked> 碰撞盒</label>
 <input type="range" id="time" min="0" max="1000" value="0"> <span id="timev"></span></div>
@@ -115,7 +120,7 @@ grassMat.map.repeat.set(1,1);
 // ground (infield+outside) big disc
 const groundTex=grassTex(false);groundTex.repeat.set(90,90);
 const ground=new THREE.Mesh(new THREE.CircleGeometry(1150,48),
- new THREE.MeshStandardMaterial({map:groundTex,roughness:1}));
+ new THREE.MeshStandardMaterial({map:groundTex,color:0x7d9a72,roughness:1}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-0.25;ground.receiveShadow=true;scene.add(ground);
 // ---- track ribbon ----
 function ribbon(width,yOff,mat,uRep){
@@ -129,13 +134,14 @@ function ribbon(width,yOff,mat,uRep){
  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
  geo.setIndex(idx);geo.computeVertexNormals();
  const mesh=new THREE.Mesh(geo,mat);mesh.receiveShadow=true;scene.add(mesh);return mesh}
-ribbon(24,-0.06,new THREE.MeshStandardMaterial({color:0x8a7a5c,roughness:1})); // apron dirt
-ribbon(18,0,grassMat); // turf PBR stripes
+ribbon(26,-0.08,new THREE.MeshStandardMaterial({color:0x8a7a5c,roughness:1})); // apron dirt
+ribbon(19.6,-0.02,new THREE.MeshStandardMaterial({color:0xffd54f,emissive:0x8a6500,emissiveIntensity:.55,roughness:.6})); // 赛道高亮描边
+ribbon(18,0.02,grassMat); // turf PBR stripes
 // white lines inner/outer
-[-8.7,8.7].forEach(off=>{const pts=[];
- for(let m=0;m<=DIST;m+=10)pts.push(posAt(m,9+off).p.clone().add(new THREE.Vector3(0,0.06,0)));
- const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
-  new THREE.LineBasicMaterial({color:0xffffff}));scene.add(line)});
+[-8.85,8.85].forEach(off=>{const pts=[];
+ for(let m=0;m<=DIST;m+=10)pts.push(posAt(m,9+off).p.clone().add(new THREE.Vector3(0,0.1,0)));
+ const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),300,0.14,5),
+  new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(tube)});
 // rails: posts instanced + top tube both sides
 const railMat=new THREE.MeshStandardMaterial({color:0xf4f7f8,roughness:.35,metalness:.35});
 [-9.6,9.6].forEach(off=>{
@@ -298,23 +304,40 @@ const horses=D.horses.map((h,i)=>{
  const blob=new THREE.Mesh(new THREE.CircleGeometry(1.15,20),
   new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.28,depthWrite:false}));
  blob.rotation.x=-Math.PI/2;blob.position.y=.03;grp.add(blob);
- scene.add(grp);
+ grp.scale.setScalar(1.4);scene.add(grp);
  return{grp,legs,ring,box,body,phase:i*1.37}});
  // ---- controls / playback ----
-let yaw=.7,pitch=.42,dist=170,playing=false,curT=0,lastTs=null,drag=null;
+let pitch=.38,dist=52,playing=false,curT=0,lastTs=null;
+// 初始视角:镜头在马群后侧方贴近,赛道与马群居中
+const _s0=posAt(0,9),_off=_s0.dir.clone().multiplyScalar(-.72).addScaledVector(_s0.side,.7);
+let yaw=Math.atan2(_off.z,_off.x);
 const cv=document.getElementById('cv');
-cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(!drag)return;
+const pointers=new Map();let pinchD=0,drag=null;
+const clampDist=()=>{dist=Math.max(16,Math.min(800,dist))};
+cv.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(pointers.size==1)drag=[e.clientX,e.clientY];
+ if(pointers.size==2){const p=[...pointers.values()];
+  pinchD=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);drag=null}});
+cv.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;
+ pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pointers.size==2){const p=[...pointers.values()];
+  const d=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);
+  if(pinchD>0&&d>0){dist*=pinchD/d;clampDist()}pinchD=d;return}
+ if(!drag)return;
  yaw-=(e.clientX-drag[0])*.006;pitch=Math.max(.06,Math.min(1.35,pitch+(e.clientY-drag[1])*.005));
  drag=[e.clientX,e.clientY]});
-cv.addEventListener('pointerup',()=>drag=null);
+const endPointer=e=>{pointers.delete(e.pointerId);pinchD=0;
+ drag=pointers.size==1?[...pointers.values()][0]:null};
+cv.addEventListener('pointerup',endPointer);
+cv.addEventListener('pointercancel',endPointer);
 cv.addEventListener('wheel',e=>{e.preventDefault();
- dist=Math.max(28,Math.min(650,dist*(e.deltaY<0?.9:1.1)))},{passive:false});
-let pinch=0;cv.addEventListener('touchmove',e=>{if(e.touches.length==2){
- const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
-  e.touches[0].clientY-e.touches[1].clientY);
- if(pinch)dist=Math.max(28,Math.min(650,dist*pinch/d));pinch=d}},{passive:true});
-cv.addEventListener('touchend',()=>pinch=0);
+ dist*=e.deltaY<0?.88:1.14;clampDist()},{passive:false});
+document.getElementById('zoomIn').onclick=()=>{dist*=.72;clampDist()};
+document.getElementById('zoomOut').onclick=()=>{dist*=1.38;clampDist()};
+document.getElementById('hudToggle').onclick=e=>{const h=document.getElementById('hud');
+ h.classList.toggle('collapsed');
+ e.target.textContent=h.classList.contains('collapsed')?'名次 ▸':'收起 ▾'};
 document.getElementById('time').oninput=e=>{
  curT=e.target.value/1000*D.samples[D.samples.length-1].t};
 const playBtn=document.getElementById('play');
@@ -346,7 +369,7 @@ function frame(ts){
  const lead=smp.h.reduce((a,b)=>b[0]>a[0]?b:a);
  const follow=document.getElementById('follow').checked;
  const target=follow?posAt(lead[0],lead[2]).p:center;
- const d=follow?Math.min(dist,190):Math.max(dist,420);
+ const d=dist;
  camera.position.set(target.x+Math.cos(yaw)*Math.cos(pitch)*d,
   target.y+Math.sin(pitch)*d+4,target.z+Math.sin(yaw)*Math.cos(pitch)*d);
  camera.lookAt(target.x,target.y+1.5,target.z);
