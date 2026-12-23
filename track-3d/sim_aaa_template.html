@@ -1,0 +1,354 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>东京2400 · AAA画质3D模拟</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0b1220;color:#eee;overflow:hidden}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#hud{position:fixed;left:10px;top:10px;background:rgba(10,16,28,.72);backdrop-filter:blur(8px);
+ border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;max-width:min(340px,86vw);font-size:13px}
+#hud h3{margin:0 0 4px;font-size:16px}#board{margin-top:6px;line-height:1.45}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px}
+#ticker{position:fixed;top:10px;right:10px;color:#ffd54f;background:rgba(10,16,28,.65);
+ padding:6px 10px;border-radius:10px;font-size:13px;max-width:46vw}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;background:rgba(10,16,28,.78);
+ backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:14px;
+ padding:8px 12px;font-size:14px;white-space:nowrap;max-width:96vw;overflow-x:auto}
+button,select{background:#24334d;color:#eee;border:1px solid #4a628c;border-radius:8px;padding:6px 12px}
+input[type=range]{width:min(220px,34vw);vertical-align:middle}
+.warn{color:#ffb74d}.small{color:#b9c6da;font-size:12px}
+@media(max-width:700px){#hud{max-height:38vh;overflow:auto}#ticker{display:none}}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="hud"><h3>东京2400草 · AAA 3D模拟</h3>
+<div class="small">PBR草皮 · 真实光照阴影 · 天空 · 看台观众 · 镜头光晕<br>
+<b class="warn">程序化示意，非游戏资产；模型内模拟，非真实比赛</b><br>
+判定盒=前方2m梯形/横向0.75马宽(代码实物) · 红盒=堵车 · 黄圈=技能</div>
+<div id="board"></div></div>
+<div id="ticker"></div>
+<div id="bar"><button id="play">▶ 播放</button>
+<select id="rate"><option value="1">×1</option><option value="4" selected>×4</option>
+<option value="10">×10</option><option value="25">×25</option></select>
+<label><input type="checkbox" id="follow" checked> 跟随领先</label>
+<label><input type="checkbox" id="boxes" checked> 碰撞盒</label>
+<input type="range" id="time" min="0" max="1000" value="0"> <span id="timev"></span></div>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script>
+const D=__DATA__,DIST=D.meta.distance;
+const STYLE=['','逃','先','差','追'],COL=[0,0xe5534b,0x4b8fe5,0x4caf50,0xba68c8];
+const ELEV=3; // 高差夸张x3(真实2.37m),AAA写实向
+// ---- arc length / posAt (same as sim_template) ----
+const cum=[0];for(let i=1;i<D.pts.length;i++){const a=D.pts[i-1],b=D.pts[i];
+ cum.push(cum[i-1]+Math.hypot(b[0]-a[0],b[2]-a[2]))}
+const total=cum[cum.length-1];
+function posAt(m,lane){
+ const d=Math.max(0,Math.min(total,m/DIST*total));
+ let lo=0,hi=cum.length-1;while(lo<hi){const mid=(lo+hi)>>1;cum[mid]<d?lo=mid+1:hi=mid}
+ const i=Math.max(1,lo),a=D.pts[i-1],b=D.pts[i],f=(d-cum[i-1])/Math.max(1e-6,cum[i]-cum[i-1]);
+ const x=a[0]+(b[0]-a[0])*f,y=(a[1]+(b[1]-a[1])*f)*ELEV,z=a[2]+(b[2]-a[2])*f;
+ let dx=b[0]-a[0],dz=b[2]-a[2];const L=Math.hypot(dx,dz)||1,off=lane-9;
+ return {p:new THREE.Vector3(x-dz/L*off,y,z+dx/L*off),
+         dir:new THREE.Vector3(dx/L,0,dz/L),side:new THREE.Vector3(-dz/L,0,dx/L)};
+}
+function sampleAt(t){const S=D.samples;
+ if(t<=S[0].t)return S[0];if(t>=S[S.length-1].t)return S[S.length-1];
+ let lo=0,hi=S.length-1;while(lo<hi){const mid=(lo+hi)>>1;S[mid].t<t?lo=mid+1:hi=mid}
+ const b=S[lo],a=S[lo-1],f=(t-a.t)/Math.max(1e-6,b.t-a.t);
+ return{t,h:a.h.map((x,i)=>x.map((v,j)=>j<3?v+(b.h[i][j]-v)*f:b.h[i][j]))}}
+// ---- renderer / scene ----
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xcfe4f5,700,2400);
+const camera=new THREE.PerspectiveCamera(55,1,0.5,4000);
+// sky dome shader + sun
+const sunDir=new THREE.Vector3(-0.55,0.62,-0.45).normalize();
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(1800,24,12),new THREE.ShaderMaterial({
+ side:THREE.BackSide,depthWrite:false,fog:false,
+ uniforms:{sun:{value:sunDir}},
+ vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 v;uniform vec3 sun;void main(){
+  float h=clamp(v.y,0.,1.);vec3 c=mix(vec3(.86,.92,.98),vec3(.25,.52,.88),pow(h,.55));
+  float s=max(dot(v,sun),0.);c+=vec3(1.,.85,.55)*pow(s,350.)*3.+vec3(1.,.8,.5)*pow(s,8.)*.22;
+  gl_FragColor=vec4(c,1.);}`})));
+const sun=new THREE.DirectionalLight(0xfff2dd,3.0);
+sun.position.copy(sunDir).multiplyScalar(600);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-260,right:260,top:260,bottom:-260,near:50,far:1400});
+sun.shadow.bias=-0.0004;scene.add(sun,sun.target);
+scene.add(new THREE.HemisphereLight(0xbfe0ff,0x3d6b35,0.85));
+// ---- procedural PBR grass textures ----
+function grassTex(stripes){
+ const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ g.fillStyle='#3f7d2e';g.fillRect(0,0,256,256);
+ for(let i=0;i<9000;i++){const x=Math.random()*256,y=Math.random()*256;
+  g.fillStyle=`hsl(${95+Math.random()*35},${45+Math.random()*30}%,${22+Math.random()*20}%)`;
+  g.fillRect(x,y,1.4,3+Math.random()*4)}
+ if(stripes){g.fillStyle='rgba(255,255,255,.10)';g.fillRect(0,0,128,256);
+  g.fillStyle='rgba(0,0,0,.08)';g.fillRect(128,0,128,256)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function noiseTex(base,amp){const c=document.createElement('canvas');c.width=c.height=128;
+ const g=c.getContext('2d');const im=g.createImageData(128,128);
+ for(let i=0;i<im.data.length;i+=4){const v=base+(Math.random()-.5)*amp;
+  im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
+ g.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const grassMat=new THREE.MeshStandardMaterial({map:grassTex(true),
+ normalMap:noiseTex(128,90),roughnessMap:noiseTex(215,50),roughness:1,metalness:0});
+grassMat.map.repeat.set(1,1);
+// ground (infield+outside) big disc
+const groundTex=grassTex(false);groundTex.repeat.set(90,90);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1150,48),
+ new THREE.MeshStandardMaterial({map:groundTex,roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-0.25;ground.receiveShadow=true;scene.add(ground);
+// ---- track ribbon ----
+function ribbon(width,yOff,mat,uRep){
+ const step=8,n=Math.floor(DIST/step),pos=[],uv=[],idx=[];
+ for(let i=0;i<=n;i++){const m=i*step,{p,side}=posAt(m,9);
+  const l=p.clone().addScaledVector(side,-width/2),r=p.clone().addScaledVector(side,width/2);
+  pos.push(l.x,l.y+yOff,l.z,r.x,r.y+yOff,r.z);uv.push(0,m/14,1,m/14);
+  if(i<n){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ geo.setIndex(idx);geo.computeVertexNormals();
+ const mesh=new THREE.Mesh(geo,mat);mesh.receiveShadow=true;scene.add(mesh);return mesh}
+ribbon(24,-0.06,new THREE.MeshStandardMaterial({color:0x8a7a5c,roughness:1})); // apron dirt
+ribbon(18,0,grassMat); // turf PBR stripes
+// white lines inner/outer
+[-8.7,8.7].forEach(off=>{const pts=[];
+ for(let m=0;m<=DIST;m+=10)pts.push(posAt(m,9+off).p.clone().add(new THREE.Vector3(0,0.06,0)));
+ const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+  new THREE.LineBasicMaterial({color:0xffffff}));scene.add(line)});
+// rails: posts instanced + top tube both sides
+const railMat=new THREE.MeshStandardMaterial({color:0xf4f7f8,roughness:.35,metalness:.35});
+[-9.6,9.6].forEach(off=>{
+ const pts=[];for(let m=0;m<=DIST;m+=12)pts.push(posAt(m,9+off).p);
+ const curve=new THREE.CatmullRomCurve3(pts.map(p=>p.clone().add(new THREE.Vector3(0,1.05,0))));
+ scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,300,0.05,5),railMat));
+ const posts=new THREE.InstancedMesh(new THREE.CylinderGeometry(.05,.05,1.05,5),railMat,121);
+ const d=new THREE.Object3D();
+ for(let i=0;i<121;i++){const p=posAt(i*20,9+off).p;d.position.set(p.x,p.y+.52,p.z);
+  d.updateMatrix();posts.setMatrixAt(i,d.matrix)}
+ scene.add(posts)});
+// distance boards + goal post
+function textSprite(txt,bg){const c=document.createElement('canvas');c.width=256;c.height=128;
+ const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,256,128);
+ g.strokeStyle='#fff';g.lineWidth=8;g.strokeRect(6,6,244,116);
+ g.fillStyle='#fff';g.font='bold 58px sans-serif';g.textAlign='center';g.textBaseline='middle';
+ g.fillText(txt,128,68);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t}));s.scale.set(7,3.5,1);return s}
+for(let m=200;m<DIST;m+=200){const {p,side}=posAt(m,9);
+ const s=textSprite(String(DIST-m),'#173f2a');
+ s.position.copy(p).addScaledVector(side,13).add(new THREE.Vector3(0,3,0));scene.add(s)}
+{const {p,side,dir}=posAt(DIST,9);const s=textSprite('GOAL','#b4232a');
+ s.position.copy(p).add(new THREE.Vector3(0,9,0));scene.add(s);
+ [-9.5,9.5].forEach(o=>{const post=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,10,8),
+  railMat);const q=p.clone().addScaledVector(side,o);post.position.set(q.x,q.y+5,q.z);
+  post.castShadow=true;scene.add(post)})}
+// ---- grandstand along final straight (m 1950..2400 outer side) ----
+(function stand(){
+ const grp=new THREE.Group();const rows=14,rowH=.85,rowD=1.7;
+ const stepGeo=new THREE.BoxGeometry(1,1,1);
+ const stepMat=new THREE.MeshStandardMaterial({color:0xb9c0c7,roughness:.9});
+ // segments following track curvature: build per 25m chunk
+ const dummy=new THREE.Object3D(),col=new THREE.Color();
+ const chunks=[];for(let m=1975;m<2400;m+=25)chunks.push(m);
+ const steps=new THREE.InstancedMesh(stepGeo,stepMat,chunks.length*rows);
+ let si=0;const crowdPos=[];
+ chunks.forEach(m=>{const {p,side,dir}=posAt(m+12,9);
+  const yaw=Math.atan2(dir.x,dir.z);
+  for(let r=0;r<rows;r++){const q=p.clone().addScaledVector(side,16+r*rowD);
+   dummy.position.set(q.x,q.y+.45+r*rowH,q.z);dummy.rotation.set(0,yaw,0);
+   dummy.scale.set(25.4,.9,rowD+.1);dummy.updateMatrix();steps.setMatrixAt(si++,dummy.matrix);
+   for(let k=0;k<16;k++){if(Math.random()<.82){
+    const t=(Math.random()-.5)*24;
+    const c=q.clone().addScaledVector(dir,t);
+    crowdPos.push([c.x,q.y+1.25+r*rowH,c.z])}}}});
+ steps.castShadow=steps.receiveShadow=true;grp.add(steps);
+ const crowd=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.24,.48,2,6),
+  new THREE.MeshLambertMaterial({color:0xffffff}),crowdPos.length);
+ const pal=[0xd94f4f,0x4f7fd9,0xf2c14e,0x58a96b,0xf2f2f2,0x30343b,0xe58bb1,0x7a5fc0];
+ crowdPos.forEach((c,i)=>{dummy.position.set(c[0],c[1],c[2]);dummy.rotation.set(0,Math.random()*3,0);
+  const s=.88+Math.random()*.28;dummy.scale.set(s,s,s);dummy.updateMatrix();
+  crowd.setMatrixAt(i,dummy.matrix);
+  crowd.setColorAt(i,col.setHex(pal[i%pal.length]))});
+ grp.add(crowd);
+ // roof over middle chunk
+ const {p,side,dir}=posAt(2200,9);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(430,.4,rows*rowD+6),
+  new THREE.MeshStandardMaterial({color:0xe8edf1,roughness:.7,metalness:.1}));
+ const rc=p.clone().addScaledVector(side,16+rows*rowD/2);
+ roof.position.set(rc.x,rc.y+rows*rowH+5.4,rc.z);
+ roof.rotation.y=Math.atan2(dir.x,dir.z);roof.castShadow=true;grp.add(roof);
+ const banner=textSprite('TOKYO 2400','#123a6b');banner.scale.set(46,10,1);
+ banner.position.copy(rc).add(new THREE.Vector3(0,rows*rowH+1.5,0));grp.add(banner);
+ scene.add(grp)})();
+// trees + distant buildings + clouds
+(function nature(){
+ const dummy=new THREE.Object3D();
+ const trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.18,.25,1.6,5),
+  new THREE.MeshStandardMaterial({color:0x5d4037,roughness:1}),140);
+ const crown=new THREE.InstancedMesh(new THREE.ConeGeometry(1.7,4.6,7),
+  new THREE.MeshStandardMaterial({color:0x2e6b2e,roughness:1}),140);
+ let ti=0;for(let m=0;m<DIST&&ti<140;m+=17){const {p,side}=posAt(m,9);
+  const off=(Math.random()<.5?-1:1)*(26+Math.random()*55);
+  const q=p.clone().addScaledVector(side,off);
+  dummy.rotation.set(0,Math.random()*3,0);dummy.scale.setScalar(.8+Math.random()*.9);
+  dummy.position.set(q.x,q.y+.8*dummy.scale.y,q.z);dummy.updateMatrix();
+  trunk.setMatrixAt(ti,dummy.matrix);
+  dummy.position.y=q.y+(1.6+2.3)*dummy.scale.y;dummy.updateMatrix();
+  crown.setMatrixAt(ti,dummy.matrix);ti++}
+ trunk.count=crown.count=ti;crown.castShadow=true;scene.add(trunk,crown);
+ const city=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),
+  new THREE.MeshStandardMaterial({color:0x9db4c8,roughness:.85}),70);
+ for(let i=0;i<70;i++){const a=i/70*Math.PI*2,r=760+Math.random()*260,h=28+Math.random()*95;
+  dummy.position.set(Math.cos(a)*r,h/2-2,Math.sin(a)*r);
+  dummy.rotation.set(0,a,0);dummy.scale.set(34+Math.random()*40,h,30);
+  dummy.updateMatrix();city.setMatrixAt(i,dummy.matrix)}
+ scene.add(city);
+ const cloudTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;
+  const g=c.getContext('2d');for(let i=0;i<26;i++){const x=24+Math.random()*80,
+   y=52+Math.random()*26,r=12+Math.random()*20;
+   const gr=g.createRadialGradient(x,y,0,x,y,r);
+   gr.addColorStop(0,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');
+   g.fillStyle=gr;g.fillRect(0,0,128,128)}
+  return new THREE.CanvasTexture(c)})();
+ for(let i=0;i<26;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial(
+   {map:cloudTex,transparent:true,opacity:.85,depthWrite:false,fog:false}));
+  const a=Math.random()*Math.PI*2,r=650+Math.random()*700;
+  s.position.set(Math.cos(a)*r,190+Math.random()*130,Math.sin(a)*r);
+  s.scale.set(260+Math.random()*220,80+Math.random()*50,1);scene.add(s)}
+})();
+// lens flare sprites (cheap, no composer)
+const flareTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;
+ const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);
+ gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,240,190,.55)');
+ gr.addColorStop(.65,'rgba(255,210,120,.16)');gr.addColorStop(1,'rgba(255,210,120,0)');
+ g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const flares=[[0,150,.95,0xfff3c4],[.28,42,.28,0xffd98a],[.55,70,.18,0x9fd8ff],
+ [.82,32,.24,0xffb3c7],[1.18,95,.14,0xb7ffd8]].map(([t,size,op,color])=>{
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:flareTex,color,transparent:true,
+  opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));
+ s.scale.set(size,size,1);s.renderOrder=999;s.userData.t=t;scene.add(s);return s});
+function updateFlare(){
+ const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);
+ const vis=fwd.dot(sunDir)>0.02;flares.forEach(s=>s.visible=vis);if(!vis)return;
+ const sp=camera.position.clone().addScaledVector(sunDir,900).project(camera);
+ if(Math.abs(sp.x)>1.45||Math.abs(sp.y)>1.45){flares.forEach(s=>s.visible=false);return}
+ flares.forEach(s=>{const t=s.userData.t;
+  const v=new THREE.Vector3(sp.x*(1-t*1.65),sp.y*(1-t*1.65),.5)
+   .unproject(camera).sub(camera.position).normalize().multiplyScalar(120)
+   .add(camera.position);s.position.copy(v)})}
+// ---- 18 low-poly uma/horse + collision box ----
+function gateSprite(n){const c=document.createElement('canvas');c.width=c.height=128;
+ const g=c.getContext('2d');g.beginPath();g.arc(64,64,52,0,7);
+ g.fillStyle='rgba(20,24,32,.88)';g.fill();g.lineWidth=7;g.strokeStyle='#fff';g.stroke();
+ g.fillStyle='#fff';g.font='bold 58px sans-serif';g.textAlign='center';g.textBaseline='middle';
+ g.fillText(n,64,67);const t=new THREE.CanvasTexture(c);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
+ s.scale.set(1.5,1.5,1);s.position.y=3.4;return s}
+const horses=D.horses.map((h,i)=>{
+ const grp=new THREE.Group();
+ const mat=new THREE.MeshStandardMaterial({color:COL[h.style],roughness:.65});
+ const dark=new THREE.MeshStandardMaterial({color:0x2b211c,roughness:.9});
+ const skin=new THREE.MeshStandardMaterial({color:0xf2c9a4,roughness:.7});
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1.05,4,10),mat);
+ body.rotation.z=Math.PI/2;body.position.y=1.25;body.castShadow=true;grp.add(body);
+ // rider uma torso+head+ears (示意)
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.5,3,8),mat);
+ torso.position.set(.05,1.95,0);torso.rotation.z=-.35;torso.castShadow=true;grp.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.27,12,10),skin);
+ head.position.set(.38,2.62,0);head.castShadow=true;grp.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.29,12,10,0,Math.PI*2,0,1.9),dark);
+ hair.position.copy(head.position);grp.add(hair);
+ [-1,1].forEach(s=>{const ear=new THREE.Mesh(new THREE.ConeGeometry(.09,.34,5),dark);
+  ear.position.set(.32,2.95,s*.15);grp.add(ear)});
+ const tail=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.8,3,6),dark);
+ tail.position.set(-1.05,1.15,0);tail.rotation.z=.6;grp.add(tail);
+ const legs=[];[[-.62,-.26],[-.62,.26],[.62,-.26],[.62,.26]].forEach(([x,z])=>{
+  const piv=new THREE.Group();piv.position.set(x,1.05,z);
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.75,2,6),mat);
+  leg.position.y=-.48;leg.castShadow=true;piv.add(leg);grp.add(piv);legs.push(piv)});
+ grp.add(gateSprite(i+1));
+ const ring=new THREE.Mesh(new THREE.RingGeometry(1.5,1.85,40),
+  new THREE.MeshBasicMaterial({color:0xffd60a,transparent:true,opacity:.9,
+   side:THREE.DoubleSide,depthWrite:false}));
+ ring.rotation.x=-Math.PI/2;ring.position.y=.07;ring.visible=false;grp.add(ring);
+ // 判定盒可视化: 前方封堵梯形等效 长2.0m x 宽0.94m(0.75马宽x2,马宽0.625m推断) x 高2.2m
+ const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.0,2.2,0.94)),
+  new THREE.LineBasicMaterial({color:0x66ff99,transparent:true,opacity:.55}));
+ box.position.y=1.1;grp.add(box);
+ const blob=new THREE.Mesh(new THREE.CircleGeometry(1.15,20),
+  new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.28,depthWrite:false}));
+ blob.rotation.x=-Math.PI/2;blob.position.y=.03;grp.add(blob);
+ scene.add(grp);
+ return{grp,legs,ring,box,body,phase:i*1.37}});
+ // ---- controls / playback ----
+let yaw=.7,pitch=.42,dist=170,playing=false,curT=0,lastTs=null,drag=null;
+const cv=document.getElementById('cv');
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;
+ yaw-=(e.clientX-drag[0])*.006;pitch=Math.max(.06,Math.min(1.35,pitch+(e.clientY-drag[1])*.005));
+ drag=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();
+ dist=Math.max(28,Math.min(650,dist*(e.deltaY<0?.9:1.1)))},{passive:false});
+let pinch=0;cv.addEventListener('touchmove',e=>{if(e.touches.length==2){
+ const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
+  e.touches[0].clientY-e.touches[1].clientY);
+ if(pinch)dist=Math.max(28,Math.min(650,dist*pinch/d));pinch=d}},{passive:true});
+cv.addEventListener('touchend',()=>pinch=0);
+document.getElementById('time').oninput=e=>{
+ curT=e.target.value/1000*D.samples[D.samples.length-1].t};
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;
+ playBtn.textContent=playing?'⏸ 暂停':'▶ 播放';lastTs=null;
+ if(!playing&&curT>=D.samples[D.samples.length-1].t)curT=0};
+function resize(){const w=innerWidth,h=innerHeight;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+const center=new THREE.Vector3(29,0,9);
+function frame(ts){
+ requestAnimationFrame(frame);
+ if(playing){if(lastTs!=null){curT+=(ts-lastTs)/1000*+document.getElementById('rate').value;
+   const end=D.samples[D.samples.length-1].t;
+   if(curT>=end){curT=end;playing=false;playBtn.textContent='▶ 重播'}}lastTs=ts}
+ const smp=sampleAt(curT),recent=D.events.filter(e=>curT-e.t>=0&&curT-e.t<1.6);
+ const showBox=document.getElementById('boxes').checked;
+ smp.h.forEach((x,i)=>{const h=horses[i],{p,dir}=posAt(x[0],x[2]);
+  h.grp.position.copy(p);h.grp.rotation.y=Math.atan2(-dir.z,dir.x);
+  const ph=curT*(5.5+x[1]*.55)+h.phase,sw=Math.sin(ph)*.72;
+  h.legs[0].rotation.z=sw;h.legs[3].rotation.z=sw;
+  h.legs[1].rotation.z=-sw;h.legs[2].rotation.z=-sw;
+  h.body.position.y=1.25+Math.sin(ph*2)*.055;
+  h.ring.visible=recent.some(e=>e.horse==D.horses[i].name);
+  if(h.ring.visible){const s=1+Math.sin(curT*14)*.12;h.ring.scale.set(s,s,s)}
+  h.box.visible=showBox;
+  h.box.material.color.setHex(x[4]?0xff3333:0x66ff99);
+  h.box.material.opacity=x[4]?.95:.45});
+ const lead=smp.h.reduce((a,b)=>b[0]>a[0]?b:a);
+ const follow=document.getElementById('follow').checked;
+ const target=follow?posAt(lead[0],lead[2]).p:center;
+ const d=follow?Math.min(dist,190):Math.max(dist,420);
+ camera.position.set(target.x+Math.cos(yaw)*Math.cos(pitch)*d,
+  target.y+Math.sin(pitch)*d+4,target.z+Math.sin(yaw)*Math.cos(pitch)*d);
+ camera.lookAt(target.x,target.y+1.5,target.z);
+ // shadow follows action
+ sun.target.position.copy(target);
+ sun.position.copy(target).addScaledVector(sunDir,600);
+ const board=smp.h.map((x,i)=>({i,pos:x[0],spd:x[1],order:x[3],blocked:x[4]}))
+  .sort((a,b)=>a.order-b.order).slice(0,10);
+ document.getElementById('board').innerHTML=board.map(h=>
+  `${h.order}.<span class="dot" style="background:#${COL[D.horses[h.i].style].toString(16).padStart(6,'0')}"></span>${h.i+1} ${D.horses[h.i].name}(${STYLE[D.horses[h.i].style]}) ${h.pos.toFixed(0)}m ${h.spd.toFixed(1)}m/s${h.blocked?' <span style="color:#ff5252">堵</span>':''}`).join('<br>');
+ document.getElementById('ticker').textContent=recent.length?
+  recent.map(e=>`⚡ ${e.horse} ${e.skill} @${e.pos.toFixed(0)}m${e.effective?'':'（未生效）'}`).join('　'):'';
+ document.getElementById('timev').textContent=curT.toFixed(1)+'s';
+ document.getElementById('time').value=Math.round(curT/D.samples[D.samples.length-1].t*1000);
+ renderer.render(scene,camera);updateFlare();
+}
+requestAnimationFrame(frame);
+</script></body></html>
