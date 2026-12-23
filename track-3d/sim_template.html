@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>东京2400 · 18匹模拟叠加3D赛道</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee;display:flex;height:100vh}
+#side{width:280px;overflow:auto;border-right:1px solid #333;padding:10px;box-sizing:border-box;font-size:13px}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+canvas{flex:1;width:100%;touch-action:none;background:#181818}
+#bar{padding:8px 12px;border-top:1px solid #333;font-size:14px}
+#bar input[type=range]{width:220px;vertical-align:middle}
+button,select{background:#333;color:#eee;border:1px solid #555;border-radius:6px;padding:5px 12px;cursor:pointer}
+.row{display:flex;justify-content:space-between;padding:3px 6px;border-radius:5px}
+.row:nth-child(odd){background:#1d1d1d}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#ticker{min-height:20px;color:#ffd54f;padding:2px 12px;font-size:14px}
+@media(max-width:700px){body{flex-direction:column}#side{width:100%;max-height:34vh;border-right:0;border-bottom:1px solid #333}}
+</style></head><body>
+<div id="side">
+<h3 style="margin:4px 0">东京2400草 · 18匹模拟</h3>
+<div style="color:#aaa">逐帧引擎(seed42)叠加官方an_pos中心线<br>
+<b style="color:#e5a04b">模型内模拟，非真实比赛</b>；高差夸张×20，道宽18m示意，曲线为双变体_0(未消歧)</div>
+<div id="board" style="margin-top:8px"></div>
+<div id="final" style="margin-top:10px;color:#9c9"></div>
+</div>
+<div id="main">
+<div id="ticker"></div>
+<canvas id="cv"></canvas>
+<div id="bar">
+<button id="play">▶ 播放</button>
+<select id="rate"><option value="1">×1</option><option value="4" selected>×4</option><option value="10">×10</option><option value="25">×25</option></select>
+<label><input type="checkbox" id="follow"> 跟随领先</label>
+时间 <input type="range" id="time" min="0" max="1000" value="0"> <span id="timev"></span>
+<span style="color:#aaa">拖动旋转 · 滚轮缩放 · 橙=弯道 红=上坡 蓝=下坡 · 黄圈=技能触发 · ✕=堵车</span>
+</div>
+</div>
+<script>
+const D=__DATA__,DIST=D.meta.distance;
+const STYLE=['','逃','先','差','追'],COL=['','#e5534b','#4b8fe5','#4caf50','#ba68c8'];
+let yaw=0.6,pitch=0.9,zoom=1,playing=false,curT=0,lastTs=null;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+// arc-length table on centerline
+const cum=[0];for(let i=1;i<D.pts.length;i++){const a=D.pts[i-1],b=D.pts[i];
+ cum.push(cum[i-1]+Math.hypot(b[0]-a[0],b[2]-a[2]))}
+const total=cum[cum.length-1];
+function posAt(m,lane){ // m along course -> 3d point, lane meters 0..18 inner->outer
+ const d=Math.max(0,Math.min(total,m/DIST*total));
+ let lo=0,hi=cum.length-1;while(lo<hi){const mid=(lo+hi)>>1;cum[mid]<d?lo=mid+1:hi=mid}
+ const i=Math.max(1,lo),a=D.pts[i-1],b=D.pts[i],f=(d-cum[i-1])/Math.max(1e-6,cum[i]-cum[i-1]);
+ let x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,z=a[2]+(b[2]-a[2])*f;
+ let dx=b[0]-a[0],dz=b[2]-a[2];const L=Math.hypot(dx,dz)||1,off=lane-9;
+ return [x-dz/L*off,y,z+dx/L*off];
+}
+function sampleAt(t){
+ const S=D.samples;if(t<=S[0].t)return S[0];if(t>=S[S.length-1].t)return S[S.length-1];
+ let lo=0,hi=S.length-1;while(lo<hi){const mid=(lo+hi)>>1;S[mid].t<t?lo=mid+1:hi=mid}
+ const b=S[lo],a=S[lo-1],f=(t-a.t)/Math.max(1e-6,b.t-a.t);
+ return {t,h:a.h.map((x,i)=>x.map((v,j)=>j<3?v+(b.h[i][j]-v)*f:b.h[i][j]))};
+}
+function segColor(m){
+ for(const s of D.slopes)if(m>=s.from_m&&m<=s.to_m)return s.slope_raw>0?'#e5534b':'#4b8fe5';
+ for(const k of D.corners)if(m>=k.from_m&&m<=k.to_m)return '#e5a04b';
+ return '#bbb';
+}
+function draw(){
+ const r=cv.getBoundingClientRect(),dpr=devicePixelRatio;
+ cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.clearRect(0,0,cv.width,cv.height);
+ const smp=sampleAt(curT);
+ let cx=0,cy=0,cz=0;D.pts.forEach(p=>{cx+=p[0];cy+=p[1];cz+=p[2]});
+ cx/=D.pts.length;cy/=D.pts.length;cz/=D.pts.length;
+ let R=1;D.pts.forEach(p=>R=Math.max(R,Math.hypot(p[0]-cx,p[2]-cz)));
+ let sc=Math.min(cv.width,cv.height)*0.44/R*zoom;
+ if(document.getElementById('follow').checked){
+  const lead=smp.h.reduce((a,b)=>b[0]>a[0]?b:a),lp=posAt(lead[0],lead[2]);
+  cx=lp[0];cz=lp[2];cy=lp[1];sc*=3.2;
+ }
+ const cyw=Math.cos(yaw),syw=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const proj=p=>{let x=p[0]-cx,y=(p[1]-cy)*20,z=p[2]-cz;
+  let x1=x*cyw-z*syw,z1=x*syw+z*cyw,y2=y*cp-z1*sp;
+  return [cv.width/2+x1*sc,cv.height/2-y2*sc,z1]};
+ // ribbon edges + centerline colored by segment
+ [-9,9].forEach(off=>{
+  ctx.beginPath();
+  for(let m=0;m<=DIST;m+=20){const q=proj(posAt(m,9+off));m?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}
+  ctx.strokeStyle='rgba(160,160,160,.35)';ctx.lineWidth=dpr;ctx.stroke();
+ });
+ for(let m=0;m<DIST;m+=20){
+  const a=proj(posAt(m,9)),b=proj(posAt(m+20,9));
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+  ctx.strokeStyle=segColor(m+10);ctx.lineWidth=2.2*dpr;ctx.stroke();
+ }
+ // start/finish
+ [[0,'#4caf50','起'],[DIST,'#f44336','终']].forEach(([m,c,txt])=>{
+  const q=proj(posAt(m,9));ctx.beginPath();ctx.arc(q[0],q[1],6*dpr,0,7);
+  ctx.fillStyle=c;ctx.fill();ctx.fillStyle='#eee';ctx.font=(13*dpr)+'px sans-serif';
+  ctx.textAlign='center';ctx.fillText(txt,q[0],q[1]-10*dpr);
+ });
+ // horses sorted far->near
+ const hs=smp.h.map((x,i)=>({i,pos:x[0],spd:x[1],lane:x[2],order:x[3],blocked:x[4],
+   q:proj(posAt(x[0],x[2]))})).sort((a,b)=>a.q[2]-b.q[2]);
+ const recent=D.events.filter(e=>curT-e.t>=0&&curT-e.t<1.6);
+ hs.forEach(h=>{
+  const [x,y]=h.q,st=D.horses[h.i].style;
+  if(recent.some(e=>e.horse==D.horses[h.i].name)){
+   ctx.beginPath();ctx.arc(x,y,13*dpr,0,7);ctx.strokeStyle='#ffeb3b';
+   ctx.lineWidth=2.5*dpr;ctx.stroke();
+  }
+  ctx.beginPath();ctx.arc(x,y,8*dpr,0,7);ctx.fillStyle=COL[st];ctx.fill();
+  ctx.strokeStyle='#111';ctx.lineWidth=dpr;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='bold '+(10*dpr)+'px sans-serif';ctx.textAlign='center';
+  ctx.fillText(h.i+1,x,y+3.5*dpr);
+  if(h.blocked){ctx.fillStyle='#ff5252';ctx.font='bold '+(13*dpr)+'px sans-serif';
+   ctx.fillText('✕',x+11*dpr,y-8*dpr)}
+ });
+ // leaderboard + ticker
+ const board=[...hs].sort((a,b)=>a.order-b.order);
+ document.getElementById('board').innerHTML=board.map(h=>
+  `<div class="row"><span>${h.order}. <span class="dot" style="background:${COL[D.horses[h.i].style]}"></span>${h.i+1} ${D.horses[h.i].name}(${STYLE[D.horses[h.i].style]})</span><span>${h.pos.toFixed(0)}m ${h.spd.toFixed(1)}m/s</span></div>`).join('');
+ document.getElementById('ticker').textContent=recent.length?
+  recent.map(e=>`⚡ ${e.horse} ${e.skill} @${e.pos.toFixed(0)}m${e.effective?'':'（未生效）'}`).join('　'):'';
+ document.getElementById('timev').textContent=curT.toFixed(1)+'s / '+D.samples[D.samples.length-1].t.toFixed(1)+'s';
+ document.getElementById('time').value=Math.round(curT/D.samples[D.samples.length-1].t*1000);
+}
+document.getElementById('final').innerHTML='<b>终局名次（模型内）</b><br>'+
+ D.rankings.map(r=>`${r.rank}. ${r.name} ${r.time}s 差${r.gap_bashin}马身 技能${r.skills_fired}`).join('<br>');
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*0.01;
+ pitch=Math.max(0.1,Math.min(1.5,pitch+(e.clientY-drag[1])*0.01));drag=[e.clientX,e.clientY];draw()});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.4,Math.min(4,zoom*(e.deltaY<0?1.1:0.9)));draw()},{passive:false});
+document.getElementById('time').oninput=e=>{
+ curT=e.target.value/1000*D.samples[D.samples.length-1].t;draw()};
+document.getElementById('follow').onchange=draw;
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{
+ playing=!playing;playBtn.textContent=playing?'⏸ 暂停':'▶ 播放';lastTs=null;
+ if(playing)(function step(ts){
+  if(!playing)return;
+  if(lastTs!=null){curT+=(ts-lastTs)/1000*+document.getElementById('rate').value;
+   const end=D.samples[D.samples.length-1].t;
+   if(curT>=end){curT=end;playing=false;playBtn.textContent='▶ 重播'}}
+  lastTs=ts;draw();if(playing)requestAnimationFrame(step);
+ })(performance.now());
+ else if(curT>=D.samples[D.samples.length-1].t){curT=0;draw()}
+};
+addEventListener('resize',draw);draw();
+</script></body></html>
