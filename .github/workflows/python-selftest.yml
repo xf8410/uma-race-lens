@@ -18,16 +18,11 @@ jobs:
       # README「python3 -m unittest -v」；需本地快照的用例在仓内以 skipUnless 标注（无快照时如实显示 skipped）
       - name: root unittest (README)
         run: python3 -m unittest -v
-      # 注：track_model/tests/test_engine.py 暂不纳入：其 test_branch_history_detail 依赖
-      # data/master-cdn/skill_data.json 数据体（仓内只有 data/DATA_FILES.md 清单，数据体不在仓），
-      # 干净环境实测红（run 51250449614）。数据体入仓或该用例加 skipUnless 后应补上此步。
-      # exhaustive/test_exhaustive.py docstring: 自测可直接运行（零依赖）
-      - name: exhaustive selftest
-        run: python3 track_model/exhaustive/test_exhaustive.py
-      # exhaustive/matrix/test_matrix.py docstring: python3 exhaustive/matrix/test_matrix.py
-      - name: matrix selftest
-        run: python3 track_model/exhaustive/matrix/test_matrix.py
-      - name: optimizer selftest
-        run: python3 track_model/optimizer/test_optimizer.py
-      # 注：track_model/replay/test_decoder.py 依赖仓外样本 data/cdn-extra/（仓内只有 DATA_FILES/MANIFEST），
-      # 样本入仓前不纳入 CI，避免把缺样本误报为代码红；样本就绪后应补上该步。
+      # 注：track_model 下自测暂不纳入 CI（数据体不在仓，仓内只有 data/DATA_FILES.md 清单）：
+      # - tests/test_engine.py: test_branch_history_detail 依赖 data/master-cdn/skill_data.json，
+      #   干净环境实测红（run 51250449614）
+      # - exhaustive/test_exhaustive.py: 同因 FileNotFoundError skill_data.json（run 51251083061）
+      # - exhaustive/matrix/test_matrix.py 与 optimizer/test_optimizer.py: 均经 matrix.load_data()
+      #   读同一批数据体，干净环境必然同因失败
+      # - replay/test_decoder.py: 依赖仓外样本 data/cdn-extra/
+      # 数据体入仓（或各用例加 skipUnless）后应逐个补回上述步骤，不得以 continue-on-error 掩盖。
