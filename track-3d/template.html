@@ -20,7 +20,8 @@ button{background:#333;color:#eee;border:1px solid #555;border-radius:6px;paddin
 <div id="side">
 <h3 style="margin:4px 0">赛道3D图库（140）</h3>
 <div style="font-size:12px;color:#aaa">唯一121 · 双变体17（两条都画，未消歧）· 无曲线2<br>官方an_pos坐标，高差默认夸张×20，赛道宽18m示意</div>
-<input id="q" placeholder="搜索 赛场/距离/course_id">
+<input id="q" placeholder="搜索赛场/距离/赛道编号（中日文均可）">
+<select id="g"><option value="">全部场地</option><option value="草地">草地</option><option value="泥地">泥地</option></select>
 <select id="f"><option value="">全部状态</option><option value="unique">唯一映射</option><option value="variant">双变体候选</option><option value="none">无曲线</option></select>
 <div id="list"></div>
 </div>
@@ -39,13 +40,13 @@ const DATA=__DATA__;
 let cur=DATA.courses.find(c=>c.id==10606)||DATA.courses[0];
 let yaw=0.6,pitch=0.9,zoom=1,playing=false;
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const list=document.getElementById('list'),q=document.getElementById('q'),f=document.getElementById('f');
+const list=document.getElementById('list'),q=document.getElementById('q'),f=document.getElementById('f'),g=document.getElementById('g');
 function badge(s){return s=='unique'?'<span class="badge unique">唯一</span>':s=='variant'?'<span class="badge variant">双变体</span>':'<span class="badge none">无曲线</span>'}
 function renderList(){
- const kw=q.value.trim(),st=f.value;list.innerHTML='';
- DATA.courses.filter(c=>(!st||c.status==st)&&(!kw||(c.title+c.id+c.venue).includes(kw))).forEach(c=>{
+ const kw=q.value.trim(),st=f.value,gr=g.value;list.innerHTML='';
+ DATA.courses.filter(c=>(!st||c.status==st)&&(!gr||c.surface_zh==gr)&&(!kw||(c.title_zh+c.title+c.id+c.venue_zh+c.venue+c.surface_zh).includes(kw))).forEach(c=>{
   const d=document.createElement('div');d.className='item'+(c.id==cur.id?' on':'');
-  d.innerHTML=c.id+' '+c.title+badge(c.status);
+  d.innerHTML=c.id+' '+c.title_zh+badge(c.status);
   d.onclick=()=>{cur=c;location.hash=c.id;renderList();info();draw()};
   list.appendChild(d)});
 }
@@ -53,7 +54,7 @@ function info(){
  const seg=[];
  cur.corners.forEach(c=>seg.push('弯'+c.corner_no+' '+c.from_m+'-'+c.to_m+'m'));
  cur.slopes.forEach(s=>seg.push((s.slope_raw>0?'上坡':'下坡')+' '+s.from_m+'-'+s.to_m+'m'));
- document.getElementById('info').innerHTML='<b>'+cur.id+' '+cur.title+'</b> '+cur.rotation+badge(cur.status)+
+ document.getElementById('info').innerHTML='<b>'+cur.id+' '+cur.title_zh+'</b> '+cur.rotation_zh+badge(cur.status)+'<br><span style="color:#888">原名：'+cur.title+'</span>'+
   '<br><span style="color:#aaa">'+(cur.curves.join(' / ')||'无an_pos曲线，未知不画错图')+'</span>'+
   (seg.length?'<br>'+seg.join(' · '):'')+
   (cur.races.length?'<br><span style="color:#9c9">'+cur.races.join('、')+'</span>':'');
@@ -125,7 +126,7 @@ cv.addEventListener('pointerup',()=>drag=null);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.4,Math.min(4,zoom*(e.deltaY<0?1.1:0.9)));draw()},{passive:false});
 document.getElementById('dist').oninput=()=>{info();draw()};
 document.getElementById('exg').oninput=e=>{document.getElementById('exgv').textContent='×'+e.target.value;draw()};
-q.oninput=renderList;f.onchange=renderList;
+q.oninput=renderList;f.onchange=renderList;g.onchange=renderList;
 document.getElementById('play').onclick=e=>{
  playing=!playing;e.target.textContent=playing?'⏸ 暂停':'▶ 跑一圈';
  if(playing)(function step(){if(!playing)return;const d=document.getElementById('dist');
