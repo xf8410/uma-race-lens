@@ -1,6 +1,6 @@
 # 构筑优化闭环 V2 报告（OPTIMIZER-V2：可习得性 + 多种子）
 
-> **⚠️ 旧口径标注（第五批，2026-12-22）**：本报告与 `results/*-v2.json` 为第四批统一基线口径（patches01-06 与 Gallop 实物修正合并**之前**），第五批**未重录**优化器（V3 代码已就绪、结果未产出）。数值仅作历史对照，**不得与第五批口径 `batch5-patches01-06+gallop-2026-12-22` 的穷举/验证结果混比**。
+> **⚠️ 旧口径标注（第五批，2026-12-22）**：本报告与 `results/*-v2.json` 为第四批统一基线口径（patches01-06 与 Gallop 实物修正合并**之前**），第五批优化器已于 2026-12-22 夜在隔离冻结树重录（见 `OPTIMIZER-V3.md` 与 `results/*-v3.json`）。本 V2 数值仅作历史对照，**不得与第五批口径 `batch5-patches01-06+gallop-2026-12-22` 的穷举/验证/矩阵/V3 结果混比**；主树 mioX 购买/消融新口径亦不得与任一批混比（见 `../MIOX-PURCHASE-ABLATION.md`）。
 
 实现 `research/OPTIMIZATION-LOOP.md` 的最小闭环：三限制合法池 → CRN 配对单技能边际收益 → 真引擎贪心 + 局部搜索 → 确认块帕累托前沿 → holdout 终审 → 与矩阵推荐同协议对比。V2 变更：可习得性来源分层/过滤/稀缺加权成本、种子 screen20/confirm30/holdout50、holdout 全 confirm 点量化选择偏差。代码 `optimizer/optimizer.py`，明细 `optimizer/results/*-v2.json`；V1 报告 `OPTIMIZER-REPORT.md` 与旧 JSON 保留对照。
 

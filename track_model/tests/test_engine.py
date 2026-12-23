@@ -731,6 +731,46 @@ def test_counterfactual_benefit_mode():
     assert r0["rankings"] == r["rankings"]  # opt-in 不改变比赛本身
 
 
+def test_inert_ablation_keeps_activation_history():
+    """消融只去效果保留发动（借 mioX 口径思想）：inert 回复技仍记发动史，
+    依赖 activate_count_heal 的技能照常发动；整技删除则依赖者永不发动
+    （重复归因风险实证）。counterfactual_inert 与整技删除口径并存。"""
+    stats = {"speed": 1500, "stamina": 1500, "power": 1100,
+             "guts": 700, "wiz": 1700}
+    heal = {"id": 111, "name": "回复", "force": True,
+            "condition": "distance_rate>=30", "duration": 1,
+            "effects": [{"type": 9, "value": 550}]}
+    dep = {"id": 222, "name": "需回复", "force": True,
+           "condition": "activate_count_heal>=1&distance_rate>=50",
+           "duration": 5, "effects": [{"type": 27, "value": 4500}]}
+    def run(skills, **cfg):
+        return simulate({"course_id": 10602, "temptation": False,
+                         "start_delay": False, **cfg},
+                        [{"name": "S", "style": 3, "stats": stats,
+                          "skills": skills},
+                         {"name": "T", "style": 2, "stats": stats}], seed=6)
+    r_inert = run([dict(heal, inert=True), dep])
+    fired = [e["skill"] for e in r_inert["skill_events"] if e["horse"] == "S"]
+    assert fired == ["回复", "需回复"], fired
+    ev = next(e for e in r_inert["skill_events"] if e["skill"] == "回复")
+    assert ev["inert"] and not ev["effective"] and ev["benefit_m"] == 0
+    assert any("消融inert" in x for x in ev["ineffective_reasons"])
+    rep = {x["skill"]: x for x in r_inert["skill_report"]}
+    assert rep["回复"]["inert"] and rep["回复"]["triggered"]
+    r_removed = run([dep])
+    assert not [e for e in r_removed["skill_events"] if e["horse"] == "S"]
+    r_cf = run([heal, dep], benefit_mode="counterfactual_inert")
+    rep_cf = {x["skill"]: x for x in r_cf["skill_report"]}
+    assert "counterfactual_inert_benefit_sec" in rep_cf["回复"]
+    assert "counterfactual_benefit_sec" not in rep_cf["回复"]
+    # 被动 inert：绿技效果不结算
+    green = {"id": 333, "name": "绿速", "force": True, "condition": "always==1",
+             "duration": 0, "effects": [{"type": 1, "value": 400000}]}
+    r_g = run([green]); r_gi = run([dict(green, inert=True)])
+    assert r_g["skill_report"][0]["passive_applied"]
+    assert not r_gi["skill_report"][0]["passive_applied"]
+
+
 def test_extra_spurt_and_conserve_optin():
     """S-14/S-24 opt-in：全开冲刺（extra_spurt）+ 积蓄脚力
     （conserve_power）默认关；启用后 is_run_at_full_speed /

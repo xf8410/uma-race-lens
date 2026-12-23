@@ -43,6 +43,16 @@ set-cover（位掩码 DP）；推荐构筑逐技能审计（可习得/联合/三
 无效风险/种子稳定性/leave-one-out 边际）见 build_full_audit。
 仍非完整联合可习得池：支援卡槽位构成/因子触发概率/提示折扣率/
 金技事件提示表内无数值，标未知，见 OPTIMIZER-V3.md 局限。
+购买层与消融口径（2026-12-22 夜间，借 mioX 思想、GPL 不搬代码，
+见 MIOX-PURCHASE-ABLATION.md）：--background 背景技能（已学/固有）
+参战不计预算、基线=仅背景；--actual-prices 实际价（从零总价含下位
+前置）优先，增量价=总价-背景被替换前置总价（前置抵扣）；金/白与
+○/◎同 group 替换不叠加、同原技多进化方向互斥、不降级/重复购背景技。
+列表价抵扣为模型估计（need_point 金价≈白价实物），零增量标
+price_uncertain 须实际价复核。构筑审计 LOO 主口径 inert 只去效果
+保留发动（整技删除作对照），dependent_ids 标注发动史依赖者；
+前提依赖技单技期望低不永久剔除，额外纳入候选。穷举侧同口径见
+exhaustive/exhaustive.py purchase_* 与组合 ablation。
 
 用法：
   python3 optimizer.py run --ground turf --distance-type mile --style sashi
@@ -662,17 +672,24 @@ def make_field(stats, style, focal_skills):
 _W = {}  # worker 全局：course_id/style/stats/specs
 
 
-def _worker_init(course_id, style, stats, specs):
-    _W.update(course_id=course_id, style=style, stats=stats, specs=specs)
+def _worker_init(course_id, style, stats, specs, background=None, meta=None):
+    _W.update(course_id=course_id, style=style, stats=stats, specs=specs,
+              background=background or {}, meta=meta or {})
 
 
 def _eval_task(task):
-    """task=(ids tuple, seeds tuple, baselines tuple) → 配对 Δ 与事件汇总。"""
+    """task=(ids, inert_ids, seeds, baselines) → 配对 Δ 与事件汇总。
+    ids=购买选择；实际参战=背景+选择替换合成（effective_ids）；
+    inert_ids=消融只去效果保留发动的技能（LOO 主口径）。"""
     from engine import simulate
-    ids, seeds, baselines = task
+    ids, inert_ids, seeds, baselines = task
     cfg = {"course_id": _W["course_id"], "temptation": False, "start_delay": False,
            "sample_every_ticks": 99999, "wiz_buff_types": ex.WIZ_BUFF_TYPES}
-    specs = [_W["specs"][i] for i in ids]
+    eff = ex.effective_ids(list(_W["background"]), list(ids), _W["meta"])
+    specs = []
+    for i in eff:
+        spec = _W["background"][i] if i in _W["background"] else _W["specs"][i]
+        specs.append(ex.inert_spec(spec) if i in inert_ids else spec)
     deltas, ranks, stub = [], [], set()
     per_skill = {i: {"fired_seeds": 0, "effective_events": 0, "reasons": collections.Counter(),
                      "trigger_pos": [], "benefit_m": [], "pasedown_events": 0} for i in ids}
@@ -736,16 +753,19 @@ class Evaluator:
     """带缓存的批量配对评估。同一 (技能集, 种子块) 只跑一次。"""
 
     def __init__(self, course_id, style, stats, specs, cost_of, workers=4,
-                 cache_path=None):
+                 cache_path=None, background=None, meta=None):
+        """background={id:spec} 背景技能（参战不计预算，基线=仅背景）；
+        meta=购买层元数据（替换合成用）。cost_of 为增量价。"""
         self.course_id, self.style, self.stats = course_id, style, stats
         self.specs, self.cost_of, self.workers = specs, cost_of, workers
+        self.background, self.meta = background or {}, meta or {}
         self.cache = {}
         self.baselines = {}   # seed -> baseline time
         self.n_sims = 0
         self.n_cache_hits = 0
         self._pool = None
         self.cache_path = cache_path
-        _worker_init(course_id, style, stats, specs)
+        _worker_init(course_id, style, stats, specs, self.background, self.meta)
         if cache_path:
             self._load_cache()
 
@@ -754,6 +774,13 @@ class Evaluator:
         h.update(json.dumps([self.course_id, self.style, self.stats],
                             sort_keys=True).encode())
         h.update(json.dumps({str(k): v for k, v in sorted(self.specs.items())},
+                            sort_keys=True, ensure_ascii=False,
+                            default=str).encode())
+        h.update(json.dumps({str(k): v for k, v in
+                             sorted(self.background.items())},
+                            sort_keys=True, ensure_ascii=False,
+                            default=str).encode())
+        h.update(json.dumps({str(k): v for k, v in sorted(self.meta.items())},
                             sort_keys=True, ensure_ascii=False,
                             default=str).encode())
         for fn in ("sim.py", "course.py", "params.py", "skills.py", "rng.py"):
@@ -777,6 +804,7 @@ class Evaluator:
                                 self.baselines[e["baseline"][0]] = e["baseline"][1]
                             else:
                                 self.cache[(tuple(e["ids"]),
+                                            tuple(e.get("inert", [])),
                                             tuple(e["seeds"]))] = e["eval"]
                         return
             except Exception:
@@ -807,42 +835,48 @@ class Evaluator:
         cfg = {"course_id": self.course_id, "temptation": False, "start_delay": False,
                "sample_every_ticks": 99999, "wiz_buff_types": ex.WIZ_BUFF_TYPES}
         for s in missing:
-            r = simulate(cfg, make_field(self.stats, self.style, []), seed=s)
+            r = simulate(cfg, make_field(
+                self.stats, self.style,
+                [self.background[i] for i in self.background]), seed=s)
             self.baselines[s] = next(x for x in r["rankings"] if x["name"] == "焦点")["time"]
             self.n_sims += 1
             self._append_cache([{"baseline": [s, self.baselines[s]]}])
 
-    def eval_many(self, id_sets, seeds):
-        """id_sets: list[tuple]；返回与之同序的 summarize_eval 列表（含 raw 事件）。"""
+    def eval_many(self, id_sets, seeds, inert_sets=None):
+        """id_sets: list[tuple]；inert_sets 与之同序（消融只去效果保留发动
+        的技能集，缺省空）。返回同序 summarize_eval 列表（含 raw 事件）。"""
         self.ensure_baselines(seeds)
-        keys = [(tuple(sorted(ids)), tuple(seeds)) for ids in id_sets]
+        inert_sets = inert_sets or [()] * len(id_sets)
+        keys = [(tuple(sorted(ids)), tuple(sorted(inert)), tuple(seeds))
+                for ids, inert in zip(id_sets, inert_sets)]
         todo = [k for k in dict.fromkeys(keys) if k not in self.cache]
         # 分块评估+逐块落盘缓存：VM 重启最多丢一块（8 构筑），数值不变
         for i in range(0, len(todo), 8):
             chunk = todo[i:i + 8]
-            tasks = [(ids, sd, tuple(self.baselines[s] for s in sd))
-                     for ids, sd in chunk]
+            tasks = [(ids, inert, sd, tuple(self.baselines[s] for s in sd))
+                     for ids, inert, sd in chunk]
             if self.workers > 1 and len(tasks) > 1:
                 if self._pool is None:
                     self._pool = ProcessPoolExecutor(
                         max_workers=self.workers, initializer=_worker_init,
-                        initargs=(self.course_id, self.style, self.stats, self.specs))
+                        initargs=(self.course_id, self.style, self.stats,
+                                  self.specs, self.background, self.meta))
                 raws = list(self._pool.map(_eval_task, tasks))
             else:
                 raws = [_eval_task(t) for t in tasks]
-            self.n_sims += sum(len(sd) for _, sd in chunk)
+            self.n_sims += sum(len(sd) for _, _, sd in chunk)
             entries = []
             for k, raw in zip(chunk, raws):
                 cost = sum(self.cost_of[i] for i in k[0])
                 self.cache[k] = dict(summarize_eval(raw, cost), per_skill=raw["per_skill"])
-                entries.append({"ids": list(k[0]), "seeds": list(k[1]),
-                                "eval": self.cache[k]})
+                entries.append({"ids": list(k[0]), "inert": list(k[1]),
+                                "seeds": list(k[2]), "eval": self.cache[k]})
             self._append_cache(entries)
         self.n_cache_hits += len(keys) - len(todo)
         return [self.cache[k] for k in keys]
 
-    def eval_one(self, ids, seeds):
-        return self.eval_many([tuple(ids)], seeds)[0]
+    def eval_one(self, ids, seeds, inert=()):
+        return self.eval_many([tuple(ids)], seeds, [tuple(inert)])[0]
 
 
 # ---------------- 单技能判定 / 组合合法性 / 帕累托 ----------------
@@ -868,6 +902,9 @@ def classify_single(row, ev, n_seeds, lot):
         expected = 0.0
         verdict = "不能发动(条件窗口不存在/未满足)"
         reasons["条件窗口不存在或本场进程未满足"] += 1
+        if ex.dependency_info(branch["precondition"],
+                              branch["condition"])["history_dependent"]:
+            reasons["前提依赖发动史(单技/背景下前提未满足,不等于真不能发动)"] += 1
     else:
         expected = med * lot * min(1.0, fired / (n_seeds * 2 / 3))
         if med > 0.01 and fired >= math.ceil(n_seeds * 3 / 5):
@@ -888,20 +925,17 @@ def classify_single(row, ev, n_seeds, lot):
             "reasons": dict(reasons)}
 
 
-def combo_legal(ids, pool_by_id, budget):
-    """预算 + 同 group 互斥 + 进化技与原技互斥 + V3 联合卡/剧本锁定
-    （进化·卡与 talent-only 须同卡、剧本进化须同剧本；pool 行无
-    _learn 时跳过联合检查，供纯逻辑测试）。"""
+def combo_legal(ids, pool_by_id, budget, background_ids=(), meta=None):
+    """增量预算 + 购买层替换约束（金/白/○/◎同 group 不叠加、进化/原技
+    互斥、同原技多进化方向互斥、不重复/降级购背景技；委托
+    exhaustive.purchase_legal）+ V3 联合卡/剧本锁定（pool 行无 _learn
+    时跳过联合检查，供纯逻辑测试）。_cost 已是增量价。"""
     if sum(pool_by_id[i]["_cost"] for i in ids) > budget:
         return False
-    groups = [pool_by_id[i]["group_id"] for i in ids]
-    if len(groups) != len(set(groups)):
+    if meta is None:
+        meta = {i: ex.purchase_meta_of(pool_by_id[i]) for i in pool_by_id}
+    if not ex.purchase_legal(list(ids), list(background_ids), meta)[0]:
         return False
-    id_set = set(ids)
-    for i in ids:
-        base = pool_by_id[i].get("_base_skill_id")
-        if base is not None and base in id_set:
-            return False
     if ids and all("_learn" in pool_by_id[i] for i in ids):
         per = {i: pool_by_id[i]["_learn"] for i in ids}
         feasible, _, _ = joint_card_feasibility(ids, per)
@@ -932,13 +966,15 @@ def pareto_front(points):
 def greedy_path(ev, candidates, pool_by_id, budget, seeds, mode, archive):
     """真引擎贪心：逐轮对每个可加候选做 CRN 配对评估，取边际最优者。
     mode='eff' 按边际J/sqrt(稀缺加权成本/100)，mode='abs' 按边际J。
-    预算约束仍用原始 need_point 成本（combo_legal）。"""
+    预算约束用增量价（无背景/实际价时=need_point，combo_legal）。"""
     cur, cur_ev = (), ev.eval_one((), seeds)
     archive[tuple(sorted(cur))] = dict(cur_ev, source=f"greedy-{mode}-prefix0")
     path = []
     for step in range(12):
         feasible = [c for c in candidates
-                    if c not in cur and combo_legal(cur + (c,), pool_by_id, budget)]
+                    if c not in cur and combo_legal(
+                        cur + (c,), pool_by_id, budget,
+                        background_ids=tuple(ev.background), meta=ev.meta or None)]
         if not feasible:
             break
         evals = ev.eval_many([cur + (c,) for c in feasible], seeds)
@@ -946,7 +982,10 @@ def greedy_path(ev, candidates, pool_by_id, budget, seeds, mode, archive):
         for c, e in zip(feasible, evals):
             marginal = e["J"] - cur_ev["J"]
             wcost = pool_by_id[c].get("_weighted_cost", pool_by_id[c]["_cost"])
-            score = marginal / math.sqrt(wcost / 100.0) if mode == "eff" else marginal
+            # 增量价可为 0（抵扣估计，price_uncertain 标注）：效率分母下限
+            # 10pt 防免费技能支配搜索，结论须实际价复核（见 purchase 口径）
+            score = (marginal / math.sqrt(max(wcost, 10.0) / 100.0)
+                     if mode == "eff" else marginal)
             scored.append((score, marginal, -c, c, e))
         scored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
         score, marginal, _, pick, pick_ev = scored[0]
@@ -980,7 +1019,9 @@ def local_search(ev, start, candidates, pool_by_id, budget, seeds, single_expect
                 if c in cur:
                     continue
                 cand = tuple(sorted([x for x in cur if x != out_id] + [c]))
-                if combo_legal(cand, pool_by_id, budget):
+                if combo_legal(cand, pool_by_id, budget,
+                               background_ids=tuple(ev.background),
+                               meta=ev.meta or None):
                     gain = single_expected.get(c, 0) - single_expected.get(out_id, 0)
                     swaps.append((gain, cand, f"换{out_id}->{c}"))
         for _, cand, desc in sorted(swaps, key=lambda x: -x[0])[:LOCAL_SWAP_PRESCREEN]:
@@ -1068,15 +1109,27 @@ def build_full_audit(ids, label, ev, blocks, singles_by_id, per_skill,
     """推荐构筑逐技能审计（V3）：可习得性（类/通道/tier）+ 联合可习得性
     + 无效风险三层（单技判定/构筑内发动/leave-one-out 边际）+ 种子
     稳定性（三块 J/正率/CI/半块）。LOO 在 confirm+holdout 两块评估，
-    边际<=0.005 标冗余风险（阈值同局部搜索最小改进，设计参数）。"""
+    边际<=0.005 标冗余风险（阈值同局部搜索最小改进，设计参数）。
+    消融主口径 inert 只去效果保留发动（借 mioX 思想）：此前整技删除
+    LOO 会连带杀死依赖发动史的技能、把其收益重复记到被删技能头上；
+    整技删除边际保留作对照（loo_removal_marginal_J），两口径差=
+    发动史/前提耦合。dependent_ids 标注构筑内依赖本技发动史者。"""
     ids = tuple(sorted(ids))
     block_evals = {blk: ev.eval_one(ids, blocks[blk])
                    for blk in ("screen", "confirm", "holdout")}
-    loo = {}
-    for drop in ids:
-        rest = tuple(i for i in ids if i != drop)
-        loo[drop] = {blk: ev.eval_one(rest, blocks[blk])
-                     for blk in ("confirm", "holdout")}
+    # 双口径 LOO 批量评估（同块合并 eval_many 走 worker 并行，数值不变）
+    loo = {drop: {} for drop in ids}
+    loo_removal = {drop: {} for drop in ids}
+    for blk in ("confirm", "holdout"):
+        inert_evals = ev.eval_many([ids] * len(ids), blocks[blk],
+                                   [(drop,) for drop in ids])
+        removal_evals = ev.eval_many(
+            [tuple(i for i in ids if i != drop) for drop in ids], blocks[blk])
+        for drop, e_inert, e_removed in zip(ids, inert_evals, removal_evals):
+            loo[drop][blk] = e_inert
+            loo_removal[drop][blk] = e_removed
+    cond_by_id = {i: [singles_by_id[i]["precondition"],
+                      singles_by_id[i]["condition"]] for i in ids}
     rows = []
     for sid in ids:
         sg = singles_by_id[sid]
@@ -1090,6 +1143,10 @@ def build_full_audit(ids, label, ev, blocks, singles_by_id, per_skill,
                           "reasons": ps.get("reasons", {})}
         loo_marg = {blk: round(block_evals[blk]["J"] - loo[sid][blk]["J"], 4)
                     for blk in ("confirm", "holdout")}
+        loo_removal_marg = {blk: round(
+            block_evals[blk]["J"] - loo_removal[sid][blk]["J"], 4)
+            for blk in ("confirm", "holdout")}
+        dependent = ex.dependent_ids_of(sid, cond_by_id)
         risks = []
         if sg["verdict"].startswith("不能发动"):
             risks.append("单技不能发动(三层:条件窗口不存在/未满足)")
@@ -1125,6 +1182,13 @@ def build_full_audit(ids, label, ev, blocks, singles_by_id, per_skill,
             "single_fired": f"{sg['fired_seeds']}/{len(blocks['screen'])}",
             "single_reasons": sg["reasons"],
             "in_build_fired": fired, "loo_marginal_J": loo_marg,
+            "loo_ablation": "inert只去效果保留发动(主口径)",
+            "loo_removal_marginal_J": loo_removal_marg,
+            "dependent_ids": dependent,
+            "list_cost": sg.get("list_cost"), "credit": sg.get("credit"),
+            "price_source": sg.get("price_source"),
+            "price_uncertain": sg.get("price_uncertain"),
+            "dependency": sg.get("dependency"),
             "risk_flags": risks})
     joint = build_learnability_audit(ids, per_skill, support_cover)
     stab = {blk: _block_stability(block_evals[blk]) for blk in block_evals}
@@ -1141,14 +1205,16 @@ def build_full_audit(ids, label, ev, blocks, singles_by_id, per_skill,
             "per_skill": rows,
             "risk_skill_ids": [r["id"] for r in rows if r["risk_flags"]],
             "note": "Δ/J/发动率均为模型内相对量（force口径），非真实胜率/发动率；"
-                    "LOO边际含进程耦合，负边际不等于技能本身有害。"}
+                    "LOO主口径inert只去效果保留发动，整技删除边际作对照，"
+                    "差值=发动史/前提耦合；负边际不等于技能本身有害。"}
 
 
 
 def run_scenario(ground, dt, style, course_id, stats, budget, workers=4,
                  n_specific=72, n_generic=24, n_evolved=8,
                  learnability="filter", scarcity_weight=SCARCITY_WEIGHT,
-                 seed_blocks=None, cache_path=None, verbose=False):
+                 seed_blocks=None, cache_path=None, verbose=False,
+                 background_ids=(), actual_prices=None):
     t0 = time.time()
     skills, need, ura, courses, rcs, base_of = mx.load_data()
     course, rcs_row = courses[course_id], rcs[course_id]
@@ -1156,7 +1222,43 @@ def run_scenario(ground, dt, style, course_id, stats, budget, workers=4,
     pool, audit = build_pool(skills, need, base_of, ground, dt, style, course, rcs_row,
                              n_specific, n_generic, n_evolved)
     per_skill_learn, support_cover, learn_audit = load_learnability()
+    # 购买层（借 mioX 思想）：背景技能参战不计预算、实际价优先、增量价
+    # 前置抵扣、金白/○◎/进化方向替换不叠加。_cost 改为增量价（搜索/预算
+    # 口径），_list_cost 保留列表价；无背景/实际价时增量价=列表价不变。
+    actual_prices = {int(k): v for k, v in (actual_prices or {}).items()}
+    background_ids = list(dict.fromkeys(background_ids or ()))
+    skills_by_id = {r["id"]: r for r in skills}
+    background, meta = {}, {}
+    for bid in background_ids:
+        if bid not in skills_by_id:
+            raise ValueError(f"背景技能 id={bid} 不在 skill_data 实物中")
+        background[bid] = ex.background_spec(skills_by_id[bid], ura,
+                                             course["distance_m"])
+        brow = skills_by_id[bid]
+        meta[bid] = {"group_id": brow["group_id"], "rarity": brow["rarity"],
+                     "base_skill_id": None, "evolution_key": None,
+                     "list_price": need.get(bid)}
     for r in pool:
+        ev_info = (per_skill_learn.get(r["id"], {}) or {}).get("evolved") or {}
+        if ev_info.get("card_id") and ev_info.get("rank") is not None:
+            r["_evolution_key"] = f"card:{ev_info['card_id']}-rank:{ev_info['rank']}"
+        elif ev_info.get("scenario_id") is not None:
+            r["_evolution_key"] = (f"scenario:{ev_info['scenario_id']}"
+                                   f"-base:{ev_info.get('base_skill_id')}")
+        elif r.get("_base_skill_id"):
+            r["_evolution_key"] = f"base:{r['_base_skill_id']}"
+        r["_list_cost"] = r["_cost"]
+        meta[r["id"]] = ex.purchase_meta_of(r)
+    for r in pool:
+        price = ex.purchase_cost([r["id"]], background_ids, meta,
+                                 actual_prices)["per_skill"][0]
+        legal = ex.purchase_legal([r["id"]], background_ids, meta)
+        r["_cost"] = price["incremental_price"]
+        r["_credit"] = price["credit"]
+        r["_price_source"] = price["price_source"]
+        r["_price_uncertain"] = price["price_uncertain"]
+        r["_purchasable"] = legal[0]
+        r["_purchase_illegal_reason"] = None if legal[0] else legal[1]
         r["_learn"] = learnability_of(per_skill_learn, r["id"], r["_cost"],
                                       scarcity_weight)
         r["_weighted_cost"] = r["_learn"]["weighted_cost"]
@@ -1164,7 +1266,7 @@ def run_scenario(ground, dt, style, course_id, stats, budget, workers=4,
     specs = {r["id"]: mx.inline_skill(r, ura, rcs_row["turn"]) for r in pool}
     cost_of = {r["id"]: r["_cost"] for r in pool}
     ev = Evaluator(course_id, style, stats, specs, cost_of, workers=workers,
-                   cache_path=cache_path)
+                   cache_path=cache_path, background=background, meta=meta)
     def log(msg):
         if verbose:
             print(f"[{time.time()-t0:.0f}s sims={ev.n_sims} "
@@ -1190,6 +1292,14 @@ def run_scenario(ground, dt, style, course_id, stats, budget, workers=4,
             "base_skill_id": row.get("_base_skill_id"),
             "cost_source": row.get("_cost_source", "need_point实物"),
             "rarity": row["rarity"], "group_id": row["group_id"], "cost": row["_cost"],
+            "list_cost": row["_list_cost"], "credit": row["_credit"],
+            "price_source": row["_price_source"],
+            "price_uncertain": row["_price_uncertain"],
+            "purchasable": row["_purchasable"],
+            "purchase_illegal_reason": row["_purchase_illegal_reason"],
+            "evolution_key": row.get("_evolution_key"),
+            "dependency": ex.dependency_info(branch["precondition"],
+                                             branch["condition"]),
             "class": ex.skill_class(cond, [{"type": x["type"]} for x in branch["effects"]]),
             "precondition": branch["precondition"], "condition": branch["condition"],
             "duration_s": round(branch["duration_s"], 3),
@@ -1217,18 +1327,34 @@ def run_scenario(ground, dt, style, course_id, stats, budget, workers=4,
     # 性价比排序用稀缺加权成本。
     for s in singles:
         s["efficiency_weighted_per_100pt"] = round(
-            s["expected_delta_s"] / s["learnability"]["weighted_cost"] * 100, 5)
+            s["expected_delta_s"] / max(s["learnability"]["weighted_cost"], 10.0)
+            * 100, 5)
     cand_ids, excluded_unknown = [], []
     ranked = (singles[:CAND_TOP_EXPECTED] + sorted(
         singles, key=lambda x: -(x["efficiency_weighted_per_100pt"] or 0))[:CAND_TOP_EFF])
     for s in ranked:
         if s["expected_delta_s"] <= 0.005 or s["id"] in cand_ids:
             continue
+        if not s["purchasable"]:
+            continue
         if learnability == "filter" and s["learnability"]["tier"] == "unknown":
             excluded_unknown.append({"id": s["id"], "name": s["name"],
                                      "expected_delta_s": s["expected_delta_s"]})
             continue
         cand_ids.append(s["id"])
+    # 前提依赖技不永久剔除（借 mioX 审计思想）：计数型前提技单技期望可<=0
+    # （前提缺失），但随构筑变大价值上升；贪心逐轮重算边际（非永久剔除），
+    # 故额外纳入候选（上限8，仍受可习得性过滤与购买合法性约束）。
+    dependent_candidates = []
+    for s in singles:
+        if len(dependent_candidates) >= 8:
+            break
+        if (s["id"] not in cand_ids and s["purchasable"]
+                and s["dependency"]["history_dependent"]
+                and not (learnability == "filter"
+                         and s["learnability"]["tier"] == "unknown")):
+            cand_ids.append(s["id"])
+            dependent_candidates.append(s["id"])
     archive = {}
     searches = {}
     for mode in ("eff", "abs"):
@@ -1249,7 +1375,9 @@ def run_scenario(ground, dt, style, course_id, stats, budget, workers=4,
     if matrix_cmp:
         for name in ("beam", "greedy"):
             ids = tuple(matrix_cmp["combos"][name]["ids"])
-            if all(i in pool_by_id for i in ids):
+            if all(i in pool_by_id for i in ids) and combo_legal(
+                    ids, pool_by_id, budget, background_ids=tuple(background_ids),
+                    meta=meta):
                 matrix_ids[name] = ids
                 archive[ids] = dict(ev.eval_one(ids, screen), source=f"matrix-{name}")
 
@@ -1273,7 +1401,7 @@ def run_scenario(ground, dt, style, course_id, stats, budget, workers=4,
             weighted_cost=round(sum(pool_by_id[i]["_weighted_cost"] for i in ids), 1),
             learnability_audit=build_learnability_audit(ids, per_skill_learn,
                                                         support_cover)))
-    confirm_front = pareto_front([p for p in confirm_points if p["cost"] > 0])
+    confirm_front = pareto_front([p for p in confirm_points if p["ids"]])
     for p in confirm_front:
         p["on_pareto_front"] = True
     best_j = max(confirm_points, key=lambda p: p["J"])
@@ -1346,6 +1474,21 @@ def run_scenario(ground, dt, style, course_id, stats, budget, workers=4,
             "field": "焦点+固定8对手(逃2先2差2追2,同属性速度±20微扰,焦点槽位固定,对手无技能)",
         },
         "seed_registry": {k: list(v) for k, v in blocks.items()},
+        "purchase": {"background_ids": background_ids,
+                     "background_names": [_name_of(ura, i) for i in background_ids],
+                     "actual_prices": {str(k): v for k, v in actual_prices.items()},
+                     "dependent_candidates_added": dependent_candidates,
+                     "price_uncertain_pool_ids": [r["id"] for r in pool
+                                                  if r["_price_uncertain"]],
+                     "unpurchasable_pool_ids": [r["id"] for r in pool
+                                                if not r["_purchasable"]],
+                     "unknown_actual_price_ids": sorted(
+                         set(actual_prices) - set(meta)),
+                     "note": "背景参战不计预算,基线=仅背景;cost=增量价(实际价=从零总价"
+                             "含下位前置,增量=总价-背景被替换前置总价,下限0);"
+                             "金白/○◎/进化方向替换不叠加;列表价抵扣为模型估计"
+                             "(金价≈白价实物),零增量估计price_uncertain须实际价复核;"
+                             "消融LOO主口径inert只去效果保留发动"},
         "learnability_mode": learnability,
         "scarcity_weight": scarcity_weight,
         "learnability_audit": dict(learn_audit,
@@ -1369,7 +1512,10 @@ def run_scenario(ground, dt, style, course_id, stats, budget, workers=4,
                             "cost*(1+类权重+推断附加+"
                             f"{scarcity_weight}*广度稀缺)，类权重/阈值为设计参数"
                             "（非游戏事实，依据见 learnability_audit.class_weight_note）；"
-                            "预算约束仍用原始 need_point；联合卡/剧本锁定为硬约束",
+                            "预算约束用增量价（无背景/实际价时=need_point）；联合卡/剧本锁定为硬约束",
+            "purchase_ablation": "购买层借 mioX 思想（GPL 不搬代码）：实际价/背景技能/"
+                            "金白与○◎替换不叠加/前置抵扣/进化方向互斥；消融只去效果"
+                            "保留发动（inert）+dependent_ids，整技删除作对照",
             "search_breadth": f"候选Top{CAND_TOP_EXPECTED}期望∪Top{CAND_TOP_EFF}加权性价比；"
                               f"局部加一Top{LOCAL_ADD_TOP}/换一池Top{LOCAL_SWAP_POOL}"
                               f"预筛Top{LOCAL_SWAP_PRESCREEN}（种子数提升后的运行时取舍）",
@@ -1548,7 +1694,15 @@ def build_report(results):
              "贪心两路逐轮真引擎配对评估：效率型按边际J/√(加权成本/100)、绝对型按边际J，边际 ≤0.003 停。"
              "局部搜索邻域 = 删一/加一 Top8/换一池 Top16 预筛 Top12，改进 >0.005 才接受，最多 3 轮"
              "（候选/邻域较 V1 收窄是种子数 4-5 倍后的运行时取舍，预注册于代码常量）。"
-             "组合合法性：预算 + 同 group 互斥 + 进化/原技互斥。")
+             "组合合法性：增量预算 + 同 group/进化方向替换不叠加 + 不降级购背景技。")
+    L.append("- **购买层与消融口径（借 mioX 思想，GPL 不搬代码）**：背景技能（已学/固有）"
+             "参战不计预算、基线=仅背景；实际价为从零购入总价（含下位前置），增量价="
+             "总价-背景被替换前置总价（前置抵扣，下限0）；金/白与○/◎同 group 替换不叠加、"
+             "同原技多进化方向互斥。列表价抵扣为模型估计（need_point 实物金价≈白价，"
+             "312/349 组相等），零增量估计标 price_uncertain 须实际价复核，不得当免费技能。"
+             "构筑审计 LOO 主口径为 inert 只去效果保留发动（发动史照常记，前提类技能不被"
+             "连带杀死），整技删除边际作对照、差值=发动史耦合，dependent_ids 标注依赖者；"
+             "前提依赖技单技期望低不永久剔除，额外纳入搜索候选。")
     L.append("- **帕累托**：screen 全部已评估构筑（贪心前缀/局部搜索/矩阵组合）算成本↓×J↑ 前沿，"
              "前沿与关键构筑在 confirm 块（30 seed）复核后重算前沿，对外推荐只看 confirm 前沿；"
              "全部 confirm 点再跑 holdout（50 seed）量化 screen→confirm→holdout 收缩，只报不选。"
@@ -1699,7 +1853,7 @@ def scenario_section(r):
             + f"。收缩 screen→confirm {ba['shrinkage_screen_minus_confirm_J']}、"
               f"confirm→holdout {ba['shrinkage_confirm_minus_holdout_J']}。")
         L.append("")
-        L.append("| 技能 | id | 成本/加权 | 稀缺类/最易得通道 | 单技判定(发动) | 构筑内发动 confirm/holdout | LOO边际J confirm/holdout | 风险 |")
+        L.append("| 技能 | id | 成本/加权 | 稀缺类/最易得通道 | 单技判定(发动) | 构筑内发动 confirm/holdout | LOO边际J(inert主/删除对照) confirm/holdout | 风险 |")
         L.append("|---|---:|---:|---|---|---|---|---|")
         for row in ba["per_skill"]:
             fb = row["in_build_fired"]
@@ -1708,7 +1862,8 @@ def scenario_section(r):
                      f"{row['single_verdict']}({row['single_fired']},Δ中位{row['single_delta_median_s']}s) | "
                      f"{fb['confirm']['fired_seeds']}/{fb['confirm']['n_seeds']} / "
                      f"{fb['holdout']['fired_seeds']}/{fb['holdout']['n_seeds']} | "
-                     f"{row['loo_marginal_J']['confirm']} / {row['loo_marginal_J']['holdout']} | "
+                     f"{row['loo_marginal_J']['confirm']}({(row.get('loo_removal_marginal_J') or {}).get('confirm','-')}) / "
+                     f"{row['loo_marginal_J']['holdout']}({(row.get('loo_removal_marginal_J') or {}).get('holdout','-')}) | "
                      f"{'；'.join(row['risk_flags']) or '—'} |")
         L.append("")
     sens = r.get("scarcity_sensitivity") or []
@@ -1792,7 +1947,12 @@ def main(argv=None):
     run.add_argument("--course-id", type=int)
     run.add_argument("--style", required=True, help="nige/senko/sashi/oikomi/逃/先/差/追/1-4")
     run.add_argument("--stats", help="速,耐,力,根,智（默认 2200,1700,1700,1300,1700）")
-    run.add_argument("--budget", type=int, default=1500)
+    run.add_argument("--budget", type=int, default=1500,
+                     help="增量购买预算（背景不计、实际价/前置抵扣后）")
+    run.add_argument("--background", default="",
+                     help="背景技能 id 列表（已学/固有，逗号分隔）：参战不计预算")
+    run.add_argument("--actual-prices", default="",
+                     help="实际价 id:price,...（从零购入总价含下位前置，界面显示价）")
     run.add_argument("--workers", type=int, default=4)
     run.add_argument("--n-specific", type=int, default=72)
     run.add_argument("--n-generic", type=int, default=24)
@@ -1831,7 +1991,9 @@ def main(argv=None):
                           n_generic=a.n_generic, n_evolved=a.n_evolved,
                           learnability=a.learnability,
                           scarcity_weight=a.scarcity_weight,
-                          cache_path=cache_path, verbose=True)
+                          cache_path=cache_path, verbose=True,
+                          background_ids=ex.parse_id_list(a.background),
+                          actual_prices=ex.parse_actual_prices(a.actual_prices))
     knee = result["recommended_knee"]
     print(f"{result['scenario']['course']['title']} {STYLE_NAME[style]}马 "
           f"池{result['pool_audit']['pool_size']} 判定{result['verdict_counts']} "

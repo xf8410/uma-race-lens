@@ -22,3 +22,4 @@ local/
 !track_model/exhaustive/*.json
 !track_model/optimizer/results/*.json
 !track_model/BASELINE5-MANIFEST.json
+!track_model/il2cpp/interface-impl-scan.json

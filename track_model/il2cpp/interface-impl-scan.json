@@ -1,0 +1,7053 @@
+{
+ "metadata": {
+  "path": "artifacts-719/uma719_global-metadata.dat",
+  "size": 38362508,
+  "version": 31,
+  "sha256": "27301d3f31d1db03d95b95e52629300c135f524a6e5a35b3fe3ab6edd7926e0e",
+  "types": 55579,
+  "images": 99,
+  "interfaces_section_entries": 24548,
+  "sum_interfaces_count": 24548,
+  "unresolved_interface_entries": 0,
+  "types_with_interfaces": 12258,
+  "interface_types": 1353,
+  "declaring_type_nonempty": 0
+ },
+ "standalone_simulator_interfaces": [
+  {
+   "interface": {
+    "idx": 137,
+    "fqn": "StandaloneSimulator.ICourseAttribute",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 528,
+    "method_count": 2,
+    "parent": null
+   },
+   "methods": [
+    "get_StartDistance",
+    "get_EndDistance"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 138,
+     "fqn": "StandaloneSimulator.CourseStraight",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 530,
+     "method_count": 8,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 139,
+     "fqn": "StandaloneSimulator.CourseCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 538,
+     "method_count": 7,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 140,
+     "fqn": "StandaloneSimulator.CourseSlope",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 545,
+     "method_count": 12,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 3,
+   "concrete_implementers": [
+    {
+     "idx": 138,
+     "fqn": "StandaloneSimulator.CourseStraight",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 530,
+     "method_count": 8,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 139,
+     "fqn": "StandaloneSimulator.CourseCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 538,
+     "method_count": 7,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 140,
+     "fqn": "StandaloneSimulator.CourseSlope",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 545,
+     "method_count": 12,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 148,
+    "fqn": "StandaloneSimulator.IRaceCourseAttributeAccessor",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 619,
+    "method_count": 4,
+    "parent": null
+   },
+   "methods": [
+    "GetStraightList",
+    "GetStraightListByType",
+    "GetCornerList",
+    "GetSlopeList"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 16685,
+     "fqn": "Gallop.RaceCourseAttributeAccessorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 112865,
+     "method_count": 8,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 16729,
+     "fqn": "Gallop.RaceManager",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 113308,
+     "method_count": 231,
+     "parent": "Gallop.MonoSingleton`1"
+    }
+   ],
+   "effective_count": 6,
+   "concrete_implementers": [
+    {
+     "idx": 16685,
+     "fqn": "Gallop.RaceCourseAttributeAccessorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 112865,
+     "method_count": 8,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 16730,
+     "fqn": "Gallop.RaceManagerCutInEditor",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113560,
+     "method_count": 3,
+     "parent": "Gallop.RaceManagerReplay"
+    },
+    {
+     "idx": 16734,
+     "fqn": "Gallop.RaceManagerReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113563,
+     "method_count": 23,
+     "parent": "Gallop.RaceManagerReplayBase"
+    },
+    {
+     "idx": 16754,
+     "fqn": "Gallop.RaceManagerStoryReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113899,
+     "method_count": 77,
+     "parent": "Gallop.RaceManagerReplayBase"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 159,
+    "fqn": "StandaloneSimulator.IHorseConsumeStaminaCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 668,
+    "method_count": 3,
+    "parent": null
+   },
+   "methods": [
+    "get_AddSpeedValue",
+    "GetAndResetConsumeStaminaValue",
+    "UpdateStates"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 156,
+     "fqn": "StandaloneSimulator.HorseCompeteBeforeSpurtCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 657,
+     "method_count": 4,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 157,
+     "fqn": "StandaloneSimulator.HorseSecureLeadCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 661,
+     "method_count": 4,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 2,
+   "concrete_implementers": [
+    {
+     "idx": 156,
+     "fqn": "StandaloneSimulator.HorseCompeteBeforeSpurtCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 657,
+     "method_count": 4,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 157,
+     "fqn": "StandaloneSimulator.HorseSecureLeadCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 661,
+     "method_count": 4,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 160,
+    "fqn": "StandaloneSimulator.IHorseStaminaKeepCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 671,
+    "method_count": 2,
+    "parent": null
+   },
+   "methods": [
+    "get_IsStaminaKeepState",
+    "UpdateStates"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 158,
+     "fqn": "StandaloneSimulator.HorseStaminaKeepCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 665,
+     "method_count": 3,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 158,
+     "fqn": "StandaloneSimulator.HorseStaminaKeepCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 665,
+     "method_count": 3,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 161,
+    "fqn": "StandaloneSimulator.IHorseRaceAI",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 673,
+    "method_count": 76,
+    "parent": null
+   },
+   "methods": [
+    "Init",
+    "Release",
+    "Update",
+    "UpdateAroundHorsesParam",
+    "UpdateAfterGoalTime",
+    "LotTemptation",
+    "get_VisibleHorses",
+    "get_VisibleHorseCount",
+    "get_NearHorses",
+    "get_NearHorseCount",
+    "get_IsSurrounded",
+    "GetAroundHorses",
+    "get_CongestionCount",
+    "get_IsCongestion",
+    "IsBlockFront",
+    "IsBlockSide",
+    "GetBlockHorse",
+    "GetBlockHorseIn",
+    "GetBlockHorseOut",
+    "get_InLaneSpace",
+    "get_OutLaneSpace",
+    "get_IsEnableInMove",
+    "get_IsEnableOutMove",
+    "GetBaseTargetSpeed",
+    "GetBaseTargetSpeedWithoutRandom",
+    "CalcBaseTargetSpeed",
+    "GetTargetSpeed",
+    "GetTargetLane",
+    "CheckLaneSpace",
+    "IsOverTake",
+    "IsOverTakeOrCoolDown",
+    "GetOverTakeHorse",
+    "get_IsTemptation",
+    "get_TemptationMode",
+    "get_TemptationCount",
+    "get_IsTemptationStartEnable",
+    "get_IsDownSlopeAccelMode",
+    "get_IsLastSpurt",
+    "get_LastSpurtStartDistance",
+    "get_LastSpurtCalcResult",
+    "get_FirstCalcLastSpurtTargetSpeed",
+    "get_LastSpurtTargetSpeed",
+    "get_IsReqCalcLastSpurt",
+    "set_IsReqCalcLastSpurt",
+    "get_IsCalcLastSpurt",
+    "get_IsRunAtFullSpeed",
+    "get_ExtraTargetSpeed",
+    "set_ExtraTargetSpeed",
+    "get_ExtraTotalSpeed",
+    "set_ExtraTotalSpeed",
+    "get_SlopeUpSpeed",
+    "set_SlopeUpSpeed",
+    "get_PositionKeepMode",
+    "get_IsPositionKeepSection",
+    "get_IsPositionKeep",
+    "get_PositionKeepBaseTargetSpeedMultiply",
+    "get_IsForceCheckNextLaneOneTime",
+    "set_IsForceCheckNextLaneOneTime",
+    "get_IsOverRunSpeedDownMode",
+    "get_IsForceInMoveEnable",
+    "UpdateActivateStatusConservePower",
+    "IncreaseConservePower",
+    "DecreaseConservePower",
+    "DecreaseConservePower",
+    "get_ConservePowerAddAccel",
+    "UpdateActivateStatusStaminaLimitBreakBuff",
+    "get_StaminaLimitBreakBuffAddTargetSpeed",
+    "UpdateActivateStatusWizLimitBreakBuff",
+    "GetWizLimitBreakBuffValue",
+    "get_WizLimitBreakBuffCalculator",
+    "UpdateCompeteBeforeSpurtCalculator",
+    "get_CompeteBeforeSpurtAddSpeed",
+    "GetCompeteBeforeSpurtConsumeStamina",
+    "UpdateSecureLeadCalculator",
+    "get_SecureLeadAddSpeed",
+    "GetSecureLeadConsumeStamina"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 15700,
+     "fqn": "Gallop.HorseRaceAIBase",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 104489,
+     "method_count": 125,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 2,
+   "concrete_implementers": [
+    {
+     "idx": 15701,
+     "fqn": "Gallop.HorseRaceAIReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104614,
+     "method_count": 30,
+     "parent": "Gallop.HorseRaceAIBase"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 165,
+    "fqn": "StandaloneSimulator.IHorseAccumulateConservePowerCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 764,
+    "method_count": 5,
+    "parent": null
+   },
+   "methods": [
+    "get_ConservePower",
+    "UpdateConservePower",
+    "IncreaseConservePower",
+    "DecreaseConservePower",
+    "DecreaseConservePower"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 162,
+     "fqn": "StandaloneSimulator.HorseAccumulateConservePowerCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 749,
+     "method_count": 6,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 162,
+     "fqn": "StandaloneSimulator.HorseAccumulateConservePowerCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 749,
+     "method_count": 6,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 166,
+    "fqn": "StandaloneSimulator.IHorseConservePowerCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 769,
+    "method_count": 5,
+    "parent": null
+   },
+   "methods": [
+    "get_AccelValue",
+    "UpdateConservePower",
+    "IncreaseConservePower",
+    "DecreaseConservePower",
+    "DecreaseConservePower"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 163,
+     "fqn": "StandaloneSimulator.HorseConservePowerCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 755,
+     "method_count": 6,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 163,
+     "fqn": "StandaloneSimulator.HorseConservePowerCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 755,
+     "method_count": 6,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 167,
+    "fqn": "StandaloneSimulator.IHorseRunAtFullSpeedCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 774,
+    "method_count": 2,
+    "parent": null
+   },
+   "methods": [
+    "UpdateRunAtFullSpeed",
+    "get_IsRunAtFullSpeed"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 164,
+     "fqn": "StandaloneSimulator.HorseRunAtFullSpeedCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 761,
+     "method_count": 3,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 164,
+     "fqn": "StandaloneSimulator.HorseRunAtFullSpeedCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 761,
+     "method_count": 3,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 169,
+    "fqn": "StandaloneSimulator.IHorseStaminaLimitBreakBuffCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 779,
+    "method_count": 2,
+    "parent": null
+   },
+   "methods": [
+    "get_TargetSpeed",
+    "UpdateStaminaLimitBreakBuff"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 168,
+     "fqn": "StandaloneSimulator.HorseStaminaLimitBreakBuffCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 776,
+     "method_count": 3,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 168,
+     "fqn": "StandaloneSimulator.HorseStaminaLimitBreakBuffCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 776,
+     "method_count": 3,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 171,
+    "fqn": "StandaloneSimulator.IHorseWizLimitBreakBuffCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 785,
+    "method_count": 2,
+    "parent": null
+   },
+   "methods": [
+    "GetValue",
+    "Setup"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 170,
+     "fqn": "StandaloneSimulator.HorseWizLimitBreakBuffCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 781,
+     "method_count": 4,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 170,
+     "fqn": "StandaloneSimulator.HorseWizLimitBreakBuffCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 781,
+     "method_count": 4,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 180,
+    "fqn": "StandaloneSimulator.IHorseOrderChangeCounter",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 798,
+    "method_count": 11,
+    "parent": null
+   },
+   "methods": [
+    "get_ChangeCountPhaseStart",
+    "get_ChangeCountPhaseMiddle",
+    "get_ChangeCountPhaseEndAfter",
+    "get_ChangeCountCorner",
+    "get_ChangeCountCornerPhaseEndAfter",
+    "get_ChangeCountLastSpurt",
+    "get_ChangeCountDistance1",
+    "get_ChangeCountFinalCornerAfter",
+    "get_ChangeCountLaterHalf",
+    "get_IsOrderChangePerFrame",
+    "Update"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 181,
+     "fqn": "StandaloneSimulator.HorseOrderChangeCounterNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 809,
+     "method_count": 12,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 181,
+     "fqn": "StandaloneSimulator.HorseOrderChangeCounterNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 809,
+     "method_count": 12,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 190,
+    "fqn": "StandaloneSimulator.IRaceParameter",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 860,
+    "method_count": 12,
+    "parent": null
+   },
+   "methods": [
+    "get_RawSpeed",
+    "get_RawStamina",
+    "get_RawPow",
+    "get_RawGuts",
+    "get_RawWiz",
+    "get_BaseSpeed",
+    "get_BaseStamina",
+    "get_BasePow",
+    "get_BaseGuts",
+    "get_BaseWiz",
+    "get_Motivation",
+    "get_MotivationCoef"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 198,
+     "fqn": "StandaloneSimulator.RaceParameter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 896,
+     "method_count": 29,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15693,
+     "fqn": "Gallop.HorseData",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104351,
+     "method_count": 111,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15703,
+     "fqn": "Gallop.HorseRaceInfo",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 104644,
+     "method_count": 295,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15705,
+     "fqn": "Gallop.HorseRaceInfoSimple",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104990,
+     "method_count": 219,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15710,
+     "fqn": "Gallop.IHorseRaceInfo",
+     "image": "umamusume.dll",
+     "flags": "0xa1",
+     "abstract": true,
+     "interface": true,
+     "methodStart_meta": 105231,
+     "method_count": 168,
+     "parent": null
+    }
+   ],
+   "effective_count": 7,
+   "concrete_implementers": [
+    {
+     "idx": 198,
+     "fqn": "StandaloneSimulator.RaceParameter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 896,
+     "method_count": 29,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15693,
+     "fqn": "Gallop.HorseData",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104351,
+     "method_count": 111,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15704,
+     "fqn": "Gallop.HorseRaceInfoReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104939,
+     "method_count": 51,
+     "parent": "Gallop.HorseRaceInfo"
+    },
+    {
+     "idx": 15705,
+     "fqn": "Gallop.HorseRaceInfoSimple",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104990,
+     "method_count": 219,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15706,
+     "fqn": "Gallop.HorseRaceInfoStoryReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105209,
+     "method_count": 3,
+     "parent": "Gallop.HorseRaceInfoReplay"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 191,
+    "fqn": "StandaloneSimulator.IHorsePaseMakerCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 872,
+    "method_count": 1,
+    "parent": null
+   },
+   "methods": [
+    "Update"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 192,
+     "fqn": "StandaloneSimulator.HorsePaseMakerCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 873,
+     "method_count": 2,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 192,
+     "fqn": "StandaloneSimulator.HorsePaseMakerCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 873,
+     "method_count": 2,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 194,
+    "fqn": "StandaloneSimulator.IHorsePositionKeepCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 881,
+    "method_count": 5,
+    "parent": null
+   },
+   "methods": [
+    "get_IsPositionKeepSection",
+    "get_IsPositionKeep",
+    "get_PositionKeepMode",
+    "get_BaseTargetSpeedMultiply",
+    "Update"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 193,
+     "fqn": "StandaloneSimulator.HorsePositionKeepCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 875,
+     "method_count": 6,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 193,
+     "fqn": "StandaloneSimulator.HorsePositionKeepCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 875,
+     "method_count": 6,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 195,
+    "fqn": "StandaloneSimulator.IProperDistanceAccessor",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 886,
+    "method_count": 4,
+    "parent": null
+   },
+   "methods": [
+    "get_ProperDistanceShort",
+    "get_ProperDistanceMile",
+    "get_ProperDistanceMiddle",
+    "get_ProperDistanceLong"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 15693,
+     "fqn": "Gallop.HorseData",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104351,
+     "method_count": 111,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 15693,
+     "fqn": "Gallop.HorseData",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104351,
+     "method_count": 111,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 196,
+    "fqn": "StandaloneSimulator.IProperGroundTypeAccessor",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 890,
+    "method_count": 2,
+    "parent": null
+   },
+   "methods": [
+    "get_ProperGroundTurf",
+    "get_ProperGroundDirt"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 15693,
+     "fqn": "Gallop.HorseData",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104351,
+     "method_count": 111,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 15693,
+     "fqn": "Gallop.HorseData",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104351,
+     "method_count": 111,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 197,
+    "fqn": "StandaloneSimulator.IProperRunningStyleAccessor",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 892,
+    "method_count": 4,
+    "parent": null
+   },
+   "methods": [
+    "get_ProperRunningStyleNige",
+    "get_ProperRunningStyleSenko",
+    "get_ProperRunningStyleSashi",
+    "get_ProperRunningStyleOikomi"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 15693,
+     "fqn": "Gallop.HorseData",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104351,
+     "method_count": 111,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 15693,
+     "fqn": "Gallop.HorseData",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104351,
+     "method_count": 111,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 200,
+    "fqn": "StandaloneSimulator.IHorseTargetLaneCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 933,
+    "method_count": 7,
+    "parent": null
+   },
+   "methods": [
+    "get_TargetLane",
+    "get_IsForceCheckNextLaneOneTime",
+    "set_IsForceCheckNextLaneOneTime",
+    "get_IsUseExtraMove",
+    "get_ExtraMoveLane",
+    "Update",
+    "IsTargetLaneFixed"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 199,
+     "fqn": "StandaloneSimulator.HorseTargetLaneCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 925,
+     "method_count": 8,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15707,
+     "fqn": "Gallop.HorseTargetLaneCalculatorOverRun",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105212,
+     "method_count": 11,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 2,
+   "concrete_implementers": [
+    {
+     "idx": 199,
+     "fqn": "StandaloneSimulator.HorseTargetLaneCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 925,
+     "method_count": 8,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15707,
+     "fqn": "Gallop.HorseTargetLaneCalculatorOverRun",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105212,
+     "method_count": 11,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 201,
+    "fqn": "StandaloneSimulator.ITargetLaneStrategy",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 940,
+    "method_count": 1,
+    "parent": null
+   },
+   "methods": [
+    "Search"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 202,
+     "fqn": "StandaloneSimulator.TargetLaneStrategyBase",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 941,
+     "method_count": 6,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 4,
+   "concrete_implementers": [
+    {
+     "idx": 203,
+     "fqn": "StandaloneSimulator.TargetLaneStrategyNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 947,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.TargetLaneStrategyBase"
+    },
+    {
+     "idx": 204,
+     "fqn": "StandaloneSimulator.TargetLaneStrategyOverTake",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 949,
+     "method_count": 10,
+     "parent": "StandaloneSimulator.TargetLaneStrategyBase"
+    },
+    {
+     "idx": 15731,
+     "fqn": "Gallop.TargetLaneStrategyOverRun",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105595,
+     "method_count": 3,
+     "parent": "StandaloneSimulator.TargetLaneStrategyBase"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 207,
+    "fqn": "StandaloneSimulator.IHorseBaseTargetSpeedCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 966,
+    "method_count": 2,
+    "parent": null
+   },
+   "methods": [
+    "GetBaseTargetSpeed",
+    "GetBaseTargetSpeedWithoutRandom"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 205,
+     "fqn": "StandaloneSimulator.HorseBaseTargetSpeedCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 959,
+     "method_count": 3,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 205,
+     "fqn": "StandaloneSimulator.HorseBaseTargetSpeedCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 959,
+     "method_count": 3,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 208,
+    "fqn": "StandaloneSimulator.IHorseTargetSpeedCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 968,
+    "method_count": 3,
+    "parent": null
+   },
+   "methods": [
+    "get_BaseTargetSpeed",
+    "get_TargetSpeed",
+    "Update"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 206,
+     "fqn": "StandaloneSimulator.HorseTargetSpeedCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 962,
+     "method_count": 4,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15708,
+     "fqn": "Gallop.HorseTargetSpeedCalculatorOverRun",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105223,
+     "method_count": 5,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 2,
+   "concrete_implementers": [
+    {
+     "idx": 206,
+     "fqn": "StandaloneSimulator.HorseTargetSpeedCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 962,
+     "method_count": 4,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 15708,
+     "fqn": "Gallop.HorseTargetSpeedCalculatorOverRun",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105223,
+     "method_count": 5,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 211,
+    "fqn": "StandaloneSimulator.IHorseTemptationCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 979,
+    "method_count": 7,
+    "parent": null
+   },
+   "methods": [
+    "LotTemptationStartEnable",
+    "get_IsTemptation",
+    "get_Mode",
+    "get_TemptationCount",
+    "get_IsTemptationStartEnable",
+    "Update",
+    "SetForceEndTimeBySkill"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 210,
+     "fqn": "StandaloneSimulator.HorseTemptationCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 971,
+     "method_count": 8,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 210,
+     "fqn": "StandaloneSimulator.HorseTemptationCalculatorNull",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 971,
+     "method_count": 8,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 213,
+    "fqn": "StandaloneSimulator.IHorseVisibleCalculator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 995,
+    "method_count": 4,
+    "parent": null
+   },
+   "methods": [
+    "get_VisibleHorses",
+    "get_VisibleHorseCount",
+    "CheckVisible",
+    "Clear"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 212,
+     "fqn": "StandaloneSimulator.HorseVisibleCalculator",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 986,
+     "method_count": 9,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 212,
+     "fqn": "StandaloneSimulator.HorseVisibleCalculator",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 986,
+     "method_count": 9,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 216,
+    "fqn": "StandaloneSimulator.IYamlLoadable",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 1006,
+    "method_count": 1,
+    "parent": null
+   },
+   "methods": [
+    "LoadPostProcess"
+   ],
+   "direct_implementers": [],
+   "effective_count": 0,
+   "concrete_implementers": []
+  },
+  {
+   "interface": {
+    "idx": 429,
+    "fqn": "StandaloneSimulator.ISkillAbility",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 1373,
+    "method_count": 1,
+    "parent": null
+   },
+   "methods": [
+    "get_AbilityType"
+   ],
+   "direct_implementers": [],
+   "effective_count": 0,
+   "concrete_implementers": []
+  },
+  {
+   "interface": {
+    "idx": 432,
+    "fqn": "StandaloneSimulator.ISkillDetail",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 1379,
+    "method_count": 18,
+    "parent": null
+   },
+   "methods": [
+    "get_SkillMaster",
+    "get_SkillEffectName",
+    "set_SkillEffectName",
+    "get_ActivateEffectName",
+    "set_ActivateEffectName",
+    "get_MainCueName",
+    "set_MainCueName",
+    "get_ActivateCueName",
+    "set_ActivateCueName",
+    "get_SkillId",
+    "get_SkillLevel",
+    "get_Abilities",
+    "get_IsDebuff",
+    "set_IsDebuff",
+    "get_Category",
+    "set_Category",
+    "get_IconCategory",
+    "set_IconCategory"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 433,
+     "fqn": "StandaloneSimulator.SkillDetail",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1397,
+     "method_count": 21,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 1,
+   "concrete_implementers": [
+    {
+     "idx": 433,
+     "fqn": "StandaloneSimulator.SkillDetail",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1397,
+     "method_count": 21,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 436,
+    "fqn": "StandaloneSimulator.ISkillParamModifier",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 1424,
+    "method_count": 11,
+    "parent": null
+   },
+   "methods": [
+    "get_BaseValue",
+    "get_SkillId",
+    "get_IsDebuff",
+    "CalcApplyValue",
+    "Apply",
+    "Apply",
+    "Apply",
+    "Update",
+    "AddAbilityTime",
+    "get_IsAfterRunAtFullSpeed",
+    "set_IsAfterRunAtFullSpeed"
+   ],
+   "direct_implementers": [],
+   "effective_count": 0,
+   "concrete_implementers": []
+  },
+  {
+   "interface": {
+    "idx": 437,
+    "fqn": "StandaloneSimulator.ISkillTrigger",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 342270,
+    "method_count": 0,
+    "parent": null
+   },
+   "methods": [],
+   "direct_implementers": [
+    {
+     "idx": 222,
+     "fqn": "StandaloneSimulator.SkillTriggerBase",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1012,
+     "method_count": 1,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 439,
+     "fqn": "StandaloneSimulator.SkillTriggerNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1436,
+     "method_count": 4,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 191,
+   "concrete_implementers": [
+    {
+     "idx": 228,
+     "fqn": "StandaloneSimulator.SkillTriggerAlways",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1018,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 229,
+     "fqn": "StandaloneSimulator.SkillTriggerMonth",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1020,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 230,
+     "fqn": "StandaloneSimulator.SkillTriggerGrade",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1021,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 231,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseCornerCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1022,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 232,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseRotation",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1023,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 233,
+     "fqn": "StandaloneSimulator.SkillTriggerGroundType",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1025,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 234,
+     "fqn": "StandaloneSimulator.SkillTriggerGroundCondition",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1027,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 235,
+     "fqn": "StandaloneSimulator.SkillTriggerFurlong",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1029,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 236,
+     "fqn": "StandaloneSimulator.SkillTriggerFurlongRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1030,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 237,
+     "fqn": "StandaloneSimulator.SkillTriggerStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1031,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 238,
+     "fqn": "StandaloneSimulator.SkillTriggerWhileInStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1033,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 239,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1035,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 240,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLatterHalfStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1037,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseStraightRandom"
+    },
+    {
+     "idx": 241,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstHalfStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1038,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseStraightRandom"
+    },
+    {
+     "idx": 242,
+     "fqn": "StandaloneSimulator.SkillTriggerLastStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1039,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 243,
+     "fqn": "StandaloneSimulator.SkillTriggerLastStraightOneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1041,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 244,
+     "fqn": "StandaloneSimulator.SkillTriggerLastStraight",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1043,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 245,
+     "fqn": "StandaloneSimulator.SkillTriggerStraightFrontType",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1045,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 246,
+     "fqn": "StandaloneSimulator.SkillTriggerSlope",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1047,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 248,
+     "fqn": "StandaloneSimulator.SkillTriggerUpSlopeRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1049,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerSlopeRandom"
+    },
+    {
+     "idx": 249,
+     "fqn": "StandaloneSimulator.SkillTriggerDownSlopeRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1050,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerSlopeRandom"
+    },
+    {
+     "idx": 251,
+     "fqn": "StandaloneSimulator.SkillTriggerUpSlopeRandomLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1052,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerSlopeRandomLaterHalf"
+    },
+    {
+     "idx": 252,
+     "fqn": "StandaloneSimulator.SkillTriggerDownSlopeRandomLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1053,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerSlopeRandomLaterHalf"
+    },
+    {
+     "idx": 253,
+     "fqn": "StandaloneSimulator.SkillTriggerCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1054,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 254,
+     "fqn": "StandaloneSimulator.SkillTriggerCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1055,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 255,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1057,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 256,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLatterHalfCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1059,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseCornerRandom"
+    },
+    {
+     "idx": 257,
+     "fqn": "StandaloneSimulator.SkillTriggerAllCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1060,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceSetBase"
+    },
+    {
+     "idx": 258,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1062,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 259,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1064,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 260,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCornerLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1066,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 261,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCornerRandomPhaseMiddle",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1068,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseFinalCornerRandom"
+    },
+    {
+     "idx": 262,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCornerRandomPhaseEnd",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1070,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseFinalCornerRandom"
+    },
+    {
+     "idx": 264,
+     "fqn": "StandaloneSimulator.SkillTriggerWeather",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1074,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 265,
+     "fqn": "StandaloneSimulator.SkillTriggerSeason",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1076,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 266,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceId",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1078,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 267,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceAccumulateTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1079,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 268,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceAccumulateTimeRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1080,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 269,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseBasisDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1081,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 270,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseDistanceType",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1083,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 271,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1085,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 272,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceTrackId",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1086,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 273,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceTightTrack",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1088,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 274,
+     "fqn": "StandaloneSimulator.SkillTriggerTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1090,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 275,
+     "fqn": "StandaloneSimulator.SkillTriggerIsDirtGrade",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1091,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 276,
+     "fqn": "StandaloneSimulator.SkillTriggerAbroad",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1092,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 277,
+     "fqn": "StandaloneSimulator.SkillTriggerExistCharaId",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1094,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 278,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateSpeedSkillCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1095,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 279,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateParamSkillCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1097,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 280,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateHealSkillCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1099,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 281,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceDiffTop",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1101,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 282,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceDiffTopFloat",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1102,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBaseInputFloat"
+    },
+    {
+     "idx": 283,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceDiffInfront",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1103,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 284,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceDiffBehind",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1104,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 285,
+     "fqn": "StandaloneSimulator.SkillTriggerBashinDiffInfront",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1105,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBaseFloat"
+    },
+    {
+     "idx": 286,
+     "fqn": "StandaloneSimulator.SkillTriggerBashinDiffBehind",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1106,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBaseFloat"
+    },
+    {
+     "idx": 287,
+     "fqn": "StandaloneSimulator.SkillTriggerIsLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1107,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 288,
+     "fqn": "StandaloneSimulator.SkillTriggerLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1109,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 289,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalGradeHigherCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1111,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 290,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalGradeLowerCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1112,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 291,
+     "fqn": "StandaloneSimulator.SkillTriggerOvertake",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1113,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 292,
+     "fqn": "StandaloneSimulator.SkillTriggerOvertakeTargetContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1114,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 293,
+     "fqn": "StandaloneSimulator.SkillTriggerOvertakeTargetHaveNoOrderUpContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1115,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 294,
+     "fqn": "StandaloneSimulator.SkillTriggerOvertakeTargetHaveNoOrderDownContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1116,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 295,
+     "fqn": "StandaloneSimulator.SkillTriggerLaneType",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1117,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 296,
+     "fqn": "StandaloneSimulator.SkillTriggerLanePer",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1118,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 297,
+     "fqn": "StandaloneSimulator.SkillTriggerMoveLane",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1119,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 298,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderOneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1120,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 299,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrder",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1121,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 300,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpPhaseMiddle",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1122,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 301,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpPhaseEndAfter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1124,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 302,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1126,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 303,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1128,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 304,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpFinalCornerAfter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1130,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 305,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1132,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 306,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownPhaseMiddle",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1134,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 307,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownPhaseEndAfter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1136,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 308,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1138,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 309,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1140,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 310,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownFinalCornerAfter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1142,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 311,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1144,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 312,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyle",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1146,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 313,
+     "fqn": "StandaloneSimulator.SkillTriggerIsRunningStyleCountMax",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1148,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 314,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRateInContinue",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1149,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 315,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRateOutContinue",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1150,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 316,
+     "fqn": "StandaloneSimulator.SkillTriggerOrder",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1151,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 317,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1152,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 318,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRateLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1153,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 319,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1154,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 320,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRateFinalCornerEnd",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1155,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 321,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderFinalCornerEnd",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1156,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 322,
+     "fqn": "StandaloneSimulator.SkillTriggerMotivation",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1157,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 323,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularity",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1158,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 324,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularityRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1160,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 325,
+     "fqn": "StandaloneSimulator.SkillTriggerGateNumber",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1162,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 326,
+     "fqn": "StandaloneSimulator.SkillTriggerGateNumberRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1163,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 327,
+     "fqn": "StandaloneSimulator.SkillTriggerPostNumber",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1164,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 328,
+     "fqn": "StandaloneSimulator.SkillTriggerPostNumberRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1166,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 329,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseDistanceRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1168,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 330,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseRemainDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1169,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 331,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1170,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 332,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseViewerIdRemainDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1171,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 333,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseDistanceDiffRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1172,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 334,
+     "fqn": "StandaloneSimulator.SkillTriggerPhase",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1173,
+     "method_count": 4,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 335,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1177,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 336,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstQuarter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1179,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 337,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1181,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 338,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLaterQuarter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1183,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 339,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1185,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 340,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLaterHalfRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1187,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 341,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstHalfRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1189,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 342,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstQuarterRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1191,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 343,
+     "fqn": "StandaloneSimulator.SkillTriggerAllPhaseRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1193,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseRandom"
+    },
+    {
+     "idx": 344,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceRateAfterRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1194,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 345,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseInfrontNearTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1195,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 346,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindNearTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1196,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 347,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseInfrontNearLaneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1197,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 348,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindNearLaneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1198,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 349,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindNearLaneTimeParamSet",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1199,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 350,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindIn",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1200,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 351,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindOut",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1201,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 352,
+     "fqn": "StandaloneSimulator.SkillTriggerOtherHorseBehind",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1202,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 353,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlocked",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1203,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 354,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedFront",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1204,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 355,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedSide",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1205,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 356,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedAllContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1206,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 357,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedFrontContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1207,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 358,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedSideContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1208,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 359,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedFrontHpEmpty",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1209,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 360,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedFrontHpEmptyContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1210,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 361,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1211,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 362,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleCountOtherSelf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1212,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 363,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleCountSame",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1213,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 364,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleCountSameRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1215,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 365,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleEqualPopularityOne",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1217,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 366,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularityTopIconNum",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1219,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 367,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularityIconNum",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1221,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 368,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateCountPhase",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1223,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 369,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateCountLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1225,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 370,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1227,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 371,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateCountAllTeam",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1229,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 372,
+     "fqn": "StandaloneSimulator.SkillTriggerIsActivateAnySkill",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1231,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 373,
+     "fqn": "StandaloneSimulator.SkillTriggerIsActivateHealSkill",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1233,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 374,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateSkillTagGroup",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1235,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 376,
+     "fqn": "StandaloneSimulator.SkillTriggerOtherCharacterActivateAdvantageSkill",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1238,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerCharacterActivateAdvantageSkillBase"
+    },
+    {
+     "idx": 377,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularityTopCharacterActivateAdvantageSkill",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1239,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerCharacterActivateAdvantageSkillBase"
+    },
+    {
+     "idx": 378,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateOtherSkillDetail",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1240,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 379,
+     "fqn": "StandaloneSimulator.SkillTriggerTemptationCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1241,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 380,
+     "fqn": "StandaloneSimulator.SkillTriggerTemptationBehind",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1242,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 381,
+     "fqn": "StandaloneSimulator.SkillTriggerTemptationInfront",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1243,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 382,
+     "fqn": "StandaloneSimulator.SkillTriggerTemptation",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1244,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 383,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleTemptationCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1246,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 384,
+     "fqn": "StandaloneSimulator.SkillTriggerCompeteFightCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1247,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 385,
+     "fqn": "StandaloneSimulator.SkillTriggerGoodStart",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1248,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 386,
+     "fqn": "StandaloneSimulator.SkillTriggerBadStart",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1249,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 387,
+     "fqn": "StandaloneSimulator.SkillTriggerBaseSpeed",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1250,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 388,
+     "fqn": "StandaloneSimulator.SkillTriggerBaseStamina",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1251,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 389,
+     "fqn": "StandaloneSimulator.SkillTriggerBasePower",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1252,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 390,
+     "fqn": "StandaloneSimulator.SkillTriggerBaseGuts",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1253,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 391,
+     "fqn": "StandaloneSimulator.SkillTriggerBaseWiz",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1254,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 392,
+     "fqn": "StandaloneSimulator.SkillTriggerHp",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1255,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBaseFloat"
+    },
+    {
+     "idx": 393,
+     "fqn": "StandaloneSimulator.SkillTriggerHpPer",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1256,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 394,
+     "fqn": "StandaloneSimulator.SkillTriggerHpEmpty",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1257,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 395,
+     "fqn": "StandaloneSimulator.SkillTriggerHpEmptyOneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1258,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 396,
+     "fqn": "StandaloneSimulator.SkillTriggerCurrentSpeed",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1259,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 397,
+     "fqn": "StandaloneSimulator.SkillTriggerSpeedOrder",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1260,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 398,
+     "fqn": "StandaloneSimulator.SkillTriggerSurrounded",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1261,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 399,
+     "fqn": "StandaloneSimulator.SkillTriggerNearHorseCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1262,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 400,
+     "fqn": "StandaloneSimulator.SkillTriggerNearAroundAccumulateTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1263,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 401,
+     "fqn": "StandaloneSimulator.SkillTriggerNearFrontHorseCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1264,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 402,
+     "fqn": "StandaloneSimulator.SkillTriggerNearBehindHorseCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1265,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 403,
+     "fqn": "StandaloneSimulator.SkillTriggerVisibleHorse",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1266,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 404,
+     "fqn": "StandaloneSimulator.SkillTriggerSameSkillHorseCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1267,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 405,
+     "fqn": "StandaloneSimulator.SkillTriggerUsedParticularSkillId",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1268,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 406,
+     "fqn": "StandaloneSimulator.SkillTriggerUsedParticularSkillIdWithDetailIndex",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1269,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 407,
+     "fqn": "StandaloneSimulator.SkillTriggerRunAtFullSpeedRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1270,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 408,
+     "fqn": "StandaloneSimulator.SkillTriggerSuccessionSkillCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1271,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 409,
+     "fqn": "StandaloneSimulator.SkillTriggerRandomLot",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1272,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 410,
+     "fqn": "StandaloneSimulator.SkillTriggerRandomLotShared",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1273,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 411,
+     "fqn": "StandaloneSimulator.SkillTriggerRandomLotOtherActivate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1274,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 439,
+     "fqn": "StandaloneSimulator.SkillTriggerNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1436,
+     "method_count": 4,
+     "parent": "System.Object"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 441,
+    "fqn": "StandaloneSimulator.IRaceEventRecorder",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 1447,
+    "method_count": 25,
+    "parent": null
+   },
+   "methods": [
+    "AddSkillEvent",
+    "UpdateSkillEvent",
+    "FinishSkillEvent",
+    "AddScoreEvent",
+    "AddChallengeMatchPointEvent",
+    "AddCompeteTopEvent",
+    "UpdateCompeteTopEvent",
+    "AddCompeteFightEvent",
+    "UpdateCompeteFightEvent",
+    "AddReleaseConservePowerEvent",
+    "UpdateReleaseConservePowerEvent",
+    "AddStaminaLimitBreakBuffEvent",
+    "UpdateStaminaLimitBreakBuffEvent",
+    "AddCompeteBeforeSpurtEvent",
+    "UpdateCompeteBeforeSpurtEvent",
+    "AddStaminaKeepEvent",
+    "UpdateStaminaKeepEvent",
+    "AddSecureLeadEvent",
+    "UpdateSecureLeadEvent",
+    "AddPerformanceEvent",
+    "AddLastSpurtEvent",
+    "AddTemptationEvent",
+    "UpdateTemptationEvent",
+    "AddBadStartEvent",
+    "AddRunAtFullSpeedEvent"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 16694,
+     "fqn": "Gallop.RaceEventRecorderNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 112905,
+     "method_count": 26,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 16729,
+     "fqn": "Gallop.RaceManager",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 113308,
+     "method_count": 231,
+     "parent": "Gallop.MonoSingleton`1"
+    }
+   ],
+   "effective_count": 6,
+   "concrete_implementers": [
+    {
+     "idx": 16694,
+     "fqn": "Gallop.RaceEventRecorderNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 112905,
+     "method_count": 26,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 16730,
+     "fqn": "Gallop.RaceManagerCutInEditor",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113560,
+     "method_count": 3,
+     "parent": "Gallop.RaceManagerReplay"
+    },
+    {
+     "idx": 16734,
+     "fqn": "Gallop.RaceManagerReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113563,
+     "method_count": 23,
+     "parent": "Gallop.RaceManagerReplayBase"
+    },
+    {
+     "idx": 16754,
+     "fqn": "Gallop.RaceManagerStoryReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113899,
+     "method_count": 77,
+     "parent": "Gallop.RaceManagerReplayBase"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 442,
+    "fqn": "StandaloneSimulator.IRaceRandomGenerator",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 1472,
+    "method_count": 4,
+    "parent": null
+   },
+   "methods": [
+    "GetRandom",
+    "GetRandom",
+    "GetRandom",
+    "GetRandom"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 446,
+     "fqn": "StandaloneSimulator.RaceRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1496,
+     "method_count": 6,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 16729,
+     "fqn": "Gallop.RaceManager",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 113308,
+     "method_count": 231,
+     "parent": "Gallop.MonoSingleton`1"
+    }
+   ],
+   "effective_count": 6,
+   "concrete_implementers": [
+    {
+     "idx": 446,
+     "fqn": "StandaloneSimulator.RaceRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1496,
+     "method_count": 6,
+     "parent": "System.Object"
+    },
+    {
+     "idx": 16730,
+     "fqn": "Gallop.RaceManagerCutInEditor",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113560,
+     "method_count": 3,
+     "parent": "Gallop.RaceManagerReplay"
+    },
+    {
+     "idx": 16734,
+     "fqn": "Gallop.RaceManagerReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113563,
+     "method_count": 23,
+     "parent": "Gallop.RaceManagerReplayBase"
+    },
+    {
+     "idx": 16754,
+     "fqn": "Gallop.RaceManagerStoryReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113899,
+     "method_count": 77,
+     "parent": "Gallop.RaceManagerReplayBase"
+    }
+   ]
+  },
+  {
+   "interface": {
+    "idx": 443,
+    "fqn": "StandaloneSimulator.IRaceTimeAccessor",
+    "image": "umamusume.dll",
+    "flags": "0xa1",
+    "abstract": true,
+    "interface": true,
+    "methodStart_meta": 1476,
+    "method_count": 6,
+    "parent": null
+   },
+   "methods": [
+    "get_AccumulateTimeSinceStartWithRunUp",
+    "get_AccumulateTimeSinceStartWithoutRunUp",
+    "get_CurrentFrame",
+    "get_ElapsedTime",
+    "get_MainDeltaTimeScale",
+    "get_SkillCutInElapsedTime"
+   ],
+   "direct_implementers": [
+    {
+     "idx": 16729,
+     "fqn": "Gallop.RaceManager",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 113308,
+     "method_count": 231,
+     "parent": "Gallop.MonoSingleton`1"
+    },
+    {
+     "idx": 16769,
+     "fqn": "Gallop.RaceTimeAccessorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 114025,
+     "method_count": 7,
+     "parent": "System.Object"
+    }
+   ],
+   "effective_count": 6,
+   "concrete_implementers": [
+    {
+     "idx": 16730,
+     "fqn": "Gallop.RaceManagerCutInEditor",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113560,
+     "method_count": 3,
+     "parent": "Gallop.RaceManagerReplay"
+    },
+    {
+     "idx": 16734,
+     "fqn": "Gallop.RaceManagerReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113563,
+     "method_count": 23,
+     "parent": "Gallop.RaceManagerReplayBase"
+    },
+    {
+     "idx": 16754,
+     "fqn": "Gallop.RaceManagerStoryReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113899,
+     "method_count": 77,
+     "parent": "Gallop.RaceManagerReplayBase"
+    },
+    {
+     "idx": 16769,
+     "fqn": "Gallop.RaceTimeAccessorNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 114025,
+     "method_count": 7,
+     "parent": "System.Object"
+    }
+   ]
+  }
+ ],
+ "abstract_base_descendants": {
+  "Gallop.HorseRaceAIBase": {
+   "base": {
+    "idx": 15700,
+    "fqn": "Gallop.HorseRaceAIBase",
+    "image": "umamusume.dll",
+    "flags": "0x81",
+    "abstract": true,
+    "interface": false,
+    "methodStart_meta": 104489,
+    "method_count": 125,
+    "parent": "System.Object"
+   },
+   "descendants": [
+    {
+     "idx": 15701,
+     "fqn": "Gallop.HorseRaceAIReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104614,
+     "method_count": 30,
+     "parent": "Gallop.HorseRaceAIBase"
+    }
+   ]
+  },
+  "Gallop.HorseRaceInfo": {
+   "base": {
+    "idx": 15703,
+    "fqn": "Gallop.HorseRaceInfo",
+    "image": "umamusume.dll",
+    "flags": "0x81",
+    "abstract": true,
+    "interface": false,
+    "methodStart_meta": 104644,
+    "method_count": 295,
+    "parent": "System.Object"
+   },
+   "descendants": [
+    {
+     "idx": 15704,
+     "fqn": "Gallop.HorseRaceInfoReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 104939,
+     "method_count": 51,
+     "parent": "Gallop.HorseRaceInfo"
+    },
+    {
+     "idx": 15706,
+     "fqn": "Gallop.HorseRaceInfoStoryReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105209,
+     "method_count": 3,
+     "parent": "Gallop.HorseRaceInfoReplay"
+    }
+   ]
+  },
+  "Gallop.RaceManager": {
+   "base": {
+    "idx": 16729,
+    "fqn": "Gallop.RaceManager",
+    "image": "umamusume.dll",
+    "flags": "0x81",
+    "abstract": true,
+    "interface": false,
+    "methodStart_meta": 113308,
+    "method_count": 231,
+    "parent": "Gallop.MonoSingleton`1"
+   },
+   "descendants": [
+    {
+     "idx": 16730,
+     "fqn": "Gallop.RaceManagerCutInEditor",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113560,
+     "method_count": 3,
+     "parent": "Gallop.RaceManagerReplay"
+    },
+    {
+     "idx": 16734,
+     "fqn": "Gallop.RaceManagerReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113563,
+     "method_count": 23,
+     "parent": "Gallop.RaceManagerReplayBase"
+    },
+    {
+     "idx": 16753,
+     "fqn": "Gallop.RaceManagerReplayBase",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 113601,
+     "method_count": 241,
+     "parent": "Gallop.RaceManager"
+    },
+    {
+     "idx": 16754,
+     "fqn": "Gallop.RaceManagerStoryReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 113899,
+     "method_count": 77,
+     "parent": "Gallop.RaceManagerReplayBase"
+    }
+   ]
+  },
+  "Gallop.SkillManager": {
+   "base": {
+    "idx": 16488,
+    "fqn": "Gallop.SkillManager",
+    "image": "umamusume.dll",
+    "flags": "0x81",
+    "abstract": true,
+    "interface": false,
+    "methodStart_meta": 112552,
+    "method_count": 24,
+    "parent": "System.Object"
+   },
+   "descendants": [
+    {
+     "idx": 16489,
+     "fqn": "Gallop.SkillManagerReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 112576,
+     "method_count": 4,
+     "parent": "Gallop.SkillManager"
+    }
+   ]
+  },
+  "Gallop.RaceHorseManagerBase": {
+   "base": {
+    "idx": 15719,
+    "fqn": "Gallop.RaceHorseManagerBase",
+    "image": "umamusume.dll",
+    "flags": "0x81",
+    "abstract": true,
+    "interface": false,
+    "methodStart_meta": 105463,
+    "method_count": 60,
+    "parent": "System.Object"
+   },
+   "descendants": [
+    {
+     "idx": 15720,
+     "fqn": "Gallop.RaceHorseManagerCutInEditor",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105530,
+     "method_count": 7,
+     "parent": "Gallop.RaceHorseManagerBase"
+    },
+    {
+     "idx": 15723,
+     "fqn": "Gallop.RaceHorseManagerReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105537,
+     "method_count": 11,
+     "parent": "Gallop.RaceHorseManagerBase"
+    }
+   ]
+  },
+  "Gallop.CourseManager": {
+   "base": {
+    "idx": 15612,
+    "fqn": "Gallop.CourseManager",
+    "image": "umamusume.dll",
+    "flags": "0x81",
+    "abstract": true,
+    "interface": false,
+    "methodStart_meta": 103718,
+    "method_count": 54,
+    "parent": "UnityEngine.MonoBehaviour"
+   },
+   "descendants": [
+    {
+     "idx": 15615,
+     "fqn": "Gallop.CourseManagerReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 103772,
+     "method_count": 65,
+     "parent": "Gallop.CourseManager"
+    }
+   ]
+  },
+  "Gallop.RaceViewBase": {
+   "base": {
+    "idx": 16470,
+    "fqn": "Gallop.RaceViewBase",
+    "image": "umamusume.dll",
+    "flags": "0x81",
+    "abstract": true,
+    "interface": false,
+    "methodStart_meta": 112118,
+    "method_count": 117,
+    "parent": "UnityEngine.MonoBehaviour"
+   },
+   "descendants": [
+    {
+     "idx": 16479,
+     "fqn": "Gallop.RaceViewReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 112317,
+     "method_count": 105,
+     "parent": "Gallop.RaceViewBase"
+    },
+    {
+     "idx": 16482,
+     "fqn": "Gallop.RaceViewStoryReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 112455,
+     "method_count": 59,
+     "parent": "Gallop.RaceViewBase"
+    },
+    {
+     "idx": 16484,
+     "fqn": "Gallop.ReceViewLegendReplay",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 112524,
+     "method_count": 6,
+     "parent": "Gallop.RaceViewReplay"
+    }
+   ]
+  },
+  "StandaloneSimulator.SkillTriggerBase": {
+   "base": {
+    "idx": 222,
+    "fqn": "StandaloneSimulator.SkillTriggerBase",
+    "image": "umamusume.dll",
+    "flags": "0x81",
+    "abstract": true,
+    "interface": false,
+    "methodStart_meta": 1012,
+    "method_count": 1,
+    "parent": "System.Object"
+   },
+   "descendants": [
+    {
+     "idx": 223,
+     "fqn": "StandaloneSimulator.SkillTriggerParamBase",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1013,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 224,
+     "fqn": "StandaloneSimulator.SkillTriggerParamBaseFloat",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1014,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 225,
+     "fqn": "StandaloneSimulator.SkillTriggerParamBaseInputFloat",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1015,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBaseFloat"
+    },
+    {
+     "idx": 226,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceBase",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1016,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 227,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceSetBase",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1017,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 228,
+     "fqn": "StandaloneSimulator.SkillTriggerAlways",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1018,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 229,
+     "fqn": "StandaloneSimulator.SkillTriggerMonth",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1020,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 230,
+     "fqn": "StandaloneSimulator.SkillTriggerGrade",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1021,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 231,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseCornerCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1022,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 232,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseRotation",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1023,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 233,
+     "fqn": "StandaloneSimulator.SkillTriggerGroundType",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1025,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 234,
+     "fqn": "StandaloneSimulator.SkillTriggerGroundCondition",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1027,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 235,
+     "fqn": "StandaloneSimulator.SkillTriggerFurlong",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1029,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 236,
+     "fqn": "StandaloneSimulator.SkillTriggerFurlongRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1030,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 237,
+     "fqn": "StandaloneSimulator.SkillTriggerStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1031,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 238,
+     "fqn": "StandaloneSimulator.SkillTriggerWhileInStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1033,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 239,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1035,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 240,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLatterHalfStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1037,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseStraightRandom"
+    },
+    {
+     "idx": 241,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstHalfStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1038,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseStraightRandom"
+    },
+    {
+     "idx": 242,
+     "fqn": "StandaloneSimulator.SkillTriggerLastStraightRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1039,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 243,
+     "fqn": "StandaloneSimulator.SkillTriggerLastStraightOneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1041,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 244,
+     "fqn": "StandaloneSimulator.SkillTriggerLastStraight",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1043,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 245,
+     "fqn": "StandaloneSimulator.SkillTriggerStraightFrontType",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1045,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 246,
+     "fqn": "StandaloneSimulator.SkillTriggerSlope",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1047,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 247,
+     "fqn": "StandaloneSimulator.SkillTriggerSlopeRandom",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1048,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 248,
+     "fqn": "StandaloneSimulator.SkillTriggerUpSlopeRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1049,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerSlopeRandom"
+    },
+    {
+     "idx": 249,
+     "fqn": "StandaloneSimulator.SkillTriggerDownSlopeRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1050,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerSlopeRandom"
+    },
+    {
+     "idx": 250,
+     "fqn": "StandaloneSimulator.SkillTriggerSlopeRandomLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1051,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 251,
+     "fqn": "StandaloneSimulator.SkillTriggerUpSlopeRandomLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1052,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerSlopeRandomLaterHalf"
+    },
+    {
+     "idx": 252,
+     "fqn": "StandaloneSimulator.SkillTriggerDownSlopeRandomLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1053,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerSlopeRandomLaterHalf"
+    },
+    {
+     "idx": 253,
+     "fqn": "StandaloneSimulator.SkillTriggerCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1054,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 254,
+     "fqn": "StandaloneSimulator.SkillTriggerCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1055,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 255,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1057,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 256,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLatterHalfCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1059,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseCornerRandom"
+    },
+    {
+     "idx": 257,
+     "fqn": "StandaloneSimulator.SkillTriggerAllCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1060,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceSetBase"
+    },
+    {
+     "idx": 258,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1062,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 259,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1064,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 260,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCornerLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1066,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 261,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCornerRandomPhaseMiddle",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1068,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseFinalCornerRandom"
+    },
+    {
+     "idx": 262,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalCornerRandomPhaseEnd",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1070,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseFinalCornerRandom"
+    },
+    {
+     "idx": 263,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFinalCornerRandom",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1072,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 264,
+     "fqn": "StandaloneSimulator.SkillTriggerWeather",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1074,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 265,
+     "fqn": "StandaloneSimulator.SkillTriggerSeason",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1076,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 266,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceId",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1078,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 267,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceAccumulateTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1079,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 268,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceAccumulateTimeRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1080,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 269,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseBasisDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1081,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 270,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseDistanceType",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1083,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 271,
+     "fqn": "StandaloneSimulator.SkillTriggerCourseDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1085,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 272,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceTrackId",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1086,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 273,
+     "fqn": "StandaloneSimulator.SkillTriggerRaceTightTrack",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1088,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 274,
+     "fqn": "StandaloneSimulator.SkillTriggerTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1090,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 275,
+     "fqn": "StandaloneSimulator.SkillTriggerIsDirtGrade",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1091,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 276,
+     "fqn": "StandaloneSimulator.SkillTriggerAbroad",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1092,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 277,
+     "fqn": "StandaloneSimulator.SkillTriggerExistCharaId",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1094,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 278,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateSpeedSkillCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1095,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 279,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateParamSkillCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1097,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 280,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateHealSkillCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1099,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 281,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceDiffTop",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1101,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 282,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceDiffTopFloat",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1102,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBaseInputFloat"
+    },
+    {
+     "idx": 283,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceDiffInfront",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1103,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 284,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceDiffBehind",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1104,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 285,
+     "fqn": "StandaloneSimulator.SkillTriggerBashinDiffInfront",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1105,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBaseFloat"
+    },
+    {
+     "idx": 286,
+     "fqn": "StandaloneSimulator.SkillTriggerBashinDiffBehind",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1106,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBaseFloat"
+    },
+    {
+     "idx": 287,
+     "fqn": "StandaloneSimulator.SkillTriggerIsLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1107,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 288,
+     "fqn": "StandaloneSimulator.SkillTriggerLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1109,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 289,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalGradeHigherCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1111,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 290,
+     "fqn": "StandaloneSimulator.SkillTriggerFinalGradeLowerCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1112,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 291,
+     "fqn": "StandaloneSimulator.SkillTriggerOvertake",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1113,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 292,
+     "fqn": "StandaloneSimulator.SkillTriggerOvertakeTargetContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1114,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 293,
+     "fqn": "StandaloneSimulator.SkillTriggerOvertakeTargetHaveNoOrderUpContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1115,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 294,
+     "fqn": "StandaloneSimulator.SkillTriggerOvertakeTargetHaveNoOrderDownContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1116,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 295,
+     "fqn": "StandaloneSimulator.SkillTriggerLaneType",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1117,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 296,
+     "fqn": "StandaloneSimulator.SkillTriggerLanePer",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1118,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 297,
+     "fqn": "StandaloneSimulator.SkillTriggerMoveLane",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1119,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 298,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderOneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1120,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 299,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrder",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1121,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 300,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpPhaseMiddle",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1122,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 301,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpPhaseEndAfter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1124,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 302,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1126,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 303,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1128,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 304,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpFinalCornerAfter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1130,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 305,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderUpLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1132,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 306,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownPhaseMiddle",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1134,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 307,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownPhaseEndAfter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1136,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 308,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownCorner",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1138,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 309,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1140,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 310,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownFinalCornerAfter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1142,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 311,
+     "fqn": "StandaloneSimulator.SkillTriggerChangeOrderDownLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1144,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 312,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyle",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1146,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 313,
+     "fqn": "StandaloneSimulator.SkillTriggerIsRunningStyleCountMax",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1148,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 314,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRateInContinue",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1149,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 315,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRateOutContinue",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1150,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 316,
+     "fqn": "StandaloneSimulator.SkillTriggerOrder",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1151,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 317,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1152,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 318,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRateLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1153,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 319,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderLastSpurt",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1154,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 320,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderRateFinalCornerEnd",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1155,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 321,
+     "fqn": "StandaloneSimulator.SkillTriggerOrderFinalCornerEnd",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1156,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 322,
+     "fqn": "StandaloneSimulator.SkillTriggerMotivation",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1157,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 323,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularity",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1158,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 324,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularityRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1160,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 325,
+     "fqn": "StandaloneSimulator.SkillTriggerGateNumber",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1162,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 326,
+     "fqn": "StandaloneSimulator.SkillTriggerGateNumberRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1163,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 327,
+     "fqn": "StandaloneSimulator.SkillTriggerPostNumber",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1164,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 328,
+     "fqn": "StandaloneSimulator.SkillTriggerPostNumberRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1166,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 329,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseDistanceRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1168,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 330,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseRemainDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1169,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 331,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1170,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 332,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseViewerIdRemainDistance",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1171,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 333,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseDistanceDiffRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1172,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 334,
+     "fqn": "StandaloneSimulator.SkillTriggerPhase",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1173,
+     "method_count": 4,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 335,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1177,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 336,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstQuarter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1179,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 337,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1181,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 338,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLaterQuarter",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1183,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 339,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1185,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 340,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseLaterHalfRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1187,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 341,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstHalfRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1189,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 342,
+     "fqn": "StandaloneSimulator.SkillTriggerPhaseFirstQuarterRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1191,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 343,
+     "fqn": "StandaloneSimulator.SkillTriggerAllPhaseRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1193,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerPhaseRandom"
+    },
+    {
+     "idx": 344,
+     "fqn": "StandaloneSimulator.SkillTriggerDistanceRateAfterRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1194,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 345,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseInfrontNearTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1195,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 346,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindNearTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1196,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 347,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseInfrontNearLaneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1197,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 348,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindNearLaneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1198,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 349,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindNearLaneTimeParamSet",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1199,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 350,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindIn",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1200,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 351,
+     "fqn": "StandaloneSimulator.SkillTriggerHorseBehindOut",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1201,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 352,
+     "fqn": "StandaloneSimulator.SkillTriggerOtherHorseBehind",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1202,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 353,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlocked",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1203,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 354,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedFront",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1204,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 355,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedSide",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1205,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 356,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedAllContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1206,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 357,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedFrontContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1207,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 358,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedSideContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1208,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 359,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedFrontHpEmpty",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1209,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 360,
+     "fqn": "StandaloneSimulator.SkillTriggerBeBlockedFrontHpEmptyContinueTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1210,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 361,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1211,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 362,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleCountOtherSelf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1212,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 363,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleCountSame",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1213,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 364,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleCountSameRate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1215,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 365,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleEqualPopularityOne",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1217,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 366,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularityTopIconNum",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1219,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 367,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularityIconNum",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1221,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 368,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateCountPhase",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1223,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 369,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateCountLaterHalf",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1225,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 370,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1227,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 371,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateCountAllTeam",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1229,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 372,
+     "fqn": "StandaloneSimulator.SkillTriggerIsActivateAnySkill",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1231,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 373,
+     "fqn": "StandaloneSimulator.SkillTriggerIsActivateHealSkill",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1233,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 374,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateSkillTagGroup",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1235,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 375,
+     "fqn": "StandaloneSimulator.SkillTriggerCharacterActivateAdvantageSkillBase",
+     "image": "umamusume.dll",
+     "flags": "0x81",
+     "abstract": true,
+     "interface": false,
+     "methodStart_meta": 1237,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 376,
+     "fqn": "StandaloneSimulator.SkillTriggerOtherCharacterActivateAdvantageSkill",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1238,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerCharacterActivateAdvantageSkillBase"
+    },
+    {
+     "idx": 377,
+     "fqn": "StandaloneSimulator.SkillTriggerPopularityTopCharacterActivateAdvantageSkill",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1239,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerCharacterActivateAdvantageSkillBase"
+    },
+    {
+     "idx": 378,
+     "fqn": "StandaloneSimulator.SkillTriggerActivateOtherSkillDetail",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1240,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 379,
+     "fqn": "StandaloneSimulator.SkillTriggerTemptationCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1241,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 380,
+     "fqn": "StandaloneSimulator.SkillTriggerTemptationBehind",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1242,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 381,
+     "fqn": "StandaloneSimulator.SkillTriggerTemptationInfront",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1243,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 382,
+     "fqn": "StandaloneSimulator.SkillTriggerTemptation",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1244,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 383,
+     "fqn": "StandaloneSimulator.SkillTriggerRunningStyleTemptationCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1246,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 384,
+     "fqn": "StandaloneSimulator.SkillTriggerCompeteFightCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1247,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 385,
+     "fqn": "StandaloneSimulator.SkillTriggerGoodStart",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1248,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 386,
+     "fqn": "StandaloneSimulator.SkillTriggerBadStart",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1249,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 387,
+     "fqn": "StandaloneSimulator.SkillTriggerBaseSpeed",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1250,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 388,
+     "fqn": "StandaloneSimulator.SkillTriggerBaseStamina",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1251,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 389,
+     "fqn": "StandaloneSimulator.SkillTriggerBasePower",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1252,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 390,
+     "fqn": "StandaloneSimulator.SkillTriggerBaseGuts",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1253,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 391,
+     "fqn": "StandaloneSimulator.SkillTriggerBaseWiz",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1254,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 392,
+     "fqn": "StandaloneSimulator.SkillTriggerHp",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1255,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBaseFloat"
+    },
+    {
+     "idx": 393,
+     "fqn": "StandaloneSimulator.SkillTriggerHpPer",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1256,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 394,
+     "fqn": "StandaloneSimulator.SkillTriggerHpEmpty",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1257,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 395,
+     "fqn": "StandaloneSimulator.SkillTriggerHpEmptyOneTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1258,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 396,
+     "fqn": "StandaloneSimulator.SkillTriggerCurrentSpeed",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1259,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 397,
+     "fqn": "StandaloneSimulator.SkillTriggerSpeedOrder",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1260,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 398,
+     "fqn": "StandaloneSimulator.SkillTriggerSurrounded",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1261,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 399,
+     "fqn": "StandaloneSimulator.SkillTriggerNearHorseCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1262,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 400,
+     "fqn": "StandaloneSimulator.SkillTriggerNearAroundAccumulateTime",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1263,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 401,
+     "fqn": "StandaloneSimulator.SkillTriggerNearFrontHorseCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1264,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 402,
+     "fqn": "StandaloneSimulator.SkillTriggerNearBehindHorseCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1265,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 403,
+     "fqn": "StandaloneSimulator.SkillTriggerVisibleHorse",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1266,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 404,
+     "fqn": "StandaloneSimulator.SkillTriggerSameSkillHorseCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1267,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 405,
+     "fqn": "StandaloneSimulator.SkillTriggerUsedParticularSkillId",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1268,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 406,
+     "fqn": "StandaloneSimulator.SkillTriggerUsedParticularSkillIdWithDetailIndex",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1269,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    },
+    {
+     "idx": 407,
+     "fqn": "StandaloneSimulator.SkillTriggerRunAtFullSpeedRandom",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1270,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerDistanceBase"
+    },
+    {
+     "idx": 408,
+     "fqn": "StandaloneSimulator.SkillTriggerSuccessionSkillCount",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1271,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 409,
+     "fqn": "StandaloneSimulator.SkillTriggerRandomLot",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1272,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 410,
+     "fqn": "StandaloneSimulator.SkillTriggerRandomLotShared",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1273,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerParamBase"
+    },
+    {
+     "idx": 411,
+     "fqn": "StandaloneSimulator.SkillTriggerRandomLotOtherActivate",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 1274,
+     "method_count": 1,
+     "parent": "StandaloneSimulator.SkillTriggerBase"
+    }
+   ]
+  },
+  "StandaloneSimulator.TargetLaneStrategyBase": {
+   "base": {
+    "idx": 202,
+    "fqn": "StandaloneSimulator.TargetLaneStrategyBase",
+    "image": "umamusume.dll",
+    "flags": "0x81",
+    "abstract": true,
+    "interface": false,
+    "methodStart_meta": 941,
+    "method_count": 6,
+    "parent": "System.Object"
+   },
+   "descendants": [
+    {
+     "idx": 203,
+     "fqn": "StandaloneSimulator.TargetLaneStrategyNull",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 947,
+     "method_count": 2,
+     "parent": "StandaloneSimulator.TargetLaneStrategyBase"
+    },
+    {
+     "idx": 204,
+     "fqn": "StandaloneSimulator.TargetLaneStrategyOverTake",
+     "image": "umamusume.dll",
+     "flags": "0x101",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 949,
+     "method_count": 10,
+     "parent": "StandaloneSimulator.TargetLaneStrategyBase"
+    },
+    {
+     "idx": 15731,
+     "fqn": "Gallop.TargetLaneStrategyOverRun",
+     "image": "umamusume.dll",
+     "flags": "0x1",
+     "abstract": false,
+     "interface": false,
+     "methodStart_meta": 105595,
+     "method_count": 3,
+     "parent": "StandaloneSimulator.TargetLaneStrategyBase"
+    }
+   ]
+  }
+ },
+ "skill_trigger": {
+  "types": 190,
+  "method_name_counts": {
+   ".ctor": 190,
+   "GetTag": 67,
+   "GetTagList": 5,
+   ".cctor": 1
+  },
+  "abstract": 10
+ },
+ "calculator_named_types_umamusume": [
+  {
+   "idx": 156,
+   "fqn": "StandaloneSimulator.HorseCompeteBeforeSpurtCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 657,
+   "method_count": 4,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 157,
+   "fqn": "StandaloneSimulator.HorseSecureLeadCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 661,
+   "method_count": 4,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 158,
+   "fqn": "StandaloneSimulator.HorseStaminaKeepCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 665,
+   "method_count": 3,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 159,
+   "fqn": "StandaloneSimulator.IHorseConsumeStaminaCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 668,
+   "method_count": 3,
+   "parent": null
+  },
+  {
+   "idx": 160,
+   "fqn": "StandaloneSimulator.IHorseStaminaKeepCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 671,
+   "method_count": 2,
+   "parent": null
+  },
+  {
+   "idx": 162,
+   "fqn": "StandaloneSimulator.HorseAccumulateConservePowerCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 749,
+   "method_count": 6,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 163,
+   "fqn": "StandaloneSimulator.HorseConservePowerCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 755,
+   "method_count": 6,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 164,
+   "fqn": "StandaloneSimulator.HorseRunAtFullSpeedCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 761,
+   "method_count": 3,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 165,
+   "fqn": "StandaloneSimulator.IHorseAccumulateConservePowerCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 764,
+   "method_count": 5,
+   "parent": null
+  },
+  {
+   "idx": 166,
+   "fqn": "StandaloneSimulator.IHorseConservePowerCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 769,
+   "method_count": 5,
+   "parent": null
+  },
+  {
+   "idx": 167,
+   "fqn": "StandaloneSimulator.IHorseRunAtFullSpeedCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 774,
+   "method_count": 2,
+   "parent": null
+  },
+  {
+   "idx": 168,
+   "fqn": "StandaloneSimulator.HorseStaminaLimitBreakBuffCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 776,
+   "method_count": 3,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 169,
+   "fqn": "StandaloneSimulator.IHorseStaminaLimitBreakBuffCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 779,
+   "method_count": 2,
+   "parent": null
+  },
+  {
+   "idx": 170,
+   "fqn": "StandaloneSimulator.HorseWizLimitBreakBuffCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 781,
+   "method_count": 4,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 171,
+   "fqn": "StandaloneSimulator.IHorseWizLimitBreakBuffCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 785,
+   "method_count": 2,
+   "parent": null
+  },
+  {
+   "idx": 172,
+   "fqn": "StandaloneSimulator.HorseDefeatCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 342270,
+   "method_count": 0,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 173,
+   "fqn": "StandaloneSimulator.HorseHpCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 787,
+   "method_count": 1,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 175,
+   "fqn": "StandaloneSimulator.HorseInitialLaneCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 788,
+   "method_count": 1,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 179,
+   "fqn": "StandaloneSimulator.HorseOrderCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 789,
+   "method_count": 6,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 182,
+   "fqn": "StandaloneSimulator.HorseOvertakeTargetCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 821,
+   "method_count": 7,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 185,
+   "fqn": "StandaloneSimulator.HorseParameterOrderCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 828,
+   "method_count": 3,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 186,
+   "fqn": "StandaloneSimulator.HorsePostNumberCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 839,
+   "method_count": 5,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 187,
+   "fqn": "StandaloneSimulator.HorseSlopeCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 844,
+   "method_count": 6,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 188,
+   "fqn": "StandaloneSimulator.HorseDelayCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 850,
+   "method_count": 4,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 191,
+   "fqn": "StandaloneSimulator.IHorsePaseMakerCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 872,
+   "method_count": 1,
+   "parent": null
+  },
+  {
+   "idx": 192,
+   "fqn": "StandaloneSimulator.HorsePaseMakerCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 873,
+   "method_count": 2,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 193,
+   "fqn": "StandaloneSimulator.HorsePositionKeepCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 875,
+   "method_count": 6,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 194,
+   "fqn": "StandaloneSimulator.IHorsePositionKeepCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 881,
+   "method_count": 5,
+   "parent": null
+  },
+  {
+   "idx": 199,
+   "fqn": "StandaloneSimulator.HorseTargetLaneCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 925,
+   "method_count": 8,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 200,
+   "fqn": "StandaloneSimulator.IHorseTargetLaneCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 933,
+   "method_count": 7,
+   "parent": null
+  },
+  {
+   "idx": 205,
+   "fqn": "StandaloneSimulator.HorseBaseTargetSpeedCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 959,
+   "method_count": 3,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 206,
+   "fqn": "StandaloneSimulator.HorseTargetSpeedCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 962,
+   "method_count": 4,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 207,
+   "fqn": "StandaloneSimulator.IHorseBaseTargetSpeedCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 966,
+   "method_count": 2,
+   "parent": null
+  },
+  {
+   "idx": 208,
+   "fqn": "StandaloneSimulator.IHorseTargetSpeedCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 968,
+   "method_count": 3,
+   "parent": null
+  },
+  {
+   "idx": 210,
+   "fqn": "StandaloneSimulator.HorseTemptationCalculatorNull",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 971,
+   "method_count": 8,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 211,
+   "fqn": "StandaloneSimulator.IHorseTemptationCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 979,
+   "method_count": 7,
+   "parent": null
+  },
+  {
+   "idx": 212,
+   "fqn": "StandaloneSimulator.HorseVisibleCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 986,
+   "method_count": 9,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 213,
+   "fqn": "StandaloneSimulator.IHorseVisibleCalculator",
+   "image": "umamusume.dll",
+   "flags": "0xa1",
+   "abstract": true,
+   "interface": true,
+   "methodStart_meta": 995,
+   "method_count": 4,
+   "parent": null
+  },
+  {
+   "idx": 218,
+   "fqn": "StandaloneSimulator.HorseChallengeMatchPointCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 1007,
+   "method_count": 1,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 220,
+   "fqn": "StandaloneSimulator.HorseScoreCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 1008,
+   "method_count": 1,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 221,
+   "fqn": "StandaloneSimulator.TeamScoreCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 1009,
+   "method_count": 3,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 431,
+   "fqn": "StandaloneSimulator.SkillAbilityValueLevelCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 1374,
+   "method_count": 3,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 444,
+   "fqn": "StandaloneSimulator.RaceBorderTimeCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 1482,
+   "method_count": 1,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 445,
+   "fqn": "StandaloneSimulator.RacePhaseCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 1483,
+   "method_count": 13,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 7283,
+   "fqn": "HorsePostNumberCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 54129,
+   "method_count": 2,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 7708,
+   "fqn": "SingleModeAutoPlaySuccessionFactorSelectCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 54964,
+   "method_count": 2,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 10181,
+   "fqn": "Gallop.MainStoryConditionRaceBonusCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 70527,
+   "method_count": 9,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 15691,
+   "fqn": "Gallop.HorseAccelCalculatorOverRun",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 104349,
+   "method_count": 2,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 15694,
+   "fqn": "Gallop.HorseMotionBlendRateCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 104462,
+   "method_count": 2,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 15698,
+   "fqn": "Gallop.HorseMotionSpeedCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 104485,
+   "method_count": 4,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 15707,
+   "fqn": "Gallop.HorseTargetLaneCalculatorOverRun",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 105212,
+   "method_count": 11,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 15708,
+   "fqn": "Gallop.HorseTargetSpeedCalculatorOverRun",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 105223,
+   "method_count": 5,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 28086,
+   "fqn": "Gallop.SingleModeAutoPlay.SingleModeAutoPlaySuccessionFactorSelectCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 184231,
+   "method_count": 9,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 29909,
+   "fqn": "RequireSkillPointCalculator",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 193257,
+   "method_count": 4,
+   "parent": "System.Object"
+  }
+ ],
+ "gallop_replay_named_types": [
+  {
+   "idx": 6263,
+   "fqn": "Gallop.DialogHeroesFinalMyEntryRaceReplayConfirm",
+   "image": "umamusume.dll",
+   "flags": "0x101",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 47537,
+   "method_count": 7,
+   "parent": "Gallop.DialogInnerBase"
+  },
+  {
+   "idx": 15615,
+   "fqn": "Gallop.CourseManagerReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 103772,
+   "method_count": 65,
+   "parent": "Gallop.CourseManager"
+  },
+  {
+   "idx": 15701,
+   "fqn": "Gallop.HorseRaceAIReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 104614,
+   "method_count": 30,
+   "parent": "Gallop.HorseRaceAIBase"
+  },
+  {
+   "idx": 15704,
+   "fqn": "Gallop.HorseRaceInfoReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 104939,
+   "method_count": 51,
+   "parent": "Gallop.HorseRaceInfo"
+  },
+  {
+   "idx": 15706,
+   "fqn": "Gallop.HorseRaceInfoStoryReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 105209,
+   "method_count": 3,
+   "parent": "Gallop.HorseRaceInfoReplay"
+  },
+  {
+   "idx": 15723,
+   "fqn": "Gallop.RaceHorseManagerReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 105537,
+   "method_count": 11,
+   "parent": "Gallop.RaceHorseManagerBase"
+  },
+  {
+   "idx": 15747,
+   "fqn": "Gallop.JikkyoAccessorReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 105689,
+   "method_count": 14,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 16302,
+   "fqn": "Gallop.RaceSoundReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 110364,
+   "method_count": 57,
+   "parent": "System.Object"
+  },
+  {
+   "idx": 16479,
+   "fqn": "Gallop.RaceViewReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 112317,
+   "method_count": 105,
+   "parent": "Gallop.RaceViewBase"
+  },
+  {
+   "idx": 16482,
+   "fqn": "Gallop.RaceViewStoryReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 112455,
+   "method_count": 59,
+   "parent": "Gallop.RaceViewBase"
+  },
+  {
+   "idx": 16484,
+   "fqn": "Gallop.ReceViewLegendReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 112524,
+   "method_count": 6,
+   "parent": "Gallop.RaceViewReplay"
+  },
+  {
+   "idx": 16489,
+   "fqn": "Gallop.SkillManagerReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 112576,
+   "method_count": 4,
+   "parent": "Gallop.SkillManager"
+  },
+  {
+   "idx": 16734,
+   "fqn": "Gallop.RaceManagerReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 113563,
+   "method_count": 23,
+   "parent": "Gallop.RaceManagerReplayBase"
+  },
+  {
+   "idx": 16753,
+   "fqn": "Gallop.RaceManagerReplayBase",
+   "image": "umamusume.dll",
+   "flags": "0x81",
+   "abstract": true,
+   "interface": false,
+   "methodStart_meta": 113601,
+   "method_count": 241,
+   "parent": "Gallop.RaceManager"
+  },
+  {
+   "idx": 16754,
+   "fqn": "Gallop.RaceManagerStoryReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 113899,
+   "method_count": 77,
+   "parent": "Gallop.RaceManagerReplayBase"
+  },
+  {
+   "idx": 16830,
+   "fqn": "Gallop.DialogRaceReplay",
+   "image": "umamusume.dll",
+   "flags": "0x1",
+   "abstract": false,
+   "interface": false,
+   "methodStart_meta": 114573,
+   "method_count": 7,
+   "parent": "Gallop.DialogInnerBase"
+  }
+ ]
+}

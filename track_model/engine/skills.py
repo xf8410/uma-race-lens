@@ -175,6 +175,10 @@ def normalize_skill(spec, distance, stub_hits):
            "force": bool(spec.get("force")), "no_lot": bool(spec.get("no_lot")),
            # 继承固有标记（succession_skill_count 求值用，输入侧标注[推断]）
            "succession": bool(spec.get("succession") or spec.get("inherited")),
+           # 消融标记（借 mioX 消融口径思想，GPL 不搬代码）：inert=只去效果、
+           # 保留发动（条件判定/冷却/发动史/事件照常），供配对消融避免
+           # 前提类技能（activate_count_*/is_used_skill_id 等）重复归因。
+           "inert": bool(spec.get("inert")),
            "branches": []}
     if "branches" in spec or "condition" in spec or "effects" in spec:  # 内联定义
         # branches: 多分支内联（detail 按序 1..n，或分支 dict 自带 detail）；

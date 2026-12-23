@@ -70,6 +70,66 @@ def test_surrogate_and_budget():
     best, _ = ex.beam_search(fake, budget=150)
     assert best[2] <= 150
 
+
+def test_purchase_layer_replacement_credit_evolution():
+    """购买层（借 mioX 思想）：金白/○◎替换不叠加、前置抵扣、实际价、
+    进化方向互斥、背景不计预算、降级不可购。"""
+    meta = {1: {"group_id": 10, "rarity": 1, "list_price": 90},    # ○
+            2: {"group_id": 10, "rarity": 1, "list_price": 110},   # ◎
+            3: {"group_id": 10, "rarity": 2, "list_price": 110},   # 金(与◎同价实物型)
+            4: {"group_id": 11, "rarity": 2, "list_price": 170},
+            5: {"group_id": 99, "rarity": 6, "list_price": 170,
+                "base_skill_id": 4, "evolution_key": "card1-rank3"},
+            6: {"group_id": 98, "rarity": 6, "list_price": 170,
+                "base_skill_id": 4, "evolution_key": "card1-rank3"}}
+    assert not ex.purchase_legal([1, 3], [], meta, 1500)[0]   # 白+金叠加非法
+    assert not ex.purchase_legal([1, 2], [], meta, 1500)[0]   # ○+◎叠加非法
+    assert not ex.purchase_legal([5, 6], [], meta, 1500)[0]   # 同原技两进化方向
+    assert not ex.purchase_legal([4, 5], [], meta, 1500)[0]   # 原技+进化叠加
+    assert ex.purchase_legal([2], [1], meta, 1500)[0]         # ○->◎升级合法
+    assert ex.purchase_legal([3], [1], meta, 1500)[0]         # 白->金升级合法
+    assert not ex.purchase_legal([1], [3], meta, 1500)[0]     # 降级非法
+    assert not ex.purchase_legal([3], [3], meta, 1500)[0]     # 背景已有重复购
+    assert ex.effective_ids([1, 4], [3, 5], meta) == [3, 5]   # 替换不叠加参战集
+    # 前置抵扣（列表价估计）：◎110 - ○90 = 20
+    c = ex.purchase_cost([2], [1], meta)
+    assert c["incremental_cost"] == 20 and c["per_skill"][0]["credit"] == 90
+    # 金与◎同价 -> 零增量估计必须标 price_uncertain，不得当免费
+    c2 = ex.purchase_cost([3], [2], meta)
+    assert c2["incremental_cost"] == 0 and c2["per_skill"][0]["price_uncertain"]
+    # 实际价（总价口径）优先：金实际200 - 白实际80 = 120，不再叠加列表价
+    c3 = ex.purchase_cost([3], [1], meta, {3: 200, 1: 80})
+    assert c3["incremental_cost"] == 120
+    assert not c3["per_skill"][0]["price_uncertain"]
+    assert "实际价" in c3["per_skill"][0]["price_source"]
+    # 无背景增量价=列表价（旧口径不变）；预算按增量计
+    assert ex.purchase_cost([3, 4], [], meta)["incremental_cost"] == 280
+    assert not ex.purchase_legal([4], [], meta, 100)[0]
+    assert ex.parse_id_list("200512,200281") == [200512, 200281]
+    assert ex.parse_actual_prices("200511:150,200281:80") == {200511: 150, 200281: 80}
+
+def test_dependency_and_beam_legality():
+    """发动史依赖标注 + beam 不选同 group/进化叠加组合。"""
+    info = ex.dependency_info("activate_count_heal>=3", "is_used_skill_id==200511")
+    assert info["history_dependent"] and info["used_skill_ids"] == [200511]
+    assert not ex.dependency_info("phase==1")["history_dependent"]
+    cond = {9: ["always==1"], 10: ["activate_count_heal>=1"],
+            11: ["is_used_skill_id==9"], 12: ["phase==1"]}
+    assert ex.dependent_ids_of(9, cond) == [10, 11]
+    fake = [{"id": 1, "cost": 100, "expected_delta_s": 0.2, "trigger_pos_median": 100,
+             "duration_s": 3, "efficiency_per_100pt": 0.2, "group_id": 10,
+             "rarity": 1, "base_skill_id": None},
+            {"id": 2, "cost": 100, "expected_delta_s": 0.2, "trigger_pos_median": 900,
+             "duration_s": 3, "efficiency_per_100pt": 0.2, "group_id": 10,
+             "rarity": 2, "base_skill_id": None},
+            {"id": 3, "cost": 100, "expected_delta_s": 0.15, "trigger_pos_median": 500,
+             "duration_s": 3, "efficiency_per_100pt": 0.15, "group_id": 11,
+             "rarity": 1, "base_skill_id": None}]
+    best, _ = ex.beam_search(fake, budget=300)
+    assert not ({1, 2} <= set(best[1])), best  # 同 group 不叠加（此前可同选）
+    g = ex.greedy(fake, budget=300)
+    assert not ({1, 2} <= set(g[1])), g
+
 if __name__ == "__main__":
     for name, fn in sorted(dict(globals()).items()):
         if name.startswith("test_"):

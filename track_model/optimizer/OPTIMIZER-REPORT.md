@@ -1,6 +1,6 @@
 # 构筑优化闭环原型报告（OPTIMIZER-REPORT）
 
-> **⚠️ 旧口径标注（第五批，2026-12-22）**：本 V1 报告与 `results/*.json`（无 -v2 后缀）为更早引擎口径，第五批未重录。仅作历史对照，不得与第五批口径 `batch5-patches01-06+gallop-2026-12-22` 结果混比。
+> **⚠️ 旧口径标注（第五批，2026-12-22）**：本 V1 报告与 `results/*.json`（无 -v2 后缀）为更早引擎口径，第五批优化器已重录为 V3（`OPTIMIZER-V3.md`）。本 V1 仅作历史对照，不得与第五批口径 `batch5-patches01-06+gallop-2026-12-22` 结果混比，主树 mioX 新口径亦不得混比。
 
 实现 `research/OPTIMIZATION-LOOP.md` 的最小闭环：三限制合法池 → CRN 配对单技能边际收益 → 真引擎贪心 + 局部搜索 → 确认块帕累托前沿 → holdout 终审 → 与矩阵推荐同协议对比。代码 `optimizer/optimizer.py`，明细 `optimizer/results/*.json`。
 

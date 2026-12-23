@@ -168,6 +168,48 @@ def test_eval_cache_resume():
     ev2.close()
 
 
+
+def test_combo_legal_purchase_layer():
+    """购买层：同原技多进化方向互斥、背景降级/重复不可购、升级合法。"""
+    pool = {1: {"_cost": 90, "group_id": 10, "rarity": 1, "_list_cost": 90},
+            2: {"_cost": 20, "group_id": 10, "rarity": 2, "_list_cost": 110},
+            3: {"_cost": 170, "group_id": 11, "rarity": 2, "_list_cost": 170},
+            4: {"_cost": 0, "group_id": 99, "rarity": 6, "_list_cost": 170,
+                "_base_skill_id": 3, "_evolution_key": "card1-rank3"},
+            5: {"_cost": 0, "group_id": 98, "rarity": 6, "_list_cost": 170,
+                "_base_skill_id": 3, "_evolution_key": "card1-rank3"}}
+    assert not opt.combo_legal((4, 5), pool, 1500)      # 两进化方向不可叠加
+    assert not opt.combo_legal((3, 4), pool, 1500)      # 原技+进化不可叠加
+    assert opt.combo_legal((2,), pool, 1500, background_ids=(1,))   # 白->金升级
+    assert not opt.combo_legal((1,), pool, 1500, background_ids=(2,))  # 降级
+    assert not opt.combo_legal((2,), pool, 1500, background_ids=(2,))  # 重复购
+
+
+def test_smoke_background_actual_prices():
+    """背景+实际价小池端到端：背景参战不计预算、增量价/抵扣字段、
+    inert LOO 双口径、dependent_ids、前提技候选登记。"""
+    blocks = {"screen": list(range(3000, 3003)), "confirm": list(range(3100, 3103)),
+              "holdout": list(range(3200, 3203))}
+    # 背景=末脚(200512,白)；实际价给全身全霊(200511,金,同group)总价200
+    r = opt.run_scenario(1, 2, 3, 10602, dict(opt.DEFAULT_STATS), 1500,
+                         workers=2, n_specific=4, n_generic=2, n_evolved=1,
+                         seed_blocks=blocks, background_ids=[200512],
+                         actual_prices={200511: 200, 200512: 80})
+    assert r["purchase"]["background_ids"] == [200512]
+    assert r["purchase"]["actual_prices"] == {"200511": 200, "200512": 80}
+    assert all("dependency" in x and "purchasable" in x for x in r["singles"])
+    assert all(x["purchasable"] for x in r["singles"]
+               if x["id"] in r["search_candidates"])
+    assert all(p["cost"] <= 1500 for p in r["pareto_front_confirm"])
+    ba = r["build_audit"]["knee_recommended"]
+    for row in ba["per_skill"]:
+        assert "loo_removal_marginal_J" in row and "dependent_ids" in row
+        assert row["loo_ablation"].startswith("inert")
+    gold = [x for x in r["singles"] if x["id"] == 200511]
+    if gold:  # 金在池时：增量=实际200-背景实际80=120（前置抵扣）
+        assert gold[0]["cost"] == 120 and gold[0]["credit"] == 80
+
+
 if __name__ == "__main__":
     for name, fn in sorted(dict(globals()).items()):
         if name.startswith("test_"):

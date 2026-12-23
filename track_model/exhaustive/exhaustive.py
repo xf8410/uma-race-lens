@@ -264,6 +264,204 @@ def choose_branch(row):
         return sum(abs(e["value"]) for e in b["effects"] if e["value"] > 0)
     return max(row["_compat"], key=score)
 
+
+# ---------- 购买层约束 + 消融依赖标注（借 mioX 思想，GPL 不搬代码） ----------
+# 思想来源：uma-team-repos/MIOX-DEEPDIVE.md §3.1/§2.2（实际价、背景技能、
+# 金/白与○/◎替换不叠加、前置抵扣、进化方向二选一；消融只去效果保留发动
+# + dependentIds）。本实现为我方独立设计，数值口径以 master-cdn 实物为准：
+# need_point 中金技价与同 group 最高白技价 312/349 组相等（2026-12-22 直读），
+# 故「列表价抵扣」只是模型估计、非游戏事实；零/负增量估计必须以用户实际价
+# 复核（price_uncertain 标注）。实际价语义（本层定义）：actual_prices[id] =
+# 该技从零购入的总价（购买界面显示价，含下位前置），增量价 = 总价 - 背景中
+# 被替换前置的总价（实际价优先、否则列表价），下限 0，不重复计费。
+HISTORY_KEYS = frozenset({
+    "activate_count_all", "activate_count_all_team", "activate_count_start",
+    "activate_count_middle", "activate_count_end_after",
+    "activate_count_later_half", "activate_count_heal",
+    "activate_count_param_skill", "is_activate_any_skill",
+    "is_activate_heal_skill", "is_activate_other_skill_detail",
+    "is_used_skill_id", "is_used_skill_id_with_detail_one",
+    "is_other_character_activate_advantage_skill",
+    "is_popularity_top_character_activate_advantage_skill",
+    "succession_skill_count", "is_exist_skill_id"})
+
+def dependency_info(*exprs):
+    """条件串的发动史依赖标注：history_keys（依赖已发动计数/指定技已发动等）、
+    used_skill_ids（is_used_skill_id==<id> 明确依赖的技能）、history_dependent。
+    单技配对评估中此类技能可能因前提缺失被判不能发动，须与真不能发动区分；
+    消融时整技删除会连带杀死依赖者（重复归因），故消融须 inert 口径。"""
+    keys, used = set(), set()
+    for expr in exprs:
+        for term in re.split(r"[@&]", str(expr or "")):
+            m = _TERM.match(term.strip())
+            if not m:
+                continue
+            if m.group(2) in HISTORY_KEYS:
+                keys.add(m.group(2))
+            if m.group(2) in ("is_used_skill_id",
+                              "is_used_skill_id_with_detail_one",
+                              "is_exist_skill_id") and m.group(3) == "==":
+                used.add(int(float(m.group(4))))
+    return {"history_keys": sorted(keys), "used_skill_ids": sorted(used),
+            "history_dependent": bool(keys)}
+
+def dependent_ids_of(skill_id, cond_by_id):
+    """构筑内依赖 skill_id 发动史的其他技能（dependentIds 标注）：
+    条件含 is_used_skill_id==skill_id，或含计数型历史键（activate_count_* /
+    is_activate_*，其发动可能依赖本技计数贡献）。cond_by_id: id->条件串 iterable。"""
+    out = []
+    for oid, exprs in cond_by_id.items():
+        if oid == skill_id:
+            continue
+        info = dependency_info(*exprs)
+        if skill_id in info["used_skill_ids"] or (
+                info["history_keys"] and set(info["history_keys"]) - {
+                    "is_activate_other_skill_detail", "is_exist_skill_id"}):
+            out.append(oid)
+    return sorted(out)
+
+def purchase_meta_of(row, list_price=None):
+    """池行/结果行 -> 购买层元数据。list_price 缺省取 _cost/cost（need_point
+    或进化原技代理价，来源见各行 cost_source）。"""
+    return {"group_id": row.get("group_id"), "rarity": row.get("rarity"),
+            "base_skill_id": row.get("_base_skill_id", row.get("base_skill_id")),
+            "evolution_key": row.get("_evolution_key", row.get("evolution_key")),
+            "list_price": (list_price if list_price is not None
+                           else row.get("_list_cost", row.get("_cost",
+                                                           row.get("cost"))))}
+
+def _tier(m):
+    """同 group 档位序：稀有度优先、列表价次之（○90<◎110<金130 类实物分布；
+    金白同价时稀有度分档）。仅作替换方向判定，非游戏事实声明。"""
+    return (m.get("rarity") or 0, m.get("list_price") or 0)
+
+def _replaces(new_id, old_id, meta):
+    """new 是否向上替换 old（同 group 高档替换低档：○->◎/白->金，或进化技
+    替换原技）。同档/降档不算替换（购买合法性另判降级）。"""
+    if new_id == old_id:
+        return False
+    nm, om = meta.get(new_id, {}), meta.get(old_id, {})
+    if nm.get("base_skill_id") is not None and nm.get("base_skill_id") == old_id:
+        return True
+    return (nm.get("group_id") is not None
+            and nm.get("group_id") == om.get("group_id")
+            and _tier(nm) > _tier(om))
+
+def _conflicts(a, b, meta):
+    """两技不可共存：同 group、进化/原技、同原技多进化方向、同进化槽
+    （evolution_key 相同，如同卡同 rank 两方向）。"""
+    if a == b:
+        return True
+    am, bm = meta.get(a, {}), meta.get(b, {})
+    if am.get("group_id") is not None and am.get("group_id") == bm.get("group_id"):
+        return True
+    if am.get("base_skill_id") is not None and am.get("base_skill_id") in (b, bm.get("base_skill_id")):
+        return True
+    if bm.get("base_skill_id") is not None and bm.get("base_skill_id") == a:
+        return True
+    return (am.get("evolution_key") is not None
+            and am.get("evolution_key") == bm.get("evolution_key"))
+
+def effective_ids(background_ids, selected_ids, meta):
+    """背景 + 购买选择 -> 实际参战技能集：选择替换背景同 group/原技
+    （替换不叠加），背景其余技能保留参战、不计预算。假设选择合法
+    （purchase_legal 先行检查）；非法时后入者覆盖先入冲突者。"""
+    eff = list(background_ids)
+    for sid in selected_ids:
+        eff = [x for x in eff if not _conflicts(sid, x, meta)]
+        eff.append(sid)
+    return eff
+
+def purchase_legal(selected_ids, background_ids, meta, budget=None,
+                   actual_prices=None):
+    """购买合法性：选择内部无替换冲突（金白/○◎/进化方向不叠加）、不重复
+    购买背景已有技、不降级购买（背景已有同 group 更高稀有度或其进化技）、
+    增量总价不超预算。返回 (ok, reason)。"""
+    sel, bg = list(selected_ids), list(background_ids)
+    if len(sel) != len(set(sel)):
+        return False, "选择含重复技能"
+    for i, a in enumerate(sel):
+        for b in sel[i + 1:]:
+            if _conflicts(a, b, meta):
+                return False, f"替换冲突不可叠加:{a}/{b}（同group/进化方向）"
+    for sid in sel:
+        if sid in bg:
+            return False, f"背景已有技能不可重复购买:{sid}"
+        for old in bg:
+            if _conflicts(sid, old, meta) and not _replaces(sid, old, meta):
+                return False, f"降级/同档购买:{sid} 已被背景 {old} 覆盖（替换不叠加）"
+    if budget is not None:
+        cost = purchase_cost(sel, bg, meta, actual_prices)["incremental_cost"]
+        if cost > budget:
+            return False, f"增量价 {cost} 超预算 {budget}"
+    return True, "合法"
+
+def purchase_cost(selected_ids, background_ids, meta, actual_prices=None):
+    """增量购买价（前置抵扣）：每技总价（实际价优先、否则列表价）减去背景中
+    被其替换前置的总价（实际价优先、否则列表价，无价记 0），下限 0。
+    返回明细：逐技 total/credit/incremental/price_source/price_uncertain。
+    price_uncertain=True 表示列表价抵扣估计增量<=0 或进化代理价，须实际价复核，
+    不得当作免费技能结论。背景技能本身不计预算（已学/固有，沉没成本）。"""
+    actual = {int(k): v for k, v in (actual_prices or {}).items()}
+    def total(sid):
+        if sid in actual:
+            return actual[sid], "实际价(用户输入,总价口径)"
+        lp = meta.get(sid, {}).get("list_price")
+        return (lp if lp is not None else 0), "列表价need_point/代理价(估计)"
+    rows, inc_total = [], 0
+    for sid in selected_ids:
+        tot, src = total(sid)
+        credit, credit_from = 0, None
+        for old in background_ids:
+            if _replaces(sid, old, meta):
+                c, _ = total(old)
+                if c > credit:
+                    credit, credit_from = c, old
+        inc = max(0, tot - credit)
+        inc_total += inc
+        rows.append({"id": sid, "total_price": tot, "credit": credit,
+                     "credit_from_background_id": credit_from,
+                     "incremental_price": inc, "price_source": src,
+                     "price_uncertain": bool(
+                         sid not in actual and (inc <= 0 and credit > 0))})
+    return {"incremental_cost": inc_total, "per_skill": rows,
+            "background_ids": list(background_ids),
+            "note": "实际价=从零购入总价(含下位前置);增量=总价-背景被替换前置总价,"
+                    "下限0;列表价抵扣为模型估计(金价≈白价实物),零增量估计须实际价复核"}
+
+def incremental_prices(candidate_ids, background_ids, meta, actual_prices=None):
+    """候选逐技增量价 dict（供搜索成本），与 purchase_cost 单技口径一致。"""
+    return {r["id"]: r["incremental_price"] for r in
+            purchase_cost(list(candidate_ids), background_ids, meta,
+                          actual_prices)["per_skill"]}
+
+def parse_id_list(text):
+    """'id,id' -> [int]；空/None -> []。"""
+    if not text:
+        return []
+    return [int(x) for x in str(text).replace("，", ",").split(",") if x.strip()]
+
+def parse_actual_prices(text):
+    """'id:price,id:price' -> {int:int}；空/None -> {}。价格须非负整数。"""
+    out = {}
+    if not text:
+        return out
+    for part in str(text).replace("，", ",").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        sid, sep, price = part.partition(":")
+        if not sep or int(price) < 0:
+            raise ValueError(f"实际价格式须 id:price 且非负，得到 {part!r}")
+        out[int(sid)] = int(price)
+    return out
+
+def inert_spec(spec):
+    """技能规格的消融副本：只去效果、保留发动（引擎 inert 标记）。"""
+    out = dict(spec)
+    out["inert"] = True
+    return out
+
 # ---------- 引擎接入（配对模拟） ----------
 def engine_condition(cond):
     """master 条件原样透传引擎（condkeys-v2）：track_id/slope 游戏编码、rotation
@@ -274,13 +472,25 @@ def engine_condition(cond):
 
 def inline_skill(row, ura):
     b = choose_branch(row)
-    return {"name": ura.get(row["id"]) or f"skill{row['id']}",
+    return {"id": row["id"],  # 发动史 is_used_skill_id/CRN 键控须带 id（与 matrix 一致）
+            "name": ura.get(row["id"]) or f"skill{row['id']}",
             "precondition": engine_condition(b["precondition"]),
             "condition": engine_condition(b["condition"]),
             "duration": b["duration_s"], "cooldown": b["cooldown_s"],
             "force": True,  # 关发动率抽签，期望值另乘 lot_probability
             "effects": [{"type": e["type"], "value": e["raw_value"],
                          "target_type": e["target_type"]} for e in b["effects"]]}
+
+def background_spec(row, ura, distance=1600):
+    """背景技能（已学/固有）规格：不经三限制过滤（已在身上），取效果量最大
+    分支注入；参战但不计预算。row 为 skill_data 原行。"""
+    r = dict(row)
+    r["_branches"] = branches_of(row, distance)
+    r["_compat"] = r["_branches"]
+    spec = inline_skill(r, ura)
+    if 900000 <= row["id"] < 1000000:
+        spec["succession"] = True  # 继承固有计数 succession_skill_count
+    return spec
 
 def field(skills_for_focal):
     """9 人场：逃1 先3 差3(含焦点) 追2。焦点 差/智力1700。"""
@@ -325,12 +535,20 @@ def classify(row, deltas, events, is_passive):
             reasons["放缓PaseDown中发动"] += 1
     return med, reasons
 
-def evaluate_pool(pool, ura, simulate, by_id=None):
+def evaluate_pool(pool, ura, simulate, by_id=None, background=None,
+                  meta=None, actual_prices=None):
+    """单技配对评估。background={id:spec} 背景技能（已学/固有）：基线=仅背景，
+    单技 Δ=背景基础上新增/替换该技的增量收益，cost=增量价（前置抵扣）；
+    无背景时与旧口径一致（基线空技能、cost=列表价）。"""
+    background = background or {}
+    bg_ids = list(background)
+    if meta is None:
+        meta = {r["id"]: purchase_meta_of(r) for r in pool}
     cfg = {"course_id": COURSE_ID, "temptation": False, "start_delay": False,
            "sample_every_ticks": 99999, "wiz_buff_types": WIZ_BUFF_TYPES}
     baselines, base_info = {}, {}
     for seed in SEEDS:
-        r = simulate(cfg, field([]), seed=seed)
+        r = simulate(cfg, field([background[i] for i in bg_ids]), seed=seed)
         f = next(x for x in r["rankings"] if x["name"] == "焦点差")
         baselines[seed] = f["time"]; base_info[seed] = f
     lot = lot_probability(WIZ)
@@ -340,7 +558,10 @@ def evaluate_pool(pool, ura, simulate, by_id=None):
         branch = choose_branch(row)
         is_passive = bool(branch["effects"]) and all(
             e["type"] in (1, 2, 3, 4, 5) for e in branch["effects"])
-        deltas, events, stub = paired_eval(simulate, [spec], baselines)
+        eff = effective_ids(bg_ids, [row["id"]], meta)
+        specs = [spec if i == row["id"] else background[i] for i in eff]
+        deltas, all_events, stub = paired_eval(simulate, specs, baselines)
+        events = [e for e in all_events if e.get("skill_id") == row["id"]]
         # 每 seed 是否发动：事件无 seed 字段，用配对重跑计数不可行，改以事件总数/持续估：
         # 冷却 500s 级技能每场至多1次，事件数≈发动场次（常驻绿技事件数=0但被动生效）。
         fired = min(len(events), len(SEEDS))
@@ -370,13 +591,24 @@ def evaluate_pool(pool, ura, simulate, by_id=None):
             verdict = "能发动但无效"
             if not reasons:
                 reasons["发动后用时无改善(位置/封堵/进程稀释)"] += 1
+        _price = purchase_cost([row["id"]], bg_ids, meta, actual_prices)["per_skill"][0]
+        _legal = purchase_legal([row["id"]], bg_ids, meta)
+        if fired == 0 and not is_passive and dependency_info(
+                branch["precondition"], branch["condition"])["history_dependent"]:
+            reasons["前提依赖发动史(单技/背景下前提未满足,不等于真不能发动)"] += 1
         results.append({
             "id": row["id"], "name": ura.get(row["id"]) or f"(ura无名 id={row['id']})",
             "kind": ("进化固有/进化技" if row["rarity"] == 6 else
                      "继承固有" if 900000 <= row["id"] < 1000000 else "普通白/金"),
             "base_skill_id": row.get("_base_skill_id"),
             "cost_source": row.get("_cost_source", "need_point实物"),
-            "rarity": row["rarity"], "group_id": row["group_id"], "cost": row["_cost"],
+            "rarity": row["rarity"], "group_id": row["group_id"],
+            "cost": _price["incremental_price"], "list_cost": row["_cost"],
+            "credit": _price["credit"], "price_source": _price["price_source"],
+            "price_uncertain": _price["price_uncertain"],
+            "purchasable": _legal[0], "purchase_illegal_reason": None if _legal[0] else _legal[1],
+            "evolution_key": row.get("_evolution_key"),
+            "dependency": dependency_info(branch["precondition"], branch["condition"]),
             "icon_id": row["icon_id"], "category": row["skill_category"],
             "branch_index": branch["index"], "n_compat_branches": len(row["_compat"]),
             "precondition": branch["precondition"], "condition": branch["condition"],
@@ -393,7 +625,8 @@ def evaluate_pool(pool, ura, simulate, by_id=None):
             "benefit_m_median": round(statistics.median(benefit_m), 3) if benefit_m else None,
             "verdict": verdict, "reasons": dict(reasons),
             "stub_hits": sorted(stub),
-            "efficiency_per_100pt": round(expected_delta / row["_cost"] * 100, 5) if row["_cost"] else None,
+            "efficiency_per_100pt": round(expected_delta / _price["incremental_price"] * 100, 5)
+            if _price["incremental_price"] else None,
         })
     results.sort(key=lambda x: -x["expected_delta_s"])
     return results, baselines, base_info
@@ -416,8 +649,26 @@ def surrogate(subset):
         taken.append(it)
     return total
 
-def beam_search(results, budget=BUDGET, width=8, cand_n=32):
-    cands = [r for r in results if r["expected_delta_s"] > 0.005][:cand_n]
+def _search_meta(results, meta):
+    if meta is not None:
+        return meta
+    return {r["id"]: {"group_id": r.get("group_id"), "rarity": r.get("rarity"),
+                      "base_skill_id": r.get("base_skill_id"),
+                      "evolution_key": r.get("evolution_key"),
+                      "list_price": r.get("list_cost", r.get("cost"))}
+            for r in results}
+
+def beam_search(results, budget=BUDGET, width=8, cand_n=32,
+                background_ids=(), meta=None):
+    """代理束搜索。购买合法性：同 group/进化方向不叠加、不降级购背景技
+    （此前只查预算+重复，进化技可与原技同选虚报叠加收益）。
+    前提依赖技单技期望可为 0（前提缺失），额外纳入候选不永久剔除。"""
+    meta = _search_meta(results, meta)
+    purchasable = [r for r in results if r.get("purchasable", True)]
+    cands = [r for r in purchasable if r["expected_delta_s"] > 0.005][:cand_n]
+    extra = [r for r in purchasable if r not in cands
+             and r.get("dependency", {}).get("history_dependent")][:8]
+    cands = cands + extra
     beam = [(0.0, (), 0)]
     best = beam[0]
     for _depth in range(12):
@@ -425,6 +676,8 @@ def beam_search(results, budget=BUDGET, width=8, cand_n=32):
         for score, ids, cost in beam:
             for c in cands:
                 if c["id"] in ids or cost + c["cost"] > budget:
+                    continue
+                if not purchase_legal(ids + (c["id"],), background_ids, meta)[0]:
                     continue
                 nids = tuple(sorted(ids + (c["id"],)))
                 if nids in nxt:
@@ -438,11 +691,15 @@ def beam_search(results, budget=BUDGET, width=8, cand_n=32):
             best = beam[0]
     return best, cands
 
-def greedy(results, budget=BUDGET):
+def greedy(results, budget=BUDGET, background_ids=(), meta=None):
+    meta = _search_meta(results, meta)
     ids, cost = [], 0
-    for r in sorted([x for x in results if x["expected_delta_s"] > 0.005],
+    for r in sorted([x for x in results if x["expected_delta_s"] > 0.005
+                     and x.get("purchasable", True)
+                     and x["efficiency_per_100pt"] is not None],
                     key=lambda x: -x["efficiency_per_100pt"]):
-        if cost + r["cost"] <= budget:
+        if cost + r["cost"] <= budget and purchase_legal(
+                ids + [r["id"]], background_ids, meta)[0]:
             ids.append(r["id"]); cost += r["cost"]
     subset = [r for r in results if r["id"] in ids]
     return (surrogate(subset), tuple(sorted(ids)), cost)
@@ -564,6 +821,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out-suffix", default="",
                     help="输出文件后缀，如 -rerecord-2026-12-22（默认覆盖 results.json/EXHAUSTIVE.md）")
+    ap.add_argument("--background", default="",
+                    help="背景技能 id 列表（已学/固有，逗号分隔）：参战不计预算，"
+                         "基线=仅背景，购买价按前置抵扣增量计")
+    ap.add_argument("--actual-prices", default="",
+                    help="实际价 id:price,...（从零购入总价含下位前置，用户界面显示价）")
+    ap.add_argument("--budget", type=int, default=BUDGET, help="增量购买预算")
     args = ap.parse_args(argv)
     skills, need, ura, course, rcs, param = load_all()
     assert course["distance_m"] == rcs["distance"] == 1600 and rcs["ground"] == GROUND_TYPE
@@ -598,18 +861,62 @@ def main(argv=None):
         raise SystemExit(engine_note)  # 本次引擎可用；不可用时宁可明示不产假结果
 
     by_id_all = {r["id"]: r for r in skills}
-    results, baselines, base_info = evaluate_pool(pool, ura, simulate, by_id_all)
+    # 购买层：背景技能 + 实际价 + 进化方向键（同原技多方向互斥）
+    bg_ids = list(dict.fromkeys(parse_id_list(args.background)))
+    actual_prices = parse_actual_prices(args.actual_prices)
+    for r in pool:
+        if r.get("_base_skill_id"):
+            r["_evolution_key"] = f"base:{r['_base_skill_id']}"
+    background, meta = {}, {}
+    for bid in bg_ids:
+        if bid not in by_id_all:
+            raise SystemExit(f"背景技能 id={bid} 不在 skill_data 实物中")
+        background[bid] = background_spec(by_id_all[bid], ura)
+        brow = by_id_all[bid]
+        meta[bid] = {"group_id": brow["group_id"], "rarity": brow["rarity"],
+                     "base_skill_id": None, "evolution_key": None,
+                     "list_price": need.get(bid)}
+    for r in pool:
+        meta[r["id"]] = purchase_meta_of(r)
+    results, baselines, base_info = evaluate_pool(
+        pool, ura, simulate, by_id_all, background=background, meta=meta,
+        actual_prices=actual_prices)
     class_summary = annotate_framework(results, {r["id"]: r for r in pool}, by_id_all, ura)
     samples = deep_dive(results)
-    beam_best, cands = beam_search(results)
-    greedy_best = greedy(results)
+    beam_best, cands = beam_search(results, budget=args.budget,
+                                   background_ids=bg_ids, meta=meta)
+    greedy_best = greedy(results, budget=args.budget,
+                         background_ids=bg_ids, meta=meta)
     by_id = {r["id"]: r for r in results}
     pool_by_id = {r["id"]: r for r in pool}
 
+    cond_by_id = {r["id"]: [r["precondition"], r["condition"]] for r in results}
     def verify(ids):
-        specs = [inline_skill(pool_by_id[i], ura) for i in ids]
+        eff = effective_ids(bg_ids, list(ids), meta)
+        spec_of = {i: (background[i] if i in background
+                       else inline_skill(pool_by_id[i], ura)) for i in eff}
+        specs = [spec_of[i] for i in eff]
         deltas, events, stub = paired_eval(simulate, specs, baselines)
-        return {"ids": list(ids), "cost": sum(by_id[i]["cost"] for i in ids),
+        # 消融双口径（借 mioX 思想）：inert 只去效果保留发动（主口径）vs
+        # 整技删除（对照）；差值=发动史/前提耦合，整技删除会重复归因。
+        ablation = []
+        for drop in ids:
+            inert_specs = [inert_spec(spec_of[i]) if i == drop else spec_of[i]
+                           for i in eff]
+            d_inert, _, _ = paired_eval(simulate, inert_specs, baselines)
+            removed_specs = [spec_of[i] for i in eff if i != drop]
+            d_removed, _, _ = paired_eval(simulate, removed_specs, baselines)
+            ablation.append({
+                "id": drop, "name": by_id[drop]["name"],
+                "inert_marginal_median_s": round(statistics.median(
+                    [a - b for a, b in zip(deltas, d_inert)]), 4),
+                "removal_marginal_median_s": round(statistics.median(
+                    [a - b for a, b in zip(deltas, d_removed)]), 4),
+                "dependent_ids": dependent_ids_of(drop, cond_by_id)})
+        return {"ids": list(ids), "effective_ids": eff,
+                "cost": purchase_cost(list(ids), bg_ids, meta,
+                                      actual_prices)["incremental_cost"],
+                "ablation": ablation,
                 "names": [by_id[i]["name"] for i in ids],
                 "surrogate_delta_s": round(surrogate([by_id[i] for i in ids]), 4),
                 "paired_delta_median_s": round(statistics.median(deltas), 4),
@@ -642,7 +949,12 @@ def main(argv=None):
                 for s in (1, 2, 3, 4)},
             "wiz_buff_types_used": WIZ_BUFF_TYPES,
             "paramdefine_target_ability_types": param_target_types,
-            "budget": BUDGET, "seeds": SEEDS, "engine": engine_note,
+            "budget": args.budget, "seeds": SEEDS, "engine": engine_note,
+            "purchase": {"background_ids": bg_ids,
+                         "actual_prices": {str(k): v for k, v in actual_prices.items()},
+                         "note": "背景参战不计预算;cost=增量价(实际价优先,前置抵扣);"
+                                 "金白/○◎/进化方向替换不叠加;消融主口径inert只去效果保留发动,"
+                                 "整技删除作对照;列表价抵扣为估计,零增量须实际价复核"},
             "caliber_version": CALIBER_VERSION,
             "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "order_rate_mode": "rank_round",

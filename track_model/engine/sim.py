@@ -365,15 +365,17 @@ def simulate(race_config=None, horses=None, seed=0):
                 # 绿技能分支条件互斥，master-cdn 全量核对）；条件含动态键
                 # 时不猜、记 stub_hits 跳过该分支。
                 state["passive"] = True
-                state["passive_applied"] = _settle_passive(
-                    h, state, course, dist, ground, distance_type, cfg,
-                    horses or [], stub_hits)
+                # inert 消融：被动效果不结算（发动史本就不记被动，见报告口径）
+                state["passive_applied"] = False if skill.get("inert") else \
+                    _settle_passive(h, state, course, dist, ground,
+                                    distance_type, cfg, horses or [], stub_hits)
             else:
                 # type10 出闸延迟倍率须在开赛前结算（混合分支亦然）；
                 # 条件静态成立时乘入 start_delay，动态条件记 stub 跳过
                 for br in skill["branches"]:
                     for e in br["effects"]:
-                        if e["type"] == 10 and _static_condition_ok(
+                        if e["type"] == 10 and not skill.get("inert") and \
+                                _static_condition_ok(
                                 h, state, br, course, dist, ground,
                                 distance_type, cfg, horses or [], stub_hits):
                             h.start_delay *= e["value"] / 10000.0
@@ -816,6 +818,7 @@ def simulate(race_config=None, horses=None, seed=0):
             skill_report.append({
                 "horse": h.name, "skill_id": skill["id"], "skill": skill["name"],
                 "passive": bool(state.get("passive")),
+                "inert": bool(skill.get("inert")),
                 "passive_applied": state.get("passive_applied"),
                 "lot_ok": state.get("lot_ok", True),
                 "triggered": state["activations"] > 0,
@@ -839,18 +842,25 @@ def simulate(race_config=None, horses=None, seed=0):
         "rankings": rankings, "samples": samples, "skill_events": events,
         "skill_report": skill_report,
     }
-    if cfg.get("benefit_mode") == "counterfactual" and not cfg.get("_cf_inner"):
-        _counterfactual_benefit(result, cfg, horses, seed)
+    if cfg.get("benefit_mode") in ("counterfactual", "counterfactual_inert") \
+            and not cfg.get("_cf_inner"):
+        _counterfactual_benefit(result, cfg, horses, seed,
+                                inert=cfg.get("benefit_mode") == "counterfactual_inert")
     return result
 
-def _counterfactual_benefit(result, cfg, horses, seed):
+def _counterfactual_benefit(result, cfg, horses, seed, inert=False):
     """S-13 反事实收益（opt-in，cfg benefit_mode="counterfactual"）：
     对每匹马每个技能做去技能重跑（同 seed/同配置，CRN 子流使其他
     随机量不变），benefit = 无技能用时 - 有技能用时（秒，正=有收益），
     并附名次差。替代自创 benefit_m 估算的模型内真值口径；仍非真实
     比赛校准（引擎机制本身含 STUB）。成本 = 1 + Σ技能数 次全场重跑，
     默认关闭、不改变默认结果。结果写入 skill_report 每项的
-    counterfactual_benefit_sec / counterfactual_rank_gain。"""
+    counterfactual_benefit_sec / counterfactual_rank_gain。
+    inert=True（benefit_mode="counterfactual_inert"，借 mioX 消融口径
+    思想）：不整技删除，只把该技能置 inert（只去效果、保留发动与
+    发动史），避免前提类技能把依赖者收益重复记到被消融技能头上；
+    结果写入 counterfactual_inert_benefit_sec / _rank_gain。整技删除
+    口径保留作对照，两口径差值即发动史/前提耦合量。"""
     import copy as _copy
     base_time = {r["name"]: r["time"] for r in result["rankings"]}
     base_rank = {r["name"]: r["rank"] for r in result["rankings"]}
@@ -861,7 +871,14 @@ def _counterfactual_benefit(result, cfg, horses, seed):
             if entry is None:
                 return
             horses2 = _copy.deepcopy(horses)
-            del horses2[hi]["skills"][si]
+            if inert:
+                spec2 = horses2[hi]["skills"][si]
+                if isinstance(spec2, (int, str)):
+                    spec2 = {"id": int(spec2)}
+                    horses2[hi]["skills"][si] = spec2
+                spec2["inert"] = True
+            else:
+                del horses2[hi]["skills"][si]
             cfg2 = dict(cfg); cfg2["_cf_inner"] = True
             cfg2.pop("benefit_mode", None)
             r2 = simulate(cfg2, horses2, seed=seed)
@@ -870,10 +887,11 @@ def _counterfactual_benefit(result, cfg, horses, seed):
                        if r["name"] == name), None)
             rank2 = next((r["rank"] for r in r2["rankings"]
                           if r["name"] == name), None)
-            entry["counterfactual_benefit_sec"] = (
+            prefix = "counterfactual_inert" if inert else "counterfactual"
+            entry[f"{prefix}_benefit_sec"] = (
                 round(t2 - base_time[name], 4)
                 if t2 is not None and base_time.get(name) is not None else None)
-            entry["counterfactual_rank_gain"] = (
+            entry[f"{prefix}_rank_gain"] = (
                 rank2 - base_rank[name]
                 if rank2 is not None and name in base_rank else None)
 
@@ -1479,6 +1497,15 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
                                      "types": _types,
                                      "succession": state["skill"].get("succession", False)})
             applied, reasons, benefit_total, any_effective = [], [], 0.0, False
+            _inert = bool(state["skill"].get("inert"))
+            if _inert:
+                # 消融只去效果：发动/冷却/发动史/事件已照常记录（上方），
+                # 效果不评估不施加；effective=False、benefit=0 并标注原因，
+                # 使三层判定不把消融误读为技能本身无效。
+                reasons.append("消融inert:只去效果保留发动")
+                applied = [{"type": e["type"], "kind": "inert-ablated",
+                            "effective": False, "benefit_m": 0.0}
+                           for e in br["effects"]]
             wiz_types = cfg.get("wiz_buff_types", wizbuff.DEFAULT_TARGET_TYPES)
             # type42：同分支其余效果持续时间倍率（描述文本确认，S-07）
             _dur_mult = 1.0
@@ -1486,7 +1513,7 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
                 if e["type"] == 42:
                     _dur_mult *= e["value"] / 10000.0
             eff_duration = br["duration"] * _dur_mult
-            for e in br["effects"]:
+            for e in ([] if _inert else br["effects"]):
                 kind = sk.EFFECT_MAP.get(e["type"])
                 if kind is None:
                     stub_hits.add(f"effect-type:{e['type']}")
@@ -1525,6 +1552,7 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
                            "time": round(t, 3), "pos": round(h.pos, 2),
                            "order": h.order, "phase": phase, "mode": h.mode,
                            "triggered": True, "effective": any_effective,
+                           "inert": _inert,
                            "benefit_m": round(benefit_total, 3),
                            "ineffective_reasons": sorted(set(reasons)),
                            "effects": applied})
