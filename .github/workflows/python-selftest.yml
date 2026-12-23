@@ -1,0 +1,28 @@
+name: python-selftest
+# 最小 CI：只跑仓内已有自测/冒烟命令（见各 step 注释出处），失败如实红，不掩盖。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # README「python3 -m unittest -v」；需本地快照的用例在仓内以 skipUnless 标注（无快照时如实显示 skipped）
+      - name: root unittest (README)
+        run: python3 -m unittest -v
+      # 注：track_model 下自测暂不纳入 CI（数据体不在仓，仓内只有 data/DATA_FILES.md 清单）：
+      # - tests/test_engine.py: test_branch_history_detail 依赖 data/master-cdn/skill_data.json，
+      #   干净环境实测红（run 51250449614）
+      # - exhaustive/test_exhaustive.py: 同因 FileNotFoundError skill_data.json（run 51251083061）
+      # - exhaustive/matrix/test_matrix.py 与 optimizer/test_optimizer.py: 均经 matrix.load_data()
+      #   读同一批数据体，干净环境必然同因失败
+      # - replay/test_decoder.py: 依赖仓外样本 data/cdn-extra/
+      # 数据体入仓（或各用例加 skipUnless）后应逐个补回上述步骤，不得以 continue-on-error 掩盖。
