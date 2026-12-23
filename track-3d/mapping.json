@@ -1,0 +1,1135 @@
+[
+ {
+  "course_id": 10101,
+  "title": "札幌レース場 1200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10001_00_1200_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10102,
+  "title": "札幌レース場 1500m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10001_00_1500_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10103,
+  "title": "札幌レース場 1800m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10001_00_1800_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10104,
+  "title": "札幌レース場 2000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10001_00_2000_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10105,
+  "title": "札幌レース場 2600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10001_00_2600_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10106,
+  "title": "札幌レース場 1000m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10001_00_1000_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10107,
+  "title": "札幌レース場 1700m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10001_00_1700_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10108,
+  "title": "札幌レース場 2400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10001_00_2400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10201,
+  "title": "函館レース場 1000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10002_00_1000_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10202,
+  "title": "函館レース場 1200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10002_00_1200_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10203,
+  "title": "函館レース場 1800m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10002_00_1800_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10204,
+  "title": "函館レース場 2000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10002_00_2000_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10205,
+  "title": "函館レース場 2600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10002_00_2600_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10206,
+  "title": "函館レース場 1000m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10002_00_1000_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10207,
+  "title": "函館レース場 1700m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10002_00_1700_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10208,
+  "title": "函館レース場 2400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10002_00_2400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10301,
+  "title": "新潟レース場 1000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_1000_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10302,
+  "title": "新潟レース場 1200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_1200_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10303,
+  "title": "新潟レース場 1400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_1400_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10304,
+  "title": "新潟レース場 1600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_1600_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10305,
+  "title": "新潟レース場 1800m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_1800_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10306,
+  "title": "新潟レース場 2000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_2000_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10307,
+  "title": "新潟レース場 2000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_2000_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10308,
+  "title": "新潟レース場 2200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_2200_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10309,
+  "title": "新潟レース場 2400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_2400_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10310,
+  "title": "新潟レース場 1200m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_1200_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10311,
+  "title": "新潟レース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10312,
+  "title": "新潟レース場 2500m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10003_00_2500_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10401,
+  "title": "福島レース場 1200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10004_00_1200_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10402,
+  "title": "福島レース場 1800m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10004_00_1800_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10403,
+  "title": "福島レース場 2000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10004_00_2000_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10404,
+  "title": "福島レース場 2600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10004_00_2600_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10405,
+  "title": "福島レース場 1150m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10004_00_1150_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10406,
+  "title": "福島レース場 1700m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10004_00_1700_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10407,
+  "title": "福島レース場 2400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10004_00_2400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10501,
+  "title": "中山レース場 1200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10005_00_1200_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10502,
+  "title": "中山レース場 1600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10005_00_1600_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10503,
+  "title": "中山レース場 1800m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10005_00_1800_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10504,
+  "title": "中山レース場 2000m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10005_00_2000_00_1_0",
+   "an_pos_race10005_00_2000_00_1_1"
+  ]
+ },
+ {
+  "course_id": 10505,
+  "title": "中山レース場 2200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10005_00_2200_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10506,
+  "title": "中山レース場 2500m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10005_00_2500_00_1_0",
+   "an_pos_race10005_00_2500_00_1_1"
+  ]
+ },
+ {
+  "course_id": 10507,
+  "title": "中山レース場 3600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10005_00_3600_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10508,
+  "title": "中山レース場 1200m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10005_00_1200_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10509,
+  "title": "中山レース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10005_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10510,
+  "title": "中山レース場 2400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10005_00_2400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10511,
+  "title": "中山レース場 2500m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10005_00_2500_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10601,
+  "title": "東京レース場 1400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10006_00_1400_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10602,
+  "title": "東京レース場 1600m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10006_00_1600_00_0_0",
+   "an_pos_race10006_00_1600_00_0_1"
+  ]
+ },
+ {
+  "course_id": 10603,
+  "title": "東京レース場 1800m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10006_00_1800_00_0_0",
+   "an_pos_race10006_00_1800_00_0_1"
+  ]
+ },
+ {
+  "course_id": 10604,
+  "title": "東京レース場 2000m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10006_00_2000_00_0_0",
+   "an_pos_race10006_00_2000_00_0_1"
+  ]
+ },
+ {
+  "course_id": 10605,
+  "title": "東京レース場 2300m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10006_00_2300_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10606,
+  "title": "東京レース場 2400m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10006_00_2400_00_0_0",
+   "an_pos_race10006_00_2400_00_0_1"
+  ]
+ },
+ {
+  "course_id": 10607,
+  "title": "東京レース場 2500m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10006_00_2500_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10608,
+  "title": "東京レース場 3400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10006_00_3400_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10609,
+  "title": "東京レース場 1300m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10006_00_1300_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10610,
+  "title": "東京レース場 1400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10006_00_1400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10611,
+  "title": "東京レース場 1600m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10006_00_1600_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10612,
+  "title": "東京レース場 2100m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10006_00_2100_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10613,
+  "title": "東京レース場 2400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10006_00_2400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10701,
+  "title": "中京レース場 1200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10007_00_1200_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10702,
+  "title": "中京レース場 1400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10007_00_1400_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10703,
+  "title": "中京レース場 1600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10007_00_1600_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10704,
+  "title": "中京レース場 2000m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10007_00_2000_00_0_0",
+   "an_pos_race10007_00_2000_00_0_1"
+  ]
+ },
+ {
+  "course_id": 10705,
+  "title": "中京レース場 2200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10007_00_2200_00_0_0"
+  ]
+ },
+ {
+  "course_id": 10706,
+  "title": "中京レース場 1200m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10007_00_1200_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10707,
+  "title": "中京レース場 1400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10007_00_1400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10708,
+  "title": "中京レース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10007_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10709,
+  "title": "中京レース場 1900m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10007_00_1900_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10801,
+  "title": "京都レース場 1200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1200_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10802,
+  "title": "京都レース場 1400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1400_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10803,
+  "title": "京都レース場 1400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1400_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10804,
+  "title": "京都レース場 1600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1600_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10805,
+  "title": "京都レース場 1600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1600_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10806,
+  "title": "京都レース場 1800m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1800_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10807,
+  "title": "京都レース場 2000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_2000_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10808,
+  "title": "京都レース場 2200m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10008_00_2200_00_2_0",
+   "an_pos_race10008_00_2200_00_2_1"
+  ]
+ },
+ {
+  "course_id": 10809,
+  "title": "京都レース場 2400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_2400_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10810,
+  "title": "京都レース場 3000m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10008_00_3000_00_2_0",
+   "an_pos_race10008_00_3000_00_2_1"
+  ]
+ },
+ {
+  "course_id": 10811,
+  "title": "京都レース場 3200m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10008_00_3200_00_2_0",
+   "an_pos_race10008_00_3200_00_2_1"
+  ]
+ },
+ {
+  "course_id": 10812,
+  "title": "京都レース場 1200m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1200_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10813,
+  "title": "京都レース場 1400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10814,
+  "title": "京都レース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10815,
+  "title": "京都レース場 1900m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10008_00_1900_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10901,
+  "title": "阪神レース場 1200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_1200_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10902,
+  "title": "阪神レース場 1400m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10009_00_1400_00_1_0",
+   "an_pos_race10009_00_1400_00_1_1"
+  ]
+ },
+ {
+  "course_id": 10903,
+  "title": "阪神レース場 1600m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10009_00_1600_00_2_0",
+   "an_pos_race10009_00_1600_00_2_1"
+  ]
+ },
+ {
+  "course_id": 10904,
+  "title": "阪神レース場 1800m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_1800_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10905,
+  "title": "阪神レース場 2000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_2000_00_1_0"
+  ]
+ },
+ {
+  "course_id": 10906,
+  "title": "阪神レース場 2200m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10009_00_2200_00_1_0",
+   "an_pos_race10009_00_2200_00_1_1"
+  ]
+ },
+ {
+  "course_id": 10907,
+  "title": "阪神レース場 2400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_2400_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10908,
+  "title": "阪神レース場 2600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_2600_00_2_0"
+  ]
+ },
+ {
+  "course_id": 10909,
+  "title": "阪神レース場 3000m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10009_00_3000_00_1_0",
+   "an_pos_race10009_00_3000_00_1_1"
+  ]
+ },
+ {
+  "course_id": 10910,
+  "title": "阪神レース場 1200m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_1200_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10911,
+  "title": "阪神レース場 1400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_1400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10912,
+  "title": "阪神レース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10913,
+  "title": "阪神レース場 2000m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_2000_01_0_0"
+  ]
+ },
+ {
+  "course_id": 10914,
+  "title": "阪神レース場 3200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10009_00_3200_00_3_0"
+  ]
+ },
+ {
+  "course_id": 11001,
+  "title": "小倉レース場 1200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10010_00_1200_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11002,
+  "title": "小倉レース場 1800m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10010_00_1800_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11003,
+  "title": "小倉レース場 2000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10010_00_2000_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11004,
+  "title": "小倉レース場 2600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10010_00_2600_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11005,
+  "title": "小倉レース場 1000m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10010_00_1000_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11006,
+  "title": "小倉レース場 1700m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10010_00_1700_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11007,
+  "title": "小倉レース場 2400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10010_00_2400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11101,
+  "title": "大井レース場 1200m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10101_00_1200_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11102,
+  "title": "大井レース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10101_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11103,
+  "title": "大井レース場 2000m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10101_00_2000_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11201,
+  "title": "ロンシャンレース場 1000m（芝）",
+  "status": "none",
+  "curves": []
+ },
+ {
+  "course_id": 11202,
+  "title": "ロンシャンレース場 1400m（芝）",
+  "status": "none",
+  "curves": []
+ },
+ {
+  "course_id": 11203,
+  "title": "ロンシャンレース場 2400m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10201_00_2400_00_0_0",
+   "an_pos_race10201_00_2400_00_0_1"
+  ]
+ },
+ {
+  "course_id": 11301,
+  "title": "川崎レース場 1400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10103_00_1400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11302,
+  "title": "川崎レース場 1600m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10103_00_1600_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11303,
+  "title": "川崎レース場 2100m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10103_00_2100_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11401,
+  "title": "船橋レース場 1000m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10104_00_1000_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11402,
+  "title": "船橋レース場 1600m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10104_00_1600_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11403,
+  "title": "船橋レース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10104_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11404,
+  "title": "船橋レース場 2400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10104_00_2400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11501,
+  "title": "盛岡レース場 1200m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10105_00_1200_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11502,
+  "title": "盛岡レース場 1600m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10105_00_1600_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11503,
+  "title": "盛岡レース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10105_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11504,
+  "title": "盛岡レース場 2000m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10105_00_2000_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11612,
+  "title": "サンタアニタパークレース場 2000m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10202_00_2000_00_0_0",
+   "an_pos_race10202_00_2000_00_0_1"
+  ]
+ },
+ {
+  "course_id": 11613,
+  "title": "サンタアニタパークレース場 1000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10202_00_1000_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11614,
+  "title": "サンタアニタパークレース場 1600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10202_00_1600_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11615,
+  "title": "サンタアニタパークレース場 2000m（芝）",
+  "status": "variant",
+  "curves": [
+   "an_pos_race10202_00_2000_00_0_0",
+   "an_pos_race10202_00_2000_00_0_1"
+  ]
+ },
+ {
+  "course_id": 11616,
+  "title": "サンタアニタパークレース場 2400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10202_00_2400_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11617,
+  "title": "サンタアニタパークレース場 1200m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10202_00_1200_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11618,
+  "title": "サンタアニタパークレース場 1400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10202_00_1400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11619,
+  "title": "サンタアニタパークレース場 1600m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10202_00_1600_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11620,
+  "title": "サンタアニタパークレース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10202_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11621,
+  "title": "サンタアニタパークレース場 2000m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10202_00_2000_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11701,
+  "title": "デルマーレース場 1000m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10203_00_1000_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11702,
+  "title": "デルマーレース場 1600m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10203_00_1600_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11703,
+  "title": "デルマーレース場 2200m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10203_00_2200_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11704,
+  "title": "デルマーレース場 2400m（芝）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10203_00_2400_00_0_0"
+  ]
+ },
+ {
+  "course_id": 11705,
+  "title": "デルマーレース場 1200m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10203_00_1200_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11706,
+  "title": "デルマーレース場 1400m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10203_00_1400_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11707,
+  "title": "デルマーレース場 1600m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10203_00_1600_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11708,
+  "title": "デルマーレース場 1800m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10203_00_1800_01_0_0"
+  ]
+ },
+ {
+  "course_id": 11709,
+  "title": "デルマーレース場 2000m（ダート）",
+  "status": "unique",
+  "curves": [
+   "an_pos_race10203_00_2000_01_0_0"
+  ]
+ }
+]
