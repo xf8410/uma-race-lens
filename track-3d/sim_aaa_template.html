@@ -16,8 +16,12 @@ body{margin:0;font-family:system-ui,sans-serif;background:#0b1220;color:#eee;ove
 button,select{background:#24334d;color:#eee;border:1px solid #4a628c;border-radius:8px;padding:6px 12px}
 input[type=range]{width:min(220px,34vw);vertical-align:middle}
 .warn{color:#ffb74d}.small{color:#b9c6da;font-size:12px}
+#loading{position:fixed;inset:0;background:#0b1220;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:16px}
+#loading .spin{width:44px;height:44px;border:5px solid #24334d;border-top-color:#ffd54f;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 @media(max-width:700px){#hud{max-height:38vh;overflow:auto}#ticker{display:none}}
 </style></head><body>
+<div id="loading"><div class="spin"></div><div>加载3D赛道中…</div><div class="small">单文件内嵌，无需联网下载库</div></div>
 <canvas id="cv"></canvas>
 <div id="hud"><h3>东京2400草 · AAA 3D模拟</h3>
 <div class="small">PBR草皮 · 真实光照阴影 · 天空 · 看台观众 · 镜头光晕<br>
@@ -28,10 +32,11 @@ input[type=range]{width:min(220px,34vw);vertical-align:middle}
 <div id="bar"><button id="play">▶ 播放</button>
 <select id="rate"><option value="1">×1</option><option value="4" selected>×4</option>
 <option value="10">×10</option><option value="25">×25</option></select>
+<select id="quality" title="画质"><option value="low" selected>流畅</option><option value="mid">均衡</option><option value="high">高画质</option></select>
 <label><input type="checkbox" id="follow" checked> 跟随领先</label>
 <label><input type="checkbox" id="boxes" checked> 碰撞盒</label>
 <input type="range" id="time" min="0" max="1000" value="0"> <span id="timev"></span></div>
-<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script>/*__THREE_JS__ 构建时内嵌 three@0.160.0/build/three.min.js,勿改回CDN外链*/</script>
 <script>
 const D=__DATA__,DIST=D.meta.distance;
 const STYLE=['','逃','先','差','追'],COL=[0,0xe5534b,0x4b8fe5,0x4caf50,0xba68c8];
@@ -56,7 +61,7 @@ function sampleAt(t){const S=D.samples;
  return{t,h:a.h.map((x,i)=>x.map((v,j)=>j<3?v+(b.h[i][j]-v)*f:b.h[i][j]))}}
 // ---- renderer / scene ----
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(1); // 默认流畅档,画质下拉可调
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -75,7 +80,7 @@ scene.add(new THREE.Mesh(new THREE.SphereGeometry(1800,24,12),new THREE.ShaderMa
   gl_FragColor=vec4(c,1.);}`})));
 const sun=new THREE.DirectionalLight(0xfff2dd,3.0);
 sun.position.copy(sunDir).multiplyScalar(600);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);
+sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-260,right:260,top:260,bottom:-260,near:50,far:1400});
 sun.shadow.bias=-0.0004;scene.add(sun,sun.target);
 scene.add(new THREE.HemisphereLight(0xbfe0ff,0x3d6b35,0.85));
@@ -176,7 +181,7 @@ for(let m=200;m<DIST;m+=200){const {p,side}=posAt(m,9);
   const s=.88+Math.random()*.28;dummy.scale.set(s,s,s);dummy.updateMatrix();
   crowd.setMatrixAt(i,dummy.matrix);
   crowd.setColorAt(i,col.setHex(pal[i%pal.length]))});
- grp.add(crowd);
+ grp.add(crowd);window.__crowd=crowd;window.__crowdFull=crowdPos.length;
  // roof over middle chunk
  const {p,side,dir}=posAt(2200,9);
  const roof=new THREE.Mesh(new THREE.BoxGeometry(430,.4,rows*rowD+6),
@@ -209,7 +214,7 @@ for(let m=200;m<DIST;m+=200){const {p,side}=posAt(m,9);
   dummy.position.set(Math.cos(a)*r,h/2-2,Math.sin(a)*r);
   dummy.rotation.set(0,a,0);dummy.scale.set(34+Math.random()*40,h,30);
   dummy.updateMatrix();city.setMatrixAt(i,dummy.matrix)}
- scene.add(city);
+ scene.add(city);window.__nature=[trunk,crown,city];
  const cloudTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;
   const g=c.getContext('2d');for(let i=0;i<26;i++){const x=24+Math.random()*80,
    y=52+Math.random()*26,r=12+Math.random()*20;
@@ -350,5 +355,17 @@ function frame(ts){
  document.getElementById('time').value=Math.round(curT/D.samples[D.samples.length-1].t*1000);
  renderer.render(scene,camera);updateFlare();
 }
-requestAnimationFrame(frame);
+document.getElementById('quality').onchange=e=>{const q=e.target.value;
+ renderer.setPixelRatio(q=='low'?1:q=='mid'?Math.min(devicePixelRatio,1.5):Math.min(devicePixelRatio,2));
+ const sh=q=='high'?2048:1024;
+ if(sun.shadow.mapSize.x!=sh){sun.shadow.mapSize.set(sh,sh);
+  if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+ renderer.shadowMap.enabled=q!='low';
+ scene.traverse(o=>{if(o.material)o.material.needsUpdate=true});
+ if(window.__crowd)window.__crowd.count=q=='low'?Math.floor(window.__crowdFull/3):q=='mid'?Math.floor(window.__crowdFull*2/3):window.__crowdFull;
+ resize()};
+if(window.__crowd)window.__crowd.count=Math.floor(window.__crowdFull/3);
+let __first=true;
+requestAnimationFrame(ts=>{frame(ts);
+ if(__first){__first=false;const l=document.getElementById('loading');if(l)l.remove()}});
 </script></body></html>
