@@ -342,6 +342,9 @@ def simulate(race_config=None, horses=None, seed=0):
         # 描述「『聖女の試練』で速度を上げている」指向分支1 已发动）
         h.activated_detail_one_ids = set()
         h.behind_near_set1_time = 0.0  # behind_near_lane_time_set1 计时
+        # 缺失技能假设判别（opt-in，cfg hypothesis_missing_keys，默认关；
+        # 见 MISSING-SYNTHETIC.md）：刚被本马超越的马 idx 集合，仅假设开启时维护
+        h.just_overtaken_ids = set(); h._hyp_prev_ahead = None
         # 并道加成（S-14 forceInMove）: 随机量开赛只抽 1 次（理论5.1 §并道
         # 明言，纠正 STUB-CLEARANCE「刷新时机未证实」），CRN 独立子流
         h.force_in_random = rng.uniform(
@@ -606,6 +609,12 @@ def simulate(race_config=None, horses=None, seed=0):
         for i, h in enumerate(ranked):
             h.prev_order, h.order = h.order, i + 1
             h.change_order_onetime = h.prev_order - h.order
+            if cfg.get("hypothesis_missing_keys"):
+                # 假设判别用：上一 tick 在前方、本 tick 已在后方的马 = 刚超越对象
+                _ahead_now = {o.idx for o in ranked[:i]}
+                h.just_overtaken_ids = ((h._hyp_prev_ahead or set())
+                                        - _ahead_now - {h.idx})
+                h._hyp_prev_ahead = _ahead_now
             if not h.finished and h.has_activatable:
                 h.order_hist.update(h.order, n, t, _phase_of(h.pos / dist),
                                     course.is_finalcorner(h.pos),
@@ -672,7 +681,7 @@ def simulate(race_config=None, horses=None, seed=0):
                 # 同位竞争计时不依赖技能条件，无可发动技能时亦须更新
                 _spatial_state(h, hs, ranked, P,
                                cfg.get("order_rate_mode", "rank_round"), t,
-                               course)
+                               course, cfg)
             # 并道加成（S-14 forceInMove，理论5.1 §并道+paramdefine 实物）：
             # 仅序盘、距内栏 >0.12 道宽且内侧开放时目标速度 +=
             # Random(0.1，开赛抽1次)+跑法加成（逃0.02/先0.01/差0.01/追0.03）。
@@ -899,6 +908,7 @@ def simulate(race_config=None, horses=None, seed=0):
                  "order_rate_mode": cfg.get("order_rate_mode", "rank_round"),
                  "stat_half_over1200": bool(cfg.get("stat_half_over1200", True)),
                  "benefit_mode": cfg.get("benefit_mode", "estimate"),
+                 "hypothesis_missing_keys": cfg.get("hypothesis_missing_keys"),
                  "ground_modifier": gmod,
                  "stub_hits": sorted(stub_hits)},
         "rankings": rankings, "samples": samples, "skill_events": events,
@@ -1229,7 +1239,7 @@ def _in_vision(h, o, vision_dist):
     return abs(o.lane - h.lane) <= width_m
 
 def _spatial_state(h, hs, ranked, P, order_rate_mode="rank_round", t=0.0,
-                   course=None):
+                   course=None, cfg=None):
     """空间类条件状态 + 计时器真实现（旧版 blocked_side/infront/behind/overtake
     计时恒 0 桩，2026-12-22 补齐）。阈值优先 paramdefine 实物（Block/Near/
     Surrounded/CompeteFight/Skill 组，横向归一化值×LANE_SCALE 换算[推断]）；
@@ -1266,9 +1276,20 @@ def _spatial_state(h, hs, ranked, P, order_rate_mode="rank_round", t=0.0,
     # 名次变更重置同上。2 项全在 precondition（终盘先团抜け出し判定）
     _bnp = (skp.get("BehindNearParamArray", {}).get("Array") or
             [{"Distance": 5.0, "LaneDistance": 0.15}])[0]
-    behind_set1 = bool(behind and 0 < h.pos - behind.pos <= _bnp["Distance"]
-                       and abs(behind.lane - h.lane)
-                       < _bnp["LaneDistance"] * LANE_SCALE)
+    # 假设判别覆盖（opt-in，默认关，MISSING-SYNTHETIC.md）：阈值区间敏感性
+    # 扫描用，覆盖值是合成假设、不是实测阈值，不得据此改默认参数。
+    _hyp_bnp = ((cfg or {}).get("hypothesis_missing_keys") or {}).get(
+        "behind_near_lane_time_set1") or {}
+    _bnp_dist = float(_hyp_bnp.get("distance", _bnp["Distance"]))
+    _bnp_lane = float(_hyp_bnp.get("lane_distance", _bnp["LaneDistance"]))
+    if _hyp_bnp.get("object") == "any_behind":
+        behind_set1 = any(0 < h.pos - o.pos <= _bnp_dist
+                          and abs(o.lane - h.lane) < _bnp_lane * LANE_SCALE
+                          for o in others)
+    else:
+        behind_set1 = bool(behind and 0 < h.pos - behind.pos <= _bnp_dist
+                           and abs(behind.lane - h.lane)
+                           < _bnp_lane * LANE_SCALE)
     h.behind_near_set1_time = (getattr(h, "behind_near_set1_time", 0.0) + DT
                                if behind_set1 else 0.0)
     h.overtake_time = h.overtake_time + DT if is_overtake else 0.0
@@ -1351,6 +1372,19 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
     others = [o for o in hs if o is not h]
     log = h.activation_log
     pop_top = min(hs, key=lambda o: o.popularity)
+    # 缺失技能假设判别（opt-in，cfg hypothesis_missing_keys，默认关；
+    # MISSING-SYNTHETIC.md）：合成阈值/对象/计数口径只供敏感性扫描，
+    # 不是真实阈值；未开启时 is_behind_in/activate_count_param_skill
+    # 仍不进 ctx（恒 False + stub_hits），默认口径逐位不变。
+    _hyp = cfg.get("hypothesis_missing_keys") or {}
+    _hyp_full = _hyp.get("is_run_at_full_speed") or {}
+    if _hyp_full.get("mode") == "vel_ratio":
+        _ref = h.spurt["speed"] if h.spurt else base_speed
+        _full_speed = 1 if h.vel >= float(_hyp_full.get("ratio", 0.99)) * _ref else 0
+    elif _hyp_full.get("mode") == "lastspurt":
+        _full_speed = 1 if h.spurt and h.pos >= h.spurt["start_pos"] else 0
+    else:  # 默认/extra：全开冲刺状态（S-24 opt-in extra_spurt）
+        _full_speed = 1 if getattr(h, "extra_active", False) else 0
     ctx = {
         "phase": phase,
         # 阶段号编码[推断·强]，区外哨兵 -1（CONDITION-KEYS §4.4）
@@ -1372,8 +1406,9 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
         "is_last_straight_onetime": 1 if course.is_last_straight(h.pos) else 0,
         "is_lastspurt": 1 if h.spurt and h.pos >= h.spurt["start_pos"] else 0,
         # is_run_at_full_speed[S-24]: 全开冲刺状态（opt-in extra_spurt；
-        # 未启用时恒0，与旧 stub 求值 False 等价但不再记 stub_hits）
-        "is_run_at_full_speed": 1 if getattr(h, "extra_active", False) else 0,
+        # 未启用时恒0，与旧 stub 求值 False 等价但不再记 stub_hits；
+        # 假设模式 vel_ratio/lastspurt 见上方 _hyp_full，默认 extra）
+        "is_run_at_full_speed": _full_speed,
         "lastspurt": 2 if h.max_spurt and h.spurt and h.pos >= h.spurt["start_pos"]
                      else 1 if h.spurt and h.pos >= h.spurt["start_pos"] else 0,
         "accumulatetime": t,
@@ -1458,7 +1493,41 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
         "running_style_temptation_opponent_count_oikomi":
             sum(1 for o in others if o.temptation and o.style == 4),
     }
-    ctx.update(_spatial_state(h, hs, ranked, P, mode, t, course))
+    ctx.update(_spatial_state(h, hs, ranked, P, mode, t, course, cfg))
+    if "is_behind_in" in _hyp:
+        _hb = _hyp["is_behind_in"] or {}
+        _delta = float(_hb.get("lane_delta", 0.0)) * LANE_SCALE  # 道宽->m
+        _win = _hb.get("window_m")
+        _win = float("inf") if _win is None else float(_win)
+        _obj = _hb.get("object", "behind1")
+        if _obj == "any_behind":
+            _cands = [o for o in others if o.pos < h.pos]
+        elif _obj == "overtaken":
+            _cands = [o for o in others
+                      if o.idx in getattr(h, "just_overtaken_ids", set())]
+        else:  # behind1：名次后一名
+            _cands = [behind] if behind else []
+        ctx["is_behind_in"] = 1 if any(
+            0 <= h.pos - o.pos <= _win and o.lane < h.lane - _delta
+            for o in _cands) else 0
+    if "activate_count_param_skill" in _hyp:
+        _mode = (_hyp["activate_count_param_skill"] or {}).get(
+            "mode", "owned_green")
+        if _mode == "activated_green_log":
+            ctx["activate_count_param_skill"] = sum(
+                1 for e in log if e["types"] & {1, 2, 3, 4, 5})
+        elif _mode == "owned_passive":
+            ctx["activate_count_param_skill"] = sum(
+                1 for st in h.skill_states
+                if any(e["type"] in sk.PASSIVE_TYPES
+                       for br in st["skill"]["branches"]
+                       for e in br["effects"]))
+        else:  # owned_green：持有技能中含属性类效果(type1-5)者计数
+            ctx["activate_count_param_skill"] = sum(
+                1 for st in h.skill_states
+                if any(e["type"] in (1, 2, 3, 4, 5)
+                       for br in st["skill"]["branches"]
+                       for e in br["effects"]))
     ctx.update(h.order_hist.ctx_values())
     if course.race_track_id is not None:
         # track_id 游戏值 = race_track_id（10001..10203），非 course_id//100
