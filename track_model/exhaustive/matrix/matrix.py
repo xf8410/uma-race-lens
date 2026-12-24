@@ -404,6 +404,12 @@ def build_report(cells):
     cells = sorted(cells, key=lambda c: (c["ground_type"], c["distance_type"], c["style"]))
     L = []
     L.append("# 多赛道多跑法穷举矩阵（MATRIX-REPORT）\n")
+    L.append("> **折半默认重录横幅（2026-12-24）**：本报告与 `results.json`/`cells/`（32 格）为口径 "
+             "`stat-half-default+trapezoid+lane_type+miox-purchase-2026-12-24`（第五批 patches01-06+gallop 基座 + mioX 购买层合法性/"
+             "inert 消融 + lane_type 真求值，12 项恒 False 转真求值，阻塞 4 键/21 项仍恒 False；"
+             "前方封堵梯形 + 原始属性>1200折半默认开，722 STATUS_THRESHOLD=1200、真实包HP 9/9对账，见 `../../MODEL-ITERATION-THIRD.md`）。"
+             "Δ/名次均为**模型内相对量，非真实胜率**；折半前数值（有效率 42.1%）及更早基线仅对照、**不得混比**。"
+             "重录过程与新旧分开标注见 `../../MODEL-ITERATION-THIRD.md`。\n")
     L.append("草/泥 × 短/英/中/长 × 逃/先/差/追 = 32 格。每格合法技能池 80 个"
              "（三限制过滤后专项池分层抽样 72 + 进化抽样 8；草短逃专项仅 69 全取、进化补至 11），单技能 CRN 配对 5 seed，"
              "焦点属性 速2200/耐1700/力1700/根1300/智1700，预算 1500 组合束搜索+引擎复核。\n")
@@ -440,7 +446,9 @@ def build_report(cells):
              "焦点 + 固定 8 对手（逃2先2差2追2，同任务属性、速度 ±20 微扰），焦点槽位固定；焦躁/起跑延迟关。")
     L.append("- **判定三层**：有效（Δ中位>0.01s 且发动≥3/5，含常驻有效/发动不稳定单列）、"
              "能发动但无效（含常驻无收益）、不能发动（5 seed 条件窗口未满足）。原因按技能数计。")
-    L.append("- **组合**：代理目标（单技期望叠加+窗口重叠 0.7 折扣 STUB）束搜索/贪心，预算 1500，终局引擎配对复核。\n")
+    L.append("- **组合**：代理目标（单技期望叠加+窗口重叠 0.7 折扣 STUB）束搜索/贪心，预算 1500，"
+             "经 exhaustive 购买层合法性约束（同 group/进化-原技/同原技多进化互斥，不再产出进化+原技同选），"
+             "终局引擎配对复核；组合消融主口径 inert（只去效果保留发动）。\n")
     # 矩阵总表
     L.append("## 矩阵总表（每格：有效 / 能发动但无效 / 不能发动，池=80）\n")
     for ground in (1, 2):
@@ -590,9 +598,15 @@ def build_report(cells):
              "妨害类、紫技、通用技不在池内。")
     L.append("- 泥长 2500 vs 草长 3200 距离不对齐（数据上限）；代表赛道各 1 条，"
              "同距离类内赛道几何差异（弯道/坡/终直）未覆盖。")
-    L.append("- 引擎性能短路（2026-12-22 本任务）：无可发动技能的马跳过技能 ctx/空间计时/名次历史"
-             "构建，本 tick 无技能发动时复用目标速度；24 场（基线/单技/组合/常驻 × 3 赛道 × 2 seed）"
-             "优化前后结果 JSON 哈希逐位一致，引擎自测全过，提速约 4.8 倍，结论口径不变。前一代理遗留检查点 g1-d1-s3 系引擎条件键更新前结果（4 技能误判不能发动），已于本任务重算（有效 27→33），其余 31 格均为当前引擎。")
+    L.append("- lane_type（2026-12-23）：ctx lane_type 按 722 CalcLane 阈值 lane/LANE_SCALE "
+             "<=0.2→0 Uti、<=0.4→1、<=0.6→2、否则 3 真求值（LANE_SCALE=11.25 推断换算）；"
+             "阻塞 4 键/21 项（is_behind_in16、remain_distance_viewer_id2、popularity_top2、"
+             "activate_count_param1）阈值无实物不猜，仍恒 False。")
+    L.append("- 碰撞梯形（2026-12-23）：前方封堵半宽由旧矩形 0.969m 改梯形 "
+             "(1-0.6*gap/2)*FrontBlockLaneGap*LANE_SCALE（gap=0 时 0.469m、gap→2 时 0.188m，"
+             "722 `_CheckFrontBlock` 实读，LANE_SCALE=11.25 推断换算）；物理封堵与技能条件 "
+             "blocked_front 同走 `is_front_blocked`。侧面封堵执行层、cap 作用层、变道目标 STUB 未改，"
+             "残余堵车暴露不可外推为游戏堵车率。")
     L.append("- 复现：`python3 exhaustive/matrix/matrix.py --workers=4`（全量重算，覆盖 cells/ 检查点；"
              "--resume 仅在同引擎哈希下复用检查点，跨引擎版本不得 resume）；"
              "明细 `results.json`（全矩阵，meta 含引擎哈希）与 `cells/*.json`（每格）。")
@@ -635,14 +649,20 @@ def main():
             "field": "焦点+固定8对手(逃2先2差2追2,同属性速度±20微扰),焦点槽位固定",
             "protocol": "CRN配对:同seed基线vs加一技,force关抽签期望另乘发动率;组合代理束搜索+引擎复核",
             "note": "Δ为模型内相对量,非真实胜率;与单格版EXHAUSTIVE口径差异见matrix.py头注",
-            "caliber": "batch5-patches01-06+gallop-2026-12-22（patches01-06全合并+Gallop实物修正+白名单119/119；"
-                       "第四批及更早矩阵仅对照不得混比）",
+            "caliber": "stat-half-default+trapezoid+lane_type+miox-purchase-2026-12-24（batch5 patches01-06+gallop基座"
+                       "+mioX购买层合法性/inert消融口径+lane_type真求值[722 CalcLane阈值"
+                       "0.2/0.4/0.6,LANE_SCALE=11.25推断换算,12项恒False转真求值；"
+                       "阻塞4键/21项仍恒False]+前方封堵梯形判定[722 _CheckFrontBlock实读,"
+                       "半宽=(1-0.6*gap/2)*FrontBlockLaneGap*LANE_SCALE,COLLISION-TRAPEZOID-FIX.md]；"
+                       "原始属性>1200折半默认开[722 STATUS_THRESHOLD=1200+真实包HP 9/9对账,MODEL-ITERATION-THIRD.md]；折半前42.1%及更早矩阵仅对照不得混比）",
             "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "engine_sha256": {f"engine/{n}": hashlib.sha256(
                 open(os.path.join(ROOT, "engine", n), "rb").read()).hexdigest()
                 for n in sorted(os.listdir(os.path.join(ROOT, "engine")))
                 if n.endswith(".py")},
             "matrix_py_sha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
+            "exhaustive_py_sha256": hashlib.sha256(
+                open(os.path.join(EX_DIR, "exhaustive.py"), "rb").read()).hexdigest(),
             "sources": {"skill_data": "data/master-cdn/skill_data.json",
                         "need_point": "data/master-cdn/single_mode_skill_need_point.json",
                         "courses": "data/courses.json + race_course_set对账",
