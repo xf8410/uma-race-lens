@@ -880,6 +880,78 @@ def test_stat_half_over1200_hp():
     assert abs(r0["rankings"][0]["hp_max"] - 3820.8) < 0.05, r0["rankings"]
     assert r0["meta"]["stat_half_over1200"] is False
 
+def test_missing_keys_hypothesis_opt_in():
+    """缺失技能假设判别（MISSING-SYNTHETIC.md）：cfg hypothesis_missing_keys
+    默认关时 is_behind_in/activate_count_param_skill 仍恒 False+stub_hits；
+    开启后按合成假设求值（阈值/对象/计数口径非实测，不得改默认）。"""
+    horses = [{"name": "S", "style": 3,
+               "stats": {"speed": 2200, "stamina": 1700, "power": 1700,
+                         "guts": 1300, "wiz": 1700},
+               "skills": [{"id": 200611, "force": True}]}]
+    r = simulate({"course_id": 10606, "temptation": False,
+                  "start_delay": False}, horses, seed=0)
+    assert "cond-var:is_behind_in" in r["meta"]["stub_hits"]
+    assert r["meta"]["hypothesis_missing_keys"] is None
+    hyp = {"is_behind_in": {"object": "any_behind"}}
+    r2 = simulate({"course_id": 10606, "temptation": False,
+                   "start_delay": False, "hypothesis_missing_keys": hyp},
+                  horses, seed=0)
+    assert "cond-var:is_behind_in" not in r2["meta"]["stub_hits"]
+    assert r2["meta"]["hypothesis_missing_keys"] == hyp
+    # 绿计数：带 7 个合成绿填充时 owned_green 口径使分支1可发动，
+    # activated_green_log 口径（被动不进发动日志）不发动
+    green = lambda i: {"name": f"g{i}", "force": True,
+                       "condition": "always==1", "duration": 0,
+                       "effects": [{"type": 1 + i % 5, "value": 100000}]}
+    for mode, should_fire in (("owned_green", True),
+                              ("activated_green_log", False)):
+        hs = [{"name": "S", "style": 3,
+               "stats": {"speed": 2200, "stamina": 1700, "power": 1700,
+                         "guts": 1300, "wiz": 1700},
+               "skills": [green(i) for i in range(7)] +
+                         # 仅分支1内联（整技含分支2兜底，会绕过绿计数）
+                         [{"id": 101703211, "force": True,
+                           "precondition": "running_style==2@running_style==3",
+                           "condition": "course_distance>=2000&phase_random==1"
+                                        "&ground_type==1"
+                                        "&activate_count_param_skill>=7"
+                                        "&track_id>=10001&track_id<=10010",
+                           "duration": 12.96, "cooldown": 5000,
+                           "effects": [{"type": 27, "value": 3500}]}]}]
+        rr = simulate({"course_id": 10606, "temptation": False,
+                       "start_delay": False,
+                       "hypothesis_missing_keys":
+                           {"activate_count_param_skill": {"mode": mode}}},
+                      hs, seed=0)
+        fired = any(e.get("skill_id") == 101703211
+                    for e in rr["skill_events"])
+        assert fired == should_fire, (mode, rr["skill_events"])
+        assert "cond-var:activate_count_param_skill" not in \
+            rr["meta"]["stub_hits"]
+    # behind_near 阈值覆盖：gap4m/lane差0.133道宽在默认(D5/L0.15)计时，
+    # strict(D2.5/L0.0556)不计时
+    from types import SimpleNamespace as NS
+    def mk(pos, lane, order):
+        return NS(pos=pos, lane=lane, vel=20.0, order=order, hp=1000.0,
+                  hp_max=1000.0, temptation=False, blocked_front_time=0.0,
+                  blocked_side_time=0.0, infront_near_time=0.0,
+                  behind_near_time=0.0, behind_near_set1_time=0.0,
+                  overtake_time=0.0, overtake_no_up_time=0.0,
+                  overtake_start_order=None, compete_fight_count=0,
+                  compete_timer=0.0, compete_active=False, near_order=order,
+                  active_effects=[])
+    P, _ = load_params()
+    for cfg, expect in ((None, True),
+                        ({"hypothesis_missing_keys":
+                          {"behind_near_lane_time_set1":
+                           {"distance": 2.5, "lane_distance": 0.0556}}}, False)):
+        focus, behind = mk(100, 5.0, 1), mk(96, 6.5, 2)
+        ctx = None
+        for _ in range(30):
+            ctx = _spatial_state(focus, [focus, behind], [focus, behind], P,
+                                 cfg=cfg)
+        assert (ctx["behind_near_lane_time_set1"] >= 1) == expect
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
