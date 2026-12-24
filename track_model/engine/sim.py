@@ -26,6 +26,11 @@ MOTIVATION_RATE = {1: 0.96, 2: 0.98, 3: 1.0, 4: 1.02, 5: 1.04}  # race_motivatio
 BASHIN_M = 2.5        # STUB S-11: 1马身≈2.5m
 SLOPE_GRADE = 1.5     # S-05 回退坡度%（无官方坡度数值的赛道/内联赛道）
 
+def adjust_raw_status(x):
+    """原始属性 >1200 部分折半（RaceParameter STATUS_THRESHOLD=1200；
+    真实包 HP 初值 9/9 精确复现，见 validation/ENGINE-CALIB-SECOND.md）。"""
+    return 1200.0 + (x - 1200.0) * 0.5 if x > 1200.0 else float(x)
+
 def _style_of(h):
     s = h.get("style", h.get("running_style", 2))
     if isinstance(s, str):
@@ -97,6 +102,28 @@ def calc_block_cap_rate(gap, P):
     return (blk["FrontBlockMaxSpeedRateMin"]
             + (blk["FrontBlockMaxSpeedRateMax"]
                - blk["FrontBlockMaxSpeedRateMin"]) * t)
+
+# 前方封堵梯形收窄常数：HorseRaceAIBase._CheckFrontBlock 硬编码 0.6
+# （722 反编译 :934-956 实读，719 切片一致；paramdefine 无此字段）。
+# 见 COLLISION-BLOCK.md §2 / COLLISION-TRAPEZOID-FIX.md。
+FRONT_BLOCK_LANE_SHRINK = 0.6
+
+def front_block_half_width_m(gap, P):
+    """前方封堵梯形横向半宽（引擎 lane 米制）：
+    (1 - 0.6*gap/FrontBlockDistanceGap) * FrontBlockLaneGap * LANE_SCALE。
+    gap=0 时 0.469m（0.75 马宽），gap=1m 时 0.328m，gap=2m 时 0.188m
+    （米数带 LANE_SCALE=11.25 换算推断，道宽/马宽口径为准）。"""
+    blk = P["Block"]
+    return ((1.0 - FRONT_BLOCK_LANE_SHRINK * gap / blk["FrontBlockDistanceGap"])
+            * blk["FrontBlockLaneGap"] * LANE_SCALE)
+
+def is_front_blocked(gap, lane_gap_m, P):
+    """前方封堵判定（_CheckFrontBlock 实读）：0<gap<2m 且
+    |laneGap| <= 梯形半宽（等号成立，722 原式 !(half-laneGapAbs<0)）。
+    旧版矩形半宽 FrontBlockLaneGap*11.25+0.5=0.969m（+0.5 自创宽容）
+    横向宽 2~5 倍、系统性高估堵车，2026-12-23 修正为梯形。"""
+    return (0.0 < gap < P["Block"]["FrontBlockDistanceGap"]
+            and abs(lane_gap_m) <= front_block_half_width_m(gap, P))
 
 def calc_decl_rate(phase, hp, is_pasedown, P):
     """减速度率（Gallop CalcDeclPerSec 实读）：phase->PaseDown覆盖->hp地板。"""
@@ -230,6 +257,18 @@ def simulate(race_config=None, horses=None, seed=0):
         h.speed = float(st.get("speed", 1000)); h.stamina = float(st.get("stamina", 800))
         h.power = float(st.get("power", 900)); h.guts = float(st.get("guts", 500))
         h.wiz = float(st.get("wiz", 800))
+        h.raw_stats = {"speed": h.speed, "stamina": h.stamina,
+                       "power": h.power, "guts": h.guts, "wiz": h.wiz}
+        # 原始属性 >1200 部分折半后转基础属性（cfg stat_half_over1200，
+        # 2026-12-23 第二轮校准：722/Gallop RaceParameter STATUS_THRESHOLD
+        # =1200 + AdjustRawStatus 0.5 结构、理论 5.1 §属性，且第一份真实包
+        # 9/9 匹 HP 初值被 0.8*(half(面板耐力)*干劲+绿耐力)*跑法系数+距离
+        # 精确复现，误差 ≤0.6。绿技能在折半+干劲之后加，不折半。
+        # 2026-12-24 第三轮翻默认开（显式 False 可关），基线/矩阵整批重录，
+        # 见 MODEL-ITERATION-THIRD.md。）
+        if cfg.get("stat_half_over1200", True):
+            for _k in ("speed", "stamina", "power", "guts", "wiz"):
+                setattr(h, _k, adjust_raw_status(getattr(h, _k)))
         # 干劲修正（S-14）：基础属性 = 面板 × 干劲系数（master
         # race_motivation_rate；IL2CPP RaceParameter.AdjustByMotivation
         # 对五属性逐项乘算实证）。motivation 默认 3 = 1.0 不改变旧输入口径。
@@ -390,10 +429,23 @@ def simulate(race_config=None, horses=None, seed=0):
         # 性能短路标记：无可发动技能时跳过技能 ctx/名次历史（结果等价，见 _check_skills 头注）
         h.has_activatable = any(not st.get("passive") and st.get("lot_ok", True)
                                 for st in h.skill_states)
-        # 机制属性（面板×干劲+绿技能，不含地面状况修正；积蓄脚力/
-        # 耐力比拼理论口径，S-14）
-        h.power_mech = h.power - gmod.get("addPower", 0)
-        h.speed_mech = h.speed - gmod.get("addSpeed", 0)
+        # 机制属性（原始面板×干劲+绿技能增量，不含地面状况修正；
+        # 积蓄脚力力量近 1:1 转换、全开冲刺速度>2000 阈值均按原始
+        # 属性口径，折半后的最终属性达不到 2000，真实包全员速度面板
+        # 2200+ 且 type12 全发可证。cfg 关时与旧口径一致。）
+        _mot2 = MOTIVATION_RATE.get(h.motivation, 1.0)
+        h.power_mech = (h.raw_stats["power"] * _mot2
+                        + (h.power - gmod.get("addPower", 0)
+                           - _raw_stats["power"]))
+        h.speed_mech = (h.raw_stats["speed"] * _mot2
+                        + (h.speed - gmod.get("addSpeed", 0)
+                           - _raw_stats["speed"]))
+        # 智力突破 Buff 入参候选（原始智力×干劲+绿智力，不含跑法适性；
+        # 理论 5.1 明言不受跑法适性，是否折半未定，cfg wiz_buff_raw_wiz
+        # 做敏感性对照，见 ENGINE-CALIB-SECOND.md）
+        h.wiz_mech = (h.raw_stats["wiz"] * _mot2
+                      + (h.wiz - _raw_stats["wiz"]
+                         * STYLE_APT_WIZ[h.style_aptitude]))
         hp_coef = P["Hp"]["HpMaxCoefOoNige" if h.oonige else
                           {1: "HpMaxCoefNige", 2: "HpMaxCoefSenko",
                            3: "HpMaxCoefSashi", 4: "HpMaxCoefOikomi"}[h.style]]
@@ -416,6 +468,15 @@ def simulate(race_config=None, horses=None, seed=0):
     if n == 0:
         return {"error": "no horses", "rankings": [], "samples": [], "skill_events": []}
     n_nige = sum(1 for h in hs if h.style == 1)
+    # same_skill_horse_count 预计算（静态；每马每技能 id/name 只计 1）
+    _same_counts = {}
+    for o in hs:
+        _keys = {("id", st["skill"]["id"]) if st["skill"]["id"] is not None
+                 else ("name", st["skill"]["name"]) for st in o.skill_states}
+        for _k in _keys:
+            _same_counts[_k] = _same_counts.get(_k, 0) + 1
+    for o in hs:
+        o.same_skill_counts = _same_counts
 
     # 随机位置类技能条件预抽 10m 发动区（S-10，理论5.1 §技能5）：
     # 按 (分支detail, 变量, 条件值) 各抽区（all_corner 至多 4 区），
@@ -638,14 +699,14 @@ def simulate(race_config=None, horses=None, seed=0):
             # 目标速度：本 tick 无技能发动时状态未变，复用 target_pre（等价短路）
             target = h.target_pre if len(events) == _ev_before else \
                 _target_speed(h, base_speed, phase, course, t, P, style_coef, end_base_target)
-            # 封堵（前方2m + 横向间隙，参数 Block；变道逻辑简化 STUB S-06）
+            # 封堵（前方2m 梯形判定 is_front_blocked，_CheckFrontBlock 实读；
+            # 变道逻辑简化 STUB S-06）
             blocker = None
             for o in hs:
                 if o is h or o.finished:
                     continue
                 gap = o.pos - h.pos
-                if 0 < gap < P["Block"]["FrontBlockDistanceGap"] and \
-                        abs(o.lane - h.lane) < P["Block"]["FrontBlockLaneGap"] * 11.25 + 0.5:
+                if is_front_blocked(gap, o.lane - h.lane, P):
                     if blocker is None or gap < blocker[0]:
                         blocker = (gap, o)
             h.blocked = blocker is not None
@@ -836,6 +897,7 @@ def simulate(race_config=None, horses=None, seed=0):
                  "base_speed": round(base_speed, 4), "tick_rate": 15,
                  "distance_type": distance_type, "ground_type": ground, "ground_condition": ground_condition,
                  "order_rate_mode": cfg.get("order_rate_mode", "rank_round"),
+                 "stat_half_over1200": bool(cfg.get("stat_half_over1200", True)),
                  "benefit_mode": cfg.get("benefit_mode", "estimate"),
                  "ground_modifier": gmod,
                  "stub_hits": sorted(stub_hits)},
@@ -1177,9 +1239,8 @@ def _spatial_state(h, hs, ranked, P, order_rate_mode="rank_round", t=0.0,
     behind = ranked[h.order] if h.order < len(hs) else None
     others = [o for o in hs if o is not h]
     blk, near, sur = P["Block"], P["Near"], P["Surrounded"]
-    front_blocked = any(0 < o.pos - h.pos < blk["FrontBlockDistanceGap"]
-                        and abs(o.lane - h.lane) < blk["FrontBlockLaneGap"] * LANE_SCALE + 0.5
-                        for o in others)  # 与物理封堵判定同口径
+    front_blocked = any(is_front_blocked(o.pos - h.pos, o.lane - h.lane, P)
+                        for o in others)  # 与物理封堵判定同口径（梯形）
     side_blocked = any(abs(o.pos - h.pos) < blk["SideBlockDistanceGap"]
                        and 0 < abs(o.lane - h.lane) <= blk["SideBlockLaneGap"] * LANE_SCALE
                        for o in others)
@@ -1324,6 +1385,11 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
         # (S-11) => 25 单位=2.5m，单位定案（描述+数值交叉，A/B级）
         "distance_diff_top_float": (leader.pos - h.pos) * 10.0,
         "straight_front_type": course.straight_type_at(h.pos),
+        # lane_type[A级 NEXT-CUT §2.1]: RaceDefine.LaneType Uti0/Naka1/Soto2/Oosoto3,
+        # CalcLane 阈值 laneDistance<=0.2/0.4/0.6; lane为米, LANE_SCALE换算[推断]
+        "lane_type": (0 if h.lane / LANE_SCALE <= 0.2 else
+                      1 if h.lane / LANE_SCALE <= 0.4 else
+                      2 if h.lane / LANE_SCALE <= 0.6 else 3),
         "distance_diff_rate": (leader.pos - h.pos) / dist * 100,
         "hp_per": h.hp / h.hp_max * 100, "popularity": h.popularity,
         # slope 游戏编码 0平/1上/2下（内部物理仍用 slope_at 的 sign）
@@ -1441,12 +1507,20 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
             local["is_activate_other_skill_detail"] = frozenset(
                 d for d, s in state["branch_state"].items() if s["activations"] > 0)
             # same_skill_horse_count[推断]：场上带同技能马数（含自身，==1 即只有自己）
+            # 静态量，simulate 开赛预计算 h.same_skill_counts（等价优化：
+            # 旧版每分支每 tick 全场扫描，占同构成复跑 ~85% CPU）
             _sid = state["skill"]["id"]
-            local["same_skill_horse_count"] = sum(
-                1 for o in hs if any(
-                    (st["skill"]["id"] == _sid if _sid is not None
-                     else st["skill"]["name"] == state["skill"]["name"])
-                    for st in o.skill_states))
+            _counts = getattr(h, "same_skill_counts", None)
+            if _counts is not None:
+                local["same_skill_horse_count"] = _counts.get(
+                    ("id", _sid) if _sid is not None
+                    else ("name", state["skill"]["name"]), 1)
+            else:
+                local["same_skill_horse_count"] = sum(
+                    1 for o in hs if any(
+                        (st["skill"]["id"] == _sid if _sid is not None
+                         else st["skill"]["name"] == state["skill"]["name"])
+                        for st in o.skill_states))
             # random_lot / random_lot_shared 概率门[推断 S-23]：暴露 roll 通过的阈值集合
             if "lot_shared_roll" in state:
                 local["random_lot_shared"] = frozenset(
@@ -1523,7 +1597,10 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
                 base_value = e["value"] / 10000.0 * sk.level_coef(
                     e["type"], state["skill"].get("level", 1),
                     e.get("level_usage", 1))
-                boost = (wizbuff.wiz_boost_pct(h.wiz, h.style, phase, P)
+                boost = (wizbuff.wiz_boost_pct(
+                    getattr(h, "wiz_mech", h.wiz)
+                    if cfg.get("wiz_buff_raw_wiz") else h.wiz,
+                    h.style, phase, P)
                          if cfg.get("wiz_buff", True) and e["type"] in wiz_types
                          and base_value > 0 else 0.0)
                 value = base_value * (1.0 + boost)
@@ -2089,12 +2166,12 @@ def _update_mechanisms(h, hs, leader, section, phase, t, dist, P, cfg, rng,
     # 见主循环（0.068*力量加速度/(距离/1000)^1.5）。进入时抽
     # run_at_full_speed_random 的 10m 区（剩余距离内均匀[推断]）。
     if cfg.get("extra_spurt") and not h.extra_entered and phase >= 2 \
-            and h.speed > 2000 and h.hp > 0 and h.spurt and h.max_spurt \
+            and getattr(h, "speed_mech", h.speed) > 2000 and h.hp > 0 and h.spurt and h.max_spurt \
             and h.vel >= h.spurt["speed"] - 0.01:
         ex = P.get("ExtraTargetSpeed", {})
         if ex:
             h.extra_entered = True; h.extra_active = True
-            frac = (h.speed - ex["ExtraTargetSpeedStartParam"]) / max(
+            frac = (getattr(h, "speed_mech", h.speed) - ex["ExtraTargetSpeedStartParam"]) / max(
                 1.0, ex["ExtraTargetSpeedMaxParam"]
                 - ex["ExtraTargetSpeedStartParam"])
             h.extra_target_add = (
