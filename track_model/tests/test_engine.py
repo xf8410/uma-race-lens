@@ -835,6 +835,37 @@ def test_vision_cone_and_target4():
     assert set(map(id, tg)) == {id(near_front), id(behind)}
     assert not sh
 
+def _same_horses(styles=(2,) * 9, gates=None):
+    st = {"speed": 1100, "stamina": 900, "power": 1000, "guts": 600, "wiz": 1000}
+    gates = gates or range(1, len(styles) + 1)
+    return [{"name": f"h{i}", "style": s, "stats": st, "gate": g, "skills": []}
+            for i, (s, g) in enumerate(zip(styles, gates))]
+
+def test_start_delay_subframe():
+    """出闸延迟小于一帧时仍按比例影响位移；加减速按整帧。"""
+    def first_frame(mult):
+        h = _same_horses((2,))[0]
+        h["skills"] = [{"name": "出闸", "condition": "always==1", "duration": 0,
+                        "effects": [{"type": 10, "value": mult * 10000}]}]
+        r = simulate({"course_id": 10602, "sample_every_ticks": 1,
+                      "temptation": False}, [h], seed=1)
+        return r["samples"][0]["horses"][0], r["rankings"][0]["time"]
+    delay = SubstreamRng(1).uniform(0, "start_delay", 0, 0, load_params()[0]["startDelayMax"])
+    mult = 0.03 / delay                      # 调成 30ms / 0ms
+    (a, ta), (b, tb) = first_frame(mult), first_frame(0.0)
+    assert a["speed"] == b["speed"]
+    assert abs((b["pos"] - a["pos"]) - 0.03 * a["speed"]) < 0.011  # 采样保留两位
+    assert 0.0 < ta - tb < 0.04
+
+def test_rank_tie_independent_of_list_order():
+    """相同的马只差名单位置时，先后由出闸延迟/闸位决定，不由名单决定。"""
+    from types import SimpleNamespace as NS
+    from engine.sim import _rank_key
+    mk = lambda i, d, g: NS(pos=0.0, start_delay=d, gate=g, idx=i)
+    hs = [mk(0, 0.05, 1), mk(1, 0.02, 3), mk(2, 0.02, 2)]
+    assert [h.idx for h in sorted(hs, key=_rank_key)] == [2, 1, 0]
+    assert [h.idx for h in sorted(hs[::-1], key=_rank_key)] == [2, 1, 0]
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

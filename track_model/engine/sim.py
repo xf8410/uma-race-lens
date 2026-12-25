@@ -40,6 +40,11 @@ def _style_of(h):
 class Horse:
     pass
 
+def _rank_key(h):
+    """名次排序键：位置优先；位置相同（开闸瞬间全员 0m）时按出闸延迟、闸位
+    定先后，不依赖 horses 列表顺序。"""
+    return (-h.pos, h.start_delay, h.gate, h.idx)
+
 PHASE_BOUNDS = [(0.0, 1/6), (1/6, 2/3), (2/3, 5/6), (5/6, 1.0)]  # 距离分数
 
 def _phase_of(frac):
@@ -605,7 +610,7 @@ def simulate(race_config=None, horses=None, seed=0):
     # ---------- 主循环 ----------
     while t < max_time and not all(h.finished for h in hs):
         tick += 1; t = tick * DT
-        ranked = sorted(hs, key=lambda x: -x.pos)
+        ranked = sorted(hs, key=_rank_key)
         for i, h in enumerate(ranked):
             h.prev_order, h.order = h.order, i + 1
             h.change_order_onetime = h.prev_order - h.order
@@ -770,8 +775,11 @@ def simulate(race_config=None, horses=None, seed=0):
                     if e["value"] > 0:
                         h.vel = min(30.0, h.vel + e["value"])
             # 加减速
-            if t < h.start_delay:
+            # 出闸延迟小于一帧的部分也计入：加减速按整帧，位移只计延迟结束后的
+            # 时长（国服真实回放首帧 pos=(帧时刻-延迟)*速度，误差约0.1%）
+            if t <= h.start_delay:
                 continue
+            move_dt = min(DT, t - h.start_delay)
             slope = course.slope_at(h.pos)
             if h.vel < target:
                 coef = P["accelPowCoefUpSlope"] if slope > 0 else P["accelPowCoef"]
@@ -832,7 +840,7 @@ def simulate(race_config=None, horses=None, seed=0):
             if course.corner_at(h.pos):
                 eff *= 1.0 - 0.0015 * h.lane
             prev = h.pos
-            h.pos += eff * DT
+            h.pos += eff * move_dt
             if h.pos >= dist and not h.finished:
                 h.finished = True
                 over = (h.pos - dist) / max(eff, 0.1)
@@ -1362,7 +1370,7 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
     if not getattr(h, "has_activatable", True):
         return
     cfg = cfg or {}
-    ranked = sorted(hs, key=lambda x: -x.pos)
+    ranked = sorted(hs, key=_rank_key)
     leader = ranked[0]
     ahead = ranked[h.order - 2] if h.order >= 2 else None
     behind = ranked[h.order] if h.order < len(hs) else None
