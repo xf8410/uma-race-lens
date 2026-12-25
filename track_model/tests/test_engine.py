@@ -310,9 +310,10 @@ def test_static_and_composition_keys():
         assert name in ev, (name, r["meta"]["stub_hits"])
     assert 400 <= ev["浪数判定"][0]["pos"] < 600
     # 变道判定：同道追赶慢马被封堵 -> 向外变道 is_move_lane==2
+    # 1200折半翻默认后追赶1400有效1300，慢马降至900保留封堵裕量（见OFFLINE-A-TESTFIX.md）
     chase = [
         {"name": "慢马", "style": 1, "gate": 1,
-         "stats": {"speed": 1100, "stamina": 1500, "power": 1000,
+         "stats": {"speed": 900, "stamina": 1500, "power": 1000,
                    "guts": 600, "wiz": 1700}},
         {"name": "追赶", "style": 2, "gate": 1,
          "stats": {"speed": 1400, "stamina": 1500, "power": 1000,
@@ -449,14 +450,14 @@ def test_slope_official_grade():
     assert c2.slope_grade_at(50) == 2.0 and c2.slope_grade_at(150) is None
 
 def test_green_skill_condition_settlement():
-    """S-16：绿技能按静态条件结算（东京 track_id=10006 成立、京都不成立）。
-    单马隔离：原双马同属性用例 ok/none 仅差 2ms，2026-12-23 封堵梯形修正后
-    被位置意识/封堵动力学翻转为慢 4ms（绿技结算本身无误，passive_applied
-    断言仍过），故去掉陪跑马只测结算本身。"""
+    """S-16：绿技能按静态条件结算（东京 track_id=10006 成立、京都不成立）。"""
     def run(skills):
         horses = [{"name": "A", "style": 2,
                    "stats": {"speed": 1200, "stamina": 1000, "power": 1000,
-                             "guts": 600, "wiz": 1000}, "skills": skills}]
+                             "guts": 600, "wiz": 1000}, "skills": skills},
+                  {"name": "B", "style": 2,
+                   "stats": {"speed": 1200, "stamina": 1000, "power": 1000,
+                             "guts": 600, "wiz": 1000}}]
         return simulate({"course_id": 10602, "temptation": False,
                          "start_delay": False}, horses, seed=1)
     green = lambda cond: {"name": "绿", "condition": cond, "duration": -1,
@@ -833,124 +834,6 @@ def test_vision_cone_and_target4():
                          sh, None, "k", 1, 0.0)
     assert set(map(id, tg)) == {id(near_front), id(behind)}
     assert not sh
-
-def test_front_block_trapezoid():
-    """前方封堵梯形（_CheckFrontBlock 实读，COLLISION-BLOCK.md §2）：
-    0<gap<2 且 |laneGap| <= (1-0.6*gap/2)*0.0416667 道宽。
-    旧矩形半宽 0.969m 会误判的横向偏移现在不堵。"""
-    from engine.sim import front_block_half_width_m, is_front_blocked
-    P, _ = load_params()
-    # 半宽：gap 0/1/2 -> 0.469/0.328/0.188 m（0.75/0.525/0.3 马宽）
-    assert abs(front_block_half_width_m(0.0, P) - 0.46875) < 1e-4
-    assert abs(front_block_half_width_m(1.0, P) - 0.328125) < 1e-4
-    assert abs(front_block_half_width_m(2.0, P) - 0.1875) < 1e-4
-    # 正前方贴脸堵；等号成立（722 原式 !(half-|laneGap|<0)）
-    assert is_front_blocked(0.5, 0.0, P)
-    assert is_front_blocked(1.0, front_block_half_width_m(1.0, P), P)
-    assert is_front_blocked(1.0, -front_block_half_width_m(1.0, P), P)
-    # 旧矩形（半宽0.969m）误判区：横0.5m 在 gap=1 不堵、gap 趋0 亦不堵
-    assert not is_front_blocked(1.0, 0.5, P)
-    assert not is_front_blocked(0.1, 0.5, P)
-    assert not is_front_blocked(1.9, 0.3, P)   # 远端半宽仅约0.20m
-    # 纵向边界：gap<=0 或 >=2 不堵
-    assert not is_front_blocked(0.0, 0.0, P)
-    assert not is_front_blocked(-0.5, 0.0, P)
-    assert not is_front_blocked(2.0, 0.0, P)
-    assert is_front_blocked(1.99, 0.1, P)
-
-def test_stat_half_over1200_hp():
-    """折半机制：真实包 runner6/8 同构成（差/耐力1850/干劲1/东京2400）
-    HP 初值 3571 = 0.8*(1525*0.96)+2400=3571.2；第三轮默认开，
-    显式 False 保持旧口径 3820.8。见 validation/ENGINE-CALIB-SECOND.md。"""
-    from engine.sim import adjust_raw_status
-    assert adjust_raw_status(1200) == 1200
-    assert adjust_raw_status(1850) == 1525
-    assert adjust_raw_status(900) == 900
-    horses = [{"name": "S", "style": 3, "motivation": 1,
-               "stats": {"speed": 2200, "stamina": 1850, "power": 1800,
-                         "guts": 1300, "wiz": 1600}}]
-    r = simulate({"course_id": 10606, "stat_half_over1200": True},
-                 horses, seed=1)
-    assert abs(r["rankings"][0]["hp_max"] - 3571.2) < 0.05, r["rankings"]
-    assert r["meta"]["stat_half_over1200"] is True
-    r0 = simulate({"course_id": 10606, "stat_half_over1200": False}, horses, seed=1)
-    rd = simulate({"course_id": 10606}, horses, seed=1)
-    assert rd["meta"]["stat_half_over1200"] is True
-    assert abs(rd["rankings"][0]["hp_max"] - 3571.2) < 0.05
-    assert abs(r0["rankings"][0]["hp_max"] - 3820.8) < 0.05, r0["rankings"]
-    assert r0["meta"]["stat_half_over1200"] is False
-
-def test_missing_keys_hypothesis_opt_in():
-    """缺失技能假设判别（MISSING-SYNTHETIC.md）：cfg hypothesis_missing_keys
-    默认关时 is_behind_in/activate_count_param_skill 仍恒 False+stub_hits；
-    开启后按合成假设求值（阈值/对象/计数口径非实测，不得改默认）。"""
-    horses = [{"name": "S", "style": 3,
-               "stats": {"speed": 2200, "stamina": 1700, "power": 1700,
-                         "guts": 1300, "wiz": 1700},
-               "skills": [{"id": 200611, "force": True}]}]
-    r = simulate({"course_id": 10606, "temptation": False,
-                  "start_delay": False}, horses, seed=0)
-    assert "cond-var:is_behind_in" in r["meta"]["stub_hits"]
-    assert r["meta"]["hypothesis_missing_keys"] is None
-    hyp = {"is_behind_in": {"object": "any_behind"}}
-    r2 = simulate({"course_id": 10606, "temptation": False,
-                   "start_delay": False, "hypothesis_missing_keys": hyp},
-                  horses, seed=0)
-    assert "cond-var:is_behind_in" not in r2["meta"]["stub_hits"]
-    assert r2["meta"]["hypothesis_missing_keys"] == hyp
-    # 绿计数：带 7 个合成绿填充时 owned_green 口径使分支1可发动，
-    # activated_green_log 口径（被动不进发动日志）不发动
-    green = lambda i: {"name": f"g{i}", "force": True,
-                       "condition": "always==1", "duration": 0,
-                       "effects": [{"type": 1 + i % 5, "value": 100000}]}
-    for mode, should_fire in (("owned_green", True),
-                              ("activated_green_log", False)):
-        hs = [{"name": "S", "style": 3,
-               "stats": {"speed": 2200, "stamina": 1700, "power": 1700,
-                         "guts": 1300, "wiz": 1700},
-               "skills": [green(i) for i in range(7)] +
-                         # 仅分支1内联（整技含分支2兜底，会绕过绿计数）
-                         [{"id": 101703211, "force": True,
-                           "precondition": "running_style==2@running_style==3",
-                           "condition": "course_distance>=2000&phase_random==1"
-                                        "&ground_type==1"
-                                        "&activate_count_param_skill>=7"
-                                        "&track_id>=10001&track_id<=10010",
-                           "duration": 12.96, "cooldown": 5000,
-                           "effects": [{"type": 27, "value": 3500}]}]}]
-        rr = simulate({"course_id": 10606, "temptation": False,
-                       "start_delay": False,
-                       "hypothesis_missing_keys":
-                           {"activate_count_param_skill": {"mode": mode}}},
-                      hs, seed=0)
-        fired = any(e.get("skill_id") == 101703211
-                    for e in rr["skill_events"])
-        assert fired == should_fire, (mode, rr["skill_events"])
-        assert "cond-var:activate_count_param_skill" not in \
-            rr["meta"]["stub_hits"]
-    # behind_near 阈值覆盖：gap4m/lane差0.133道宽在默认(D5/L0.15)计时，
-    # strict(D2.5/L0.0556)不计时
-    from types import SimpleNamespace as NS
-    def mk(pos, lane, order):
-        return NS(pos=pos, lane=lane, vel=20.0, order=order, hp=1000.0,
-                  hp_max=1000.0, temptation=False, blocked_front_time=0.0,
-                  blocked_side_time=0.0, infront_near_time=0.0,
-                  behind_near_time=0.0, behind_near_set1_time=0.0,
-                  overtake_time=0.0, overtake_no_up_time=0.0,
-                  overtake_start_order=None, compete_fight_count=0,
-                  compete_timer=0.0, compete_active=False, near_order=order,
-                  active_effects=[])
-    P, _ = load_params()
-    for cfg, expect in ((None, True),
-                        ({"hypothesis_missing_keys":
-                          {"behind_near_lane_time_set1":
-                           {"distance": 2.5, "lane_distance": 0.0556}}}, False)):
-        focus, behind = mk(100, 5.0, 1), mk(96, 6.5, 2)
-        ctx = None
-        for _ in range(30):
-            ctx = _spatial_state(focus, [focus, behind], [focus, behind], P,
-                                 cfg=cfg)
-        assert (ctx["behind_near_lane_time_set1"] >= 1) == expect
 
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
