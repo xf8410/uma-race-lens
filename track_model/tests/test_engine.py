@@ -861,7 +861,8 @@ def test_rank_tie_independent_of_list_order():
     """相同的马只差名单位置时，先后由出闸延迟/闸位决定，不由名单决定。"""
     from types import SimpleNamespace as NS
     from engine.sim import _rank_key
-    mk = lambda i, d, g: NS(pos=0.0, start_delay=d, gate=g, idx=i)
+    mk = lambda i, d, g: NS(pos=0.0, start_delay=d, gate=g, idx=i,
+                            finished=False)
     hs = [mk(0, 0.05, 1), mk(1, 0.02, 3), mk(2, 0.02, 2)]
     assert [h.idx for h in sorted(hs, key=_rank_key)] == [2, 1, 0]
     assert [h.idx for h in sorted(hs[::-1], key=_rank_key)] == [2, 1, 0]
@@ -901,6 +902,19 @@ def test_spurt_plan_ignores_downslope_mode():
     flat = max_spurt_rate([])
     down = max_spurt_rate([{"name": "下り坂", "from_m": 1500, "to_m": 1610}])
     assert down <= flat + 0.25, (flat, down)
+
+def test_sample_order_after_finish():
+    """冲线后的采样名次保持冲线先后；采样名次与同一帧位置一致。"""
+    for seed in range(3):
+        r = simulate({"course_id": 10602, "sample_every_ticks": 1}, demo_horses(), seed=seed)
+        final = {x["name"]: x["rank"] for x in r["rankings"]}
+        dist = r["meta"]["distance"]
+        assert {h["name"]: h["order"] for h in r["samples"][-1]["horses"]} == final
+        for s in r["samples"]:
+            done = [h for h in s["horses"] if h["pos"] >= dist]
+            assert all(h["order"] == final[h["name"]] for h in done)
+            pos = [h["pos"] for h in sorted(s["horses"], key=lambda h: h["order"])]
+            assert pos == sorted(pos, reverse=True)
 
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):

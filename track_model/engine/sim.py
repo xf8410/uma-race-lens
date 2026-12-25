@@ -41,9 +41,11 @@ class Horse:
     pass
 
 def _rank_key(h):
-    """名次排序键：位置优先；位置相同（开闸瞬间全员 0m）时按出闸延迟、闸位
-    定先后，不依赖 horses 列表顺序。"""
-    return (-h.pos, h.start_delay, h.gate, h.idx)
+    """名次排序键：已冲线的按冲线时刻（冲线后 pos 都停在终点）；其余位置优先，
+    位置相同（开闸瞬间全员 0m）时按出闸延迟、闸位定先后，不依赖 horses 列表顺序。"""
+    if h.finished:
+        return (0, h.finish_time, h.start_delay, h.gate, h.idx)
+    return (1, -h.pos, h.start_delay, h.gate, h.idx)
 
 PHASE_BOUNDS = [(0.0, 1/6), (1/6, 2/3), (2/3, 5/6), (5/6, 1.0)]  # 距离分数
 
@@ -856,9 +858,11 @@ def simulate(race_config=None, horses=None, seed=0):
             h.prev_pos = prev
 
         if tick % sample_every == 0 or all(h.finished for h in hs):
+            # 名次按本帧移动后的位置重排，与同一采样的 pos 一致
+            order_now = {h.idx: i + 1 for i, h in enumerate(sorted(hs, key=_rank_key))}
             samples.append({"time": round(t, 3), "horses": [
                 {"name": h.name, "pos": round(h.pos, 2), "speed": round(h.vel, 3),
-                 "order": h.order, "hp": round(h.hp, 1), "mode": h.mode,
+                 "order": order_now[h.idx], "hp": round(h.hp, 1), "mode": h.mode,
                  "lane": round(h.lane, 2), "blocked": h.blocked,
                  "temptation": h.temptation} for h in hs]})
 
