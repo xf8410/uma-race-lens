@@ -5,7 +5,8 @@ Zero-dependency (stdlib only).  Decodes the two layouts observed in the
 three preset samples under ``data/cdn-extra/``:
 
 * ``story``   -- frame-major layout (storycondition_001/002):
-  40-byte header, ``frame_count`` frames of ``4 + horse_num*12`` bytes,
+  36-byte header, ``frame_count`` frames of ``4 + horse_num*12`` bytes
+  (f32 frame time, then ``horse_num`` records), ``[u32 0]``,
   ``horse_num`` 31-byte result records, then a length-prefixed event
   section headed by ``[u32 0][u32 count]``.
 * ``tutorial`` -- horse-major legacy layout (tutorial_000, header word1
@@ -40,7 +41,7 @@ import struct
 import sys
 from pathlib import Path
 
-SCHEMA_VERSION = "replay-1.0.0"
+SCHEMA_VERSION = "replay-1.1.0"
 
 
 class DecodeError(ValueError):
@@ -138,17 +139,18 @@ def parse_serializedparam(doc: dict) -> tuple[dict, bytes]:
 def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
     """Length-prefixed event records: [u16 payload_len][payload].
 
-    Payload layout (observed lengths 26 and 10):
+    Payload layout: 6 + 4*param_count bytes (observed 10, 26 and 30):
       +0  f32  time_sec (simulation seconds; 0 for pre-race skills)
       +4  u8   type_raw      (3 = skill, 4/5 = unknown non-skill)
-      +5  u8   subtype_raw   (5 for skill, 1 for type 4/5)
+      +5  u8   subtype_raw   (param count: 5 or 6 for skill, 1 otherwise)
       +6  u32  runner_index
-      -- only when payload_len == 26:
+      -- skill events only (payload_len >= 26):
       +10 u32  skill_id
       +14 i32  duration_raw  (-1, 0, 29999, 45000, 59999, 75000,
                               50280, 125000, 187500 in samples; /10000 s inferred)
       +18 u32  mid_raw       (always 0 in samples)
       +22 u32  flags_raw     (mostly powers of two; semantics unknown)
+      +26 i32  extra_raw     (6-param packets only; semantics unknown)
     """
     events = []
     for idx in range(count):
@@ -170,9 +172,10 @@ def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
             "duration_sec_inferred": None,
             "mid_raw": None,
             "flags_raw": None,
+            "extra_raw": None,
             "payload_hex": payload.hex(),
         }
-        if ln == 26:
+        if ln >= 26 and payload[4] == 3:
             dur = _i32(payload, 14)
             ev["skill_id"] = _u32(payload, 10)
             ev["duration_raw"] = dur
@@ -180,6 +183,8 @@ def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
                 _round(dur / 10000.0) if dur >= 0 else None)
             ev["mid_raw"] = _u32(payload, 18)
             ev["flags_raw"] = _u32(payload, 22)
+            if ln >= 30:
+                ev["extra_raw"] = _i32(payload, 26)
         events.append(ev)
         off += 2 + ln
     return events, off
@@ -199,8 +204,7 @@ def _horse_state(lane, speed, hp, e_raw, blocked_by, pos_m):
 
 
 def _add_orders(frames: list) -> None:
-    """Derived running order (1-based) from pos_m; horses without a
-    pos_m (story-format last runner) get order_derived=null."""
+    """Derived running order (1-based) from pos_m."""
     for fr in frames:
         ranked = sorted(
             (h for h in fr["horses"] if h["pos_m"] is not None),
@@ -215,8 +219,8 @@ def _add_orders(frames: list) -> None:
 
 def _decode_story(buf: bytes) -> dict:
     if len(buf) < 40:
-        raise DecodeError("story layout: buffer shorter than 40-byte header")
-    words = [_u32(buf, i * 4) for i in range(10)]
+        raise DecodeError("story layout: buffer shorter than header")
+    words = [_u32(buf, i * 4) for i in range(9)]
     header = {
         "word0_raw": words[0],
         "word1_raw": words[1],
@@ -227,7 +231,6 @@ def _decode_story(buf: bytes) -> dict:
         "word6_raw": words[6],
         "frame_count": words[7],
         "frame_size": words[8],
-        "word9_raw": words[9],
     }
     n, rec, rsz = words[3], words[4], words[5]
     fcount, fsize = words[7], words[8]
@@ -235,8 +238,8 @@ def _decode_story(buf: bytes) -> dict:
         raise DecodeError(
             f"story layout: unexpected sizes rec={rec} result={rsz} "
             f"frame_size={fsize} horse_num={n}")
-    frames_off = 40
-    results_off = frames_off + fcount * fsize
+    frames_off = 36
+    results_off = frames_off + fcount * fsize + 4  # [u32 0] after frames
     events_off = results_off + n * rsz
     if events_off + 8 > len(buf):
         raise DecodeError("story layout: truncated before event section")
@@ -245,29 +248,15 @@ def _decode_story(buf: bytes) -> dict:
     for fi in range(fcount):
         off = frames_off + fi * fsize
         horses = []
-        time_sec = None
         for h in range(n):
-            r = buf[off + 4 + h * rec: off + 4 + (h + 1) * rec]
-            lane, speed, hp = struct.unpack_from("<HHH", r, 0)
-            e_raw, blocked = r[6], struct.unpack_from("<b", r, 7)[0]
-            pos = _f32(r, 8)
-            if h == n - 1:
-                # Observed quirk: the last runner's pos field carries
-                # the frame time (sim seconds), not a distance.  The
-                # final sentinel frame carries 0 there.  Its true
-                # distance is therefore NOT in the file: emit null.
-                time_sec = pos
-                state = _horse_state(lane, speed, hp, e_raw, blocked, None)
-                state["pos_field_is_frame_time"] = True
-            else:
-                state = _horse_state(lane, speed, hp, e_raw, blocked, pos)
+            pos, lane, speed, hp, e_raw, blocked = struct.unpack_from(
+                "<fHHHBb", buf, off + 4 + h * rec)
+            state = _horse_state(lane, speed, hp, e_raw, blocked, pos)
             state["runner_index"] = h
             horses.append(state)
         frames.append({
             "frame_index": fi,
-            "time_sec": _round(time_sec) if time_sec else None,
-            "is_sentinel": time_sec == 0.0 and fi == fcount - 1,
-            "frame_header_f32_raw": _round(_f32(buf, off)),
+            "time_sec": _round(_f32(buf, off)),
             "horses": horses,
         })
     _add_orders(frames)
@@ -467,12 +456,7 @@ def _missing_fields(decoded: dict) -> list:
         {"field": "frames.target_speed/mode/phase",
          "reason": "no such field identified in frame records"},
     ]
-    if decoded["format"] == "story":
-        missing.append({
-            "field": "frames.horses[last].pos_m",
-            "reason": "last runner's pos field carries frame time in "
-                      "this layout; its distance is not stored"})
-    else:
+    if decoded["format"] != "story":
         missing.append({
             "field": "results.finish_time_sim_sec / results.rank0",
             "reason": "not stored in tutorial layout; rank derived "
@@ -496,9 +480,8 @@ def _unknown_fields(fmt: str) -> list:
         "events.duration_raw scaling (/10000 s inferred, not proven)",
     ]
     if fmt == "story":
-        common += ["header.word6_raw", "header.word9_raw",
-                   "frames.frame_header_f32_raw (near field median pos; "
-                   "camera/reference distance hypothesis unconfirmed)"]
+        common += ["header.word6_raw",
+                   "events.extra_raw (6-param skill events only)"]
     else:
         common += ["header.word5_raw", "results.footer_u32_raw",
                    "frames.horses[].byte6_raw (always -1 in sample)"]
