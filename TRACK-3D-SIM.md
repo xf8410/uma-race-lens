@@ -6,12 +6,13 @@
 - 构建：`track-3d/sim_build.py` + `track-3d/sim_template.html`，重跑即换seed/构筑重新生成
 
 ## 怎么叠的
-- 引擎 `simulate(course_id=10606, sample_every_ticks=3)` 输出605→604个采样点（0.2s/个）：
+- 引擎 `simulate(course_id=10606, sample_every_ticks=3)` 输出596个采样点（0.2s/个）：
   每匹 pos(m)/speed(m/s)/lane(m,0-18)/order/blocked，及 skill_events（触发时刻/位置/是否生效/收益m）。
 - 位置映射：pos 沿官方 an_pos 中心线弧长插值，lane 作横向偏移（内0→外18，道宽18m示意同图库口径）。
 - 动画：播放/暂停、×1/×4/×10/×25、时间滑杆、跟随领先镜头、拖动旋转滚轮缩放；
   马按跑法着色带闸号，技能触发黄圈+顶部播报（含未生效标注），堵车✕，侧栏实时名次/位置/速度，终局名次表。
-- 本场模型内结果：先E 117.132s夺冠，18个技能事件（数值模型内相对量）。
+- 本场模型内结果：差M 116.864s夺冠，20个技能/焦躁事件（数值模型内相对量；2026-12-25 引擎修复后重生成）。
+- 中心线读取见 `track-3d/curves.py`：原始 an_pos-curves.json.gz 未入仓时用随仓的 `curves.json.gz`。
 
 ## 口径与限制（重要）
 - **模型内模拟，非真实比赛**：真实逐帧 race_scenario 样本仍为零；探针3.32.2采到数据后，

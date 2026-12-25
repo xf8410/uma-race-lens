@@ -130,6 +130,33 @@ def test_dependency_and_beam_legality():
     g = ex.greedy(fake, budget=300)
     assert not ({1, 2} <= set(g[1])), g
 
+def test_inline_keeps_prerequisite_branch():
+    """第二段依赖第一段已发动的技能（203171/901021）内联后仍能发动。"""
+    import json, os
+    sys.path.insert(0, ex.ROOT)
+    from engine import simulate
+    with open(os.path.join(ex.DATA, "master-cdn", "skill_data.json"), encoding="utf-8") as f:
+        by_id = {r["id"]: r for r in json.load(f)}
+    st = {"speed": 1100, "stamina": 900, "power": 1000, "guts": 600, "wiz": 1000}
+    for sid in (203171, 901021):
+        row = dict(by_id[sid])
+        row["_branches"] = row["_compat"] = ex.branches_of(row, 2400)
+        assert "is_activate_other_skill_detail" in ex.choose_branch(row)["condition"]
+        spec = ex.inline_skill(row, {})
+        assert [b["detail"] for b in spec["branches"]] == [1, 2]
+        fired = []
+        for skill in (spec, {"id": sid, "force": True}):
+            got = set()
+            for seed in range(4):
+                horses = [{"name": f"h{i}", "style": s, "stats": st, "skills": []}
+                          for i, s in enumerate((1, 2, 2, 3, 3, 4))]
+                horses[3]["skills"] = [skill]
+                r = simulate({"course_id": 10606, "temptation": False,
+                              "sample_every_ticks": 9999}, horses, seed=seed)
+                got |= {(seed, e["branch"], e["time"]) for e in r["skill_events"]}
+            fired.append(got)
+        assert fired[0] and fired[0] == fired[1], (sid, fired)
+
 if __name__ == "__main__":
     for name, fn in sorted(dict(globals()).items()):
         if name.startswith("test_"):

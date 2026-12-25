@@ -10,13 +10,11 @@
   half_mech  half + 同上三机制
 真实进程曲线用事件 startDistance（精确距离坐标），不用帧 pos
 （帧 pos 冲线 2338-2462m 非赛道距离，见报告）。
-加速复用 skill_timing_second.install_fast（等价缓存）。
-用法：python3 validation/engine_calib_second.py [--seeds 20] [--procs 4]
+用法：python3 validation/engine_calib_second.py --package 回放包.json [--seeds 20] [--procs 4]
+包格式见 engine_rerun_first.py；赛道取包内 course_set_id，没有时用 --course-id。
 """
 import argparse
-import base64
 import collections
-import gzip
 import json
 import os
 import statistics
@@ -28,7 +26,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "validation"))
 import engine_rerun_first as er  # noqa: E402
-from skill_timing_second import install_fast  # noqa: E402
 
 CHECKPOINTS = [15, 30, 45, 60, 75, 90, 100, 105]
 VARIANTS = {
@@ -75,10 +72,21 @@ def decode_events_full(buf):
     return events
 
 
+def real_events(buf, dec):
+    """技能/机制事件。日服布局自带发动距离；国服布局没有，按帧位置插值。"""
+    if dec["events"] is None:
+        return decode_events_full(buf)
+    times = [t for t, _ in dec["frames"]]
+    pos = [[hs[k][0] for _, hs in dec["frames"]] for k in range(len(dec["results"]))]
+    return [{"time": e["time_sec"], "type": e["type_raw"], "runner_index": e["runner_index"],
+             "skill_id": e["skill_id"],
+             "start_distance": er.interp(times, pos[e["runner_index"]], e["time_sec"])}
+            for e in dec["events"]]
+
+
 def _init(horses, cfg):
     global _HORSES, _CFG
     _HORSES, _CFG = horses, cfg
-    install_fast()
 
 
 def _run(task):
@@ -134,28 +142,40 @@ def main():
     ap.add_argument("--package", default=er.DEFAULT_PKG)
     ap.add_argument("--seeds", type=int, default=20)
     ap.add_argument("--procs", type=int, default=4)
+    ap.add_argument("--course-id", type=int, default=None, help="包内没有赛道时必填")
+    ap.add_argument("--out", default=os.path.join(
+        ROOT, "validation", "engine-calib-second-summary.json"))
     ap.add_argument("--only", default=None, help="逗号分隔变体子集，合并进已有 summary")
     args = ap.parse_args()
 
-    with open(args.package, encoding="utf-8") as f:
-        data = json.load(f)["data"]
-    rri = data["race_result_info"]
+    if not os.path.isfile(args.package):
+        ap.error(f"找不到真实回放包 {args.package}，请用 --package 指定")
+    rri, rows, buf = er.load_package(args.package)
     base_seed = int(rri["random_seed"])
-    buf = gzip.decompress(base64.b64decode(rri["race_scenario"]))
     dec = er.decode_real_scenario(buf)
-    real = er.real_metrics(dec)
-    horses, composition = er.build_horses(data)
-    events_full = decode_events_full(buf)
+    real = er.real_metrics(dec, CHECKPOINTS)
+    horses, composition = er.build_horses(rows, rri.get("single_mode"))
+    events_full = real_events(buf, dec)
+    n = len(horses)
+    course_id = args.course_id or rri.get("course_id")
+    if not course_id:
+        ap.error("包内没有赛道，请用 --course-id 指定")
+    from engine import simulate
+    from engine.course import load_course
+    course = load_course({"course_id": int(course_id)})
+    if course.stub:
+        ap.error(f"courses.json 中没有赛道 {course_id}")
+    dist = course.distance
 
     # 真实距离曲线（事件 startDistance + 冲线点）
     real_dist_cp = {}
     for cp in CHECKPOINTS:
         lead = 0.0
-        for k in range(9):
+        for k in range(n):
             pts = [(0.0, 0.0)] + sorted(
                 (e["time"], e["start_distance"]) for e in events_full
                 if e["runner_index"] == k and e["time"] > 0)
-            pts.append((real["per_runner"][k]["sim_time"], 2400.0))
+            pts.append((real["per_runner"][k]["sim_time"], dist))
             # 去重保单调（同 t 取大距离）
             xs, ys = [], []
             for t, d in pts:
@@ -167,22 +187,24 @@ def main():
             lead = max(lead, er.interp(xs, ys, cp))
         real_dist_cp[str(cp)] = round(lead, 1)
 
-    # HP 初值解析拟合：0.8*(half(面板耐力)*干劲+绿耐力)*跑法系数+2400
+    # HP 初值解析拟合：0.8*(half(面板耐力)*干劲+绿耐力)*跑法系数+距离
     # 绿耐力由 base 引擎 hp_max 反推（面板*干劲+绿），取整到 0/40/60 档
     coef = {1: 0.95, 2: 0.89, 3: 1.0, 4: 0.995}
     mot = {1: 0.96, 2: 0.98, 3: 1.0, 4: 1.02, 5: 1.04}
-    first_summary = json.load(open(os.path.join(
-        ROOT, "validation", "engine-rerun-first-summary.json")))
+    _CFG = {"course_id": int(course_id),
+            "ground_condition": int(rri["ground_condition"]),
+            "weather": int(rri["weather"]), "season": int(rri["season"]),
+            "sample_every_ticks": 3}
+    base = simulate(dict(_CFG, **VARIANTS["base"]), horses, seed=base_seed)
+    eng_hp = {r["name"]: r["hp_max"] for r in base["rankings"]}
     hp_fit = []
     for c in composition:
         k, st = c["runner_index"], c["style"]
         stam = c["stats"]["stamina"]
         m = mot[c["motivation"]]
-        eng_hpmax = first_summary["engine_20seed_distribution"][
-            "per_runner"][str(k)]["hp_max"]
-        green = round((eng_hpmax - 2400) / (0.8 * coef[st]) - stam * m)
+        green = round((eng_hp[f"runner{k}"] - dist) / (0.8 * coef[st]) - stam * m)
         half = stam if stam <= 1200 else 1200 + (stam - 1200) / 2
-        pred = 0.8 * (half * m + green) * coef[st] + 2400
+        pred = 0.8 * (half * m + green) * coef[st] + dist
         hp_fit.append({"runner_index": k, "style": st, "stamina_panel": stam,
                        "motivation": c["motivation"], "green_stamina": green,
                        "real_hp_initial": real["per_runner"][k]["hp_initial"],
@@ -190,10 +212,6 @@ def main():
                        "err": round(pred - real["per_runner"][k]["hp_initial"], 1)})
 
     _HORSES = horses
-    _CFG = {"course_id": 10606,
-            "ground_condition": int(rri["ground_condition"]),
-            "weather": int(rri["weather"]), "season": int(rri["season"]),
-            "sample_every_ticks": 3}
     sel = args.only.split(",") if args.only else list(VARIANTS)
     tasks = [(v, base_seed + i) for v in sel for i in range(args.seeds)]
     runs = []
@@ -208,8 +226,8 @@ def main():
     passive_ids = set()
     for h in horses:
         for s in h["skills"]:
-            if sk.is_passive(sk.normalize_skill(s, 2400, set())):
-                passive_ids.add(s["id"])
+            if sk.is_passive(sk.normalize_skill(s, dist, set())):
+                passive_ids.add(s.get("id"))
     real_active = [e for e in events_full
                    if e["type"] == 3 and e["skill_id"] not in passive_ids]
     real_pairs = {(e["runner_index"], e["skill_id"]) for e in real_active}
@@ -250,17 +268,17 @@ def main():
         recalls, jaccards, within2, ev_counts = [], [], [], []
         for r in vr:
             ep = {(e["runner_index"], e["skill_id"]) for e in r["skill_events"]}
-            recalls.append(len(real_pairs & ep) / len(real_pairs))
-            jaccards.append(len(real_pairs & ep) / len(real_pairs | ep))
+            recalls.append(len(real_pairs & ep) / max(1, len(real_pairs)))
+            jaccards.append(len(real_pairs & ep) / max(1, len(real_pairs | ep)))
             ev_counts.append(len(r["skill_events"]))
             eng_first = {}
             for e in sorted(r["skill_events"], key=lambda e: e["time"]):
                 eng_first.setdefault((e["runner_index"], e["skill_id"]), e["time"])
             diffs = [eng_first[p] - real_first[p] for p in real_pairs & ep
                      if real_first[p] > 0]
-            within2.append(sum(1 for d in diffs if abs(d) <= 2) / len(diffs))
+            within2.append(sum(1 for d in diffs if abs(d) <= 2) / max(1, len(diffs)))
         per = {}
-        for k in range(9):
+        for k in range(n):
             rows = [r["per_runner"][k] for r in vr]
             per[str(k)] = {
                 "rank_mean": round(statistics.mean(x["rank"] for x in rows), 2),
@@ -299,28 +317,27 @@ def main():
             "skill_jaccard": mean_sd(jaccards),
             "skill_time_within2s": mean_sd(within2),
             "leader_pos_cp": {str(cp): round(statistics.mean(
-                max(r["per_runner"][k]["_cp"][str(cp)]["pos"] for k in range(9))
+                max(r["per_runner"][k]["_cp"][str(cp)]["pos"] for k in range(n))
                 for r in vr), 1) for cp in CHECKPOINTS},
             "hp_mean_cp": {str(cp): round(statistics.mean(
                 statistics.mean(r["per_runner"][k]["_cp"][str(cp)]["hp"]
-                                for k in range(9)) for r in vr), 1)
+                                for k in range(n)) for r in vr), 1)
                 for cp in CHECKPOINTS},
             "speed_mean_cp": {str(cp): round(statistics.mean(
                 statistics.mean(r["per_runner"][k]["_cp"][str(cp)]["speed"]
-                                for k in range(9)) for r in vr), 2)
+                                for k in range(n)) for r in vr), 2)
                 for cp in CHECKPOINTS},
             "stub_hits_seed0": vr[0]["stub_hits"]}
     if args.only:
-        prev_path = os.path.join(ROOT, "validation",
-                                 "engine-calib-second-summary.json")
+        prev_path = args.out
         if os.path.isfile(prev_path):
-            prev = json.load(open(prev_path))
+            prev = json.load(open(prev_path, encoding="utf-8"))
             prev["variants"].update(out["variants"])
             out = prev
     text = json.dumps(out, ensure_ascii=False, indent=1)
     for bad in er.FORBIDDEN_SUBSTRINGS:
         assert bad not in text, bad
-    path = os.path.join(ROOT, "validation", "engine-calib-second-summary.json")
+    path = args.out
     with open(path, "w", encoding="utf-8") as f:
         f.write(text + "\n")
     print("wrote", path)

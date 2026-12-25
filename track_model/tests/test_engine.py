@@ -835,6 +835,87 @@ def test_vision_cone_and_target4():
     assert set(map(id, tg)) == {id(near_front), id(behind)}
     assert not sh
 
+def _same_horses(styles=(2,) * 9, gates=None):
+    st = {"speed": 1100, "stamina": 900, "power": 1000, "guts": 600, "wiz": 1000}
+    gates = gates or range(1, len(styles) + 1)
+    return [{"name": f"h{i}", "style": s, "stats": st, "gate": g, "skills": []}
+            for i, (s, g) in enumerate(zip(styles, gates))]
+
+def test_start_delay_subframe():
+    """出闸延迟小于一帧时仍按比例影响位移；加减速按整帧。"""
+    def first_frame(mult):
+        h = _same_horses((2,))[0]
+        h["skills"] = [{"name": "出闸", "condition": "always==1", "duration": 0,
+                        "effects": [{"type": 10, "value": mult * 10000}]}]
+        r = simulate({"course_id": 10602, "sample_every_ticks": 1,
+                      "temptation": False}, [h], seed=1)
+        return r["samples"][0]["horses"][0], r["rankings"][0]["time"]
+    delay = SubstreamRng(1).uniform(0, "start_delay", 0, 0, load_params()[0]["startDelayMax"])
+    mult = 0.03 / delay                      # 调成 30ms / 0ms
+    (a, ta), (b, tb) = first_frame(mult), first_frame(0.0)
+    assert a["speed"] == b["speed"]
+    assert abs((b["pos"] - a["pos"]) - 0.03 * a["speed"]) < 0.011  # 采样保留两位
+    assert 0.0 < ta - tb < 0.04
+
+def test_rank_tie_independent_of_list_order():
+    """相同的马只差名单位置时，先后由出闸延迟/闸位决定，不由名单决定。"""
+    from types import SimpleNamespace as NS
+    from engine.sim import _rank_key
+    mk = lambda i, d, g: NS(pos=0.0, start_delay=d, gate=g, idx=i,
+                            finished=False)
+    hs = [mk(0, 0.05, 1), mk(1, 0.02, 3), mk(2, 0.02, 2)]
+    assert [h.idx for h in sorted(hs, key=_rank_key)] == [2, 1, 0]
+    assert [h.idx for h in sorted(hs[::-1], key=_rank_key)] == [2, 1, 0]
+
+def test_temptation_end_check_interval():
+    """焦躁每 3s 判定一次能否结束：不会一帧即止，时长只能是 3/6/9/12s。"""
+    durations = []
+    for seed in range(12):
+        horses = _same_horses((1, 2, 3, 4, 2, 3))
+        for h in horses:
+            h["stats"] = dict(h["stats"], wiz=150)  # 低智力提高焦躁率
+        r = simulate({"course_id": 10602, "sample_every_ticks": 9999}, horses, seed=seed)
+        start = {}
+        for e in r["skill_events"]:
+            if e["type"] == "temptation_start":
+                start[e["horse"]] = e["time"]
+            elif e["type"] == "temptation_end":
+                durations.append(e["time"] - start[e["horse"]])
+    assert len(durations) >= 10
+    assert all(min(abs(d - k) for k in (3, 6, 9, 12)) < 0.002 for d in durations), durations
+
+def test_spurt_plan_ignores_downslope_mode():
+    """终盘入口恰在下坡时，冲刺规划不得按下坡省体力状态估算整段冲刺。"""
+    def max_spurt_rate(slopes):
+        course = {"distance_m": 2400, "distance_class": "中距離", "surface": "芝",
+                  "segments": [{"name": "直線1", "from_m": 0, "to_m": 2400}] + slopes}
+        hits = total = 0
+        for seed in range(8):
+            horses = _same_horses((1, 2, 3, 4, 2, 3))
+            for h in horses:
+                h["stats"] = dict(h["stats"], stamina=720, wiz=1200)
+            r = simulate({"course": course, "temptation": False,
+                          "sample_every_ticks": 9999}, horses, seed=seed)
+            hits += sum(x["spurt"]["max_spurt"] for x in r["rankings"])
+            total += len(horses)
+        return hits / total
+    flat = max_spurt_rate([])
+    down = max_spurt_rate([{"name": "下り坂", "from_m": 1500, "to_m": 1610}])
+    assert down <= flat + 0.25, (flat, down)
+
+def test_sample_order_after_finish():
+    """冲线后的采样名次保持冲线先后；采样名次与同一帧位置一致。"""
+    for seed in range(3):
+        r = simulate({"course_id": 10602, "sample_every_ticks": 1}, demo_horses(), seed=seed)
+        final = {x["name"]: x["rank"] for x in r["rankings"]}
+        dist = r["meta"]["distance"]
+        assert {h["name"]: h["order"] for h in r["samples"][-1]["horses"]} == final
+        for s in r["samples"]:
+            done = [h for h in s["horses"] if h["pos"] >= dist]
+            assert all(h["order"] == final[h["name"]] for h in done)
+            pos = [h["pos"] for h in sorted(s["horses"], key=lambda h: h["order"])]
+            assert pos == sorted(pos, reverse=True)
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

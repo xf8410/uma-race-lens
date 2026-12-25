@@ -4,7 +4,7 @@
 Run:  python3 -m unittest replay.test_decoder -v
   or: python3 replay/test_decoder.py
 """
-import json
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -27,6 +27,64 @@ def load(short):
     return decoder.decode_scenario(scenario, inp, name)
 
 
+HAVE_SAMPLES = all(
+    (SAMPLES / f"ast_race_serializedparam_{n}{ext}").is_file()
+    for n in NAMES for ext in (".json", "_scenario.bin"))
+
+
+def make_story(frames, results, events):
+    """按 story 布局拼一份 scenario；frames=[(t, [(pos, lane, speed, hp)…])…]。"""
+    n = len(results)
+    buf = struct.pack("<iifiiiiii", 4, 100000002, 30.0, n, 12, 31, 0,
+                      len(frames), 4 + 12 * n)
+    for t, horses in frames:
+        buf += struct.pack("<f", t)
+        for pos, lane, speed, hp in horses:
+            buf += struct.pack("<fHHHBb", pos, lane, speed, hp, 0, -1)
+    buf += struct.pack("<i", 0)
+    for rank, finish in results:
+        buf += struct.pack("<ifffBBfBif", rank, finish * 1.18, 0.0, 0.03,
+                           0, 0, 1000.0, 2, 1, finish)
+    buf += struct.pack("<ii", 0, len(events))
+    for t, kind, params in events:
+        payload = struct.pack(f"<fbb{len(params)}i", t, kind, len(params), *params)
+        buf += struct.pack("<h", len(payload)) + payload
+    return buf
+
+
+class TestSyntheticStory(unittest.TestCase):
+    """不依赖外部样本：位置/时刻对齐，以及 5、6 参数的技能事件。"""
+
+    FRAMES = [(0.0, [(0.0, 0, 300, 900), (0.0, 555, 300, 800), (0.0, 1111, 300, 700)]),
+              (1.0, [(17.0, 0, 1700, 890), (18.0, 555, 1800, 790), (16.0, 1111, 1600, 690)]),
+              (2.0, [(35.0, 0, 1800, 880), (36.0, 555, 1800, 780), (33.0, 1111, 1700, 680)])]
+
+    def setUp(self):
+        self.out = decoder.decode_scenario(make_story(
+            self.FRAMES, [(1, 2.1), (0, 2.0), (2, 2.2)],
+            [(0.5, 3, (1, 200511, 30000, 0, 4)),
+             (0.8, 3, (2, 200332, -1, 0, 1, 7)),
+             (1.5, 10, (0,))]))
+
+    def test_every_runner_has_own_position_and_time(self):
+        for fr, (t, horses) in zip(self.out["frames"], self.FRAMES):
+            self.assertAlmostEqual(fr["time_sec"], t)
+            self.assertEqual([h["pos_m"] for h in fr["horses"]], [h[0] for h in horses])
+            self.assertEqual([h["speed_raw"] for h in fr["horses"]], [h[2] for h in horses])
+        self.assertEqual([h["order_derived"] for h in self.out["frames"][-1]["horses"]],
+                         [2, 1, 3])
+        self.assertEqual(self.out["trailing_bytes"], 0)
+        self.assertEqual([r["rank0"] for r in self.out["results"]], [1, 0, 2])
+
+    def test_skill_events_with_five_or_six_params(self):
+        ev = self.out["events"]
+        self.assertEqual([e["skill_id"] for e in ev], [200511, 200332, None])
+        self.assertEqual([e["extra_raw"] for e in ev], [None, 7, None])
+        self.assertEqual([e["runner_index"] for e in ev], [1, 2, 0])
+        self.assertEqual(self.out["validation"]["skill_event_count"], 2)
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "data/cdn-extra 回放样本未入仓（含 viewer_id）")
 class TestSamples(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -44,19 +102,17 @@ class TestSamples(unittest.TestCase):
             self.assertTrue(v["time_monotonic"])
             self.assertTrue(v["pos_monotonic_per_horse"])
 
-    def test_story_last_runner_pos_is_frame_time(self):
+    def test_story_frame_times_and_positions(self):
         for short in ("storycondition_001", "storycondition_002"):
             out = self.out[short]
             for fr in out["frames"]:
-                self.assertIsNone(fr["horses"][-1]["pos_m"])
-                self.assertTrue(fr["horses"][-1]["pos_field_is_frame_time"])
+                self.assertTrue(all(h["pos_m"] is not None for h in fr["horses"]))
             # dense-sparse-dense keyframe schedule: dt 0.0666 / 1.0656
-            times = [f["time_sec"] for f in out["frames"]
-                     if f["time_sec"] is not None]
+            times = [f["time_sec"] for f in out["frames"]]
+            self.assertEqual(times[0], 0.0)
             dts = {round(times[i + 1] - times[i], 4)
                    for i in range(len(times) - 1)}
             self.assertTrue(dts <= {0.0666, 1.0656, 0.4662, 0.9324})
-            self.assertTrue(out["frames"][-1]["is_sentinel"])
 
     def test_tutorial_all_pos_present(self):
         out = self.out["tutorial_000"]

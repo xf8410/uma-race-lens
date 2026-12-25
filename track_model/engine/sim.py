@@ -40,6 +40,13 @@ def _style_of(h):
 class Horse:
     pass
 
+def _rank_key(h):
+    """名次排序键：已冲线的按冲线时刻（冲线后 pos 都停在终点）；其余位置优先，
+    位置相同（开闸瞬间全员 0m）时按出闸延迟、闸位定先后，不依赖 horses 列表顺序。"""
+    if h.finished:
+        return (0, h.finish_time, h.start_delay, h.gate, h.idx)
+    return (1, -h.pos, h.start_delay, h.gate, h.idx)
+
 PHASE_BOUNDS = [(0.0, 1/6), (1/6, 2/3), (2/3, 5/6), (5/6, 1.0)]  # 距离分数
 
 def _phase_of(frac):
@@ -524,10 +531,12 @@ def simulate(race_config=None, horses=None, seed=0):
                 + math.sqrt(500 * h.speed) * DIST_APT_SPEED[h.distance_aptitude]
                 * P["addSpeedParamCoef"])
 
-    def hp_per_sec(h, v, phase):
+    def hp_per_sec(h, v, phase, transient=True):
+        """每秒体力消耗。transient=False 不计焦躁/取位争夺/放缓/下坡模式等
+        临时状态，供冲刺规划估算整段路程（临时状态不会持续到终点）。"""
         rate = P["Hp"]["HpDecBase"] * (v - base_speed + P["Hp"]["SpeedGapParam1"]) ** 2 \
             / P["Hp"]["SpeedGapParam1Pow"]
-        if getattr(h, "compete_top_active", False):
+        if transient and getattr(h, "compete_top_active", False):
             # 取位争夺体力倍率（paramdefine 独立字段，非与焦躁叠乘）
             _hp = P["Hp"]
             rate *= (_hp["HpDecRateBaseTemptationAndCompeteTopOonige"]
@@ -535,11 +544,11 @@ def simulate(race_config=None, horses=None, seed=0):
                      _hp["HpDecRateBaseCompeteTopOonige"] if h.oonige else
                      _hp["HpDecRateBaseTemptationAndCompeteTopNige"]
                      if h.temptation else _hp["HpDecRateBaseCompeteTopNige"])
-        elif h.temptation:
+        elif transient and h.temptation:
             rate *= P["Hp"]["HpDecRateBaseTemptation"]
-        if h.mode == "pasedown":
+        if transient and h.mode == "pasedown":
             rate *= P["Hp"]["HpDecRateBasePositionKeepPaseDown"]  # 语义待确认 STUB S-03
-        if getattr(h, "downslope", False):
+        if transient and getattr(h, "downslope", False):
             rate *= P["Hp"]["HpDecRateMultiplyDownSlopeAccelMode"]  # 代码实物 0.4
         rate *= getattr(h, "hp_sub_mult", 1.0)
         if phase >= 2:
@@ -568,11 +577,11 @@ def simulate(race_config=None, horses=None, seed=0):
         v_max = max(v_max, end_base)
         buffer = P["LastSpurtDistanceGoalBuffer"]
         budget = max(0.0, remain - buffer)
-        c_pre = hp_per_sec(h, end_base, 2) / end_base
+        c_pre = hp_per_sec(h, end_base, 2, transient=False) / end_base
         cands = []
         v = v_max
         while v >= end_base - 1e-9:
-            c_spurt = hp_per_sec(h, v, 2) / v
+            c_spurt = hp_per_sec(h, v, 2, transient=False) / v
             if c_spurt > c_pre:
                 lsp = (h.hp - c_pre * budget) / (c_spurt - c_pre)
             else:
@@ -605,7 +614,7 @@ def simulate(race_config=None, horses=None, seed=0):
     # ---------- 主循环 ----------
     while t < max_time and not all(h.finished for h in hs):
         tick += 1; t = tick * DT
-        ranked = sorted(hs, key=lambda x: -x.pos)
+        ranked = sorted(hs, key=_rank_key)
         for i, h in enumerate(ranked):
             h.prev_order, h.order = h.order, i + 1
             h.change_order_onetime = h.prev_order - h.order
@@ -640,6 +649,7 @@ def simulate(race_config=None, horses=None, seed=0):
             # 焦躁开始/退出
             if h.temptation_section == section and not h.temptation and h.temptation_count == 0:
                 h.temptation = True; h.temptation_count += 1; h.temptation_start = t
+                h.temptation_next_check = t + P["Temptation"]["TemptationEndCheckTime"]
                 r = rng.random(h.idx, "temptation_style", 0) * 100
                 _tp = P["Temptation"]
                 h.temptation_style = {
@@ -651,9 +661,13 @@ def simulate(race_config=None, horses=None, seed=0):
                                "pos": round(h.pos, 2), "order": h.order})
             if h.temptation:
                 elapsed = t - h.temptation_start
+                # 每满 TemptationEndCheckTime 秒恰好判定一次（容差为浮点累计误差）
+                end_check = t >= h.temptation_next_check - 1e-6
+                if end_check:
+                    h.temptation_next_check += P["Temptation"]["TemptationEndCheckTime"]
                 if elapsed >= (P["Temptation"]["TemptationForceEndTime"]
-                               + h.temptation_extra_time) or (
-                        elapsed > 0 and abs(elapsed % P["Temptation"]["TemptationEndCheckTime"]) < DT
+                               + h.temptation_extra_time) - 1e-6 or (
+                        end_check
                         and rng.random(h.idx, "temptation_end", tick) * 100
                         < P["Temptation"]["TemptationEndPer"]):
                     h.temptation = False
@@ -770,8 +784,11 @@ def simulate(race_config=None, horses=None, seed=0):
                     if e["value"] > 0:
                         h.vel = min(30.0, h.vel + e["value"])
             # 加减速
-            if t < h.start_delay:
+            # 出闸延迟小于一帧的部分也计入：加减速按整帧，位移只计延迟结束后的
+            # 时长（国服真实回放首帧 pos=(帧时刻-延迟)*速度，误差约0.1%）
+            if t <= h.start_delay:
                 continue
+            move_dt = min(DT, t - h.start_delay)
             slope = course.slope_at(h.pos)
             if h.vel < target:
                 coef = P["accelPowCoefUpSlope"] if slope > 0 else P["accelPowCoef"]
@@ -832,7 +849,7 @@ def simulate(race_config=None, horses=None, seed=0):
             if course.corner_at(h.pos):
                 eff *= 1.0 - 0.0015 * h.lane
             prev = h.pos
-            h.pos += eff * DT
+            h.pos += eff * move_dt
             if h.pos >= dist and not h.finished:
                 h.finished = True
                 over = (h.pos - dist) / max(eff, 0.1)
@@ -841,9 +858,11 @@ def simulate(race_config=None, horses=None, seed=0):
             h.prev_pos = prev
 
         if tick % sample_every == 0 or all(h.finished for h in hs):
+            # 名次按本帧移动后的位置重排，与同一采样的 pos 一致
+            order_now = {h.idx: i + 1 for i, h in enumerate(sorted(hs, key=_rank_key))}
             samples.append({"time": round(t, 3), "horses": [
                 {"name": h.name, "pos": round(h.pos, 2), "speed": round(h.vel, 3),
-                 "order": h.order, "hp": round(h.hp, 1), "mode": h.mode,
+                 "order": order_now[h.idx], "hp": round(h.hp, 1), "mode": h.mode,
                  "lane": round(h.lane, 2), "blocked": h.blocked,
                  "temptation": h.temptation} for h in hs]})
 
@@ -1362,7 +1381,7 @@ def _check_skills(h, hs, course, dist, base_speed, ground, distance_type,
     if not getattr(h, "has_activatable", True):
         return
     cfg = cfg or {}
-    ranked = sorted(hs, key=lambda x: -x.pos)
+    ranked = sorted(hs, key=_rank_key)
     leader = ranked[0]
     ahead = ranked[h.order - 2] if h.order >= 2 else None
     behind = ranked[h.order] if h.order < len(hs) else None
