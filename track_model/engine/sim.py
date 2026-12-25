@@ -645,6 +645,7 @@ def simulate(race_config=None, horses=None, seed=0):
             # 焦躁开始/退出
             if h.temptation_section == section and not h.temptation and h.temptation_count == 0:
                 h.temptation = True; h.temptation_count += 1; h.temptation_start = t
+                h.temptation_next_check = t + P["Temptation"]["TemptationEndCheckTime"]
                 r = rng.random(h.idx, "temptation_style", 0) * 100
                 _tp = P["Temptation"]
                 h.temptation_style = {
@@ -656,9 +657,13 @@ def simulate(race_config=None, horses=None, seed=0):
                                "pos": round(h.pos, 2), "order": h.order})
             if h.temptation:
                 elapsed = t - h.temptation_start
+                # 每满 TemptationEndCheckTime 秒恰好判定一次（容差为浮点累计误差）
+                end_check = t >= h.temptation_next_check - 1e-6
+                if end_check:
+                    h.temptation_next_check += P["Temptation"]["TemptationEndCheckTime"]
                 if elapsed >= (P["Temptation"]["TemptationForceEndTime"]
-                               + h.temptation_extra_time) or (
-                        elapsed > 0 and abs(elapsed % P["Temptation"]["TemptationEndCheckTime"]) < DT
+                               + h.temptation_extra_time) - 1e-6 or (
+                        end_check
                         and rng.random(h.idx, "temptation_end", tick) * 100
                         < P["Temptation"]["TemptationEndPer"]):
                     h.temptation = False

@@ -866,6 +866,23 @@ def test_rank_tie_independent_of_list_order():
     assert [h.idx for h in sorted(hs, key=_rank_key)] == [2, 1, 0]
     assert [h.idx for h in sorted(hs[::-1], key=_rank_key)] == [2, 1, 0]
 
+def test_temptation_end_check_interval():
+    """焦躁每 3s 判定一次能否结束：不会一帧即止，时长只能是 3/6/9/12s。"""
+    durations = []
+    for seed in range(12):
+        horses = _same_horses((1, 2, 3, 4, 2, 3))
+        for h in horses:
+            h["stats"] = dict(h["stats"], wiz=150)  # 低智力提高焦躁率
+        r = simulate({"course_id": 10602, "sample_every_ticks": 9999}, horses, seed=seed)
+        start = {}
+        for e in r["skill_events"]:
+            if e["type"] == "temptation_start":
+                start[e["horse"]] = e["time"]
+            elif e["type"] == "temptation_end":
+                durations.append(e["time"] - start[e["horse"]])
+    assert len(durations) >= 10
+    assert all(min(abs(d - k) for k in (3, 6, 9, 12)) < 0.002 for d in durations), durations
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
