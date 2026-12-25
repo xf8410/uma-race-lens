@@ -1,24 +1,45 @@
 #!/usr/bin/env python3
 """Offline decoder for Umamusume `race_scenario` binary blobs.
 
-Zero-dependency (stdlib only).  Decodes the two layouts observed in the
-three preset samples under ``data/cdn-extra/``:
+Zero-dependency (stdlib only).  Decodes three layouts:
 
-* ``story``   -- frame-major layout (storycondition_001/002):
-  36-byte header, ``frame_count`` frames of ``4 + horse_num*12`` bytes
-  (f32 frame time, then ``horse_num`` records), ``[u32 0]``,
-  ``horse_num`` 31-byte result records, then a length-prefixed event
-  section headed by ``[u32 0][u32 count]``.
+* ``story``   -- frame-major layout (storycondition_001/002,
+  version 100000002): frames start at byte 36, each frame is
+  ``[f32 time][horse_num * 12-byte records]`` where a record is
+  ``[f32 distance][u16 lane][u16 speed][u16 hp][sbyte temptation]
+  [sbyte block_front]`` (client ``RaceSimulateFrameData`` /
+  ``RaceSimulateHorseFrameData`` deserialize order).  Then a
+  ``[u32 0]`` section word, ``horse_num`` 31-byte result records,
+  and a length-prefixed event section headed by ``[u32 0][u32 count]``.
+  NOTE: replay-1.1.0 and earlier read frames from byte 40 with a
+  lane-first record, which shifted every ``pos_m`` to the next
+  horse (last horse got the next frame's time).  Fixed 2026-12-25
+  after cross-checking the 722 client deserialize code; see
+  SCHEMA-REAL-ADDENDUM.md correction note.
 * ``tutorial`` -- horse-major legacy layout (tutorial_000, header word1
   is the date-like value 20181122): 24-byte header, ``horse_num``
   blocks of ``block_size`` bytes (23-byte result-like header +
   count/record-size + 8 zero bytes + 106 trajectory records of
   17 bytes + 13-byte footer), then an event section headed by
   ``[u32 count]`` with a 4-byte zero trailer.
+* ``real`` -- real-race layout (first captured practice race,
+  2026-12-23; version 100000005, so the result-record-size word is
+  absent and frame_count/frame_size sit one word earlier than
+  story): frames start at byte 32 (first horse record's distance
+  field at byte 36), same frame/record layout as story.  Then a
+  ``[u32 0]`` section word, ``horse_num`` u32 result-block sizes,
+  ``horse_num`` variable-length result blocks (31-byte result
+  record + u32 0 + u32 skill count + skill list of
+  ``u32 skill_id + u8 flag_raw``), then a ``[u32 0][u32 count]``
+  event section whose payloads are 51 (skill, type 3/subtype 9),
+  23 or 19 bytes.  See SCHEMA-REAL-ADDENDUM.md.  Real-race JSON input
+  (``data.race_result_info.race_scenario``) is also accepted; the
+  input side is emitted only after recursive redaction of
+  sid/viewer/trainer/owner/trained-chara identifier keys.
 
 Evidence discipline: every field whose semantics are not established
 from the samples is emitted under a ``*_raw`` name and listed in
-``unknown_fields``.  Inferred scalings (speed/100, lane/1000,
+``unknown_fields``.  Inferred scalings (speed/100, lane/10000 per client LaneAccuracy,
 duration/10000) are emitted as separate ``*_inferred`` fields next to
 the raw integers; nothing is silently converted.  These preset
 story/tutorial races are evidence level E4 (format samples, not
@@ -41,7 +62,7 @@ import struct
 import sys
 from pathlib import Path
 
-SCHEMA_VERSION = "replay-1.1.0"
+SCHEMA_VERSION = "replay-1.3.0"  # v5 semantics named per 722 client (2026-12-26)
 
 
 class DecodeError(ValueError):
@@ -66,14 +87,37 @@ def _round(x: float, nd: int = 6) -> float:
 
 # ---------------------------------------------------------------- input side
 
-_REDACT_KEYS = {"viewer_id", "viewerId", "sid"}
+# Identifier keys that must never reach decoder output.  The first real
+# capture showed the probe-side redaction missed most of these (see
+# RACE-CAPTURE-FIRST.md section 6), so matching is pattern-based:
+# any key mentioning a viewer id, a trainer/owner name, or a
+# trained-chara id (trained_chara_id, owner_/partner_/succession_
+# variants) is nulled, as are sid and the per-chara seed.
+_REDACT_EXACT = {
+    "sid", "viewer_id", "viewerId", "owner_viewer_id",
+    "trainer_name", "owner_name", "owner_trainer_name",
+    "trained_chara_id", "owner_trained_chara_id",
+    "partner_trained_chara_id", "chara_seed",
+}
+
+
+def _is_redact_key(k) -> bool:
+    if not isinstance(k, str):
+        return False
+    lk = k.lower()
+    return (
+        k in _REDACT_EXACT
+        or "viewer_id" in lk or "viewerid" in lk
+        or lk.endswith("trainer_name") or lk == "owner_name"
+        or "trained_chara_id" in lk
+    )
 
 
 def _redact(obj, redactions: list, path: str = ""):
     if isinstance(obj, dict):
         out = {}
         for k, v in obj.items():
-            if k in _REDACT_KEYS and v not in (0, None, ""):
+            if _is_redact_key(k) and v not in (0, None, ""):
                 redactions.append(f"{path}/{k}")
                 out[k] = None
             else:
@@ -134,23 +178,126 @@ def parse_serializedparam(doc: dict) -> tuple[dict, bytes]:
     return inp, scenario
 
 
+def parse_race_result(doc: dict) -> tuple[dict, bytes]:
+    """Extract (normalised input, scenario bytes) from a real-race
+    response JSON (``data.race_result_info.{race_scenario,
+    race_horse_data_array}`` + ``data.trained_chara_array``).
+
+    runner_index = frame_order - 1 (verified on the first real
+    capture: skill events match held skills under this mapping, not
+    under array order).  ``data_headers`` (sid/viewer) and
+    ``practice_partner_owner_info_array`` (owner names/ids) are
+    excluded entirely; everything emitted passes through _redact.
+    """
+    data = doc.get("data", {})
+    rri = data.get("race_result_info", {})
+    if "race_scenario" not in rri:
+        raise DecodeError("no data.race_result_info.race_scenario in JSON")
+    scenario = gzip.decompress(base64.b64decode(rri["race_scenario"]))
+    redactions: list = []
+    horses = rri.get("race_horse_data_array", [])
+    orders = [h.get("frame_order") for h in horses]
+    if sorted(o for o in orders if isinstance(o, int)) == \
+            list(range(1, len(horses) + 1)):
+        horses = sorted(horses, key=lambda h: h["frame_order"])
+    # Match trained_chara entries to horses internally by id; the id
+    # itself is redacted from all output.
+    trained_by_id = {}
+    for t in data.get("trained_chara_array", []):
+        if t.get("trained_chara_id") not in (0, None):
+            trained_by_id[t["trained_chara_id"]] = t
+    runners = []
+    for i, h in enumerate(horses):
+        frame_order = h.get("frame_order")
+        runner = {
+            "runner_index": (frame_order - 1
+                             if isinstance(frame_order, int) else i),
+            "card_id": h.get("card_id"),
+            "chara_id": h.get("chara_id", h.get("CharaId")),
+            "mob_id": h.get("mob_id", h.get("MobId")),
+            "frame_order": frame_order,
+            "is_user": h.get("is_user"),
+            "stats": {
+                "speed": h.get("speed"), "stamina": h.get("stamina"),
+                "power": h.get("pow", h.get("power")),
+                "guts": h.get("guts"), "wiz": h.get("wiz"),
+            },
+            "running_style": h.get("running_style"),
+            "motivation": h.get("motivation", h.get("Motivation")),
+            "popularity": h.get("popularity", h.get("Popularity")),
+            "skills": h.get("skill_array", []),
+            "raw": _redact(h, redactions, f"race_horse_data_array[{i}]"),
+        }
+        trained = trained_by_id.get(h.get("trained_chara_id"))
+        if trained is not None:
+            runner["trained_chara_raw"] = _redact(
+                trained, redactions, f"trained_chara_array[runner{i}]")
+        runners.append(runner)
+    inp = {
+        "race_instance_id": rri.get("race_instance_id"),
+        "random_seed": rri.get("random_seed"),
+        "race_track_variation_id": rri.get("race_track_variation_id"),
+        "season": rri.get("season"),
+        "weather": rri.get("weather"),
+        "ground_condition": rri.get("ground_condition"),
+        "practice_race_id": data.get("practice_race_id"),
+        "entry_info_array": _redact(
+            data.get("entry_info_array", []), redactions, "entry_info"),
+        "runners": runners,
+        "redactions": redactions,
+        "excluded_sections": [
+            "data_headers",
+            "data.practice_partner_owner_info_array",
+        ],
+    }
+    return inp, scenario
+
+
+def parse_input_json(doc: dict) -> tuple[dict, bytes]:
+    """Dispatch on JSON shape: real-race response or serializedparam."""
+    if isinstance(doc.get("data"), dict) and \
+            "race_result_info" in doc["data"]:
+        return parse_race_result(doc)
+    return parse_serializedparam(doc)
+
+
 # ------------------------------------------------------------------- events
 
 def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
     """Length-prefixed event records: [u16 payload_len][payload].
 
-    Payload layout: 6 + 4*param_count bytes (observed 10, 26 and 30):
+    Common head (all observed lengths 10/19/23/26/51):
       +0  f32  time_sec (simulation seconds; 0 for pre-race skills)
-      +4  u8   type_raw      (3 = skill, 4/5 = unknown non-skill)
-      +5  u8   subtype_raw   (param count: 5 or 6 for skill, 1 otherwise)
+      +4  u8   type_raw      (3 = skill; others unknown non-skill)
+      +5  u8   subtype_raw   (skill: 5 preset, 9 real; preset
+                              non-skill 1, real non-skill 2, type15 1)
       +6  u32  runner_index
-      -- skill events only (payload_len >= 26):
+    Skill payloads (len 26 preset, 30 six-param, 51 real):
       +10 u32  skill_id
-      +14 i32  duration_raw  (-1, 0, 29999, 45000, 59999, 75000,
-                              50280, 125000, 187500 in samples; /10000 s inferred)
-      +18 u32  mid_raw       (always 0 in samples)
+      +14 i32  duration_raw  (-1, 0 and multiples/near-multiples of
+                              3600-ish ticks in samples; /10000 s
+                              inferred, not proven)
+      +18 u32  mid_raw       (preset: always 0; real: 0/1/2)
       +22 u32  flags_raw     (mostly powers of two; semantics unknown)
-      +26 i32  extra_raw     (6-param packets only; semantics unknown)
+      +26 i32  extra_raw     (len >= 30 only; six-param skill events,
+                              semantics unknown; same offset as
+                              u32_26_raw in len-51 real payloads)
+      -- real len 51 only, all semantics unknown, kept raw:
+      +26 u32  u32_26_raw    (0/1 in first real sample)
+      +30 u32  u32_30_raw    (always 0 in first real sample)
+      +34 u32  u32_34_raw    (0/1/2)
+      +38 u32  u32_38_raw    (always 0)
+      +42 u8   tail_u8_raw   (1/2/3)
+      +43 f32  tail_f32_a_raw (distance-like magnitude, 0 at t=0
+                              mostly; NOT named pos -- offset from
+                              the runner's interpolated pos varies)
+      +47 f32  tail_f32_b_raw (distance-like, larger than _a usually)
+    Non-skill real payloads (len 23, and len 19 truncated variant):
+      +10 u32  u32_10_raw    (0 for type 12/13, ~5e5-1.1e6 else)
+      +14 u8   tail_u8_raw   (1, or 1-6 for type 8/10)
+      +15 f32  tail_f32_a_raw (distance-like magnitude)
+      +19 f32  tail_f32_b_raw (len 23 only; 0 for type 12/13)
+    Unknown lengths keep only the common head plus payload_hex.
     """
     events = []
     for idx in range(count):
@@ -165,7 +312,8 @@ def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
             "payload_len": ln,
             "time_sec": _round(_f32(payload, 0)) if ln >= 4 else None,
             "type_raw": payload[4] if ln > 4 else None,
-            "subtype_raw": payload[5] if ln > 5 else None,
+            "param_count": payload[5] if ln > 5 else None,
+            "subtype_raw": payload[5] if ln > 5 else None,  # alias: param_count
             "runner_index": _u32(payload, 6) if ln >= 10 else None,
             "skill_id": None,
             "duration_raw": None,
@@ -173,9 +321,21 @@ def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
             "mid_raw": None,
             "flags_raw": None,
             "extra_raw": None,
+            "u32_10_raw": None,
+            "u32_26_raw": None,
+            "u32_30_raw": None,
+            "u32_34_raw": None,
+            "u32_38_raw": None,
+            "tail_u8_raw": None,
+            "tail_f32_a_raw": None,
+            "tail_f32_b_raw": None,
+            # v5 tail (722 _Deserialize_Ver100000005): named, aliases above
+            "activate_count": None,
+            "start_distance_m": None,
+            "finish_distance_m": None,
             "payload_hex": payload.hex(),
         }
-        if ln >= 26 and payload[4] == 3:
+        if ev["type_raw"] == 3 and ln >= 26:
             dur = _i32(payload, 14)
             ev["skill_id"] = _u32(payload, 10)
             ev["duration_raw"] = dur
@@ -185,6 +345,20 @@ def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
             ev["flags_raw"] = _u32(payload, 22)
             if ln >= 30:
                 ev["extra_raw"] = _i32(payload, 26)
+            if ln >= 51:
+                ev["u32_26_raw"] = _u32(payload, 26)
+                ev["u32_30_raw"] = _u32(payload, 30)
+                ev["u32_34_raw"] = _u32(payload, 34)
+                ev["u32_38_raw"] = _u32(payload, 38)
+                ev["tail_u8_raw"] = ev["activate_count"] = payload[42]
+                ev["tail_f32_a_raw"] = ev["start_distance_m"] = _round(_f32(payload, 43))
+                ev["tail_f32_b_raw"] = ev["finish_distance_m"] = _round(_f32(payload, 47))
+        elif ln in (19, 23):
+            ev["u32_10_raw"] = _u32(payload, 10)
+            ev["tail_u8_raw"] = ev["activate_count"] = payload[14]
+            ev["tail_f32_a_raw"] = ev["start_distance_m"] = _round(_f32(payload, 15))
+            if ln == 23:
+                ev["tail_f32_b_raw"] = ev["finish_distance_m"] = _round(_f32(payload, 19))
         events.append(ev)
         off += 2 + ln
     return events, off
@@ -196,7 +370,10 @@ def _horse_state(lane, speed, hp, e_raw, blocked_by, pos_m):
         "speed_raw": speed,
         "speed_mps_inferred": _round(speed / 100.0),
         "lane_raw": lane,
-        "lane_m_inferred": _round(lane / 1000.0),
+        "lane_inferred": _round(lane / 10000.0),
+        # deprecated alias kept for output compatibility; the
+        # client scaling is /10000 (LaneAccuracy), not metres/1000
+        "lane_m_inferred": _round(lane / 10000.0),
         "hp_raw": hp,
         "e_raw": e_raw,
         "blocked_by_raw": blocked_by,
@@ -217,10 +394,50 @@ def _add_orders(frames: list) -> None:
 
 # -------------------------------------------------------------- story layout
 
+def _result_record(r: bytes, k: int) -> dict:
+    """31-byte result record shared by story and real layouts."""
+    return {
+        "runner_index": k,
+        "rank0": _u32(r, 0),
+        "finish_time_display_sec": _round(_f32(r, 4)),
+        "gap_to_ahead_display_sec": _round(_f32(r, 8)),
+        # 722 RaceSimulateHorseResultData names; *_raw aliases kept
+        "start_delay_time_sec": _round(_f32(r, 12)),
+        "c_f32_raw": _round(_f32(r, 12)),
+        "guts_order": r[16], "x_raw": r[16],
+        "wiz_order": r[17], "y_raw": r[17],
+        "last_spurt_start_distance_m": _round(_f32(r, 18)),
+        "d_f32_raw": _round(_f32(r, 18)),
+        "running_style": r[22],
+        "defeat_raw": _i32(r, 23), "q_raw": _u32(r, 23),
+        "finish_time_sim_sec": _round(_f32(r, 27)),
+    }
+
+
+def _frame_horses(buf: bytes, off: int, n: int, rec: int):
+    """Parse n 12-byte horse records at off.
+
+    Record layout (client RaceSimulateHorseFrameData.Deserialize):
+    [f32 distance][u16 lane][u16 speed][u16 hp][sbyte temptation]
+    [sbyte block_front].  Every horse including the last has a real
+    distance; frame time is the f32 before the records."""
+    horses = []
+    for h in range(n):
+        r = buf[off + h * rec: off + (h + 1) * rec]
+        pos = _f32(r, 0)
+        lane, speed, hp = struct.unpack_from("<HHH", r, 4)
+        e_raw, blocked = struct.unpack_from("<bb", r, 10)
+        state = _horse_state(lane, speed, hp, e_raw, blocked, pos)
+        state["runner_index"] = h
+        horses.append(state)
+    return horses
+
+
+
 def _decode_story(buf: bytes) -> dict:
     if len(buf) < 40:
-        raise DecodeError("story layout: buffer shorter than header")
-    words = [_u32(buf, i * 4) for i in range(9)]
+        raise DecodeError("story layout: buffer shorter than 40-byte header")
+    words = [_u32(buf, i * 4) for i in range(10)]
     header = {
         "word0_raw": words[0],
         "word1_raw": words[1],
@@ -231,6 +448,7 @@ def _decode_story(buf: bytes) -> dict:
         "word6_raw": words[6],
         "frame_count": words[7],
         "frame_size": words[8],
+        "frame0_time_sec": _round(_f32(buf, 36)),
     }
     n, rec, rsz = words[3], words[4], words[5]
     fcount, fsize = words[7], words[8]
@@ -238,8 +456,12 @@ def _decode_story(buf: bytes) -> dict:
         raise DecodeError(
             f"story layout: unexpected sizes rec={rec} result={rsz} "
             f"frame_size={fsize} horse_num={n}")
+    # [u32 header_len=4][version][f32 diff_max][horse_num][12]
+    # [result_record_size][u32 0][frame_count][frame_size] = 36 B;
+    # first frame time at 36, first horse distance at 40.
     frames_off = 36
-    results_off = frames_off + fcount * fsize + 4  # [u32 0] after frames
+    # result section: [u32 0][n * result records]
+    results_off = frames_off + fcount * fsize + 4
     events_off = results_off + n * rsz
     if events_off + 8 > len(buf):
         raise DecodeError("story layout: truncated before event section")
@@ -247,36 +469,19 @@ def _decode_story(buf: bytes) -> dict:
     frames = []
     for fi in range(fcount):
         off = frames_off + fi * fsize
-        horses = []
-        for h in range(n):
-            pos, lane, speed, hp, e_raw, blocked = struct.unpack_from(
-                "<fHHHBb", buf, off + 4 + h * rec)
-            state = _horse_state(lane, speed, hp, e_raw, blocked, pos)
-            state["runner_index"] = h
-            horses.append(state)
         frames.append({
             "frame_index": fi,
             "time_sec": _round(_f32(buf, off)),
-            "horses": horses,
+            "is_sentinel": False,
+            "frame_header_f32_raw": None,
+            "frame_tail_f32_raw": None,
+            "horses": _frame_horses(buf, off + 4, n, rec),
         })
     _add_orders(frames)
 
-    results = []
-    for k in range(n):
-        r = buf[results_off + k * rsz: results_off + (k + 1) * rsz]
-        results.append({
-            "runner_index": k,
-            "rank0": _u32(r, 0),
-            "finish_time_display_sec": _round(_f32(r, 4)),
-            "gap_to_ahead_display_sec": _round(_f32(r, 8)),
-            "c_f32_raw": _round(_f32(r, 12)),
-            "x_raw": r[16],
-            "y_raw": r[17],
-            "d_f32_raw": _round(_f32(r, 18)),
-            "running_style": r[22],
-            "q_raw": _u32(r, 23),
-            "finish_time_sim_sec": _round(_f32(r, 27)),
-        })
+    results = [_result_record(
+        buf[results_off + k * rsz: results_off + (k + 1) * rsz], k)
+        for k in range(n)]
 
     ev_head0, ev_count = _u32(buf, events_off), _u32(buf, events_off + 4)
     events, end = _parse_events(buf, events_off + 8, ev_count)
@@ -287,6 +492,112 @@ def _decode_story(buf: bytes) -> dict:
         "results": results,
         "events": events,
         "event_section_header_raw": [ev_head0, ev_count],
+        "consumed_bytes": end,
+        "trailing_bytes": len(buf) - end,
+    }
+
+
+# --------------------------------------------------------------- real layout
+
+def _decode_real(buf: bytes) -> dict:
+    """Real-race layout (word1=100000005, word5=0).
+
+    Header 32 B: [4][100000005][f32][horse_num][12][0][frame_count]
+    [frame_size] -- frame_count/frame_size one word earlier than
+    story because there is no result-record-size word (result
+    blocks are variable-length, sizes listed in the result
+    section).  Frame = [f32 time][horse_num*12 B records], records
+    distance-first (see _frame_horses).  Result section =
+    [u32 0][horse_num * u32 block_size] + horse_num blocks of
+    [31 B result record][u32 0][u32 skill_count]
+    [skill_count * (u32 skill_id + u8 flag_raw)].
+    On the first real sample the per-runner skill list equals
+    held-minus-fired skill ids exactly; flag_raw semantics unknown
+    (it is NOT a fired marker -- fired skills are absent from the
+    list).  Event section = [u32 0][u32 count] + records.
+    """
+    if len(buf) < 40:
+        raise DecodeError("real layout: buffer shorter than 40-byte header")
+    words = [_u32(buf, i * 4) for i in range(10)]
+    header = {
+        "word0_raw": words[0],
+        "word1_raw": words[1],
+        "word2_f32_raw": _round(_f32(buf, 8)),
+        "horse_num": words[3],
+        "frame_horse_record_size": words[4],
+        "word5_raw": words[5],
+        "frame_count": words[6],
+        "frame_size": words[7],
+        "frame0_time_sec": _round(_f32(buf, 32)),
+    }
+    n, rec = words[3], words[4]
+    fcount, fsize = words[6], words[7]
+    if rec != 12 or fsize != n * rec + 4 or n == 0:
+        raise DecodeError(
+            f"real layout: unexpected sizes rec={rec} "
+            f"frame_size={fsize} horse_num={n}")
+    frames_off = 32
+    results_off = frames_off + fcount * fsize
+    if results_off + 4 + n * 4 > len(buf):
+        raise DecodeError("real layout: truncated before result section")
+
+    frames = []
+    for fi in range(fcount):
+        off = frames_off + fi * fsize
+        frames.append({
+            "frame_index": fi,
+            "time_sec": _round(_f32(buf, off)),
+            "is_sentinel": False,
+            "frame_header_f32_raw": None,
+            "frame_tail_f32_raw": None,
+            "horses": _frame_horses(buf, off + 4, n, rec),
+        })
+    _add_orders(frames)
+
+    # [u32 0][n * u32 block_size]; block sizes validated below by
+    # exact consumption of each variable-length result block.
+    section_word = _u32(buf, results_off)
+    block_sizes = [_u32(buf, results_off + 4 + i * 4) for i in range(n)]
+    prefix = [section_word] + block_sizes
+    off = results_off + 4 + n * 4
+    results = []
+    for k in range(n):
+        if off + 39 > len(buf):
+            raise DecodeError(f"real layout: result block {k} truncated")
+        result = _result_record(buf[off: off + 31], k)
+        result["run_up_time_raw_sec"] = _round(_f32(buf, off + 31))  # f32 RunUpTimeRaw, not u32 zero
+        result["result_block_zero_raw"] = _u32(buf, off + 31)  # deprecated alias
+        skill_count = _u32(buf, off + 35)
+        off += 39
+        if off + skill_count * 5 > len(buf):
+            raise DecodeError(
+                f"real layout: result block {k} skill list truncated")
+        skills = []
+        for _ in range(skill_count):
+            skills.append({"skill_id": _u32(buf, off),
+                           "reason_byte_raw": buf[off + 4],
+                           "flag_raw": buf[off + 4]})  # alias
+            off += 5
+        if block_sizes[k] != 39 + skill_count * 5:
+            raise DecodeError(
+                f"real layout: result block {k} size "
+                f"{block_sizes[k]} != {39 + skill_count * 5}")
+        result["no_activate_skill_list"] = skills  # v5 NoActivateSkillArray
+        result["result_skill_list"] = skills  # alias
+        results.append(result)
+
+    if off + 8 > len(buf):
+        raise DecodeError("real layout: truncated before event section")
+    ev_head0, ev_count = _u32(buf, off), _u32(buf, off + 4)
+    events, end = _parse_events(buf, off + 8, ev_count)
+    return {
+        "format": "real",
+        "header": header,
+        "frames": frames,
+        "results": results,
+        "events": events,
+        "event_section_header_raw": [ev_head0, ev_count],
+        "result_section_prefix_u32_raw": prefix,
         "consumed_bytes": end,
         "trailing_bytes": len(buf) - end,
     }
@@ -377,6 +688,7 @@ def _decode_tutorial(buf: bytes) -> dict:
             "time_sec": per_horse[0][1][fi]["time_sec"],
             "is_sentinel": False,
             "frame_header_f32_raw": None,
+            "frame_tail_f32_raw": None,
             "horses": horses,
         })
     _add_orders(frames)
@@ -405,24 +717,33 @@ def decode_scenario(buf: bytes, inp: dict | None = None,
     apart from the tutorial layout's 4-byte zero trailer)."""
     if len(buf) < 24:
         raise DecodeError("scenario blob too short")
-    word4, word5 = _u32(buf, 16), _u32(buf, 20)
+    word1, word4, word5 = _u32(buf, 4), _u32(buf, 16), _u32(buf, 20)
     # Story: word4 = 12 (frame horse record size), word5 = 31.
+    # Real: word1 = 100000005, word4 = 12, word5 = 0.
     # Tutorial: word4 = horse block size (1854), word5 = 12.
     if word4 == 12 and word5 == 31:
         decoded = _decode_story(buf)
+    elif word4 == 12 and word5 == 0 and word1 == 100000005:
+        decoded = _decode_real(buf)
     elif word5 == 12 and word4 > 100:
         decoded = _decode_tutorial(buf)
     else:
         raise DecodeError(
-            f"unrecognised scenario layout: word4={word4} word5={word5}")
+            f"unrecognised scenario layout: word1={word1} "
+            f"word4={word4} word5={word5}")
     if decoded["trailing_bytes"] not in (0, 4):
         raise DecodeError(
             f"trailing bytes {decoded['trailing_bytes']} after event section")
 
+    is_real = decoded["format"] == "real"
     out = {
         "schema_version": SCHEMA_VERSION,
-        "evidence_level": "E4",
+        "evidence_level": "real" if is_real else "E4",
         "evidence_note": (
+            "Real-race capture; layout reverse-engineered from the "
+            "first captured sample (2026-12-23), unknown fields kept "
+            "raw. Input side redacted (see input.redactions)."
+            if is_real else
             "Preset story/tutorial race from CDN asset; format sample "
             "only, not a real-race ground truth."),
         "source": {
@@ -444,6 +765,9 @@ def decode_scenario(buf: bytes, inp: dict | None = None,
     }
     if "trailing_hex" in decoded:
         out["trailing_hex"] = decoded["trailing_hex"]
+    if "result_section_prefix_u32_raw" in decoded:
+        out["result_section_prefix_u32_raw"] = \
+            decoded["result_section_prefix_u32_raw"]
     out["validation"] = validate(out)
     return out
 
@@ -456,7 +780,7 @@ def _missing_fields(decoded: dict) -> list:
         {"field": "frames.target_speed/mode/phase",
          "reason": "no such field identified in frame records"},
     ]
-    if decoded["format"] != "story":
+    if decoded["format"] not in ("story", "real"):
         missing.append({
             "field": "results.finish_time_sim_sec / results.rank0",
             "reason": "not stored in tutorial layout; rank derived "
@@ -471,17 +795,26 @@ def _unknown_fields(fmt: str) -> list:
         "episodes observed, semantics unconfirmed)",
         "frames.horses[].blocked_by_raw (-1 or runner index; "
         "blocking/target semantics unconfirmed)",
-        "results.c_f32_raw", "results.x_raw", "results.y_raw",
-        "results.d_f32_raw (near 2/3 distance for most runners; "
-        "spurt-start hypothesis unconfirmed)",
-        "results.q_raw",
-        "events.type_raw/subtype_raw for non-skill events (4/1, 5/1)",
+        "results.defeat_raw (Defeat enum semantics unconfirmed)",
+        "events.type_raw/subtype_raw for non-skill events "
+        "(preset 4/1, 5/1; real 5-15/2 or 15/1)",
         "events.flags_raw", "events.mid_raw",
         "events.duration_raw scaling (/10000 s inferred, not proven)",
     ]
     if fmt == "story":
         common += ["header.word6_raw",
                    "events.extra_raw (6-param skill events only)"]
+    elif fmt == "real":
+        common += [
+            "header.word5_raw",
+            "result_section_prefix_u32_raw ([u32 0] + per-horse "
+            "result block sizes)",
+            "results.no_activate_skill_list[].reason_byte_raw "
+            "(ReasonByte enum semantics unconfirmed)",
+            "events.u32_10_raw/u32_26_raw/u32_30_raw/u32_34_raw/"
+            "u32_38_raw",
+            "events param[4..7] (u32_26/30/34/38_raw, unnamed in client)",
+        ]
     else:
         common += ["header.word5_raw", "results.footer_u32_raw",
                    "frames.horses[].byte6_raw (always -1 in sample)"]
@@ -509,7 +842,31 @@ def validate(out: dict) -> dict:
                          for s in runners[ev["runner_index"]]["skills"]]
                 if owned and ev["skill_id"] not in owned:
                     skill_bad.append([ev["runner_index"], ev["skill_id"]])
+    result_skills = [r.get("result_skill_list") for r in results]
+    held_minus_fired = None
+    if out.get("input") and all(v is not None for v in result_skills):
+        fired = {}
+        for ev in events:
+            if ev["skill_id"] is not None:
+                fired.setdefault(ev["runner_index"], set()).add(
+                    ev["skill_id"])
+        held_minus_fired = all(
+            {s["skill_id"] for s in result_skills[r["runner_index"]]}
+            == {s["skill_id"] for s in r["skills"]}
+            - fired.get(r["runner_index"], set())
+            for r in out["input"]["runners"]
+            if r["runner_index"] < len(result_skills))
+    payload_lens = {}
+    for ev in events:
+        payload_lens[ev["payload_len"]] = \
+            payload_lens.get(ev["payload_len"], 0) + 1
     return {
+        "event_payload_len_counts": payload_lens,
+        "result_skill_list_total": sum(
+            len(v) for v in result_skills if v is not None),
+        "result_skill_flag1_count": sum(
+            1 for v in result_skills if v for s in v if s["flag_raw"]),
+        "result_skill_list_equals_held_minus_fired": held_minus_fired,
         "frame_count": len(frames),
         "horse_num": n,
         "event_count": len(events),
@@ -532,12 +889,12 @@ def validate(out: dict) -> dict:
 def _load(path: Path, input_json: Path | None):
     inp, scenario = None, None
     if path.suffix == ".json":
-        inp, scenario = parse_serializedparam(
+        inp, scenario = parse_input_json(
             json.loads(path.read_text(encoding="utf-8")))
     else:
         scenario = path.read_bytes()
         if input_json is not None:
-            inp, from_json = parse_serializedparam(
+            inp, from_json = parse_input_json(
                 json.loads(input_json.read_text(encoding="utf-8")))
             if from_json != scenario:
                 raise DecodeError(

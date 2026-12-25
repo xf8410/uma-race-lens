@@ -4,6 +4,10 @@
 Run:  python3 -m unittest replay.test_decoder -v
   or: python3 replay/test_decoder.py
 """
+import base64
+import gzip
+import json
+import os
 import struct
 import sys
 import unittest
@@ -102,17 +106,31 @@ class TestSamples(unittest.TestCase):
             self.assertTrue(v["time_monotonic"])
             self.assertTrue(v["pos_monotonic_per_horse"])
 
-    def test_story_frame_times_and_positions(self):
+    def test_story_all_pos_present_frame_time_first(self):
+        # Regression (2026-12-25): frames start at byte 36, frame is
+        # [f32 time][distance-first records].  Old byte-40 lane-first
+        # reading shifted pos_m to the next horse and made the last
+        # horse's pos the next frame's time.
         for short in ("storycondition_001", "storycondition_002"):
             out = self.out[short]
             for fr in out["frames"]:
-                self.assertTrue(all(h["pos_m"] is not None for h in fr["horses"]))
+                for h in fr["horses"]:
+                    self.assertIsNotNone(h["pos_m"])
+            self.assertEqual(out["frames"][0]["time_sec"], 0.0)
+            self.assertEqual(
+                [h["pos_m"] for h in out["frames"][0]["horses"]],
+                [0.0] * 14)
+            self.assertEqual(
+                [h["lane_raw"] for h in out["frames"][0]["horses"]],
+                [0, 555, 1111, 1666, 2222, 2777, 3333, 3888, 4444,
+                 5333, 5888, 6444, 7000, 7555])
             # dense-sparse-dense keyframe schedule: dt 0.0666 / 1.0656
             times = [f["time_sec"] for f in out["frames"]]
-            self.assertEqual(times[0], 0.0)
             dts = {round(times[i + 1] - times[i], 4)
                    for i in range(len(times) - 1)}
             self.assertTrue(dts <= {0.0666, 1.0656, 0.4662, 0.9324})
+            self.assertFalse(out["frames"][-1]["is_sentinel"])
+            self.assertGreater(out["frames"][-1]["time_sec"], 120)
 
     def test_tutorial_all_pos_present(self):
         out = self.out["tutorial_000"]
@@ -164,6 +182,166 @@ class TestSamples(unittest.TestCase):
     def test_unknown_layout_rejected(self):
         with self.assertRaises(decoder.DecodeError):
             decoder.decode_scenario(b"\x00" * 64)
+
+
+def build_real_scenario():
+    """Synthetic real-layout blob: 3 horses, 2 frames, variable
+    result blocks, 51/23/19-byte events.  No real capture data.
+    Header 32 B, frames at 32: [f32 time][distance-first records]."""
+    n, fcount = 3, 2
+    fsize = n * 12 + 4
+    buf = struct.pack("<IIfIIIII",
+                      4, 100000005, 71.5, n, 12, 0, fcount, fsize)
+    for fi in range(fcount):
+        buf += struct.pack("<f", fi * 0.0666)  # frame time
+        for h in range(n):
+            buf += struct.pack("<fHHHbb", fi * 10.0 + h,
+                               h * 555, 300, 3000, 0, -1)
+    skill_lists = [[(200011, 1), (200012, 0)], [], [(200013, 0)]]
+    buf += struct.pack("<I", 0)
+    buf += struct.pack("<3I", *[39 + 5 * len(x) for x in skill_lists])
+    for k in range(n):
+        buf += struct.pack("<IfffBBfBIf", k, 100.0 + k, 0.0, 0.05,
+                           k, k, 1600.0, 2, 1, 90.0 + k)
+        buf += struct.pack("<II", 0, len(skill_lists[k]))
+        for sid, flag in skill_lists[k]:
+            buf += struct.pack("<IB", sid, flag)
+    ev_skill = struct.pack("<fBBIIiIIIIIIBff", 5.0, 3, 9, 0, 200021,
+                           72000, 1, 16, 0, 0, 2, 0, 1, 100.5, 200.25)
+    ev_23 = struct.pack("<fBBIIBff", 6.0, 8, 2, 1, 600000, 3,
+                        110.5, 150.25)
+    ev_19 = struct.pack("<fBBIIBf", 0.0, 15, 1, 2, 1, 0, 0.0)
+    assert (len(ev_skill), len(ev_23), len(ev_19)) == (51, 23, 19)
+    buf += struct.pack("<II", 0, 3)
+    for ev in (ev_skill, ev_23, ev_19):
+        buf += struct.pack("<H", len(ev)) + ev
+    return buf
+
+
+class TestRealLayoutSynthetic(unittest.TestCase):
+    def test_decode_synthetic_real(self):
+        out = decoder.decode_scenario(build_real_scenario(), None, "synth")
+        self.assertEqual(out["source"]["format"], "real")
+        self.assertEqual(out["evidence_level"], "real")
+        self.assertEqual(out["header"]["frame_count"], 2)
+        self.assertEqual(out["header"]["frame_size"], 40)
+        self.assertTrue(out["validation"]
+                        ["consumed_plus_trailing_equals_size"])
+        self.assertEqual(out["result_section_prefix_u32_raw"],
+                         [0, 49, 39, 44])
+        self.assertEqual(out["frames"][0]["time_sec"], 0.0)
+        self.assertEqual(
+            [h["pos_m"] for h in out["frames"][1]["horses"]],
+            [10.0, 11.0, 12.0])
+        self.assertFalse(out["frames"][-1]["is_sentinel"])
+        self.assertEqual(
+            out["results"][0]["result_skill_list"],
+            [{"skill_id": 200011, "reason_byte_raw": 1, "flag_raw": 1},
+             {"skill_id": 200012, "reason_byte_raw": 0, "flag_raw": 0}])
+        # v5 named fields (722 client), aliases above kept
+        self.assertEqual(out["schema_version"], "replay-1.3.0")
+        self.assertEqual(out["results"][0]["no_activate_skill_list"],
+                         out["results"][0]["result_skill_list"])
+        self.assertIn("run_up_time_raw_sec", out["results"][0])
+        self.assertIn("start_delay_time_sec", out["results"][0])
+        self.assertIn("last_spurt_start_distance_m", out["results"][0])
+        ev = out["events"]
+        self.assertEqual((ev[0]["type_raw"], ev[0]["subtype_raw"],
+                          ev[0]["skill_id"], ev[0]["duration_raw"],
+                          ev[0]["mid_raw"], ev[0]["flags_raw"],
+                          ev[0]["u32_34_raw"], ev[0]["tail_u8_raw"],
+                          ev[0]["tail_f32_a_raw"], ev[0]["tail_f32_b_raw"]),
+                         (3, 9, 200021, 72000, 1, 16, 2, 1, 100.5, 200.25))
+        self.assertEqual((ev[0]["param_count"], ev[0]["activate_count"],
+                          ev[0]["start_distance_m"], ev[0]["finish_distance_m"]),
+                         (9, 1, 100.5, 200.25))
+        self.assertEqual((ev[1]["u32_10_raw"], ev[1]["tail_u8_raw"],
+                          ev[1]["tail_f32_b_raw"]), (600000, 3, 150.25))
+        self.assertEqual((ev[2]["payload_len"], ev[2]["u32_10_raw"],
+                          ev[2]["tail_f32_b_raw"]), (19, 1, None))
+        v = out["validation"]
+        self.assertEqual(v["event_payload_len_counts"], {51: 1, 23: 1, 19: 1})
+        self.assertEqual(v["result_skill_list_total"], 3)
+        self.assertEqual(v["result_skill_flag1_count"], 1)
+
+    def test_real_json_input_redacted_and_sorted(self):
+        scenario = build_real_scenario()
+        horses = []
+        for frame_order in (3, 1, 2):  # array order != runner order
+            horses.append({
+                "frame_order": frame_order, "card_id": 100000 + frame_order,
+                "chara_id": 1000, "mob_id": 0, "speed": 1000,
+                "stamina": 1000, "pow": 1000, "guts": 1000, "wiz": 1000,
+                "running_style": 2, "motivation": 3, "popularity": 1,
+                "skill_array": [{"skill_id": 200021, "level": 1},
+                                {"skill_id": 200011, "level": 1},
+                                {"skill_id": 200012, "level": 1}],
+                "viewer_id": "DUMMY_VIEWER", "owner_viewer_id": "DUMMY_OWNER",
+                "trainer_name": "DUMMY_TRAINER",
+                "owner_trainer_name": "DUMMY_OWNER_TRAINER",
+                "trained_chara_id": 424242,
+            })
+        doc = {"data": {
+                   "practice_race_id": 1,
+                   "race_result_info": {
+                       "race_instance_id": 1, "random_seed": 7,
+                       "season": 1, "weather": 1, "ground_condition": 1,
+                       "race_scenario": base64.b64encode(
+                           gzip.compress(scenario)).decode(),
+                       "race_horse_data_array": horses},
+                   "trained_chara_array": [{
+                       "trained_chara_id": 424242,
+                       "owner_trained_chara_id": 434343,
+                       "viewer_id": "DUMMY_VIEWER", "chara_seed": 999,
+                       "succession_trained_chara_id_1": 454545}],
+                   "entry_info_array": [{"entry_id": 0, "frame_order": 1}]},
+               "data_headers": {"sid": "DUMMY_SID",
+                                "viewer_id": "DUMMY_VIEWER"}}
+        inp, blob = decoder.parse_input_json(doc)
+        self.assertEqual(blob, scenario)
+        self.assertEqual([r["runner_index"] for r in inp["runners"]],
+                         [0, 1, 2])
+        text = json.dumps(inp)
+        for dummy in ("DUMMY_VIEWER", "DUMMY_OWNER", "DUMMY_TRAINER",
+                      "DUMMY_SID", "424242", "434343", "454545"):
+            self.assertNotIn(dummy, text)
+        self.assertTrue(inp["redactions"])
+        out = decoder.decode_scenario(blob, inp, "synth-json")
+        self.assertEqual(out["validation"]["skill_events_not_in_input"], [])
+
+
+REAL_JSON = os.environ.get("UMA_REAL_RACE_JSON")
+
+
+@unittest.skipUnless(REAL_JSON and Path(REAL_JSON).exists(),
+                     "set UMA_REAL_RACE_JSON to a local real capture")
+class TestRealCaptureLocalOnly(unittest.TestCase):
+    """Optional regression on a local real capture.  The file is
+    never copied into the repo; assertions are counts only."""
+
+    def test_real_capture_counts_and_redaction(self):
+        inp, scenario = decoder._load(Path(REAL_JSON), None)
+        out = decoder.decode_scenario(scenario, inp, "real-local")
+        v = out["validation"]
+        self.assertEqual(out["source"]["format"], "real")
+        self.assertEqual((v["horse_num"], v["frame_count"],
+                          v["event_count"], v["skill_event_count"]),
+                         (9, 168, 623, 523))
+        self.assertTrue(v["consumed_plus_trailing_equals_size"])
+        self.assertEqual(v["skill_events_not_in_input"], [])
+        self.assertTrue(v["result_skill_list_equals_held_minus_fired"])
+        self.assertEqual(v["result_skill_list_total"], 165)
+
+        def walk(o):
+            if isinstance(o, dict):
+                for k, val in o.items():
+                    if decoder._is_redact_key(k):
+                        self.assertIn(val, (0, None, ""))
+                    walk(val)
+            elif isinstance(o, list):
+                for val in o:
+                    walk(val)
+        walk(out)
 
 
 if __name__ == "__main__":
