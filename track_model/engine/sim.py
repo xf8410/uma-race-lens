@@ -529,10 +529,12 @@ def simulate(race_config=None, horses=None, seed=0):
                 + math.sqrt(500 * h.speed) * DIST_APT_SPEED[h.distance_aptitude]
                 * P["addSpeedParamCoef"])
 
-    def hp_per_sec(h, v, phase):
+    def hp_per_sec(h, v, phase, transient=True):
+        """每秒体力消耗。transient=False 不计焦躁/取位争夺/放缓/下坡模式等
+        临时状态，供冲刺规划估算整段路程（临时状态不会持续到终点）。"""
         rate = P["Hp"]["HpDecBase"] * (v - base_speed + P["Hp"]["SpeedGapParam1"]) ** 2 \
             / P["Hp"]["SpeedGapParam1Pow"]
-        if getattr(h, "compete_top_active", False):
+        if transient and getattr(h, "compete_top_active", False):
             # 取位争夺体力倍率（paramdefine 独立字段，非与焦躁叠乘）
             _hp = P["Hp"]
             rate *= (_hp["HpDecRateBaseTemptationAndCompeteTopOonige"]
@@ -540,11 +542,11 @@ def simulate(race_config=None, horses=None, seed=0):
                      _hp["HpDecRateBaseCompeteTopOonige"] if h.oonige else
                      _hp["HpDecRateBaseTemptationAndCompeteTopNige"]
                      if h.temptation else _hp["HpDecRateBaseCompeteTopNige"])
-        elif h.temptation:
+        elif transient and h.temptation:
             rate *= P["Hp"]["HpDecRateBaseTemptation"]
-        if h.mode == "pasedown":
+        if transient and h.mode == "pasedown":
             rate *= P["Hp"]["HpDecRateBasePositionKeepPaseDown"]  # 语义待确认 STUB S-03
-        if getattr(h, "downslope", False):
+        if transient and getattr(h, "downslope", False):
             rate *= P["Hp"]["HpDecRateMultiplyDownSlopeAccelMode"]  # 代码实物 0.4
         rate *= getattr(h, "hp_sub_mult", 1.0)
         if phase >= 2:
@@ -573,11 +575,11 @@ def simulate(race_config=None, horses=None, seed=0):
         v_max = max(v_max, end_base)
         buffer = P["LastSpurtDistanceGoalBuffer"]
         budget = max(0.0, remain - buffer)
-        c_pre = hp_per_sec(h, end_base, 2) / end_base
+        c_pre = hp_per_sec(h, end_base, 2, transient=False) / end_base
         cands = []
         v = v_max
         while v >= end_base - 1e-9:
-            c_spurt = hp_per_sec(h, v, 2) / v
+            c_spurt = hp_per_sec(h, v, 2, transient=False) / v
             if c_spurt > c_pre:
                 lsp = (h.hp - c_pre * budget) / (c_spurt - c_pre)
             else:

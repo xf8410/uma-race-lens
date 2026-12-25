@@ -883,6 +883,25 @@ def test_temptation_end_check_interval():
     assert len(durations) >= 10
     assert all(min(abs(d - k) for k in (3, 6, 9, 12)) < 0.002 for d in durations), durations
 
+def test_spurt_plan_ignores_downslope_mode():
+    """终盘入口恰在下坡时，冲刺规划不得按下坡省体力状态估算整段冲刺。"""
+    def max_spurt_rate(slopes):
+        course = {"distance_m": 2400, "distance_class": "中距離", "surface": "芝",
+                  "segments": [{"name": "直線1", "from_m": 0, "to_m": 2400}] + slopes}
+        hits = total = 0
+        for seed in range(8):
+            horses = _same_horses((1, 2, 3, 4, 2, 3))
+            for h in horses:
+                h["stats"] = dict(h["stats"], stamina=720, wiz=1200)
+            r = simulate({"course": course, "temptation": False,
+                          "sample_every_ticks": 9999}, horses, seed=seed)
+            hits += sum(x["spurt"]["max_spurt"] for x in r["rankings"])
+            total += len(horses)
+        return hits / total
+    flat = max_spurt_rate([])
+    down = max_spurt_rate([{"name": "下り坂", "from_m": 1500, "to_m": 1610}])
+    assert down <= flat + 0.25, (flat, down)
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
