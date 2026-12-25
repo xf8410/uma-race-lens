@@ -234,14 +234,8 @@ def engine_condition(cond, rotation=None):
     return cond or ""
 
 def inline_skill(row, ura, rotation):
-    b = ex.choose_branch(row)
-    return {"id": row["id"],  # CRN 随机点流按 skill_id 键控
-            "name": ura.get(row["id"]) or f"skill{row['id']}",
-            "precondition": engine_condition(b["precondition"], rotation),
-            "condition": engine_condition(b["condition"], rotation),
-            "duration": b["duration_s"], "cooldown": b["cooldown_s"], "force": True,
-            "effects": [{"type": e["type"], "value": e["raw_value"],
-                         "target_type": e["target_type"]} for e in b["effects"]]}
+    # rotation 保留仅为调用方兼容（见 engine_condition）；全部相容分支注入
+    return ex.inline_skill(row, ura)
 
 def field(focal_style, focal_skills):
     """焦点 + 固定 8 对手（逃2先2差2追2）。全员任务属性，对手速度 ±20 确定性微扰。"""

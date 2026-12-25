@@ -259,7 +259,8 @@ def evolved_candidates(skills, need, ura, pool_ids, cap=10):
     return cands[:cap], len(cands)
 
 def choose_branch(row):
-    """多分支只取一支注入引擎（STUB）：取正向效果量级最大者。"""
+    """报告与分类用的代表分支：取正向效果量级最大者。注入引擎的是全部相容
+    分支（inline_branches），否则依赖前一分支已发动的分支永不触发。"""
     def score(b):
         return sum(abs(e["value"]) for e in b["effects"] if e["value"] > 0)
     return max(row["_compat"], key=score)
@@ -470,19 +471,25 @@ def engine_condition(cond):
     up_slope_random→slope==1 窗口近似）已删除，不得恢复。"""
     return cond or ""
 
+def inline_branches(row):
+    """全部静态相容分支 -> 引擎内联分支。detail 保留主数据分支号，供
+    is_activate_other_skill_detail（前一分支已发动）求值。"""
+    return [{"detail": b["index"],
+             "precondition": engine_condition(b["precondition"]),
+             "condition": engine_condition(b["condition"]),
+             "duration": b["duration_s"], "cooldown": b["cooldown_s"],
+             "effects": [{"type": e["type"], "value": e["raw_value"],
+                          "target_type": e["target_type"]} for e in b["effects"]]}
+            for b in row["_compat"]]
+
 def inline_skill(row, ura):
-    b = choose_branch(row)
     return {"id": row["id"],  # 发动史 is_used_skill_id/CRN 键控须带 id（与 matrix 一致）
             "name": ura.get(row["id"]) or f"skill{row['id']}",
-            "precondition": engine_condition(b["precondition"]),
-            "condition": engine_condition(b["condition"]),
-            "duration": b["duration_s"], "cooldown": b["cooldown_s"],
             "force": True,  # 关发动率抽签，期望值另乘 lot_probability
-            "effects": [{"type": e["type"], "value": e["raw_value"],
-                         "target_type": e["target_type"]} for e in b["effects"]]}
+            "branches": inline_branches(row)}
 
 def background_spec(row, ura, distance=1600):
-    """背景技能（已学/固有）规格：不经三限制过滤（已在身上），取效果量最大
+    """背景技能（已学/固有）规格：不经三限制过滤（已在身上），全部
     分支注入；参战但不计预算。row 为 skill_data 原行。"""
     r = dict(row)
     r["_branches"] = branches_of(row, distance)
@@ -510,7 +517,8 @@ def paired_eval(simulate, skill_specs, baselines):
         r = simulate(cfg, field(skill_specs), seed=seed)
         focal = next(x for x in r["rankings"] if x["name"] == "焦点差")
         deltas.append(baselines[seed] - focal["time"])
-        events += [e for e in r["skill_events"] if e.get("horse") == "焦点差"]
+        events += [dict(e, seed=seed) for e in r["skill_events"]
+                   if e.get("horse") == "焦点差"]
         stub |= set(r["meta"].get("stub_hits", []))
     return deltas, events, stub
 
@@ -562,9 +570,8 @@ def evaluate_pool(pool, ura, simulate, by_id=None, background=None,
         specs = [spec if i == row["id"] else background[i] for i in eff]
         deltas, all_events, stub = paired_eval(simulate, specs, baselines)
         events = [e for e in all_events if e.get("skill_id") == row["id"]]
-        # 每 seed 是否发动：事件无 seed 字段，用配对重跑计数不可行，改以事件总数/持续估：
-        # 冷却 500s 级技能每场至多1次，事件数≈发动场次（常驻绿技事件数=0但被动生效）。
-        fired = min(len(events), len(SEEDS))
+        # 发动场次按 seed 去重：多分支技能一场可有多次事件（常驻绿技事件数=0但被动生效）
+        fired = len({e["seed"] for e in events})
         med, reasons = classify(row, deltas, events, is_passive)
         eff_events = sum(1 for e in events if e.get("effective"))
         benefit_m = [e["benefit_m"] for e in events if e.get("benefit_m")]
