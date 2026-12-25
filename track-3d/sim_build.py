@@ -5,9 +5,11 @@
 马的位置按 pos 沿官方 an_pos 中心线插值、lane(米,0-18) 作横向偏移。
 模型内模拟，非真实比赛；逐帧真实样本仍为零，探针数据到手后同一管线可换真实回放。
 """
-import gzip, json, pathlib, sys
+import json, pathlib, sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+from curves import load_points
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "track_model"
 sys.path.insert(0, str(ROOT))
 from engine import simulate
 
@@ -45,14 +47,9 @@ def horses18():
 def main():
     hs = horses18()
     r = simulate({"course_id":COURSE_ID,"sample_every_ticks":3}, hs, seed=SEED)
-    with gzip.open(ROOT/"data/course-official/an_pos-curves.json.gz","rt") as f:
-        c = json.load(f)[CURVE]
-    pts = [[round(c["x"][i],1),round(c["y"][i],2),round(c["z"][i],1)]
-           for i in range(0,len(c["x"]),4)]
-    if pts[-1] != [round(c["x"][-1],1),round(c["y"][-1],2),round(c["z"][-1],1)]:
-        pts.append([round(c["x"][-1],1),round(c["y"][-1],2),round(c["z"][-1],1)])
+    pts = load_points(CURVE, 4)
     seg = {x["course_id"]:x for x in json.loads(
-        (ROOT/"data/course-official/course-segments.json").read_text())["courses"]}[COURSE_ID]
+        (ROOT/"data/course-official/course-segments.json").read_text(encoding="utf-8"))["courses"]}[COURSE_ID]
     payload = {
         "meta": r["meta"], "curve_name": CURVE, "pts": pts,
         "corners": seg.get("corners",[]), "slopes": seg.get("slopes",[]),
@@ -65,10 +62,10 @@ def main():
                     "benefit_m":e.get("benefit_m")} for e in r["skill_events"]],
         "rankings": r["rankings"],
     }
-    tpl = (pathlib.Path(__file__).parent/"sim_template.html").read_text()
+    tpl = (pathlib.Path(__file__).parent/"sim_template.html").read_text(encoding="utf-8")
     html = tpl.replace("__DATA__", json.dumps(payload,ensure_ascii=False,separators=(",",":")))
     out = pathlib.Path(__file__).parent/"sim-tokyo2400.html"
-    out.write_text(html)
+    out.write_text(html, encoding="utf-8", newline="\n")
     print("samples",len(payload["samples"]),"events",len(payload["events"]),
           "pts",len(pts),"html KB",len(html)//1024)
     for x in r["rankings"]:

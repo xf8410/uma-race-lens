@@ -8,27 +8,17 @@ Result: 121 unique / 17 two-variant (last suffix 0|1, semantics unverified)
         / 2 no curve (11201, 11202 Longchamp 1000/1400).
 Ambiguous courses show BOTH variants labelled, never asserted as one.
 """
-import json, gzip, pathlib
+import json, pathlib
+
+from curves import load_points
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+DATA = ROOT / "track_model" / "data"
 OUT = pathlib.Path(__file__).resolve().parent
 
-courses = json.loads((DATA / "courses.json").read_text())["courses"]
-seg = {c["course_id"]: c for c in json.loads((DATA / "course-official/course-segments.json").read_text())["courses"]}
-idx = json.loads((DATA / "course-official/an_pos-index.json").read_text())["entries"]
-with gzip.open(DATA / "course-official/an_pos-curves.json.gz", "rt") as f:
-    curves_raw = json.load(f)
-
-def downsample(name, step=8):
-    c = curves_raw[name]
-    pts = []
-    n = len(c["x"])
-    for i in range(0, n, step):
-        pts.append([round(c["x"][i], 1), round(c["y"][i], 2), round(c["z"][i], 1)])
-    if (n - 1) % step:
-        pts.append([round(c["x"][-1], 1), round(c["y"][-1], 2), round(c["z"][-1], 1)])
-    return pts
+courses = json.loads((DATA / "courses.json").read_text(encoding="utf-8"))["courses"]
+seg = {c["course_id"]: c for c in json.loads((DATA / "course-official/course-segments.json").read_text(encoding="utf-8"))["courses"]}
+idx = json.loads((DATA / "course-official/an_pos-index.json").read_text(encoding="utf-8"))["entries"]
 
 VENUE_ZH = {"札幌":"札幌","函館":"函馆","新潟":"新潟","福島":"福岛","中山":"中山","東京":"东京","中京":"中京","京都":"京都","阪神":"阪神","小倉":"小仓","大井":"大井","川崎":"川崎","船橋":"船桥","盛岡":"盛冈","ロンシャン":"隆尚","サンタアニタパーク":"圣安妮塔公园","デルマー":"德尔马"}
 SURFACE_ZH = {"芝":"草地","ダート":"泥地"}
@@ -49,7 +39,7 @@ for c in courses:
     names = [e["name"] for e in matches]
     for nm in names:
         if nm not in curve_pts:
-            curve_pts[nm] = downsample(nm)
+            curve_pts[nm] = load_points(nm, 8)
     sg = seg.get(cid) or {}
     venue_zh = VENUE_ZH.get(c["venue"], c["venue"])
     surface_zh = SURFACE_ZH.get(c["surface"], c["surface"])
@@ -67,11 +57,11 @@ for c in courses:
     mapping.append({"course_id": cid, "title": c["title"], "title_zh": title_zh, "status": status, "curves": names})
 
 payload = {"courses": out_courses, "curves": curve_pts}
-(OUT / "mapping.json").write_text(json.dumps(mapping, ensure_ascii=False, indent=1))
+(OUT / "mapping.json").write_text(json.dumps(mapping, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
-template = (OUT / "template.html").read_text()
+template = (OUT / "template.html").read_text(encoding="utf-8")
 html = template.replace("__DATA__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
-(OUT / "index.html").write_text(html)
+(OUT / "index.html").write_text(html, encoding="utf-8", newline="\n")
 from collections import Counter
 print(Counter(c["status"] for c in out_courses), "curves embedded", len(curve_pts),
       "html KB", len(html) // 1024)
