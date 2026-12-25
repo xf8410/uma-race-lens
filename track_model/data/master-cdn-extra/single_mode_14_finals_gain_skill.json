@@ -1,0 +1,26 @@
+[
+ {
+  "id": 1,
+  "select_type": 1,
+  "skill_id": 200761,
+  "skill_level_normal": 1,
+  "skill_level_success": 1,
+  "skill_level_great_success": 2
+ },
+ {
+  "id": 2,
+  "select_type": 2,
+  "skill_id": 201652,
+  "skill_level_normal": 1,
+  "skill_level_success": 1,
+  "skill_level_great_success": 2
+ },
+ {
+  "id": 3,
+  "select_type": 3,
+  "skill_id": 203851,
+  "skill_level_normal": 1,
+  "skill_level_success": 1,
+  "skill_level_great_success": 2
+ }
+]

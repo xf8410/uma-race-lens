@@ -302,60 +302,92 @@ def load_learnability(mdb_path=None):
     供构筑级 set-cover 审计）。mdb 缺失时全部 unknown 并在 audit 明示。"""
     mdb_path = mdb_path or os.path.join(ROOT, "data", "master-cdn.mdb")
     audit = {"source": "data/master-cdn.mdb (sqlite, read-only)", "tables": {}}
-    if not os.path.isfile(mdb_path):
-        audit["error"] = f"mdb 不存在: {mdb_path}，全部技能来源标 unknown"
-        return {}, {}, audit
-    con = sqlite3.connect(f"file:{mdb_path}?mode=ro", uri=True)
-    q = lambda sql, *a: con.execute(sql, a).fetchall()  # noqa: E731
-    for t in ("single_mode_hint_gain", "support_card_data", "succession_factor",
+    # 数据行统一成 list[dict]：优先 mdb 本体，缺失时读随仓打包的 JSON 导出
+    # （master-cdn.mdb 46MB 未入仓，所需表在 data/master-cdn*/、data/succession/）
+    _tables = ("single_mode_hint_gain", "support_card_data", "succession_factor",
               "succession_factor_effect", "available_skill_set", "card_data",
               "skill_upgrade_description", "skill_upgrade_speciality",
               "skill_upgrade_succession_skill", "single_mode_14_finals_gain_skill",
-              "heroes_skill", "skill_data"):
-        audit["tables"][t] = q(f"SELECT count(*) FROM {t}")[0][0]
+              "heroes_skill", "skill_data")
+    rows = {}
+    if os.path.isfile(mdb_path):
+        con = sqlite3.connect(f"file:{mdb_path}?mode=ro", uri=True)
+        con.row_factory = sqlite3.Row
+        for t in _tables:
+            rows[t] = [dict(r) for r in con.execute(f"SELECT * FROM {t}")]
+        con.close()
+    else:
+        _json_src = {
+            "single_mode_hint_gain": "data/master-cdn-extra/single_mode_hint_gain.json",
+            "support_card_data": "data/master-cdn/support_card_data.json",
+            "succession_factor": "data/succession/succession_factor.json",
+            "succession_factor_effect": "data/succession/succession_factor_effect.json",
+            "available_skill_set": "data/master-cdn/available_skill_set.json",
+            "card_data": "data/master-cdn/card_data.json",
+            "skill_upgrade_description": "data/master-cdn/skill_upgrade_description.json",
+            "skill_upgrade_speciality": "data/master-cdn-extra/skill_upgrade_speciality.json",
+            "skill_upgrade_succession_skill": "data/succession/skill_upgrade_succession_skill.json",
+            "single_mode_14_finals_gain_skill": "data/master-cdn-extra/single_mode_14_finals_gain_skill.json",
+            "heroes_skill": "data/master-cdn-extra/heroes_skill.json",
+            "skill_data": "data/master-cdn/skill_data.json",
+        }
+        missing = [rel for rel in _json_src.values()
+                   if not os.path.isfile(os.path.join(ROOT, rel))]
+        if missing:
+            audit["error"] = f"mdb 不存在且 JSON 导出缺失: {missing}，全部技能来源标 unknown"
+            return {}, {}, audit
+        for t, rel in _json_src.items():
+            with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+                rows[t] = json.load(f)
+        audit["source"] = "data/ JSON 导出（master-cdn.mdb 未入仓时的回退）"
+    for t in _tables:
+        audit["tables"][t] = len(rows[t])
     group_of, rarity_of = {}, {}
     group_members = collections.defaultdict(list)
-    for sid, rar, gid in q("SELECT id, rarity, group_id FROM skill_data"):
+    for r in rows["skill_data"]:
+        sid, rar, gid = int(r["id"]), r["rarity"], r["group_id"]
         group_of[sid], rarity_of[sid] = gid, rar
         group_members[gid].append(sid)
-    support_rarity = dict(q("SELECT id, rarity FROM support_card_data"))
-    sup_direct = collections.defaultdict(set)       # skill -> {support_card_id}
-    card_hints = collections.defaultdict(set)       # support_card_id -> {skill}
-    for card_id, sid in q("SELECT support_card_id, hint_value_1 FROM "
-                          "single_mode_hint_gain WHERE hint_gain_type=0"):
-        sup_direct[sid].add(card_id)
-        card_hints[card_id].add(sid)
+    support_rarity = {int(r["id"]): r["rarity"] for r in rows["support_card_data"]}
+    sup_direct = collections.defaultdict(set)
+    card_hints = collections.defaultdict(set)
+    for r in rows["single_mode_hint_gain"]:
+        if int(r["hint_gain_type"]) == 0:
+            card_id, sid = int(r["support_card_id"]), int(r["hint_value_1"])
+            sup_direct[sid].add(card_id)
+            card_hints[card_id].add(sid)
+    _fac_by_group = {int(r["factor_group_id"]): r for r in rows["succession_factor"]}
     fac_direct = collections.defaultdict(lambda: {"types": set(), "groups": set(),
                                                   "max_hint_level": 0})
-    for ftype, fgroup, sid, lvl in q(
-            "SELECT f.factor_type, f.factor_group_id, e.value_1, e.value_2 "
-            "FROM succession_factor f JOIN succession_factor_effect e "
-            "ON e.factor_group_id=f.factor_group_id AND e.target_type=41"):
+    for e in rows["succession_factor_effect"]:
+        if int(e["target_type"]) != 41:
+            continue
+        f = _fac_by_group.get(int(e["factor_group_id"]))
+        if f is None:
+            continue
+        sid, lvl = int(e["value_1"]), int(e["value_2"])
         d = fac_direct[sid]
-        d["types"].add(ftype); d["groups"].add(fgroup)
+        d["types"].add(f["factor_type"]); d["groups"].add(f["factor_group_id"])
         d["max_hint_level"] = max(d["max_hint_level"], lvl)
-    talent = collections.defaultdict(list)          # skill -> [(card_id, need_rank)]
-    for card_id, sid, rank in q(
-            "SELECT c.id, a.skill_id, a.need_rank FROM card_data c "
-            "JOIN available_skill_set a "
-            "ON a.available_skill_set_id=c.available_skill_set_id"):
-        talent[sid].append((card_id, rank))
+    _avail = collections.defaultdict(list)
+    for a in rows["available_skill_set"]:
+        _avail[int(a["available_skill_set_id"])].append(a)
+    talent = collections.defaultdict(list)
+    for c in rows["card_data"]:
+        for a in _avail.get(int(c["available_skill_set_id"]), []):
+            talent[int(a["skill_id"])].append((int(c["id"]), a["need_rank"]))
     evolved = {}
-    for card_id, rank, sid in q("SELECT card_id, rank, skill_id "
-                                "FROM skill_upgrade_description"):
-        evolved[sid] = {"kind": "卡进化", "card_id": card_id, "rank": rank}
-    for scen, base, sid in q("SELECT scenario_id, base_skill_id, skill_id "
-                             "FROM skill_upgrade_speciality"):
-        evolved[sid] = {"kind": "剧本进化", "scenario_id": scen, "base_skill_id": base}
-    for card_id, base, sid in q("SELECT card_id, base_skill_id, skill_id "
-                                "FROM skill_upgrade_succession_skill"):
-        evolved[sid] = {"kind": "继承固有进化", "card_id": card_id, "base_skill_id": base}
+    for r in rows["skill_upgrade_description"]:
+        evolved[int(r["skill_id"])] = {"kind": "卡进化", "card_id": int(r["card_id"]), "rank": r["rank"]}
+    for r in rows["skill_upgrade_speciality"]:
+        evolved[int(r["skill_id"])] = {"kind": "剧本进化", "scenario_id": r["scenario_id"], "base_skill_id": r["base_skill_id"]}
+    for r in rows["skill_upgrade_succession_skill"]:
+        evolved[int(r["skill_id"])] = {"kind": "继承固有进化", "card_id": int(r["card_id"]), "base_skill_id": r["base_skill_id"]}
     scenario_gain = {}
-    for sid, in q("SELECT skill_id FROM single_mode_14_finals_gain_skill"):
-        scenario_gain[sid] = "剧本14决赛直给(single_mode_14_finals_gain_skill)"
-    for sid, in q("SELECT skill_id FROM heroes_skill"):
-        scenario_gain[sid] = "联赛直给(heroes_skill)"
-    con.close()
+    for r in rows["single_mode_14_finals_gain_skill"]:
+        scenario_gain[int(r["skill_id"])] = "剧本14决赛直给(single_mode_14_finals_gain_skill)"
+    for r in rows["heroes_skill"]:
+        scenario_gain[int(r["skill_id"])] = "联赛直给(heroes_skill)"
 
     def group_lower(sid, direct):
         """同 group 其他成员在 direct 中 -> (成员列表, 合并计数集)。"""

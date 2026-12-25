@@ -4,10 +4,11 @@ Python 零依赖。15 tick/秒固定步长逐帧模拟：阶段划分、目标�
 （含官方拼写 PaseDown 0.915/0.945）、加减速、体力与最终冲刺判定、焦躁、封堵、
 技能条件求值与效果、智力突破Buff、地面/距离/跑法限制、技能有效性三层记录。
 
-数据来源（自动探测，缺失容错）：
-- `data/race-paramdefine.json`（CDN 解密，1432 数值）→ 缺失用内置默认值
-- `data/courses.json`（140 赛道几何）→ 缺失用内置东京1600简化赛道（标注 STUB）
-- `~/workspace/projects/uma-masterdb-decoded/skill_data.json`（2223 技能）
+数据已随仓打包在 `data/`，克隆后可直接跑，不需要另找数据（清单见 `data/README-DATA.md`）：
+- `data/race-paramdefine.json`（CDN 解密参数）
+- `data/courses.json`（140 赛道几何）+ `data/course-official/slope-table.json`（官方坡度）
+- `data/master-cdn/skill_data.json`（2255 技能）及同目录 master 表、`data/master-cdn-extra/`、`data/ura/`、`data/succession/`
+- 优化器可习得性：`master-cdn.mdb` 本体太大未入仓，所需表已导出为 JSON，优化器自动回退读 JSON
 - 公式：《大赛理论 5.1》+ POSITION-KEEP-OFFICIAL.md；未知机制见 `STUBS.md`
 
 ## 用法

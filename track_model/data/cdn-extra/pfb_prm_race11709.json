@@ -1,0 +1,327 @@
+{
+ "bundle": "/home/hatch/workspace/projects/uma-track-model/data/cdn-extra/bundles/pfb_prm_race11709.dec.bundle",
+ "objects": [
+  {
+   "classId": 1,
+   "byteSize": 59,
+   "consumed": 59,
+   "left": 0,
+   "data": {
+    "m_Component": {
+     "Array": [
+      {
+       "component": {
+        "m_FileID": 0,
+        "m_PathID": 8037631470458198000
+       }
+      },
+      {
+       "component": {
+        "m_FileID": 0,
+        "m_PathID": 4622899397430962000
+       }
+      }
+     ]
+    },
+    "m_Layer": 0,
+    "m_Name": "pfb_prm_race11709",
+    "m_Tag": 0,
+    "m_IsActive": true
+   }
+  },
+  {
+   "classId": 142,
+   "byteSize": 324,
+   "consumed": 324,
+   "left": 0,
+   "data": {
+    "m_Name": "race/courseeventparam/11709/pfb_prm_race11709.a",
+    "m_PreloadTable": {
+     "Array": [
+      {
+       "m_FileID": 0,
+       "m_PathID": -5759764278203571000
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": 2305682704411251500
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": 4622899397430962000
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": 8037631470458198000
+      }
+     ]
+    },
+    "m_Container": {
+     "Array": [
+      {
+       "first": "assets/_gallopresources/bundle/resources/race/courseeventparam/11709/pfb_prm_race11709.prefab",
+       "second": {
+        "preloadIndex": 0,
+        "preloadSize": 4,
+        "asset": {
+         "m_FileID": 0,
+         "m_PathID": -5759764278203571000
+        }
+       }
+      }
+     ]
+    },
+    "m_MainAsset": {
+     "preloadIndex": 0,
+     "preloadSize": 0,
+     "asset": {
+      "m_FileID": 0,
+      "m_PathID": 0
+     }
+    },
+    "m_RuntimeCompatibility": 1,
+    "m_AssetBundleName": "race/courseeventparam/11709/pfb_prm_race11709.a",
+    "m_Dependencies": {
+     "Array": []
+    },
+    "m_IsStreamedSceneAssetBundle": false,
+    "m_ExplicitDataLayout": 0,
+    "m_PathFlags": 7,
+    "m_SceneHashes": {
+     "Array": []
+    }
+   }
+  },
+  {
+   "classId": 115,
+   "byteSize": 80,
+   "consumed": 80,
+   "left": 0,
+   "data": {
+    "m_Name": "CourseParamTable",
+    "m_ExecutionOrder": 0,
+    "m_PropertiesHash": {
+     "bytes[0]": 177,
+     "bytes[1]": 240,
+     "bytes[2]": 247,
+     "bytes[3]": 0,
+     "bytes[4]": 63,
+     "bytes[5]": 167,
+     "bytes[6]": 160,
+     "bytes[7]": 125,
+     "bytes[8]": 253,
+     "bytes[9]": 198,
+     "bytes[10]": 147,
+     "bytes[11]": 191,
+     "bytes[12]": 170,
+     "bytes[13]": 105,
+     "bytes[14]": 63,
+     "bytes[15]": 133
+    },
+    "m_ClassName": "CourseParamTable",
+    "m_Namespace": "",
+    "m_AssemblyName": "umamusume"
+   }
+  },
+  {
+   "classId": 114,
+   "byteSize": 344,
+   "consumed": 344,
+   "left": 0,
+   "data": {
+    "m_GameObject": {
+     "m_FileID": 0,
+     "m_PathID": -5759764278203571000
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+     "m_FileID": 0,
+     "m_PathID": 2305682704411251500
+    },
+    "m_Name": "",
+    "courseParams": {
+     "Array": [
+      {
+       "_paramType": 0,
+       "_distance": 500,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         1,
+         210
+        ]
+       }
+      },
+      {
+       "_paramType": 0,
+       "_distance": 710,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         2,
+         210
+        ]
+       }
+      },
+      {
+       "_paramType": 0,
+       "_distance": 1300,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         3,
+         210
+        ]
+       }
+      },
+      {
+       "_paramType": 0,
+       "_distance": 1510,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         4,
+         210
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 120,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 500,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         2,
+         1
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 920,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         1,
+         2
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 1300,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 1720,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 2000,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         2,
+         1
+        ]
+       }
+      },
+      {
+       "_paramType": 4,
+       "_distance": 1550,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": []
+       }
+      },
+      {
+       "_paramType": 5,
+       "_distance": 1560,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": []
+       }
+      },
+      {
+       "_paramType": 8,
+       "_distance": 1550,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": []
+       }
+      },
+      {
+       "_paramType": 9,
+       "_distance": 1560,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": []
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "classId": 4,
+   "byteSize": 68,
+   "consumed": 68,
+   "left": 0,
+   "data": {
+    "m_GameObject": {
+     "m_FileID": 0,
+     "m_PathID": -5759764278203571000
+    },
+    "m_LocalRotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "w": 1
+    },
+    "m_LocalPosition": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "m_LocalScale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    "m_Children": {
+     "Array": []
+    },
+    "m_Father": {
+     "m_FileID": 0,
+     "m_PathID": 0
+    }
+   }
+  }
+ ]
+}

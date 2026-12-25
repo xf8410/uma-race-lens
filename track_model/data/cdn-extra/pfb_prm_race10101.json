@@ -1,0 +1,283 @@
+{
+ "bundle": "/home/hatch/workspace/projects/uma-track-model/data/cdn-extra/bundles/pfb_prm_race10101.dec.bundle",
+ "objects": [
+  {
+   "classId": 114,
+   "byteSize": 248,
+   "consumed": 248,
+   "left": 0,
+   "data": {
+    "m_GameObject": {
+     "m_FileID": 0,
+     "m_PathID": 797984448830370700
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+     "m_FileID": 0,
+     "m_PathID": 2305682704411251500
+    },
+    "m_Name": "",
+    "courseParams": {
+     "Array": [
+      {
+       "_paramType": 0,
+       "_distance": 400,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         3,
+         275
+        ]
+       }
+      },
+      {
+       "_paramType": 0,
+       "_distance": 675,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         4,
+         259
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 0,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         1,
+         2
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 400,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 934,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "_paramType": 2,
+       "_distance": 1200,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": [
+         2,
+         1
+        ]
+       }
+      },
+      {
+       "_paramType": 4,
+       "_distance": 725,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": []
+       }
+      },
+      {
+       "_paramType": 5,
+       "_distance": 735,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": []
+       }
+      },
+      {
+       "_paramType": 8,
+       "_distance": 725,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": []
+       }
+      },
+      {
+       "_paramType": 9,
+       "_distance": 735,
+       "_distanceOffsetPerLane": 0,
+       "_values": {
+        "Array": []
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "classId": 142,
+   "byteSize": 324,
+   "consumed": 324,
+   "left": 0,
+   "data": {
+    "m_Name": "race/courseeventparam/10101/pfb_prm_race10101.a",
+    "m_PreloadTable": {
+     "Array": [
+      {
+       "m_FileID": 0,
+       "m_PathID": -8595012855854408000
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": 797984448830370700
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": 1090290768907888600
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": 2305682704411251500
+      }
+     ]
+    },
+    "m_Container": {
+     "Array": [
+      {
+       "first": "assets/_gallopresources/bundle/resources/race/courseeventparam/10101/pfb_prm_race10101.prefab",
+       "second": {
+        "preloadIndex": 0,
+        "preloadSize": 4,
+        "asset": {
+         "m_FileID": 0,
+         "m_PathID": 797984448830370700
+        }
+       }
+      }
+     ]
+    },
+    "m_MainAsset": {
+     "preloadIndex": 0,
+     "preloadSize": 0,
+     "asset": {
+      "m_FileID": 0,
+      "m_PathID": 0
+     }
+    },
+    "m_RuntimeCompatibility": 1,
+    "m_AssetBundleName": "race/courseeventparam/10101/pfb_prm_race10101.a",
+    "m_Dependencies": {
+     "Array": []
+    },
+    "m_IsStreamedSceneAssetBundle": false,
+    "m_ExplicitDataLayout": 0,
+    "m_PathFlags": 7,
+    "m_SceneHashes": {
+     "Array": []
+    }
+   }
+  },
+  {
+   "classId": 1,
+   "byteSize": 59,
+   "consumed": 59,
+   "left": 0,
+   "data": {
+    "m_Component": {
+     "Array": [
+      {
+       "component": {
+        "m_FileID": 0,
+        "m_PathID": 1090290768907888600
+       }
+      },
+      {
+       "component": {
+        "m_FileID": 0,
+        "m_PathID": -8595012855854408000
+       }
+      }
+     ]
+    },
+    "m_Layer": 0,
+    "m_Name": "pfb_prm_race10101",
+    "m_Tag": 0,
+    "m_IsActive": true
+   }
+  },
+  {
+   "classId": 4,
+   "byteSize": 68,
+   "consumed": 68,
+   "left": 0,
+   "data": {
+    "m_GameObject": {
+     "m_FileID": 0,
+     "m_PathID": 797984448830370700
+    },
+    "m_LocalRotation": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "w": 1
+    },
+    "m_LocalPosition": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "m_LocalScale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    "m_Children": {
+     "Array": []
+    },
+    "m_Father": {
+     "m_FileID": 0,
+     "m_PathID": 0
+    }
+   }
+  },
+  {
+   "classId": 115,
+   "byteSize": 80,
+   "consumed": 80,
+   "left": 0,
+   "data": {
+    "m_Name": "CourseParamTable",
+    "m_ExecutionOrder": 0,
+    "m_PropertiesHash": {
+     "bytes[0]": 177,
+     "bytes[1]": 240,
+     "bytes[2]": 247,
+     "bytes[3]": 0,
+     "bytes[4]": 63,
+     "bytes[5]": 167,
+     "bytes[6]": 160,
+     "bytes[7]": 125,
+     "bytes[8]": 253,
+     "bytes[9]": 198,
+     "bytes[10]": 147,
+     "bytes[11]": 191,
+     "bytes[12]": 170,
+     "bytes[13]": 105,
+     "bytes[14]": 63,
+     "bytes[15]": 133
+    },
+    "m_ClassName": "CourseParamTable",
+    "m_Namespace": "",
+    "m_AssemblyName": "umamusume"
+   }
+  }
+ ]
+}

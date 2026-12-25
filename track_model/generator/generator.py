@@ -2,8 +2,8 @@
 """Uma horse generator (zero dependencies).
 
 Data sources (read-only):
-  ../../uma-masterdb-decoded/{card_data,skill_data,single_mode_skill_need_point}.json
-  ../../uma-ura-data/{skill_data,talent_skill_sets,factor_ids}.json
+  ../data/master-cdn/{card_data,skill_data,single_mode_skill_need_point}.json（随仓打包）
+  ../data/ura/{skill_data,talent_skill_sets,factor_ids}.json（随仓打包）
 Unknowns are emitted as null with a note; never invented. Intelligence bonus
 is looked up from the user-provided image table (see INTELLIGENCE_BONUS_TABLE).
 """
@@ -11,8 +11,9 @@ import argparse, copy, json, random, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MASTER = HERE.parents[1] / "uma-masterdb-decoded"
-URA = HERE.parents[1] / "uma-ura-data"
+_DATA = HERE.parent / "data"
+MASTER = _DATA / "master-cdn" if (_DATA / "master-cdn").is_dir() else HERE.parents[1] / "uma-masterdb-decoded"
+URA = _DATA / "ura" if (_DATA / "ura").is_dir() else HERE.parents[1] / "uma-ura-data"
 STYLES = {1: "逃げ", 2: "先行", 3: "差し", 4: "追込"}
 STYLE_BY_NAME = {v: k for k, v in STYLES.items()}
 # Chinese aliases accepted in config

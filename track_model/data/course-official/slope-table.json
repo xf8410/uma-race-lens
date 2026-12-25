@@ -1,0 +1,2093 @@
+{
+ "count_segments": 231,
+ "courses_with_slopes": 87,
+ "distinct_slope_raw": {
+  "-20000": 13,
+  "-15000": 40,
+  "-10000": 37,
+  "10000": 36,
+  "15000": 50,
+  "20000": 55
+ },
+ "rows": [
+  {
+   "course_id": 10201,
+   "from_m": 0,
+   "to_m": 555,
+   "length_m": 555,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10202,
+   "from_m": 0,
+   "to_m": 755,
+   "length_m": 755,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10203,
+   "from_m": 220,
+   "to_m": 420,
+   "length_m": 200,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10203,
+   "from_m": 665,
+   "to_m": 1385,
+   "length_m": 720,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10204,
+   "from_m": 420,
+   "to_m": 620,
+   "length_m": 200,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10204,
+   "from_m": 865,
+   "to_m": 1585,
+   "length_m": 720,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10205,
+   "from_m": 0,
+   "to_m": 495,
+   "length_m": 495,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10205,
+   "from_m": 970,
+   "to_m": 1170,
+   "length_m": 200,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10205,
+   "from_m": 1425,
+   "to_m": 2145,
+   "length_m": 720,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10207,
+   "from_m": 275,
+   "to_m": 615,
+   "length_m": 340,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10207,
+   "from_m": 615,
+   "to_m": 1285,
+   "length_m": 670,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10301,
+   "from_m": 0,
+   "to_m": 240,
+   "length_m": 240,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10301,
+   "from_m": 240,
+   "to_m": 300,
+   "length_m": 60,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10304,
+   "from_m": 250,
+   "to_m": 600,
+   "length_m": 350,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10304,
+   "from_m": 600,
+   "to_m": 900,
+   "length_m": 300,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10305,
+   "from_m": 450,
+   "to_m": 800,
+   "length_m": 350,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10305,
+   "from_m": 800,
+   "to_m": 1100,
+   "length_m": 300,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10307,
+   "from_m": 650,
+   "to_m": 1000,
+   "length_m": 350,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10307,
+   "from_m": 1000,
+   "to_m": 1300,
+   "length_m": 300,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10401,
+   "from_m": 180,
+   "to_m": 280,
+   "length_m": 100,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10402,
+   "from_m": 780,
+   "to_m": 880,
+   "length_m": 100,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10403,
+   "from_m": 980,
+   "to_m": 1080,
+   "length_m": 100,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10404,
+   "from_m": 0,
+   "to_m": 80,
+   "length_m": 80,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10404,
+   "from_m": 1580,
+   "to_m": 1680,
+   "length_m": 100,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10406,
+   "from_m": 285,
+   "to_m": 605,
+   "length_m": 320,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10501,
+   "from_m": 0,
+   "to_m": 200,
+   "length_m": 200,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10501,
+   "from_m": 1025,
+   "to_m": 1135,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10502,
+   "from_m": 300,
+   "to_m": 600,
+   "length_m": 300,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10502,
+   "from_m": 1425,
+   "to_m": 1535,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10503,
+   "from_m": 1,
+   "to_m": 36,
+   "length_m": 35,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10503,
+   "from_m": 125,
+   "to_m": 325,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10503,
+   "from_m": 425,
+   "to_m": 825,
+   "length_m": 400,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10503,
+   "from_m": 1625,
+   "to_m": 1735,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10504,
+   "from_m": 125,
+   "to_m": 235,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10504,
+   "from_m": 325,
+   "to_m": 525,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10504,
+   "from_m": 625,
+   "to_m": 1025,
+   "length_m": 400,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10504,
+   "from_m": 1825,
+   "to_m": 1935,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10505,
+   "from_m": 153,
+   "to_m": 263,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10505,
+   "from_m": 353,
+   "to_m": 553,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10505,
+   "from_m": 900,
+   "to_m": 1200,
+   "length_m": 300,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10505,
+   "from_m": 2025,
+   "to_m": 2135,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10506,
+   "from_m": 621,
+   "to_m": 731,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10506,
+   "from_m": 825,
+   "to_m": 1025,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10506,
+   "from_m": 1125,
+   "to_m": 1525,
+   "length_m": 400,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10506,
+   "from_m": 2325,
+   "to_m": 2435,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10507,
+   "from_m": 40,
+   "to_m": 150,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10507,
+   "from_m": 240,
+   "to_m": 440,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10507,
+   "from_m": 540,
+   "to_m": 940,
+   "length_m": 400,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10507,
+   "from_m": 1740,
+   "to_m": 1850,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10507,
+   "from_m": 1925,
+   "to_m": 2125,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10507,
+   "from_m": 2225,
+   "to_m": 2625,
+   "length_m": 400,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10507,
+   "from_m": 3425,
+   "to_m": 3535,
+   "length_m": 110,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10508,
+   "from_m": 175,
+   "to_m": 350,
+   "length_m": 175,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10508,
+   "from_m": 1000,
+   "to_m": 1175,
+   "length_m": 175,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10509,
+   "from_m": 100,
+   "to_m": 275,
+   "length_m": 175,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10509,
+   "from_m": 350,
+   "to_m": 525,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10509,
+   "from_m": 775,
+   "to_m": 950,
+   "length_m": 175,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10509,
+   "from_m": 1600,
+   "to_m": 1775,
+   "length_m": 175,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10601,
+   "from_m": 125,
+   "to_m": 200,
+   "length_m": 75,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10601,
+   "from_m": 250,
+   "to_m": 500,
+   "length_m": 250,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10601,
+   "from_m": 950,
+   "to_m": 1100,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10602,
+   "from_m": 325,
+   "to_m": 400,
+   "length_m": 75,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10602,
+   "from_m": 450,
+   "to_m": 700,
+   "length_m": 250,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10602,
+   "from_m": 1150,
+   "to_m": 1300,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10603,
+   "from_m": 525,
+   "to_m": 600,
+   "length_m": 75,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10603,
+   "from_m": 650,
+   "to_m": 900,
+   "length_m": 250,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10603,
+   "from_m": 1350,
+   "to_m": 1500,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10604,
+   "from_m": 725,
+   "to_m": 800,
+   "length_m": 75,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10604,
+   "from_m": 850,
+   "to_m": 1100,
+   "length_m": 250,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10604,
+   "from_m": 1550,
+   "to_m": 1700,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10605,
+   "from_m": 1025,
+   "to_m": 1100,
+   "length_m": 75,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10605,
+   "from_m": 1150,
+   "to_m": 1400,
+   "length_m": 250,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10605,
+   "from_m": 1850,
+   "to_m": 2000,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10606,
+   "from_m": 0,
+   "to_m": 40,
+   "length_m": 40,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10606,
+   "from_m": 1125,
+   "to_m": 1200,
+   "length_m": 75,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10606,
+   "from_m": 1250,
+   "to_m": 1500,
+   "length_m": 250,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10606,
+   "from_m": 1950,
+   "to_m": 2100,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10607,
+   "from_m": 0,
+   "to_m": 140,
+   "length_m": 140,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10607,
+   "from_m": 1225,
+   "to_m": 1300,
+   "length_m": 75,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10607,
+   "from_m": 1350,
+   "to_m": 1600,
+   "length_m": 250,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10607,
+   "from_m": 2050,
+   "to_m": 2200,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10608,
+   "from_m": 67,
+   "to_m": 142,
+   "length_m": 75,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10608,
+   "from_m": 192,
+   "to_m": 442,
+   "length_m": 250,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10608,
+   "from_m": 892,
+   "to_m": 1042,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10608,
+   "from_m": 2125,
+   "to_m": 2200,
+   "length_m": 75,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10608,
+   "from_m": 2250,
+   "to_m": 2500,
+   "length_m": 250,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10608,
+   "from_m": 2950,
+   "to_m": 3100,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10609,
+   "from_m": 275,
+   "to_m": 475,
+   "length_m": 200,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10609,
+   "from_m": 800,
+   "to_m": 1050,
+   "length_m": 250,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10610,
+   "from_m": 375,
+   "to_m": 575,
+   "length_m": 200,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10610,
+   "from_m": 900,
+   "to_m": 1150,
+   "length_m": 250,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10611,
+   "from_m": 575,
+   "to_m": 775,
+   "length_m": 200,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10611,
+   "from_m": 1100,
+   "to_m": 1350,
+   "length_m": 250,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10612,
+   "from_m": 1075,
+   "to_m": 1275,
+   "length_m": 200,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10612,
+   "from_m": 1600,
+   "to_m": 1850,
+   "length_m": 250,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10701,
+   "from_m": 100,
+   "to_m": 875,
+   "length_m": 775,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10701,
+   "from_m": 875,
+   "to_m": 975,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10702,
+   "from_m": 300,
+   "to_m": 1075,
+   "length_m": 775,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10702,
+   "from_m": 1075,
+   "to_m": 1175,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10703,
+   "from_m": 500,
+   "to_m": 1275,
+   "length_m": 775,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10703,
+   "from_m": 1275,
+   "to_m": 1375,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10704,
+   "from_m": 0,
+   "to_m": 50,
+   "length_m": 50,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10704,
+   "from_m": 900,
+   "to_m": 1675,
+   "length_m": 775,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10704,
+   "from_m": 1675,
+   "to_m": 1775,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10705,
+   "from_m": 0,
+   "to_m": 150,
+   "length_m": 150,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10705,
+   "from_m": 150,
+   "to_m": 250,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10705,
+   "from_m": 1100,
+   "to_m": 1875,
+   "length_m": 775,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10705,
+   "from_m": 1875,
+   "to_m": 1975,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10707,
+   "from_m": 425,
+   "to_m": 1025,
+   "length_m": 600,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10707,
+   "from_m": 1025,
+   "to_m": 1175,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10708,
+   "from_m": 0,
+   "to_m": 50,
+   "length_m": 50,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10708,
+   "from_m": 825,
+   "to_m": 1425,
+   "length_m": 600,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10708,
+   "from_m": 1425,
+   "to_m": 1575,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10801,
+   "from_m": 120,
+   "to_m": 295,
+   "length_m": 175,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10801,
+   "from_m": 420,
+   "to_m": 570,
+   "length_m": 150,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10802,
+   "from_m": 320,
+   "to_m": 495,
+   "length_m": 175,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10802,
+   "from_m": 620,
+   "to_m": 770,
+   "length_m": 150,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10803,
+   "from_m": 250,
+   "to_m": 350,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10803,
+   "from_m": 350,
+   "to_m": 575,
+   "length_m": 225,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10803,
+   "from_m": 575,
+   "to_m": 725,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10804,
+   "from_m": 520,
+   "to_m": 695,
+   "length_m": 175,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10804,
+   "from_m": 820,
+   "to_m": 970,
+   "length_m": 150,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10805,
+   "from_m": 450,
+   "to_m": 550,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10805,
+   "from_m": 550,
+   "to_m": 775,
+   "length_m": 225,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10805,
+   "from_m": 775,
+   "to_m": 925,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10806,
+   "from_m": 650,
+   "to_m": 750,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10806,
+   "from_m": 750,
+   "to_m": 975,
+   "length_m": 225,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10806,
+   "from_m": 975,
+   "to_m": 1125,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10807,
+   "from_m": 970,
+   "to_m": 1145,
+   "length_m": 175,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10807,
+   "from_m": 1270,
+   "to_m": 1420,
+   "length_m": 150,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10808,
+   "from_m": 1050,
+   "to_m": 1150,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10808,
+   "from_m": 1150,
+   "to_m": 1375,
+   "length_m": 225,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10808,
+   "from_m": 1375,
+   "to_m": 1525,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10809,
+   "from_m": 1250,
+   "to_m": 1350,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10809,
+   "from_m": 1350,
+   "to_m": 1575,
+   "length_m": 225,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10809,
+   "from_m": 1575,
+   "to_m": 1725,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10810,
+   "from_m": 11,
+   "to_m": 111,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10810,
+   "from_m": 111,
+   "to_m": 336,
+   "length_m": 225,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10810,
+   "from_m": 336,
+   "to_m": 486,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10810,
+   "from_m": 1850,
+   "to_m": 1950,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10810,
+   "from_m": 1950,
+   "to_m": 2175,
+   "length_m": 225,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10810,
+   "from_m": 2175,
+   "to_m": 2325,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10811,
+   "from_m": 208,
+   "to_m": 308,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10811,
+   "from_m": 308,
+   "to_m": 533,
+   "length_m": 225,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10811,
+   "from_m": 533,
+   "to_m": 683,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10811,
+   "from_m": 2050,
+   "to_m": 2150,
+   "length_m": 100,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10811,
+   "from_m": 2150,
+   "to_m": 2375,
+   "length_m": 225,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10811,
+   "from_m": 2375,
+   "to_m": 2525,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10812,
+   "from_m": 175,
+   "to_m": 375,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10812,
+   "from_m": 475,
+   "to_m": 675,
+   "length_m": 200,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10813,
+   "from_m": 375,
+   "to_m": 575,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10813,
+   "from_m": 675,
+   "to_m": 875,
+   "length_m": 200,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10814,
+   "from_m": 775,
+   "to_m": 975,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10814,
+   "from_m": 1075,
+   "to_m": 1275,
+   "length_m": 200,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10815,
+   "from_m": 875,
+   "to_m": 1075,
+   "length_m": 200,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10815,
+   "from_m": 1175,
+   "to_m": 1375,
+   "length_m": 200,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 10901,
+   "from_m": 400,
+   "to_m": 995,
+   "length_m": 595,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10901,
+   "from_m": 1000,
+   "to_m": 1125,
+   "length_m": 125,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10902,
+   "from_m": 600,
+   "to_m": 1195,
+   "length_m": 595,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10902,
+   "from_m": 1200,
+   "to_m": 1325,
+   "length_m": 125,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10903,
+   "from_m": 950,
+   "to_m": 1350,
+   "length_m": 400,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10903,
+   "from_m": 1405,
+   "to_m": 1525,
+   "length_m": 120,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10904,
+   "from_m": 1150,
+   "to_m": 1550,
+   "length_m": 400,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10904,
+   "from_m": 1605,
+   "to_m": 1725,
+   "length_m": 120,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10905,
+   "from_m": 0,
+   "to_m": 90,
+   "length_m": 90,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10905,
+   "from_m": 95,
+   "to_m": 220,
+   "length_m": 125,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10905,
+   "from_m": 1200,
+   "to_m": 1795,
+   "length_m": 595,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10905,
+   "from_m": 1800,
+   "to_m": 1925,
+   "length_m": 125,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10906,
+   "from_m": 0,
+   "to_m": 290,
+   "length_m": 290,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10906,
+   "from_m": 295,
+   "to_m": 420,
+   "length_m": 125,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10906,
+   "from_m": 1400,
+   "to_m": 1995,
+   "length_m": 595,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10906,
+   "from_m": 2000,
+   "to_m": 2125,
+   "length_m": 125,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10907,
+   "from_m": 0,
+   "to_m": 115,
+   "length_m": 115,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10907,
+   "from_m": 170,
+   "to_m": 290,
+   "length_m": 120,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10907,
+   "from_m": 1750,
+   "to_m": 2150,
+   "length_m": 400,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10907,
+   "from_m": 2205,
+   "to_m": 2325,
+   "length_m": 120,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10908,
+   "from_m": 0,
+   "to_m": 315,
+   "length_m": 315,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10908,
+   "from_m": 370,
+   "to_m": 490,
+   "length_m": 120,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10908,
+   "from_m": 1950,
+   "to_m": 2350,
+   "length_m": 400,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10908,
+   "from_m": 2405,
+   "to_m": 2525,
+   "length_m": 120,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10909,
+   "from_m": 495,
+   "to_m": 1090,
+   "length_m": 595,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10909,
+   "from_m": 1095,
+   "to_m": 1220,
+   "length_m": 125,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10909,
+   "from_m": 2200,
+   "to_m": 2795,
+   "length_m": 595,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10909,
+   "from_m": 2800,
+   "to_m": 2925,
+   "length_m": 125,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10910,
+   "from_m": 200,
+   "to_m": 1000,
+   "length_m": 800,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10910,
+   "from_m": 1000,
+   "to_m": 1125,
+   "length_m": 125,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10911,
+   "from_m": 400,
+   "to_m": 1200,
+   "length_m": 800,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10911,
+   "from_m": 1200,
+   "to_m": 1325,
+   "length_m": 125,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10912,
+   "from_m": 75,
+   "to_m": 200,
+   "length_m": 125,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10912,
+   "from_m": 800,
+   "to_m": 1600,
+   "length_m": 800,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10912,
+   "from_m": 1600,
+   "to_m": 1725,
+   "length_m": 125,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10913,
+   "from_m": 0,
+   "to_m": 275,
+   "length_m": 275,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10913,
+   "from_m": 275,
+   "to_m": 400,
+   "length_m": 125,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10913,
+   "from_m": 1000,
+   "to_m": 1800,
+   "length_m": 800,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10913,
+   "from_m": 1800,
+   "to_m": 1925,
+   "length_m": 125,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 10914,
+   "from_m": 870,
+   "to_m": 1270,
+   "length_m": 400,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10914,
+   "from_m": 1325,
+   "to_m": 1445,
+   "length_m": 120,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 10914,
+   "from_m": 2400,
+   "to_m": 2995,
+   "length_m": 595,
+   "slope_raw": -10000,
+   "slope_percent_candidate": -1.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 10914,
+   "from_m": 3000,
+   "to_m": 3125,
+   "length_m": 125,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11001,
+   "from_m": 0,
+   "to_m": 60,
+   "length_m": 60,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 11002,
+   "from_m": 280,
+   "to_m": 535,
+   "length_m": 255,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 11003,
+   "from_m": 480,
+   "to_m": 735,
+   "length_m": 255,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 11004,
+   "from_m": 1100,
+   "to_m": 1355,
+   "length_m": 255,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 11006,
+   "from_m": 370,
+   "to_m": 520,
+   "length_m": 150,
+   "slope_raw": 15000,
+   "slope_percent_candidate": 1.5,
+   "direction": "up"
+  },
+  {
+   "course_id": 11203,
+   "from_m": 400,
+   "to_m": 1000,
+   "length_m": 600,
+   "slope_raw": 20000,
+   "slope_percent_candidate": 2.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11203,
+   "from_m": 1017,
+   "to_m": 1400,
+   "length_m": 383,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 11203,
+   "from_m": 1400,
+   "to_m": 1617,
+   "length_m": 217,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 11501,
+   "from_m": 100,
+   "to_m": 475,
+   "length_m": 375,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11501,
+   "from_m": 475,
+   "to_m": 925,
+   "length_m": 450,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 11501,
+   "from_m": 975,
+   "to_m": 1150,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11502,
+   "from_m": 500,
+   "to_m": 875,
+   "length_m": 375,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11502,
+   "from_m": 875,
+   "to_m": 1325,
+   "length_m": 450,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 11502,
+   "from_m": 1375,
+   "to_m": 1550,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11503,
+   "from_m": 0,
+   "to_m": 150,
+   "length_m": 150,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11503,
+   "from_m": 700,
+   "to_m": 1150,
+   "length_m": 450,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 11503,
+   "from_m": 1575,
+   "to_m": 1750,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11504,
+   "from_m": 175,
+   "to_m": 350,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11504,
+   "from_m": 900,
+   "to_m": 1275,
+   "length_m": 375,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11504,
+   "from_m": 1275,
+   "to_m": 1725,
+   "length_m": 450,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 11504,
+   "from_m": 1775,
+   "to_m": 1950,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11605,
+   "from_m": 0,
+   "to_m": 150,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 11606,
+   "from_m": 175,
+   "to_m": 350,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11606,
+   "from_m": 900,
+   "to_m": 1275,
+   "length_m": 375,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11606,
+   "from_m": 1275,
+   "to_m": 1725,
+   "length_m": 450,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 11606,
+   "from_m": 1775,
+   "to_m": 1950,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11612,
+   "from_m": 175,
+   "to_m": 350,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11612,
+   "from_m": 900,
+   "to_m": 1275,
+   "length_m": 375,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11612,
+   "from_m": 1275,
+   "to_m": 1725,
+   "length_m": 450,
+   "slope_raw": -15000,
+   "slope_percent_candidate": -1.5,
+   "direction": "down"
+  },
+  {
+   "course_id": 11612,
+   "from_m": 1775,
+   "to_m": 1950,
+   "length_m": 175,
+   "slope_raw": 10000,
+   "slope_percent_candidate": 1.0,
+   "direction": "up"
+  },
+  {
+   "course_id": 11615,
+   "from_m": 0,
+   "to_m": 150,
+   "length_m": 150,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  },
+  {
+   "course_id": 11616,
+   "from_m": 350,
+   "to_m": 550,
+   "length_m": 200,
+   "slope_raw": -20000,
+   "slope_percent_candidate": -2.0,
+   "direction": "down"
+  }
+ ]
+}

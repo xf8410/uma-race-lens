@@ -1,0 +1,884 @@
+{
+ "bundle": "/home/hatch/workspace/projects/uma-track-model/data/cdn-extra/bundles/ast_weatherdata.dec.bundle",
+ "objects": [
+  {
+   "classId": 142,
+   "byteSize": 260,
+   "consumed": 260,
+   "left": 0,
+   "data": {
+    "m_Name": "race/weatherdata/ast_weatherdata.a",
+    "m_PreloadTable": {
+     "Array": [
+      {
+       "m_FileID": 0,
+       "m_PathID": 1972400586444581400
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": 3340349214361807400
+      }
+     ]
+    },
+    "m_Container": {
+     "Array": [
+      {
+       "first": "assets/_gallopresources/bundle/resources/race/weatherdata/ast_weatherdata.asset",
+       "second": {
+        "preloadIndex": 0,
+        "preloadSize": 2,
+        "asset": {
+         "m_FileID": 0,
+         "m_PathID": 1972400586444581400
+        }
+       }
+      }
+     ]
+    },
+    "m_MainAsset": {
+     "preloadIndex": 0,
+     "preloadSize": 0,
+     "asset": {
+      "m_FileID": 0,
+      "m_PathID": 0
+     }
+    },
+    "m_RuntimeCompatibility": 1,
+    "m_AssetBundleName": "race/weatherdata/ast_weatherdata.a",
+    "m_Dependencies": {
+     "Array": []
+    },
+    "m_IsStreamedSceneAssetBundle": false,
+    "m_ExplicitDataLayout": 0,
+    "m_PathFlags": 7,
+    "m_SceneHashes": {
+     "Array": []
+    }
+   }
+  },
+  {
+   "classId": 114,
+   "byteSize": 2052,
+   "consumed": 2052,
+   "left": 0,
+   "data": {
+    "m_GameObject": {
+     "m_FileID": 0,
+     "m_PathID": 0
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+     "m_FileID": 0,
+     "m_PathID": 3340349214361807400
+    },
+    "m_Name": "ast_weatherdata",
+    "RainParamPortrait": {
+     "ActiveRenderRate": 0.10000000149011612,
+     "ActiveRenderRateLightMode": 0.05000000074505806,
+     "ActiveRenderRateByLightModeArray": {
+      "Array": [
+       {
+        "LightMode": 1,
+        "ActiveRenderRate": 0.05000000074505806
+       },
+       {
+        "LightMode": 2,
+        "ActiveRenderRate": 0.05000000074505806
+       }
+      ]
+     },
+     "RaceSize": {
+      "x": 2000,
+      "y": 800
+     },
+     "SplitNum": {
+      "x": 50,
+      "y": 26
+     },
+     "BlockNumMin": 0,
+     "BlockNumMax": 20,
+     "GainDensityRange": {
+      "x": 0,
+      "y": 200
+     },
+     "GainDensityMin": 20,
+     "GainDensityMax": 200,
+     "GainDensityCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 1,
+         "inSlope": -2.8736588954925537,
+         "outSlope": -2.8736588954925537,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0.04571428522467613
+        },
+        {
+         "time": 1,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "GainDensityBeMinimalBlock": 0,
+     "GainDensityAnotherParam": 0,
+     "ScaleXZRange": {
+      "x": 0,
+      "y": 200
+     },
+     "ScaleXZMin": {
+      "x": 0.800000011920929,
+      "y": 1.2000000476837158
+     },
+     "ScaleXZMax": {
+      "x": 3,
+      "y": 5
+     },
+     "ScaleXZCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 2,
+         "outSlope": 2,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "ReferenceFov": 2,
+     "ScaleYRange": {
+      "x": 0,
+      "y": 200
+     },
+     "ScaleYMin": {
+      "x": 0.10000000149011612,
+      "y": 0.6000000238418579
+     },
+     "ScaleYMax": {
+      "x": 1.5,
+      "y": 3
+     },
+     "ScaleYCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 2,
+         "outSlope": 2,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "EulerMin": {
+      "x": 1,
+      "y": 0,
+      "z": 1
+     },
+     "EulerMax": {
+      "x": 10,
+      "y": 0,
+      "z": 10
+     },
+     "AngleCurrectScale": 1,
+     "AlphaRenderRate": 0,
+     "AlphaKeyTimeCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 1,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 1,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     }
+    },
+    "RainParamLandscape": {
+     "ActiveRenderRate": 0.10000000149011612,
+     "ActiveRenderRateLightMode": 0.10000000149011612,
+     "ActiveRenderRateByLightModeArray": {
+      "Array": [
+       {
+        "LightMode": 0,
+        "ActiveRenderRate": 0.10000000149011612
+       }
+      ]
+     },
+     "RaceSize": {
+      "x": 2000,
+      "y": 800
+     },
+     "SplitNum": {
+      "x": 50,
+      "y": 26
+     },
+     "BlockNumMin": 0,
+     "BlockNumMax": 16,
+     "GainDensityRange": {
+      "x": 0,
+      "y": 200
+     },
+     "GainDensityMin": 10,
+     "GainDensityMax": 20,
+     "GainDensityCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 0.25,
+         "value": 0.8999999761581421,
+         "inSlope": -1.1966885328292847,
+         "outSlope": -1.1966885328292847,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 0.5,
+         "value": 0.30000001192092896,
+         "inSlope": -1.599867820739746,
+         "outSlope": -1.599867820739746,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 1,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "GainDensityBeMinimalBlock": 5,
+     "GainDensityAnotherParam": 50,
+     "ScaleXZRange": {
+      "x": 0,
+      "y": 200
+     },
+     "ScaleXZMin": {
+      "x": 1,
+      "y": 3
+     },
+     "ScaleXZMax": {
+      "x": 12,
+      "y": 40
+     },
+     "ScaleXZCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 0.10000000149011612,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.09841269254684448
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 2.486595392227173,
+         "outSlope": 2.486595392227173,
+         "weightedMode": 0,
+         "inWeight": 0.0634920597076416,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "ReferenceFov": 6,
+     "ScaleYRange": {
+      "x": 0,
+      "y": 150
+     },
+     "ScaleYMin": {
+      "x": 0.20000000298023224,
+      "y": 0.5
+     },
+     "ScaleYMax": {
+      "x": 0.800000011920929,
+      "y": 1.2000000476837158
+     },
+     "ScaleYCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 2,
+         "outSlope": 2,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "EulerMin": {
+      "x": 1,
+      "y": 0,
+      "z": 1
+     },
+     "EulerMax": {
+      "x": 10,
+      "y": 0,
+      "z": 10
+     },
+     "AngleCurrectScale": 1,
+     "AlphaRenderRate": 0,
+     "AlphaKeyTimeCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 1,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 1,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     }
+    },
+    "SnowParamPortrait": {
+     "ActiveRenderRate": 0.10000000149011612,
+     "ActiveRenderRateLightMode": 0.10000000149011612,
+     "ActiveRenderRateByLightModeArray": {
+      "Array": []
+     },
+     "RaceSize": {
+      "x": 2000,
+      "y": 800
+     },
+     "SplitNum": {
+      "x": 40,
+      "y": 24
+     },
+     "BlockNumMin": 3,
+     "BlockNumMax": 3,
+     "GainDensityRange": {
+      "x": 0,
+      "y": 70
+     },
+     "GainDensityMin": 1,
+     "GainDensityMax": 3,
+     "GainDensityCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 1,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "GainDensityBeMinimalBlock": 0,
+     "GainDensityAnotherParam": 0,
+     "ScaleXZRange": {
+      "x": 0,
+      "y": 70
+     },
+     "ScaleXZMin": {
+      "x": 0.6000000238418579,
+      "y": 1
+     },
+     "ScaleXZMax": {
+      "x": 1.100000023841858,
+      "y": 1.2000000476837158
+     },
+     "ScaleXZCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0.10000000149011612,
+         "inSlope": 4.851206302642822,
+         "outSlope": 4.851206302642822,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0.0952380895614624
+        },
+        {
+         "time": 0.30000001192092896,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "ReferenceFov": 1,
+     "ScaleYRange": {
+      "x": 0,
+      "y": 50
+     },
+     "ScaleYMin": {
+      "x": 0,
+      "y": 0.05000000074505806
+     },
+     "ScaleYMax": {
+      "x": 0.5,
+      "y": 2
+     },
+     "ScaleYCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0.10000000149011612,
+         "inSlope": 0,
+         "outSlope": 0.8999999761581421,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 0.8999999761581421,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "EulerMin": {
+      "x": 2,
+      "y": 0,
+      "z": 2
+     },
+     "EulerMax": {
+      "x": 10,
+      "y": 0,
+      "z": 10
+     },
+     "AngleCurrectScale": 1,
+     "AlphaRenderRate": 1,
+     "AlphaKeyTimeCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0.30000001192092896,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0.30149564146995544
+        },
+        {
+         "time": 0.17999999225139618,
+         "value": 0.522520124912262,
+         "inSlope": 2.6791138648986816,
+         "outSlope": 2.6791138648986816,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.12554112076759338
+        },
+        {
+         "time": 0.4000000059604645,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     }
+    },
+    "SnowParamLandscape": {
+     "ActiveRenderRate": 0.10000000149011612,
+     "ActiveRenderRateLightMode": 0.10000000149011612,
+     "ActiveRenderRateByLightModeArray": {
+      "Array": []
+     },
+     "RaceSize": {
+      "x": 2000,
+      "y": 800
+     },
+     "SplitNum": {
+      "x": 40,
+      "y": 24
+     },
+     "BlockNumMin": 3,
+     "BlockNumMax": 8,
+     "GainDensityRange": {
+      "x": 0,
+      "y": 50
+     },
+     "GainDensityMin": 1,
+     "GainDensityMax": 3,
+     "GainDensityCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 1,
+         "value": 0,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "GainDensityBeMinimalBlock": 0,
+     "GainDensityAnotherParam": 0,
+     "ScaleXZRange": {
+      "x": 0,
+      "y": 70
+     },
+     "ScaleXZMin": {
+      "x": 0.6000000238418579,
+      "y": 1
+     },
+     "ScaleXZMax": {
+      "x": 1.100000023841858,
+      "y": 5
+     },
+     "ScaleXZCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0.10000000149011612,
+         "inSlope": 4.851206302642822,
+         "outSlope": 4.851206302642822,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0.0952380895614624
+        },
+        {
+         "time": 0.30000001192092896,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "ReferenceFov": 2,
+     "ScaleYRange": {
+      "x": 0,
+      "y": 50
+     },
+     "ScaleYMin": {
+      "x": 0,
+      "y": 0.05000000074505806
+     },
+     "ScaleYMax": {
+      "x": 0.5,
+      "y": 2
+     },
+     "ScaleYCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0.10000000149011612,
+         "inSlope": 0,
+         "outSlope": 0.8999999761581421,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 0.8999999761581421,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     },
+     "EulerMin": {
+      "x": 2,
+      "y": 0,
+      "z": 2
+     },
+     "EulerMax": {
+      "x": 10,
+      "y": 0,
+      "z": 10
+     },
+     "AngleCurrectScale": 1,
+     "AlphaRenderRate": 1,
+     "AlphaKeyTimeCurve": {
+      "m_Curve": {
+       "Array": [
+        {
+         "time": 0,
+         "value": 0.30000001192092896,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0.30149564146995544
+        },
+        {
+         "time": 0.17999999225139618,
+         "value": 0.522520124912262,
+         "inSlope": 2.6791138648986816,
+         "outSlope": 2.6791138648986816,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.12554112076759338
+        },
+        {
+         "time": 0.4000000059604645,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0.3333333432674408,
+         "outWeight": 0.3333333432674408
+        },
+        {
+         "time": 1,
+         "value": 1,
+         "inSlope": 0,
+         "outSlope": 0,
+         "weightedMode": 0,
+         "inWeight": 0,
+         "outWeight": 0
+        }
+       ]
+      },
+      "m_PreInfinity": 2,
+      "m_PostInfinity": 2,
+      "m_RotationOrder": 4
+     }
+    }
+   }
+  },
+  {
+   "classId": 115,
+   "byteSize": 96,
+   "consumed": 96,
+   "left": 0,
+   "data": {
+    "m_Name": "CourseWeatherData",
+    "m_ExecutionOrder": 0,
+    "m_PropertiesHash": {
+     "bytes[0]": 54,
+     "bytes[1]": 47,
+     "bytes[2]": 81,
+     "bytes[3]": 34,
+     "bytes[4]": 63,
+     "bytes[5]": 151,
+     "bytes[6]": 65,
+     "bytes[7]": 88,
+     "bytes[8]": 67,
+     "bytes[9]": 47,
+     "bytes[10]": 214,
+     "bytes[11]": 159,
+     "bytes[12]": 254,
+     "bytes[13]": 231,
+     "bytes[14]": 69,
+     "bytes[15]": 112
+    },
+    "m_ClassName": "CourseWeatherData",
+    "m_Namespace": "Gallop",
+    "m_AssemblyName": "umamusume"
+   }
+  }
+ ]
+}

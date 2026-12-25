@@ -1,0 +1,210 @@
+[
+ {
+  "name": "race/racemain/ast_race_serializedparam_storycondition_001",
+  "hash": "6GETFWUKV43IT5YPA3STPZSI3TVRP7IP",
+  "size": 31766,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "f538211d6536f0540759b2043a231bb20e43ff5767aeab7c688adde25cdd2b76",
+  "nodes": [
+   {
+    "path": "CAB-ce238da89607e9c9877bdd268f7045a0",
+    "offset": 0,
+    "size": 38892
+   }
+  ],
+  "extract_stdout": "classId=114 size=30608 consumed=30608 left=0 \nclassId=115 size=96 consumed=96 left=0 \nclassId=142 size=332 consumed=332 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/ast_race_serializedparam_storycondition_001.json"
+ },
+ {
+  "name": "race/racemain/ast_race_serializedparam_storycondition_002",
+  "hash": "NUQ2YXAXGDESCUZIJCOTVXILTKKR2VAG",
+  "size": 31280,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "4b1dd5ea822d3c2322396a1a509c2d4ce4e175d6b03cbbdb215995ddd75955ff",
+  "nodes": [
+   {
+    "path": "CAB-e1aca30cd26c1eb2fe57de39b7a13360",
+    "offset": 0,
+    "size": 38400
+   }
+  ],
+  "extract_stdout": "classId=115 size=96 consumed=96 left=0 \nclassId=142 size=332 consumed=332 left=0 \nclassId=114 size=30112 consumed=30112 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/ast_race_serializedparam_storycondition_002.json"
+ },
+ {
+  "name": "race/racemain/ast_race_serializedparam_tutorial_000",
+  "hash": "DMHK33RJ52FWZYSFEO62LYYI72B22CBA",
+  "size": 22620,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "2f5bac2a37dfed781d94a0c2deea8c2fd212b797524c6be29038d16aa486fe0d",
+  "nodes": [
+   {
+    "path": "CAB-5834e0d087ce7c52a5245586a483d003",
+    "offset": 0,
+    "size": 30096
+   }
+  ],
+  "extract_stdout": "classId=114 size=21820 consumed=21820 left=0 \nclassId=115 size=96 consumed=96 left=0 \nclassId=142 size=320 consumed=320 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/ast_race_serializedparam_tutorial_000.json"
+ },
+ {
+  "name": "race/weatherdata/ast_weatherdata",
+  "hash": "RLYOUYNVUK6EKV3BW2W6FZGJQZBDMFEV",
+  "size": 5243,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "caf95232798dbef6aba6ff16f968b318240f8252b58fb4d477393392dac8dfd7",
+  "nodes": [
+   {
+    "path": "CAB-bcb3eb72117a9212d346f11687d3f40f",
+    "offset": 0,
+    "size": 21676
+   }
+  ],
+  "extract_stdout": "classId=142 size=260 consumed=260 left=0 \nclassId=114 size=2052 consumed=2052 left=0 \nclassId=115 size=96 consumed=96 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/ast_weatherdata.json"
+ },
+ {
+  "name": "race/racemain/ast_race_mob_table",
+  "hash": "M53734D4KQVXCIJDVMNLIGFWZRGZN4LQ",
+  "size": 2413,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "8359763175d7decc5d165ad243bdc2a4839f43bd23aa7e967e30dc4ffc6904d1",
+  "nodes": [
+   {
+    "path": "CAB-6bb4abfb2211fa8033e5ce50fe604a94",
+    "offset": 0,
+    "size": 7336
+   }
+  ],
+  "extract_stdout": "classId=115 size=88 consumed=88 left=0 \nclassId=142 size=260 consumed=260 left=0 \nclassId=114 size=56 consumed=56 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/ast_race_mob_table.json"
+ },
+ {
+  "name": "race/racemain/ast_race_mob_capture",
+  "hash": "UAS3MT6NIZ22WKX4DZG6GUNZAR4FOIII",
+  "size": 2093,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "5e3e6f661a35b529b5121d31ce1f487e173501f17efe3f984cd772fd101667f3",
+  "nodes": [
+   {
+    "path": "CAB-7496ff80e0e7940a372a0fc8fc3026d0",
+    "offset": 0,
+    "size": 5364
+   }
+  ],
+  "extract_stdout": "classId=115 size=104 consumed=104 left=0 \nclassId=142 size=264 consumed=264 left=0 \nclassId=114 size=180 consumed=180 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/ast_race_mob_capture.json"
+ },
+ {
+  "name": "race/racemain/ast_race_mob_capture_landscape",
+  "hash": "Z76SLHFR67B5PE3LBNLKHJTRP3O2JV5P",
+  "size": 2109,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "1fd70bdd9693c10ee9ba2a7d987b59d142ab641137fa5923063ced5f49e067cf",
+  "nodes": [
+   {
+    "path": "CAB-e8705c0da260e141c2d9ff7fb4ba9d8a",
+    "offset": 0,
+    "size": 5408
+   }
+  ],
+  "extract_stdout": "classId=114 size=192 consumed=192 left=0 \nclassId=115 size=104 consumed=104 left=0 \nclassId=142 size=296 consumed=296 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/ast_race_mob_capture_landscape.json"
+ },
+ {
+  "name": "race/courseeventparam/10101/pfb_prm_race10101",
+  "hash": "3MCWT3VPNTNN34VVZHUMRQU6HJAVN63L",
+  "size": 2593,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "b92d11ae2b96e2c65d2e26952ca1a7f69830916a51d7612421d3c2b4d02a98b0",
+  "nodes": [
+   {
+    "path": "CAB-2a9b7d3a9daa25893da6761ab277022d",
+    "offset": 0,
+    "size": 6964
+   }
+  ],
+  "extract_stdout": "classId=114 size=248 consumed=248 left=0 \nclassId=142 size=324 consumed=324 left=0 \nclassId=1 size=59 consumed=59 left=0 \nclassId=4 size=68 consumed=68 left=0 \nclassId=115 size=80 consumed=80 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/pfb_prm_race10101.json"
+ },
+ {
+  "name": "race/courseeventparam/10501/pfb_prm_race10501",
+  "hash": "OGZNBPXXKW2IQACKLGZMO4CPS3NN7EM5",
+  "size": 2587,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "44e697d0efbf334d61d4c628896aadabdfca9f74ef3cbdb996d32f2b196869fa",
+  "nodes": [
+   {
+    "path": "CAB-5a8074edc09b8ef1081ca7d1456bc00c",
+    "offset": 0,
+    "size": 6968
+   }
+  ],
+  "extract_stdout": "classId=4 size=68 consumed=68 left=0 \nclassId=1 size=59 consumed=59 left=0 \nclassId=142 size=324 consumed=324 left=0 \nclassId=114 size=248 consumed=248 left=0 \nclassId=115 size=80 consumed=80 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/pfb_prm_race10501.json"
+ },
+ {
+  "name": "race/courseeventparam/10802/pfb_prm_race10802",
+  "hash": "CJOPOFVZCITX73IEG3CXB3QTCCU4EBZQ",
+  "size": 2601,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "5b14a4cbfe15fb337abbfa2914bb7c71c6c466de27ab5831fa18501740d37a84",
+  "nodes": [
+   {
+    "path": "CAB-3c1971fc25f8bfadfe8cfec75d613a2a",
+    "offset": 0,
+    "size": 7016
+   }
+  ],
+  "extract_stdout": "classId=1 size=59 consumed=59 left=0 \nclassId=4 size=68 consumed=68 left=0 \nclassId=142 size=324 consumed=324 left=0 \nclassId=115 size=80 consumed=80 left=0 \nclassId=114 size=296 consumed=296 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/pfb_prm_race10802.json"
+ },
+ {
+  "name": "race/courseeventparam/11101/pfb_prm_race11101",
+  "hash": "KTAGIICOFU4PCGANRJMFEDJTQRFXNUCW",
+  "size": 2585,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "e5f20cc08056c4ce4f866a7b87566b3e47c4d6322cb868f5d5442f29e5b9dc9b",
+  "nodes": [
+   {
+    "path": "CAB-a32b2f0a0df131f7bc0dbef36791833f",
+    "offset": 0,
+    "size": 6964
+   }
+  ],
+  "extract_stdout": "classId=1 size=59 consumed=59 left=0 \nclassId=114 size=248 consumed=248 left=0 \nclassId=142 size=324 consumed=324 left=0 \nclassId=115 size=80 consumed=80 left=0 \nclassId=4 size=68 consumed=68 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/pfb_prm_race11101.json"
+ },
+ {
+  "name": "race/courseeventparam/11709/pfb_prm_race11709",
+  "hash": "7XPLU3NVCD2DB7TA2OCBYPABMV52DAKO",
+  "size": 2609,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "8c44f30831f9406f053f471e9571173e7cbe639dad03fda8ecac5ca64d573a4b",
+  "nodes": [
+   {
+    "path": "CAB-ff7a51295249750555b239b9975f9b91",
+    "offset": 0,
+    "size": 7060
+   }
+  ],
+  "extract_stdout": "classId=1 size=59 consumed=59 left=0 \nclassId=142 size=324 consumed=324 left=0 \nclassId=115 size=80 consumed=80 left=0 \nclassId=114 size=344 consumed=344 left=0 \nclassId=4 size=68 consumed=68 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/pfb_prm_race11709.json"
+ },
+ {
+  "name": "race/course/10006/pos/an_pos_race10006_00_1600_00_0_0",
+  "hash": "4BMF6VXCZFDEM5CHVFRX5AY4AURSVXUP",
+  "size": 30208,
+  "sha256_index_match": true,
+  "encrypted": true,
+  "dec_sha256": "106a10ec6a6e2fda4e45196b05855c5e2a9bb85d84a0ca9dfebae69fe3f722f5",
+  "nodes": [
+   {
+    "path": "CAB-0bd8399cf0bac4b2d613c913426843dc",
+    "offset": 0,
+    "size": 33472
+   }
+  ],
+  "extract_stdout": "classId=114 size=28116 consumed=28116 left=0 \nclassId=142 size=320 consumed=320 left=0 \nclassId=115 size=88 consumed=88 left=0 \n-> /home/hatch/workspace/projects/uma-track-model/data/cdn-extra/an_pos_race10006_00_1600_00_0_0.json"
+ }
+]

@@ -1,0 +1,559 @@
+{
+ "bundle": "samples/ast_race_courseparam.dec.bundle",
+ "objects": [
+  {
+   "classId": 114,
+   "byteSize": 1248,
+   "consumed": 1248,
+   "left": 0,
+   "data": {
+    "m_GameObject": {
+     "m_FileID": 0,
+     "m_PathID": 0
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+     "m_FileID": 0,
+     "m_PathID": 893944813857350800
+    },
+    "m_Name": "ast_race_courseparam",
+    "CommonMonitorAdjustData": {
+     "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+     "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+     "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+     "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+     "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+     "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+    },
+    "CommonCameraAdjustData": {
+     "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+     "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+     "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0,
+     "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0
+    },
+    "IndividualDataArray": {
+     "Array": [
+      {
+       "RaceTrackId": 10006,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 1,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.75,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.100000023841858
+       }
+      },
+      {
+       "RaceTrackId": 10006,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 1,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.75,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.100000023841858
+       }
+      },
+      {
+       "RaceTrackId": 10005,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 1.100000023841858,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.4000000059604645,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.5
+       }
+      },
+      {
+       "RaceTrackId": 10005,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 1.100000023841858,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.4000000059604645,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.5
+       }
+      },
+      {
+       "RaceTrackId": 10008,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 1.149999976158142,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.20000000298023224,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.600000023841858
+       }
+      },
+      {
+       "RaceTrackId": 10008,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.44999998807907104,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 1.149999976158142,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.15000000596046448,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.5
+       }
+      },
+      {
+       "RaceTrackId": 10009,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 1,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.3499999940395355,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.5
+       }
+      },
+      {
+       "RaceTrackId": 10009,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 1,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.30000001192092896,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.5
+       }
+      },
+      {
+       "RaceTrackId": 10201,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 1.399999976158142,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0
+       }
+      },
+      {
+       "RaceTrackId": 10202,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.800000011920929,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.4000000059604645,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 3.5
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.3499999940395355,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0
+       }
+      },
+      {
+       "RaceTrackId": 10202,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.800000011920929,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.30000001192092896,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 3
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.4000000059604645,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0
+       }
+      },
+      {
+       "RaceTrackId": 10203,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 2.5
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.5
+       }
+      },
+      {
+       "RaceTrackId": 10203,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.800000011920929,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 2
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.5
+       }
+      },
+      {
+       "RaceTrackId": 10001,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1
+       }
+      },
+      {
+       "RaceTrackId": 10002,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      },
+      {
+       "RaceTrackId": 10003,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      },
+      {
+       "RaceTrackId": 10004,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      },
+      {
+       "RaceTrackId": 10004,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.800000011920929,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      },
+      {
+       "RaceTrackId": 10010,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      },
+      {
+       "RaceTrackId": 10010,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      },
+      {
+       "RaceTrackId": 10101,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      },
+      {
+       "RaceTrackId": 10105,
+       "GroundType": 2,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      },
+      {
+       "RaceTrackId": 10002,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      },
+      {
+       "RaceTrackId": 10003,
+       "GroundType": 1,
+       "MonitorAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0.6000000238418579,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 1.2000000476837158,
+        "ScaleCoefWithBodyScaleForPortraitOverRun": 0,
+        "ScaleCoefWithBodyScaleForLandscapeOverRun": 1
+       },
+       "CameraAdjustData": {
+        "OffsetCoefWithSmallBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithLargeBodyScaleForPortraitOverRun": 0,
+        "OffsetCoefWithSmallBodyScaleForLandscapeOverRun": 0.5,
+        "OffsetCoefWithLargeBodyScaleForLandscapeOverRun": 0.800000011920929
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "classId": 142,
+   "byteSize": 264,
+   "consumed": 264,
+   "left": 0,
+   "data": {
+    "m_Name": "race/racemain/ast_race_courseparam.a",
+    "m_PreloadTable": {
+     "Array": [
+      {
+       "m_FileID": 0,
+       "m_PathID": -6450705020442933000
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": 893944813857350800
+      }
+     ]
+    },
+    "m_Container": {
+     "Array": [
+      {
+       "first": "assets/_gallopresources/bundle/resources/race/racemain/ast_race_courseparam.asset",
+       "second": {
+        "preloadIndex": 0,
+        "preloadSize": 2,
+        "asset": {
+         "m_FileID": 0,
+         "m_PathID": -6450705020442933000
+        }
+       }
+      }
+     ]
+    },
+    "m_MainAsset": {
+     "preloadIndex": 0,
+     "preloadSize": 0,
+     "asset": {
+      "m_FileID": 0,
+      "m_PathID": 0
+     }
+    },
+    "m_RuntimeCompatibility": 1,
+    "m_AssetBundleName": "race/racemain/ast_race_courseparam.a",
+    "m_Dependencies": {
+     "Array": []
+    },
+    "m_IsStreamedSceneAssetBundle": false,
+    "m_ExplicitDataLayout": 0,
+    "m_PathFlags": 7,
+    "m_SceneHashes": {
+     "Array": []
+    }
+   }
+  },
+  {
+   "classId": 115,
+   "byteSize": 104,
+   "consumed": 104,
+   "left": 0,
+   "data": {
+    "m_Name": "RaceCourseAdjustParam",
+    "m_ExecutionOrder": 0,
+    "m_PropertiesHash": {
+     "bytes[0]": 203,
+     "bytes[1]": 20,
+     "bytes[2]": 231,
+     "bytes[3]": 119,
+     "bytes[4]": 177,
+     "bytes[5]": 225,
+     "bytes[6]": 172,
+     "bytes[7]": 81,
+     "bytes[8]": 221,
+     "bytes[9]": 43,
+     "bytes[10]": 15,
+     "bytes[11]": 209,
+     "bytes[12]": 38,
+     "bytes[13]": 50,
+     "bytes[14]": 169,
+     "bytes[15]": 3
+    },
+    "m_ClassName": "RaceCourseAdjustParam",
+    "m_Namespace": "Gallop",
+    "m_AssemblyName": "umamusume"
+   }
+  }
+ ]
+}

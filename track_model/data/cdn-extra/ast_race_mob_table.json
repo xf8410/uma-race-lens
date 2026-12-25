@@ -1,0 +1,112 @@
+{
+ "bundle": "/home/hatch/workspace/projects/uma-track-model/data/cdn-extra/bundles/ast_race_mob_table.dec.bundle",
+ "objects": [
+  {
+   "classId": 115,
+   "byteSize": 88,
+   "consumed": 88,
+   "left": 0,
+   "data": {
+    "m_Name": "EpisodeMobTable",
+    "m_ExecutionOrder": 0,
+    "m_PropertiesHash": {
+     "bytes[0]": 187,
+     "bytes[1]": 21,
+     "bytes[2]": 178,
+     "bytes[3]": 84,
+     "bytes[4]": 125,
+     "bytes[5]": 146,
+     "bytes[6]": 106,
+     "bytes[7]": 46,
+     "bytes[8]": 217,
+     "bytes[9]": 254,
+     "bytes[10]": 99,
+     "bytes[11]": 160,
+     "bytes[12]": 216,
+     "bytes[13]": 253,
+     "bytes[14]": 202,
+     "bytes[15]": 60
+    },
+    "m_ClassName": "EpisodeMobTable",
+    "m_Namespace": "Gallop",
+    "m_AssemblyName": "umamusume"
+   }
+  },
+  {
+   "classId": 142,
+   "byteSize": 260,
+   "consumed": 260,
+   "left": 0,
+   "data": {
+    "m_Name": "race/racemain/ast_race_mob_table.a",
+    "m_PreloadTable": {
+     "Array": [
+      {
+       "m_FileID": 0,
+       "m_PathID": -7213141917490694000
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": 231018059402810560
+      }
+     ]
+    },
+    "m_Container": {
+     "Array": [
+      {
+       "first": "assets/_gallopresources/bundle/resources/race/racemain/ast_race_mob_table.asset",
+       "second": {
+        "preloadIndex": 0,
+        "preloadSize": 2,
+        "asset": {
+         "m_FileID": 0,
+         "m_PathID": 231018059402810560
+        }
+       }
+      }
+     ]
+    },
+    "m_MainAsset": {
+     "preloadIndex": 0,
+     "preloadSize": 0,
+     "asset": {
+      "m_FileID": 0,
+      "m_PathID": 0
+     }
+    },
+    "m_RuntimeCompatibility": 1,
+    "m_AssetBundleName": "race/racemain/ast_race_mob_table.a",
+    "m_Dependencies": {
+     "Array": []
+    },
+    "m_IsStreamedSceneAssetBundle": false,
+    "m_ExplicitDataLayout": 0,
+    "m_PathFlags": 7,
+    "m_SceneHashes": {
+     "Array": []
+    }
+   }
+  },
+  {
+   "classId": 114,
+   "byteSize": 56,
+   "consumed": 56,
+   "left": 0,
+   "data": {
+    "m_GameObject": {
+     "m_FileID": 0,
+     "m_PathID": 0
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+     "m_FileID": 0,
+     "m_PathID": -7213141917490694000
+    },
+    "m_Name": "ast_race_mob_table",
+    "OverrideParamArray": {
+     "Array": []
+    }
+   }
+  }
+ ]
+}

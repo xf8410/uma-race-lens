@@ -1,0 +1,168 @@
+{
+ "bundle": "/home/hatch/workspace/projects/uma-track-model/data/cdn-extra/bundles/ast_race_mob_capture_landscape.dec.bundle",
+ "objects": [
+  {
+   "classId": 114,
+   "byteSize": 192,
+   "consumed": 192,
+   "left": 0,
+   "data": {
+    "m_GameObject": {
+     "m_FileID": 0,
+     "m_PathID": 0
+    },
+    "m_Enabled": 1,
+    "m_Script": {
+     "m_FileID": 0,
+     "m_PathID": -1988917972767232800
+    },
+    "m_Name": "ast_race_mob_capture_landscape",
+    "CameraFov": 48.5,
+    "CaptureParamList": {
+     "Array": [
+      {
+       "Id": 1,
+       "PositionAngle": {
+        "x": 0,
+        "y": 15,
+        "z": 0
+       },
+       "HeadAngle": {
+        "x": 0,
+        "y": -1.2300000190734863,
+        "z": 1.8600000143051147
+       },
+       "EyeTargetOffset": {
+        "x": 0.009999999776482582,
+        "y": 0,
+        "z": 0
+       }
+      },
+      {
+       "Id": 2,
+       "PositionAngle": {
+        "x": 0,
+        "y": 1.2000000476837158,
+        "z": 0
+       },
+       "HeadAngle": {
+        "x": 0,
+        "y": -0.6000000238418579,
+        "z": -1.309999942779541
+       },
+       "EyeTargetOffset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+       }
+      },
+      {
+       "Id": 3,
+       "PositionAngle": {
+        "x": 0,
+        "y": -14,
+        "z": 0
+       },
+       "HeadAngle": {
+        "x": 0,
+        "y": 0.9100000262260437,
+        "z": 0.49000000953674316
+       },
+       "EyeTargetOffset": {
+        "x": -0.009999999776482582,
+        "y": 0,
+        "z": 0
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "classId": 115,
+   "byteSize": 104,
+   "consumed": 104,
+   "left": 0,
+   "data": {
+    "m_Name": "RaceMobCaptureParamData",
+    "m_ExecutionOrder": 0,
+    "m_PropertiesHash": {
+     "bytes[0]": 11,
+     "bytes[1]": 200,
+     "bytes[2]": 37,
+     "bytes[3]": 193,
+     "bytes[4]": 35,
+     "bytes[5]": 97,
+     "bytes[6]": 227,
+     "bytes[7]": 2,
+     "bytes[8]": 28,
+     "bytes[9]": 44,
+     "bytes[10]": 147,
+     "bytes[11]": 63,
+     "bytes[12]": 138,
+     "bytes[13]": 221,
+     "bytes[14]": 189,
+     "bytes[15]": 163
+    },
+    "m_ClassName": "RaceMobCaptureParamData",
+    "m_Namespace": "Gallop",
+    "m_AssemblyName": "umamusume"
+   }
+  },
+  {
+   "classId": 142,
+   "byteSize": 296,
+   "consumed": 296,
+   "left": 0,
+   "data": {
+    "m_Name": "race/racemain/ast_race_mob_capture_landscape.a",
+    "m_PreloadTable": {
+     "Array": [
+      {
+       "m_FileID": 0,
+       "m_PathID": -8221756546534613000
+      },
+      {
+       "m_FileID": 0,
+       "m_PathID": -1988917972767232800
+      }
+     ]
+    },
+    "m_Container": {
+     "Array": [
+      {
+       "first": "assets/_gallopresources/bundle/resources/race/racemain/ast_race_mob_capture_landscape.asset",
+       "second": {
+        "preloadIndex": 0,
+        "preloadSize": 2,
+        "asset": {
+         "m_FileID": 0,
+         "m_PathID": -8221756546534613000
+        }
+       }
+      }
+     ]
+    },
+    "m_MainAsset": {
+     "preloadIndex": 0,
+     "preloadSize": 0,
+     "asset": {
+      "m_FileID": 0,
+      "m_PathID": 0
+     }
+    },
+    "m_RuntimeCompatibility": 1,
+    "m_AssetBundleName": "race/racemain/ast_race_mob_capture_landscape.a",
+    "m_Dependencies": {
+     "Array": []
+    },
+    "m_IsStreamedSceneAssetBundle": false,
+    "m_ExplicitDataLayout": 0,
+    "m_PathFlags": 7,
+    "m_SceneHashes": {
+     "Array": []
+    }
+   }
+  }
+ ]
+}
