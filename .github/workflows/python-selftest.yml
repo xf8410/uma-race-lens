@@ -26,3 +26,10 @@ jobs:
       #   读同一批数据体，干净环境必然同因失败
       # - replay/test_decoder.py: 依赖仓外样本 data/cdn-extra/
       # 数据体入仓（或各用例加 skipUnless）后应逐个补回上述步骤，不得以 continue-on-error 掩盖。
+      # 校准引擎（2026-12-27 同步自 jp-sim 实验分支 6ea88be）：审计+全部回归+demo
+      - name: calibrated engine audit
+        run: python3 track_model/engine_jp_calibrated/tools_audit.py
+      - name: calibrated engine tests
+        run: python3 -m unittest discover track_model/engine_jp_calibrated/tests -v
+      - name: calibrated engine demo
+        run: PYTHONPATH=track_model/engine_jp_calibrated/src python3 -m uma_race_jp.cli --course 10602 --seed 42

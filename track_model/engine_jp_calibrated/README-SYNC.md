@@ -1,0 +1,45 @@
+# 校准引擎同步说明（2026-12-27）
+
+## 为什么同步
+旧仓引擎（`track_model/engine/sim.py`）停在旧口径，最新校准模型只在新仓
+`xf8410/uma-race-jp-sim` 实验分支，旧仓看结果、新仓跑模型，两边口径脱节。
+2026-12-27 用户指出后，把校准引擎同步回本仓，旧引擎保留作对照，不删除。
+
+## 来源与版本
+- 来源：`xf8410/uma-race-jp-sim` 分支 `research/calibrated-20261226`，
+  头提交 `6ea88be5f0abbacd3ef6708412fdbd76e17e167f`（变道迭代报告，开关默认关）。
+- 含：三段式 tick 语义、追比/全力全开候选、积蓄脚力（type6）/耐力胜负（type7）
+  候选、变道候选、魔法数字审计与全部回归测试。
+- 同步时仅改三处：① 数据默认路径指向本仓已有 `track_model/data/`
+  （courses.json / race-paramdefine.json / master-cdn/skill_data.json 与 jp-sim
+  `data/` 三文件 git blob SHA 逐一相同，不重复入仓）；
+  ② 校准求解器积蓄/耐力默认开（jp-sim 实验版默认关、四组 CI 显式打开，
+  同步版把四组口径设为默认）；③ CLI 入口改走校准求解器。
+  其余代码与来源分支逐文件一致。
+
+## 默认开关口径【候选未升定版】
+| 机制 | 默认 | 证据等级 |
+|---|---|---|
+| 追比 compete_fight | 开 | 候选：身份精确率约 41–45%，lane 静态为主要缺口 |
+| 全力全开 extra | 开 | 候选：2001 门强支持，增益公式未定版 |
+| 积蓄脚力 conserve_power | 开 | 候选：身份精确率 98.4%，停积口径为外部观测 |
+| 耐力胜负 stamina_limit | 开 | 候选：身份精确率 99.97%，时机/随机表未定版 |
+| 变道 lane_move | **关** | 打开后与封堵限速耦合净退化（MAE 1.806→1.892 秒起） |
+
+## 四组数字来源（不在本仓重跑原始包）
+1000 场同输入同种子、按真实时间戳对齐的消融在 jp-sim 实验分支 +
+`xf8410/uma-race-data` 研究分支 CI 完成（原始包只存私有数据仓）。
+积蓄+耐力同开：完赛 MAE 1.806 秒、冠军误差中位 +1.162 秒、冠军命中 38.8%、
+名次 Spearman 0.600；样本为面板拉满练习赛，不可外推正常构筑胜率。
+报告副本见 `docs/`（CALIBRATION / CALIBRATED-FOUR-GROUP /
+CONSERVE-STAMINA-FOUR-GROUP / LANE-BLOCK-ITERATION / GAPS）。
+
+## 怎么跑
+```bash
+cd track_model/engine_jp_calibrated
+python3 tools_audit.py
+python3 -m unittest discover tests
+PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
+```
+旧引擎对照：`track_model/simulate.py` 与 `track_model/engine/` 保留原样，
+两引擎数值不得混比；新结论以校准引擎口径为准并注明开关状态。

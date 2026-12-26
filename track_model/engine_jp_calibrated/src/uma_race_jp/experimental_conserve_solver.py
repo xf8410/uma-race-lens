@@ -1,0 +1,189 @@
+"""校准版求解器（同步自 jp-sim 实验分支 6ea88be）：积蓄/耐力候选默认开，变道默认关。"""
+import math
+
+from . import (block, compete_fight, conserve_power, lane_move, physics,
+               position_keep,
+               skills as skill_layer, spurt, solver as base, stamina_limit,
+               temptation)
+from .constants import (EPS, LANE_SPACING, MAX_TIME_FACTOR, PHASE_END,
+                        SECTION_COUNT, TICK_SECONDS, WISDOM_SECTION_DIVISOR,
+                        PERCENT)
+from .horse import HorseState
+from .rng import Rng
+
+
+def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
+             ground_condition=1, season=1, track_id=None, weather=1,
+             enable_compete_fight=True, enable_extra=True,
+             enable_conserve_power=True, enable_stamina_limit=True,
+             enable_lane_move=False,
+             stamina_limit_trigger="max_spurt_speed"):
+    """校准求解器：追比/全开/积蓄/耐力候选默认开【候选未升定版】，变道默认关（净退化）。"""
+    rng = Rng(seed)
+    distance_m = course.distance_m
+    distance_type = base._distance_type(distance_m)
+    base_ms = physics.base_speed(params, distance_m)
+    events, samples, unknown_keys = [], [], set()
+    ground_key = "_groundModifierParamTurf" \
+        if base._ground_type(course) == 1 else "_groundModifierParamDirt"
+    ground_mod = params.get(f"{ground_key}.Array.{ground_condition - 1}")
+    horses = []
+    for index, spec in enumerate(specs):
+        state = HorseState(spec=spec, index=index, gate=index + 1)
+        state.lane = index * LANE_SPACING
+        state.velocity = params.num("StartSpeed")
+        state.start_delay_s = rng.uniform(
+            index, "start_delay", 0, 0.0, params.num("startDelayMax"))
+        if skill_table and spec.skill_ids:
+            skill_layer.prepare_horse(
+                params, state, course, skill_table,
+                base._static_ctx(state, course, ground_condition, season,
+                                 track_id, weather), rng, unknown_keys)
+        state.stat_bonus["speed"] = state.stat_bonus.get("speed", 0.0) \
+            + ground_mod["addSpeed"]
+        state.stat_bonus["power"] = state.stat_bonus.get("power", 0.0) \
+            + ground_mod["addPower"]
+        state.hp_sub_mult = ground_mod["multiHpSub"]
+        state.hp = state.hp_max = physics.initial_hp(params, state, distance_m)
+        state.succession_count = sum(
+            1 for sid in spec.skill_ids if str(sid).startswith("9"))
+        state.temptation_section = temptation.draw_section(params, state, rng)
+        horses.append(state)
+    max_time_s = distance_m / base_ms * MAX_TIME_FACTOR
+    tick = 0
+    ranked = sorted(horses, key=base._rank_key)
+    for rank, horse in enumerate(ranked, start=1):
+        horse.order = rank
+    while tick * TICK_SECONDS < max_time_s \
+            and not all(h.finished for h in horses):
+        tick += 1
+        time_s = tick * TICK_SECONDS
+        ranked = sorted(horses, key=base._rank_key)
+        for rank, horse in enumerate(ranked, start=1):
+            horse.prev_order = horse.order or rank
+            horse.order = rank
+            horse.change_order_onetime = horse.prev_order - horse.order
+        active = []
+        for horse in horses:
+            if horse.finished:
+                continue
+            frac = horse.pos_m / distance_m
+            phase = physics.phase_of(frac)
+            section = min(SECTION_COUNT, int(frac * SECTION_COUNT) + 1)
+            if section != horse.section:
+                horse.section = section
+                wiz = horse.stat("wisdom")
+                hi = wiz / abs(params.num(
+                    "BasetTargetSpeed.BaseTargetSpeedRandomMinusVal2")) \
+                    * math.log10(max(1.0, wiz / WISDOM_SECTION_DIVISOR)) / PERCENT
+                lo = hi + params.num(
+                    "BasetTargetSpeed.BaseTargetSpeedRandomMinusVal1") / PERCENT
+                horse.section_random_ms = base_ms * rng.uniform(
+                    horse.index, "section_random", section, lo, hi)
+            base._update_spatial(params, horse, horses, ranked)
+            temptation.update(params, horse, section, time_s, rng, tick, events)
+            position_keep.update(params, horse, horses, section, distance_m,
+                                 time_s, rng, tick)
+            if enable_compete_fight:
+                compete_fight.update(params, horse, horses, course, time_s, events)
+            if skill_table and horse.spec.skill_ids:
+                ctx = base._skill_ctx(horse, horses, ranked, course, phase,
+                                      section, time_s, ground_condition, season,
+                                      track_id, weather)
+                skill_layer.check_and_fire(
+                    params, horse, horses, ctx, skill_table, distance_m,
+                    time_s, rng, tick, events, unknown_keys)
+            move_dt = min(TICK_SECONDS, time_s - horse.start_delay_s)
+            if move_dt > 0:
+                if enable_conserve_power:
+                    conserve_power.update(params, horse, distance_m, move_dt)
+                active.append((horse, phase, move_dt))
+        targets = []
+        for horse, phase, move_dt in active:
+            if phase >= PHASE_END and not horse.spurt_planned:
+                spurt.plan(params, horse, distance_m, base_ms, rng, tick)
+            if enable_conserve_power and horse.spurt_planned \
+                    and horse.pos_m >= horse.spurt_start_m:
+                conserve_power.release(params, horse, distance_m, distance_type,
+                                       time_s, events)
+            if enable_stamina_limit:
+                stamina_limit.update(params, horse, distance_m, rng,
+                                     time_s, events,
+                                     trigger=stamina_limit_trigger)
+            if enable_extra:
+                base._update_extra(params, horse)
+            speed_bonus, accel_bonus = skill_layer.effect_totals(horse, time_s)
+            if enable_compete_fight:
+                speed_bonus += compete_fight.target_speed_bonus(params, horse)
+                accel_bonus += compete_fight.accel_bonus(params, horse)
+            if enable_conserve_power:
+                accel_bonus += conserve_power.accel_bonus(horse, time_s)
+            if enable_stamina_limit:
+                speed_bonus += stamina_limit.target_speed_bonus(horse)
+            target = base._target_speed(params, horse, base_ms, phase, speed_bonus)
+            blocker, gap_m = block.front_blocker(params, horse, horses)
+            horse.blocked_by = blocker.index if blocker else -1
+            if blocker is not None:
+                target = min(target, block.speed_cap_ms(
+                    params, horse, blocker, gap_m))
+            targets.append((horse, phase, move_dt, target, accel_bonus))
+        for horse, phase, move_dt, target, accel_bonus in targets:
+            base._integrate_velocity(params, horse, target, phase, base_ms,
+                                     distance_m, accel_bonus, time_s, move_dt)
+            horse.max_velocity = max(horse.max_velocity, horse.velocity)
+            move_m = horse.velocity * move_dt
+            remaining_m = distance_m - horse.pos_m
+            if move_m >= remaining_m:
+                over_s = (move_m - remaining_m) / max(horse.velocity, EPS)
+                horse.finish_time_s = time_s - over_s
+                move_dt -= over_s
+                horse.pos_m = distance_m
+                horse.finished = True
+            else:
+                horse.pos_m += move_m
+            horse.hp = max(0.0, horse.hp - physics.hp_per_sec(
+                params, horse, horse.velocity, base_ms, phase) * move_dt)
+            if horse.blocked_by >= 0:
+                horse.blocked_ticks += 1
+            if enable_lane_move and not horse.finished:
+                lane_move.update(params, horse, horses, phase,
+                                 distance_m, move_dt)
+        ranked = sorted(horses, key=base._rank_key)
+        for rank, horse in enumerate(ranked, start=1):
+            horse.order = rank
+        if sample:
+            samples.append({"time_s": time_s, "horses": [
+                {"name": h.spec.name, "pos_m": h.pos_m,
+                 "velocity": h.velocity, "hp": h.hp, "order": h.order,
+                 "lane": h.lane}
+                for h in horses]})
+    ranked = sorted(horses, key=base._rank_key)
+    return {
+        "course_id": course.course_id, "distance_m": distance_m, "seed": seed,
+        "params_version": params.version,
+        "enable_compete_fight": enable_compete_fight,
+        "enable_extra": enable_extra,
+        "enable_conserve_power": enable_conserve_power,
+        "enable_stamina_limit": enable_stamina_limit,
+        "enable_lane_move": enable_lane_move,
+        "stamina_limit_trigger": stamina_limit_trigger,
+        "results": [{"order": rank, "name": h.spec.name,
+                     "finish_time_s": h.finish_time_s, "hp_left": h.hp,
+                     "max_velocity": h.max_velocity,
+                     "spurt_start_m": h.spurt_start_m,
+                     "extra_active": h.extra_active,
+                     "compete_fight_count": h.compete_fight_count,
+                     "stamina_limit_count": h.stamina_limit_count,
+                     "stamina_limit_add": h.stamina_limit_add,
+                     "stamina_limit_input": h.stamina_limit_input,
+                     "stamina_limit_random_coef": h.stamina_limit_random_coef,
+                     "conserve_release_count": h.conserve_release_count,
+                     "conserve_duration_s": h.conserve_duration_s,
+                     "conserve_gauge": h.conserve_gauge,
+                     "lane": h.lane, "blocked_ticks": h.blocked_ticks,
+                     "skills_fired": sorted(h.fired_skill_ids),
+                     "passive_skills": sorted(h.passive_skill_ids)}
+                    for rank, h in enumerate(ranked, start=1)],
+        "events": events, "samples": samples,
+        "unknown_condition_keys": sorted(unknown_keys),
+    }
