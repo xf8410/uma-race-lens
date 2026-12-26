@@ -186,7 +186,7 @@ class TestSamples(unittest.TestCase):
 
 def build_real_scenario():
     """Synthetic real-layout blob: 3 horses, 2 frames, variable
-    result blocks, 51/23/19-byte events.  No real capture data.
+    result blocks, 51/23/19/27-byte events.  No real capture data.
     Header 32 B, frames at 32: [f32 time][distance-first records]."""
     n, fcount = 3, 2
     fsize = n * 12 + 4
@@ -207,13 +207,15 @@ def build_real_scenario():
         for sid, flag in skill_lists[k]:
             buf += struct.pack("<IB", sid, flag)
     ev_skill = struct.pack("<fBBIIiIIIIIIBff", 5.0, 3, 9, 0, 200021,
-                           72000, 1, 16, 0, 0, 2, 0, 1, 100.5, 200.25)
+                           72000, 1, 16, 1, 910071, 2, 0, 1, 100.5, 200.25)
     ev_23 = struct.pack("<fBBIIBff", 6.0, 8, 2, 1, 600000, 3,
                         110.5, 150.25)
-    ev_19 = struct.pack("<fBBIIBf", 0.0, 15, 1, 2, 1, 0, 0.0)
-    assert (len(ev_skill), len(ev_23), len(ev_19)) == (51, 23, 19)
-    buf += struct.pack("<II", 0, 3)
-    for ev in (ev_skill, ev_23, ev_19):
+    ev_19 = struct.pack("<fBBIBff", 0.0, 15, 1, 2, 1, 12.5, 13.5)
+    ev_27 = struct.pack("<fBBIIIBff", 7.0, 11, 3, 1, 20, 2, 2,
+                        100.0, 200.0)
+    assert (len(ev_skill), len(ev_23), len(ev_19), len(ev_27)) == (51, 23, 19, 27)
+    buf += struct.pack("<II", 0, 4)
+    for ev in (ev_skill, ev_23, ev_19, ev_27):
         buf += struct.pack("<H", len(ev)) + ev
     return buf
 
@@ -236,10 +238,12 @@ class TestRealLayoutSynthetic(unittest.TestCase):
         self.assertFalse(out["frames"][-1]["is_sentinel"])
         self.assertEqual(
             out["results"][0]["result_skill_list"],
-            [{"skill_id": 200011, "reason_byte_raw": 1, "flag_raw": 1},
-             {"skill_id": 200012, "reason_byte_raw": 0, "flag_raw": 0}])
-        # v5 named fields (722 client), aliases above kept
-        self.assertEqual(out["schema_version"], "replay-1.3.0")
+            [{"skill_id": 200011, "reason_byte_raw": 1,
+              "reason": "Random", "flag_raw": 1},
+             {"skill_id": 200012, "reason_byte_raw": 0,
+              "reason": "Condition", "flag_raw": 0}])
+        # v5 named fields (719 metadata + client deserialize)
+        self.assertEqual(out["schema_version"], "replay-1.3.1")
         self.assertEqual(out["results"][0]["no_activate_skill_list"],
                          out["results"][0]["result_skill_list"])
         self.assertIn("run_up_time_raw_sec", out["results"][0])
@@ -255,12 +259,29 @@ class TestRealLayoutSynthetic(unittest.TestCase):
         self.assertEqual((ev[0]["param_count"], ev[0]["activate_count"],
                           ev[0]["start_distance_m"], ev[0]["finish_distance_m"]),
                          (9, 1, 100.5, 200.25))
+        self.assertEqual((ev[0]["skill_detail_index"], ev[0]["target_flags"],
+                          ev[0]["caller_skill_id"], ev[0]["activate_type"],
+                          ev[0]["ability_value_status"],
+                          ev[0]["ability_time_status"], ev[0]["duration_sec"]),
+                         (1, 16, 910071, "OnlyShowSkillPlateAndEffect",
+                          "ValueMax", "Default", 7.2))
+        self.assertEqual(ev[1]["finish_time_sec"], 60.0)
         self.assertEqual((ev[1]["u32_10_raw"], ev[1]["tail_u8_raw"],
                           ev[1]["tail_f32_b_raw"]), (600000, 3, 150.25))
         self.assertEqual((ev[2]["payload_len"], ev[2]["u32_10_raw"],
-                          ev[2]["tail_f32_b_raw"]), (19, 1, None))
+                          ev[2]["activate_count"], ev[2]["start_distance_m"],
+                          ev[2]["finish_distance_m"]),
+                         (19, None, 1, 12.5, 13.5))
+        self.assertEqual(ev[2]["event_name"], "BadStart")
+        self.assertEqual((ev[3]["payload_len"], ev[3]["params_raw"],
+                          ev[3]["activate_count"], ev[3]["start_distance_m"],
+                          ev[3]["finish_distance_m"]),
+                         (27, [1, 20, 2], 2, 100.0, 200.0))
+        self.assertEqual((ev[3]["performance_count"], ev[3]["performance_status"]),
+                         (20, "ValueMax"))
         v = out["validation"]
-        self.assertEqual(v["event_payload_len_counts"], {51: 1, 23: 1, 19: 1})
+        self.assertEqual(v["event_payload_len_counts"],
+                         {51: 1, 23: 1, 19: 1, 27: 1})
         self.assertEqual(v["result_skill_list_total"], 3)
         self.assertEqual(v["result_skill_flag1_count"], 1)
 

@@ -1,0 +1,57 @@
+[
+  {
+    "event_type": 4,
+    "event_name": "CompeteTop",
+    "official_text_ja": "レース序盤から中盤に作戦が逃げのウマ娘同士が\\n近くにいると、持久力を使って速度が上がる。\\n上昇量と発動時間は根性が高くなるほど増える。"
+  },
+  {
+    "event_type": 5,
+    "event_name": "CompeteFight",
+    "official_text_ja": "最終直線で、近くに互角に張り合っているウマ娘がいる間\\n速度と加速力が上がる。上昇量は根性が高くなるほど増える。"
+  },
+  {
+    "event_type": 6,
+    "event_name": "ReleaseConservePower",
+    "official_text_ja": "パワーが1200を超えていると、それまで脚をためた時間に応じて\\nラストスパートで加速力が上がる。上昇量はパワーが高くなるほど\\n増える。掛かりや位置取り争いなどの最中は、脚をためられない。"
+  },
+  {
+    "event_type": 7,
+    "event_name": "StaminaLimitBreakBuff",
+    "official_text_ja": "スタミナが1200を超えていると、2100ｍより長いレースの\\nラストスパートで条件を満たしたとき速度が上がる。\\n上昇量はスタミナが高くなるほど増える。"
+  },
+  {
+    "event_type": 8,
+    "event_name": "CompeteBeforeSpurt",
+    "official_text_ja": "レース中盤に先頭から離れているか、近くにウマ娘がいると\\n持久力を使って速度が上がる。上昇量はパワーと根性が高く\\nなるほど増える。発動率は根性や賢さが高くなるほど上がる。"
+  },
+  {
+    "event_type": 9,
+    "event_name": "StaminaKeep",
+    "official_text_ja": "レース中盤にラストスパートのための持久力が\\n不足しそうだと位置取り調整を発動しなくなる。\\n発動率と精確さは賢さが高くなるほど上がる。"
+  },
+  {
+    "event_type": 10,
+    "event_name": "SecureLead",
+    "official_text_ja": "レース中盤に自分より後ろを走る作戦のウマ娘と一定以上\\n離れていないと持久力を使って速度が上がる。上昇量は根性が\\n高くなるほど増える。発動率は賢さが高くなるほど上がる。"
+  },
+  {
+    "event_type": 12,
+    "event_name": "RunAtFullSpeed",
+    "official_text_ja": "スピードが2000を超えていると、ラストスパートで条件を\\n満たしたとき最高速度が上がる。全開スパートで解放される\\n速度の伸びはパワーと「伸びを見せる」効果のスキルで上がる。"
+  },
+  {
+    "event_type": 13,
+    "event_name": "LastSpurt",
+    "official_text_ja": "レース終盤以降に持久力を使って最高速度が上がる。\\n上昇量はスピードと根性が高くなるほど増える。\\n持久力が不足すると、発動が遅れたり上昇量が減る。"
+  },
+  {
+    "event_type": 14,
+    "event_name": "Temptation",
+    "official_text_ja": "レース序盤から中盤に、自分の作戦に応じた\\n位置取りを守らず持久力を使って速度が上がる。\\n発動率は賢さが高くなるほど下がる。"
+  },
+  {
+    "event_type": 15,
+    "event_name": "BadStart",
+    "official_text_ja": "スタートで走り出すまでの時間が\\n一定を超えると出遅れ判定となる。\\n一部のスキル効果で時間を短くできる。"
+  }
+]

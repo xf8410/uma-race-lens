@@ -1,5 +1,7 @@
 # race_scenario 回放解码 schema（离线样本实测）
 
+> **2026-12-26 更正**：日服真实 v5 的当前基准是 [SCHEMA-REAL-V5.md](SCHEMA-REAL-V5.md)，机制统计见 `../analysis/jp1000/MECHANISMS-JP1000.md`。本文保留早期 story/tutorial 探索记录；其中真实 v5 的固定尾部 offset、未知枚举和旧技能参数说明已由 `replay-1.3.1` 取代，冲突时不要再引用本文旧结论。
+
 生成：2026-12-22。样本：`data/cdn-extra/` 3 份预置剧情/教程赛成对样本
 （serializedparam JSON + `*_scenario.bin`，后者为 JSON 内 `race_scenario`
 字段 base64+gzip 解出，逐字节一致，解码器自测已核对）。

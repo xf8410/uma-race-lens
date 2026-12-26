@@ -62,7 +62,53 @@ import struct
 import sys
 from pathlib import Path
 
-SCHEMA_VERSION = "replay-1.3.0"  # v5 semantics named per 722 client (2026-12-26)
+SCHEMA_VERSION = "replay-1.3.1"  # v5 generic non-skill tail + enum labels
+
+# 719 metadata enum names (StandaloneSimulator.SimulateEventType).  Numeric
+# ids are part of the replay wire format; Chinese explanations live in
+# SCHEMA-REAL-V5.md rather than being invented in the decoder.
+EVENT_TYPE_NAMES = {
+    0: "Score",
+    1: "ChallengeMatchPoint",
+    2: "NOUSE_2",
+    3: "Skill",
+    4: "CompeteTop",
+    5: "CompeteFight",
+    6: "ReleaseConservePower",
+    7: "StaminaLimitBreakBuff",
+    8: "CompeteBeforeSpurt",
+    9: "StaminaKeep",
+    10: "SecureLead",
+    11: "Performance",
+    12: "RunAtFullSpeed",
+    13: "LastSpurt",
+    14: "Temptation",
+    15: "BadStart",
+}
+TEMPTATION_MODE_NAMES = {
+    0: "Null",
+    1: "PositionSashi",
+    2: "PositionSenko",
+    3: "PositionNige",
+    4: "Boost",
+}
+NO_ACTIVATE_REASON_NAMES = {
+    0: "Condition",
+    1: "Random",
+    2: "RaceSpRule",
+}
+ACTIVATE_TYPE_NAMES = {0: "Null", 1: "OnlyShowSkillPlateAndEffect"}
+ABILITY_VALUE_STATUS_NAMES = {0: "Default", 1: "NotValueMax", 2: "ValueMax"}
+ABILITY_TIME_STATUS_NAMES = {0: "Default", 1: "NotValueMax", 2: "ValueMax"}
+PERFORMANCE_STATUS_NAMES = {0: "None", 1: "ValueMaxFirst", 2: "ValueMax"}
+COMMON_FINISH_TIME_EVENT_TYPES = {4, 5, 6, 7, 8, 9, 10, 13, 14}
+DEFEAT_TYPE_NAMES = {
+    0: "Null", 1: "Win", 2: "Lose", 3: "RunningStyleMany",
+    4: "Temptaion", 5: "GutsOrder", 6: "Stamina",
+    7: "LastSpurtFalse", 8: "LastSpurtTargetSpeedDec",
+    9: "PassiveSkillNum", 10: "BlockFrontTime", 11: "Speed",
+    12: "ProperDistance", 13: "ProperGround", 14: "Motivation",
+}
 
 
 class DecodeError(ValueError):
@@ -266,38 +312,18 @@ def parse_input_json(doc: dict) -> tuple[dict, bytes]:
 def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
     """Length-prefixed event records: [u16 payload_len][payload].
 
-    Common head (all observed lengths 10/19/23/26/51):
-      +0  f32  time_sec (simulation seconds; 0 for pre-race skills)
-      +4  u8   type_raw      (3 = skill; others unknown non-skill)
-      +5  u8   subtype_raw   (skill: 5 preset, 9 real; preset
-                              non-skill 1, real non-skill 2, type15 1)
-      +6  u32  runner_index
-    Skill payloads (len 26 preset, 30 six-param, 51 real):
-      +10 u32  skill_id
-      +14 i32  duration_raw  (-1, 0 and multiples/near-multiples of
-                              3600-ish ticks in samples; /10000 s
-                              inferred, not proven)
-      +18 u32  mid_raw       (preset: always 0; real: 0/1/2)
-      +22 u32  flags_raw     (mostly powers of two; semantics unknown)
-      +26 i32  extra_raw     (len >= 30 only; six-param skill events,
-                              semantics unknown; same offset as
-                              u32_26_raw in len-51 real payloads)
-      -- real len 51 only, all semantics unknown, kept raw:
-      +26 u32  u32_26_raw    (0/1 in first real sample)
-      +30 u32  u32_30_raw    (always 0 in first real sample)
-      +34 u32  u32_34_raw    (0/1/2)
-      +38 u32  u32_38_raw    (always 0)
-      +42 u8   tail_u8_raw   (1/2/3)
-      +43 f32  tail_f32_a_raw (distance-like magnitude, 0 at t=0
-                              mostly; NOT named pos -- offset from
-                              the runner's interpolated pos varies)
-      +47 f32  tail_f32_b_raw (distance-like, larger than _a usually)
-    Non-skill real payloads (len 23, and len 19 truncated variant):
-      +10 u32  u32_10_raw    (0 for type 12/13, ~5e5-1.1e6 else)
-      +14 u8   tail_u8_raw   (1, or 1-6 for type 8/10)
-      +15 f32  tail_f32_a_raw (distance-like magnitude)
-      +19 f32  tail_f32_b_raw (len 23 only; 0 for type 12/13)
-    Unknown lengths keep only the common head plus payload_hex.
+    Common head:
+      +0  f32  time_sec
+      +4  u8   type_raw (719 SimulateEventType)
+      +5  u8   param_count
+      +6  i32  param[param_count], param[0] = runner_index
+
+    v5 records append ``[u8 activate_count][f32 start][f32 finish]``
+    after the *complete* parameter array.  Consequently the tail offset is
+    ``6 + 4 * param_count``; it is not fixed at 14.  The latter only happens
+    to be right for two-parameter events.  v5 payload size is therefore
+    ``15 + 4 * param_count`` (19/23/27 for non-skill and 51 for skill).
+    Older story/tutorial records end after the parameter array.
     """
     events = []
     for idx in range(count):
@@ -307,17 +333,41 @@ def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
         payload = buf[off + 2: off + 2 + ln]
         if len(payload) != ln:
             raise DecodeError(f"event {idx}: truncated payload")
+        if ln < 6:
+            raise DecodeError(f"event {idx}: payload shorter than common head")
+        param_count = payload[5]
+        params_end = 6 + 4 * param_count
+        if params_end > ln:
+            raise DecodeError(f"event {idx}: truncated parameter array")
+        params = list(struct.unpack_from(
+            "<" + "i" * param_count, payload, 6)) if param_count else []
+        is_v5 = ln == params_end + 9
+        type_raw = payload[4]
         ev = {
             "event_index": idx,
             "payload_len": ln,
-            "time_sec": _round(_f32(payload, 0)) if ln >= 4 else None,
-            "type_raw": payload[4] if ln > 4 else None,
-            "param_count": payload[5] if ln > 5 else None,
-            "subtype_raw": payload[5] if ln > 5 else None,  # alias: param_count
-            "runner_index": _u32(payload, 6) if ln >= 10 else None,
+            "time_sec": _round(_f32(payload, 0)),
+            "type_raw": type_raw,
+            "event_name": EVENT_TYPE_NAMES.get(type_raw),
+            "param_count": param_count,
+            "subtype_raw": param_count,  # backwards-compatible alias
+            "runner_index": params[0] if params else None,
+            "params_raw": params,
             "skill_id": None,
             "duration_raw": None,
-            "duration_sec_inferred": None,
+            "duration_sec": None,
+            "duration_sec_inferred": None,  # backwards-compatible alias
+            "skill_detail_index": None,
+            "target_flags": None,
+            "target_runner_indices_derived": None,
+            "caller_skill_id": None,
+            "activate_type": None,
+            "ability_value_status": None,
+            "ability_time_status": None,
+            "finish_time_raw": None,
+            "finish_time_sec": None,
+            "performance_count": None,
+            "performance_status": None,
             "mid_raw": None,
             "flags_raw": None,
             "extra_raw": None,
@@ -329,36 +379,52 @@ def _parse_events(buf: bytes, off: int, count: int) -> tuple[list, int]:
             "tail_u8_raw": None,
             "tail_f32_a_raw": None,
             "tail_f32_b_raw": None,
-            # v5 tail (722 _Deserialize_Ver100000005): named, aliases above
             "activate_count": None,
             "start_distance_m": None,
             "finish_distance_m": None,
             "payload_hex": payload.hex(),
         }
-        if ev["type_raw"] == 3 and ln >= 26:
+        if type_raw == 3 and ln >= 26 and param_count >= 5:
             dur = _i32(payload, 14)
             ev["skill_id"] = _u32(payload, 10)
             ev["duration_raw"] = dur
-            ev["duration_sec_inferred"] = (
+            ev["duration_sec"] = ev["duration_sec_inferred"] = (
                 _round(dur / 10000.0) if dur >= 0 else None)
-            ev["mid_raw"] = _u32(payload, 18)
-            ev["flags_raw"] = _u32(payload, 22)
+            ev["mid_raw"] = ev["skill_detail_index"] = _u32(payload, 18)
+            ev["flags_raw"] = ev["target_flags"] = _u32(payload, 22)
+            ev["target_runner_indices_derived"] = [
+                bit for bit in range(32) if ev["target_flags"] & (1 << bit)]
             if ln >= 30:
                 ev["extra_raw"] = _i32(payload, 26)
-            if ln >= 51:
+            if param_count >= 9 and ln >= 42:
                 ev["u32_26_raw"] = _u32(payload, 26)
-                ev["u32_30_raw"] = _u32(payload, 30)
+                ev["activate_type"] = ACTIVATE_TYPE_NAMES.get(
+                    ev["u32_26_raw"], ev["u32_26_raw"])
+                ev["u32_30_raw"] = ev["caller_skill_id"] = _u32(payload, 30)
                 ev["u32_34_raw"] = _u32(payload, 34)
+                ev["ability_value_status"] = ABILITY_VALUE_STATUS_NAMES.get(
+                    ev["u32_34_raw"], ev["u32_34_raw"])
                 ev["u32_38_raw"] = _u32(payload, 38)
-                ev["tail_u8_raw"] = ev["activate_count"] = payload[42]
-                ev["tail_f32_a_raw"] = ev["start_distance_m"] = _round(_f32(payload, 43))
-                ev["tail_f32_b_raw"] = ev["finish_distance_m"] = _round(_f32(payload, 47))
-        elif ln in (19, 23):
+                ev["ability_time_status"] = ABILITY_TIME_STATUS_NAMES.get(
+                    ev["u32_38_raw"], ev["u32_38_raw"])
+        elif param_count >= 2:
+            # Second parameter for non-skill records.  A one-parameter
+            # BadStart record has no u32_10 parameter: byte 10 is its tail.
             ev["u32_10_raw"] = _u32(payload, 10)
-            ev["tail_u8_raw"] = ev["activate_count"] = payload[14]
-            ev["tail_f32_a_raw"] = ev["start_distance_m"] = _round(_f32(payload, 15))
-            if ln == 23:
-                ev["tail_f32_b_raw"] = ev["finish_distance_m"] = _round(_f32(payload, 19))
+        if type_raw in COMMON_FINISH_TIME_EVENT_TYPES and param_count >= 2:
+            ev["finish_time_raw"] = params[1]
+            ev["finish_time_sec"] = _round(params[1] / 10000.0)
+        elif type_raw == 11 and param_count >= 3:
+            ev["performance_count"] = params[1]
+            ev["performance_status"] = PERFORMANCE_STATUS_NAMES.get(
+                params[2], params[2])
+        if is_v5:
+            tail = params_end
+            ev["tail_u8_raw"] = ev["activate_count"] = payload[tail]
+            ev["tail_f32_a_raw"] = ev["start_distance_m"] = _round(
+                _f32(payload, tail + 1))
+            ev["tail_f32_b_raw"] = ev["finish_distance_m"] = _round(
+                _f32(payload, tail + 5))
         events.append(ev)
         off += 2 + ln
     return events, off
@@ -376,7 +442,10 @@ def _horse_state(lane, speed, hp, e_raw, blocked_by, pos_m):
         "lane_m_inferred": _round(lane / 10000.0),
         "hp_raw": hp,
         "e_raw": e_raw,
+        "temptation_mode_raw": e_raw,
+        "temptation_mode": TEMPTATION_MODE_NAMES.get(e_raw),
         "blocked_by_raw": blocked_by,
+        "block_front_horse_index": blocked_by,
     }
 
 
@@ -410,6 +479,7 @@ def _result_record(r: bytes, k: int) -> dict:
         "d_f32_raw": _round(_f32(r, 18)),
         "running_style": r[22],
         "defeat_raw": _i32(r, 23), "q_raw": _u32(r, 23),
+        "defeat_type": DEFEAT_TYPE_NAMES.get(_i32(r, 23)),
         "finish_time_sim_sec": _round(_f32(r, 27)),
     }
 
@@ -509,8 +579,8 @@ def _decode_real(buf: bytes) -> dict:
     section).  Frame = [f32 time][horse_num*12 B records], records
     distance-first (see _frame_horses).  Result section =
     [u32 0][horse_num * u32 block_size] + horse_num blocks of
-    [31 B result record][u32 0][u32 skill_count]
-    [skill_count * (u32 skill_id + u8 flag_raw)].
+    [31 B result record][f32 run_up_time_raw][u32 skill_count]
+    [skill_count * (u32 skill_id + u8 no_activate_reason)].
     On the first real sample the per-runner skill list equals
     held-minus-fired skill ids exactly; flag_raw semantics unknown
     (it is NOT a fired marker -- fired skills are absent from the
@@ -576,6 +646,7 @@ def _decode_real(buf: bytes) -> dict:
         for _ in range(skill_count):
             skills.append({"skill_id": _u32(buf, off),
                            "reason_byte_raw": buf[off + 4],
+                           "reason": NO_ACTIVATE_REASON_NAMES.get(buf[off + 4]),
                            "flag_raw": buf[off + 4]})  # alias
             off += 5
         if block_sizes[k] != 39 + skill_count * 5:
@@ -736,6 +807,11 @@ def decode_scenario(buf: bytes, inp: dict | None = None,
             f"trailing bytes {decoded['trailing_bytes']} after event section")
 
     is_real = decoded["format"] == "real"
+    if is_real:
+        # RaceSimulateDataHeader / RaceSimulateData.Deserialize v5 names.
+        decoded["header"]["header_length"] = decoded["header"]["word0_raw"]
+        decoded["header"]["sim_version"] = decoded["header"]["word1_raw"]
+        decoded["header"]["distance_diff_max"] = decoded["header"]["word2_f32_raw"]
     out = {
         "schema_version": SCHEMA_VERSION,
         "evidence_level": "real" if is_real else "E4",
@@ -790,30 +866,20 @@ def _missing_fields(decoded: dict) -> list:
 
 def _unknown_fields(fmt: str) -> list:
     common = [
-        "header.word0_raw", "header.word1_raw", "header.word2_f32_raw",
-        "frames.horses[].e_raw (0/1 tutorial, 0/3 story; temptation-like "
-        "episodes observed, semantics unconfirmed)",
-        "frames.horses[].blocked_by_raw (-1 or runner index; "
-        "blocking/target semantics unconfirmed)",
-        "results.defeat_raw (Defeat enum semantics unconfirmed)",
-        "events.type_raw/subtype_raw for non-skill events "
-        "(preset 4/1, 5/1; real 5-15/2 or 15/1)",
-        "events.flags_raw", "events.mid_raw",
-        "events.duration_raw scaling (/10000 s inferred, not proven)",
+        "frames.horses[].hp_raw (HP value; maximum HP is not stored)",
+        "results.guts_order/wiz_order (ordering/tie convention not yet "
+        "established from data)",
+        "events.target_runner_indices_derived (bit-to-runner mapping is "
+        "inferred from the 9-horse bitmask distribution)",
     ]
     if fmt == "story":
         common += ["header.word6_raw",
                    "events.extra_raw (6-param skill events only)"]
     elif fmt == "real":
         common += [
-            "header.word5_raw",
+            "header.word5_raw (reserved/padding in v5)",
             "result_section_prefix_u32_raw ([u32 0] + per-horse "
             "result block sizes)",
-            "results.no_activate_skill_list[].reason_byte_raw "
-            "(ReasonByte enum semantics unconfirmed)",
-            "events.u32_10_raw/u32_26_raw/u32_30_raw/u32_34_raw/"
-            "u32_38_raw",
-            "events param[4..7] (u32_26/30/34/38_raw, unnamed in client)",
         ]
     else:
         common += ["header.word5_raw", "results.footer_u32_raw",
@@ -844,18 +910,35 @@ def validate(out: dict) -> dict:
                     skill_bad.append([ev["runner_index"], ev["skill_id"]])
     result_skills = [r.get("result_skill_list") for r in results]
     held_minus_fired = None
+    held_minus_fired_subset = None
+    no_activate_unexpected = 0
+    no_activate_unexpected_fired = 0
+    no_activate_not_held = 0
+    no_activate_omitted = 0
     if out.get("input") and all(v is not None for v in result_skills):
         fired = {}
         for ev in events:
             if ev["skill_id"] is not None:
                 fired.setdefault(ev["runner_index"], set()).add(
                     ev["skill_id"])
-        held_minus_fired = all(
-            {s["skill_id"] for s in result_skills[r["runner_index"]]}
-            == {s["skill_id"] for s in r["skills"]}
-            - fired.get(r["runner_index"], set())
-            for r in out["input"]["runners"]
-            if r["runner_index"] < len(result_skills))
+        comparisons = []
+        subsets = []
+        for r in out["input"]["runners"]:
+            idx = r["runner_index"]
+            if idx >= len(result_skills):
+                continue
+            held = {s["skill_id"] for s in r["skills"]}
+            expected = held - fired.get(idx, set())
+            recorded = {s["skill_id"] for s in result_skills[idx]}
+            comparisons.append(recorded == expected)
+            subsets.append(recorded <= expected)
+            no_activate_unexpected += len(recorded - expected)
+            no_activate_unexpected_fired += len(
+                recorded & fired.get(idx, set()))
+            no_activate_not_held += len(recorded - held)
+            no_activate_omitted += len(expected - recorded)
+        held_minus_fired = all(comparisons)
+        held_minus_fired_subset = all(subsets)
     payload_lens = {}
     for ev in events:
         payload_lens[ev["payload_len"]] = \
@@ -867,6 +950,11 @@ def validate(out: dict) -> dict:
         "result_skill_flag1_count": sum(
             1 for v in result_skills if v for s in v if s["flag_raw"]),
         "result_skill_list_equals_held_minus_fired": held_minus_fired,
+        "result_skill_list_subset_held_minus_fired": held_minus_fired_subset,
+        "no_activate_unexpected_count": no_activate_unexpected,
+        "no_activate_unexpected_fired_count": no_activate_unexpected_fired,
+        "no_activate_not_held_count": no_activate_not_held,
+        "no_activate_omitted_vs_held_minus_fired_count": no_activate_omitted,
         "frame_count": len(frames),
         "horse_num": n,
         "event_count": len(events),
@@ -908,6 +996,12 @@ def self_test(sample_dir: Path) -> int:
         "ast_race_serializedparam_storycondition_002",
         "ast_race_serializedparam_tutorial_000",
     ]
+    required = [sample_dir / f"{name}{ext}" for name in names
+                for ext in (".json", "_scenario.bin")]
+    if not all(path.is_file() for path in required):
+        print("SELF-TEST SKIP: external privacy-sensitive samples are absent; "
+              "run test_decoder.py for synthetic tests")
+        return 0
     ok = True
     for name in names:
         inp, scenario = _load(sample_dir / f"{name}.json", None)

@@ -19,6 +19,18 @@
 
 **关键词**：赛道仿真 · 技能有效性三层判定 · 构筑穷举与优化 · 逆向建模 · 证据台账 · 回放对账
 
+### 2026-12-26：1000 场日服真实练习赛批量解析
+
+日服 742 / 2.51.1 的 1000 场真实练习赛已全部完成严格解码：9000 匹、152411 帧、497625 事件，其中 409045 为技能事件。当前真实 v5 格式、全部事件枚举和技能九参数以以下文件为准：
+
+- [真实 v5 二进制 Schema](track_model/replay/SCHEMA-REAL-V5.md)
+- [1000 场机制与术语中文报告](track_model/analysis/jp1000/MECHANISMS-JP1000.md)
+- [全量聚合统计](track_model/analysis/jp1000/summary.json)
+- [1821 个技能发动统计](track_model/analysis/jp1000/skill-activation.csv)
+- [32 个赛道 master 明文清单](track_model/analysis/jp1000/course-manifest.json)
+
+这些文件严格区分官方文本、真实抓包观察和模拟器近似；原始账号/训练员/会话字段不进入分析产物。
+
 ---
 
 ## 1. 研究问题与基本定义

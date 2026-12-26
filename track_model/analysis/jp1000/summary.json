@@ -1,0 +1,3381 @@
+{
+  "schema": "jp1000-aggregate-1",
+  "decoder_schema": "replay-1.3.1",
+  "source": "xf8410/uma-race-data jp-practice-1000-20261225",
+  "capture_client": "jp.co.cygames.umamusume versionCode 742 / 2.51.1",
+  "totals": {
+    "races": 1000,
+    "horses": 9000,
+    "frames": 152411,
+    "horse_frame_records": 1371699,
+    "events": 497625,
+    "skill_events": 409045,
+    "result_records": 9000,
+    "no_activate_records": 226027,
+    "skill_not_owned_events": 0,
+    "no_activate_unexpected": 639,
+    "no_activate_unexpected_fired": 639,
+    "no_activate_not_held": 0,
+    "no_activate_omitted_vs_held_minus_fired": 0
+  },
+  "unique_scenarios": 1000,
+  "scenario_versions": {
+    "100000005": 1000
+  },
+  "courses": {
+    "10105": 33,
+    "10301": 33,
+    "10302": 24,
+    "10501": 33,
+    "10504": 33,
+    "10506": 33,
+    "10507": 33,
+    "10602": 33,
+    "10603": 33,
+    "10604": 32,
+    "10606": 26,
+    "10611": 32,
+    "10701": 32,
+    "10708": 32,
+    "10801": 32,
+    "10805": 32,
+    "10807": 32,
+    "10808": 32,
+    "10810": 32,
+    "10811": 32,
+    "10902": 32,
+    "10903": 32,
+    "10906": 26,
+    "10907": 27,
+    "10914": 32,
+    "11103": 32,
+    "11203": 32,
+    "11303": 32,
+    "11402": 32,
+    "11502": 32,
+    "11703": 25,
+    "11709": 32
+  },
+  "course_names": {
+    "10301": 10003,
+    "10302": 10003,
+    "10501": 10005,
+    "10801": 10008,
+    "10902": 10009,
+    "10105": 10001,
+    "10506": 10005,
+    "10507": 10005,
+    "10810": 10008,
+    "10811": 10008,
+    "10914": 10009,
+    "10602": 10006,
+    "10603": 10006,
+    "10805": 10008,
+    "10903": 10009,
+    "10611": 10006,
+    "10708": 10007,
+    "11402": 10104,
+    "11502": 10105,
+    "10701": 10007,
+    "10504": 10005,
+    "10604": 10006,
+    "10807": 10008,
+    "10808": 10008,
+    "10906": 10009,
+    "11203": 10201,
+    "11703": 10203,
+    "10606": 10006,
+    "10907": 10009,
+    "11103": 10101,
+    "11303": 10103,
+    "11709": 10203
+  },
+  "invariants": {
+    "time_monotonic:True": 1000,
+    "pos_monotonic_per_horse:True": 1000,
+    "consumed_plus_trailing_equals_size:True": 1000,
+    "result_skill_list_equals_held_minus_fired:True": 548,
+    "result_skill_list_subset_held_minus_fired:True": 548,
+    "zero_trailing_bytes:True": 1000,
+    "result_skill_list_equals_held_minus_fired:False": 452,
+    "result_skill_list_subset_held_minus_fired:False": 452
+  },
+  "event_types": {
+    "3": {
+      "name": "Skill",
+      "count": 409045,
+      "races": 1000,
+      "param_counts": {
+        "9": 409045
+      },
+      "payload_lengths": {
+        "51": 409045
+      },
+      "activate_counts": {
+        "1": 399518,
+        "2": 9225,
+        "3": 302
+      },
+      "param1_classes": {
+        "nonzero": 409045
+      },
+      "param1_variants": {
+        "nonzero": {
+          "count": 409045,
+          "time_sec": {
+            "count": 409045,
+            "min": 0.0,
+            "p25": 18.181801,
+            "median": 41.292278,
+            "p75": 66.600433,
+            "p90": 91.041527,
+            "p99": 143.987961,
+            "max": 183.551102,
+            "mean": 45.701511
+          },
+          "finish_time_sec": null,
+          "start_distance_rate": {
+            "count": 409045,
+            "min": 0.0,
+            "p25": 0.178769,
+            "median": 0.465609,
+            "p75": 0.687599,
+            "p90": 0.85799,
+            "p99": 0.964126,
+            "max": 0.999868,
+            "mean": 0.446771
+          },
+          "samples": [
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 0.0,
+              "runner_index": 2,
+              "params_raw": [
+                2,
+                200162,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "start_distance_m": 0.0,
+              "finish_distance_m": 0.0
+            },
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 0.0,
+              "runner_index": 2,
+              "params_raw": [
+                2,
+                200252,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "start_distance_m": 0.0,
+              "finish_distance_m": 0.0
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 409045,
+        "min": 0.0,
+        "p25": 18.181801,
+        "median": 41.292278,
+        "p75": 66.600433,
+        "p90": 91.041527,
+        "p99": 143.987961,
+        "max": 183.551102,
+        "mean": 45.701511
+      },
+      "finish_time_sec": null,
+      "start_distance_rate": {
+        "count": 409045,
+        "min": 0.0,
+        "p25": 0.178769,
+        "median": 0.465609,
+        "p75": 0.687599,
+        "p90": 0.85799,
+        "p99": 0.964126,
+        "max": 0.999868,
+        "mean": 0.446771
+      },
+      "samples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 0.0,
+          "runner_index": 2,
+          "params_raw": [
+            2,
+            200162,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 0.0,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 0.0,
+          "runner_index": 2,
+          "params_raw": [
+            2,
+            200252,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 0.0,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 0.0,
+          "runner_index": 2,
+          "params_raw": [
+            2,
+            200302,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 0.0,
+          "finish_distance_m": 0.0
+        }
+      ]
+    },
+    "4": {
+      "name": "CompeteTop",
+      "count": 1241,
+      "races": 567,
+      "param_counts": {
+        "2": 1241
+      },
+      "payload_lengths": {
+        "23": 1241
+      },
+      "activate_counts": {
+        "1": 1241
+      },
+      "param1_classes": {
+        "nonzero": 1241
+      },
+      "param1_variants": {
+        "nonzero": {
+          "count": 1241,
+          "time_sec": {
+            "count": 1241,
+            "min": 7.392594,
+            "p25": 7.725594,
+            "median": 7.925393,
+            "p75": 9.25739,
+            "p90": 14.452178,
+            "p99": 26.4403,
+            "max": 41.625282,
+            "mean": 9.596298
+          },
+          "finish_time_sec": {
+            "count": 1241,
+            "min": 8.7245,
+            "p25": 16.6499,
+            "median": 19.2474,
+            "p75": 20.1798,
+            "p90": 23.5764,
+            "p99": 34.9652,
+            "max": 48.4851,
+            "mean": 19.013339
+          },
+          "start_distance_rate": {
+            "count": 1241,
+            "min": 0.039541,
+            "p25": 0.068389,
+            "median": 0.092886,
+            "p75": 0.125124,
+            "p90": 0.150117,
+            "p99": 0.232636,
+            "max": 0.25005,
+            "mean": 0.098286
+          },
+          "samples": [
+            {
+              "packet": "0002-10301.msgpack",
+              "time_sec": 7.459194,
+              "runner_index": 7,
+              "params_raw": [
+                7,
+                154511
+              ],
+              "start_distance_m": 150.330368,
+              "finish_distance_m": 333.368774
+            },
+            {
+              "packet": "0002-10301.msgpack",
+              "time_sec": 7.459194,
+              "runner_index": 5,
+              "params_raw": [
+                5,
+                154511
+              ],
+              "start_distance_m": 148.675964,
+              "finish_distance_m": 331.804535
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 1241,
+        "min": 7.392594,
+        "p25": 7.725594,
+        "median": 7.925393,
+        "p75": 9.25739,
+        "p90": 14.452178,
+        "p99": 26.4403,
+        "max": 41.625282,
+        "mean": 9.596298
+      },
+      "finish_time_sec": {
+        "count": 1241,
+        "min": 8.7245,
+        "p25": 16.6499,
+        "median": 19.2474,
+        "p75": 20.1798,
+        "p90": 23.5764,
+        "p99": 34.9652,
+        "max": 48.4851,
+        "mean": 19.013339
+      },
+      "start_distance_rate": {
+        "count": 1241,
+        "min": 0.039541,
+        "p25": 0.068389,
+        "median": 0.092886,
+        "p75": 0.125124,
+        "p90": 0.150117,
+        "p99": 0.232636,
+        "max": 0.25005,
+        "mean": 0.098286
+      },
+      "samples": [
+        {
+          "packet": "0002-10301.msgpack",
+          "time_sec": 7.459194,
+          "runner_index": 7,
+          "params_raw": [
+            7,
+            154511
+          ],
+          "activate_count": 1,
+          "start_distance_m": 150.330368,
+          "finish_distance_m": 333.368774
+        },
+        {
+          "packet": "0002-10301.msgpack",
+          "time_sec": 7.459194,
+          "runner_index": 5,
+          "params_raw": [
+            5,
+            154511
+          ],
+          "activate_count": 1,
+          "start_distance_m": 148.675964,
+          "finish_distance_m": 331.804535
+        },
+        {
+          "packet": "0005-10501.msgpack",
+          "time_sec": 7.592394,
+          "runner_index": 6,
+          "params_raw": [
+            6,
+            129869
+          ],
+          "activate_count": 1,
+          "start_distance_m": 151.110336,
+          "finish_distance_m": 271.110291
+        }
+      ]
+    },
+    "5": {
+      "name": "CompeteFight",
+      "count": 2380,
+      "races": 722,
+      "param_counts": {
+        "2": 2380
+      },
+      "payload_lengths": {
+        "23": 2380
+      },
+      "activate_counts": {
+        "1": 2380
+      },
+      "param1_classes": {
+        "nonzero": 995,
+        "zero": 1385
+      },
+      "param1_variants": {
+        "zero": {
+          "count": 1385,
+          "time_sec": {
+            "count": 1385,
+            "min": 2.1978,
+            "p25": 49.417576,
+            "median": 63.536945,
+            "p75": 82.716904,
+            "p90": 96.036301,
+            "p99": 143.788147,
+            "max": 167.36618,
+            "mean": 63.426584
+          },
+          "finish_time_sec": {
+            "count": 1385,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p99": 0.0,
+            "max": 0.0,
+            "mean": 0.0
+          },
+          "start_distance_rate": {
+            "count": 1385,
+            "min": 0.033831,
+            "p25": 0.769175,
+            "median": 0.841674,
+            "p75": 0.907135,
+            "p90": 0.94761,
+            "p99": 0.993792,
+            "max": 1.001414,
+            "mean": 0.761594
+          },
+          "samples": [
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 2.1978,
+              "runner_index": 0,
+              "params_raw": [
+                0,
+                0
+              ],
+              "start_distance_m": 36.129997,
+              "finish_distance_m": 0.0
+            },
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 2.1978,
+              "runner_index": 1,
+              "params_raw": [
+                1,
+                0
+              ],
+              "start_distance_m": 36.363159,
+              "finish_distance_m": 0.0
+            }
+          ]
+        },
+        "nonzero": {
+          "count": 995,
+          "time_sec": {
+            "count": 995,
+            "min": 2.1978,
+            "p25": 47.619354,
+            "median": 65.80127,
+            "p75": 88.97702,
+            "p90": 106.558624,
+            "p99": 164.701996,
+            "max": 167.36618,
+            "mean": 68.132735
+          },
+          "finish_time_sec": {
+            "count": 995,
+            "min": 5.6609,
+            "p25": 54.4126,
+            "median": 73.8595,
+            "p75": 96.902,
+            "p90": 113.5513,
+            "p99": 171.6288,
+            "max": 176.7574,
+            "mean": 78.002429
+          },
+          "start_distance_rate": {
+            "count": 995,
+            "min": 0.034686,
+            "p25": 0.738694,
+            "median": 0.804764,
+            "p75": 0.87231,
+            "p90": 0.904415,
+            "p99": 0.939384,
+            "max": 0.986866,
+            "mean": 0.724886
+          },
+          "samples": [
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 2.1978,
+              "runner_index": 2,
+              "params_raw": [
+                2,
+                255744
+              ],
+              "start_distance_m": 36.756004,
+              "finish_distance_m": 534.49054
+            },
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 2.1978,
+              "runner_index": 3,
+              "params_raw": [
+                3,
+                435567
+              ],
+              "start_distance_m": 36.273552,
+              "finish_distance_m": 995.671875
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 2380,
+        "min": 2.1978,
+        "p25": 49.151173,
+        "median": 64.069748,
+        "p75": 86.179947,
+        "p90": 98.766777,
+        "p99": 145.786285,
+        "max": 167.36618,
+        "mean": 65.394071
+      },
+      "finish_time_sec": {
+        "count": 2380,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 68.7315,
+        "p90": 97.7678,
+        "p99": 152.2469,
+        "max": 176.7574,
+        "mean": 32.610259
+      },
+      "start_distance_rate": {
+        "count": 2380,
+        "min": 0.033831,
+        "p25": 0.752577,
+        "median": 0.826692,
+        "p75": 0.891593,
+        "p90": 0.929735,
+        "p99": 0.986866,
+        "max": 1.001414,
+        "mean": 0.746247
+      },
+      "samples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 2.1978,
+          "runner_index": 0,
+          "params_raw": [
+            0,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 36.129997,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 2.1978,
+          "runner_index": 1,
+          "params_raw": [
+            1,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 36.363159,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 2.1978,
+          "runner_index": 2,
+          "params_raw": [
+            2,
+            255744
+          ],
+          "activate_count": 1,
+          "start_distance_m": 36.756004,
+          "finish_distance_m": 534.49054
+        }
+      ]
+    },
+    "6": {
+      "name": "ReleaseConservePower",
+      "count": 8637,
+      "races": 1000,
+      "param_counts": {
+        "2": 8637
+      },
+      "payload_lengths": {
+        "23": 8637
+      },
+      "activate_counts": {
+        "1": 8637
+      },
+      "param1_classes": {
+        "nonzero": 8637
+      },
+      "param1_variants": {
+        "nonzero": {
+          "count": 8637,
+          "time_sec": {
+            "count": 8637,
+            "min": 30.63615,
+            "p25": 51.948406,
+            "median": 65.80127,
+            "p75": 80.186218,
+            "p90": 106.025848,
+            "p99": 129.135132,
+            "max": 151.847305,
+            "mean": 67.675423
+          },
+          "finish_time_sec": {
+            "count": 8637,
+            "min": 30.9691,
+            "p25": 53.8132,
+            "median": 67.9989,
+            "p75": 82.9832,
+            "p90": 110.288,
+            "p99": 134.8631,
+            "max": 153.7122,
+            "mean": 69.98207
+          },
+          "start_distance_rate": {
+            "count": 8637,
+            "min": 0.667017,
+            "p25": 0.667474,
+            "median": 0.667733,
+            "p75": 0.668065,
+            "p90": 0.668495,
+            "p99": 0.684266,
+            "max": 0.957631,
+            "mean": 0.668342
+          },
+          "samples": [
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 30.969154,
+              "runner_index": 5,
+              "params_raw": [
+                5,
+                315685
+              ],
+              "start_distance_m": 669.006226,
+              "finish_distance_m": 682.333069
+            },
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 31.035755,
+              "runner_index": 0,
+              "params_raw": [
+                0,
+                316351
+              ],
+              "start_distance_m": 668.353943,
+              "finish_distance_m": 682.20874
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 8637,
+        "min": 30.63615,
+        "p25": 51.948406,
+        "median": 65.80127,
+        "p75": 80.186218,
+        "p90": 106.025848,
+        "p99": 129.135132,
+        "max": 151.847305,
+        "mean": 67.675423
+      },
+      "finish_time_sec": {
+        "count": 8637,
+        "min": 30.9691,
+        "p25": 53.8132,
+        "median": 67.9989,
+        "p75": 82.9832,
+        "p90": 110.288,
+        "p99": 134.8631,
+        "max": 153.7122,
+        "mean": 69.98207
+      },
+      "start_distance_rate": {
+        "count": 8637,
+        "min": 0.667017,
+        "p25": 0.667474,
+        "median": 0.667733,
+        "p75": 0.668065,
+        "p90": 0.668495,
+        "p99": 0.684266,
+        "max": 0.957631,
+        "mean": 0.668342
+      },
+      "samples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 30.969154,
+          "runner_index": 5,
+          "params_raw": [
+            5,
+            315685
+          ],
+          "activate_count": 1,
+          "start_distance_m": 669.006226,
+          "finish_distance_m": 682.333069
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 31.035755,
+          "runner_index": 0,
+          "params_raw": [
+            0,
+            316351
+          ],
+          "activate_count": 1,
+          "start_distance_m": 668.353943,
+          "finish_distance_m": 682.20874
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 31.035755,
+          "runner_index": 7,
+          "params_raw": [
+            7,
+            314353
+          ],
+          "activate_count": 1,
+          "start_distance_m": 668.881531,
+          "finish_distance_m": 677.737976
+        }
+      ]
+    },
+    "7": {
+      "name": "StaminaLimitBreakBuff",
+      "count": 3087,
+      "races": 363,
+      "param_counts": {
+        "2": 3087
+      },
+      "payload_lengths": {
+        "23": 3087
+      },
+      "activate_counts": {
+        "1": 3087
+      },
+      "param1_classes": {
+        "nonzero": 350,
+        "zero": 2737
+      },
+      "param1_variants": {
+        "zero": {
+          "count": 2737,
+          "time_sec": {
+            "count": 2737,
+            "min": 73.859505,
+            "p25": 82.58371,
+            "median": 88.177856,
+            "p75": 112.752144,
+            "p90": 121.276558,
+            "p99": 135.862198,
+            "max": 143.188705,
+            "mean": 95.423338
+          },
+          "finish_time_sec": {
+            "count": 2737,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p99": 0.0,
+            "max": 0.0,
+            "mean": 0.0
+          },
+          "start_distance_rate": {
+            "count": 2737,
+            "min": 0.679123,
+            "p25": 0.698694,
+            "median": 0.7133,
+            "p75": 0.730894,
+            "p90": 0.744631,
+            "p99": 0.76269,
+            "max": 0.793443,
+            "mean": 0.715615
+          },
+          "samples": [
+            {
+              "packet": "0013-10105.msgpack",
+              "time_sec": 89.709587,
+              "runner_index": 3,
+              "params_raw": [
+                3,
+                0
+              ],
+              "start_distance_m": 1786.744019,
+              "finish_distance_m": 0.0
+            },
+            {
+              "packet": "0013-10105.msgpack",
+              "time_sec": 89.975975,
+              "runner_index": 2,
+              "params_raw": [
+                2,
+                0
+              ],
+              "start_distance_m": 1787.165771,
+              "finish_distance_m": 0.0
+            }
+          ]
+        },
+        "nonzero": {
+          "count": 350,
+          "time_sec": {
+            "count": 350,
+            "min": 74.525475,
+            "p25": 94.038391,
+            "median": 114.683456,
+            "p75": 129.934387,
+            "p90": 132.798386,
+            "p99": 137.860336,
+            "max": 152.313538,
+            "mean": 112.741262
+          },
+          "finish_time_sec": {
+            "count": 350,
+            "min": 97.9676,
+            "p25": 121.5429,
+            "median": 150.9814,
+            "p75": 173.5604,
+            "p90": 177.2236,
+            "p99": 181.3531,
+            "max": 185.8822,
+            "mean": 147.743653
+          },
+          "start_distance_rate": {
+            "count": 350,
+            "min": 0.674828,
+            "p25": 0.692081,
+            "median": 0.702302,
+            "p75": 0.719462,
+            "p90": 0.734755,
+            "p99": 0.750122,
+            "max": 0.811447,
+            "mean": 0.707399
+          },
+          "samples": [
+            {
+              "packet": "0013-10105.msgpack",
+              "time_sec": 92.440063,
+              "runner_index": 6,
+              "params_raw": [
+                6,
+                1197448
+              ],
+              "start_distance_m": 1838.906616,
+              "finish_distance_m": 2529.930176
+            },
+            {
+              "packet": "0013-10105.msgpack",
+              "time_sec": 93.439018,
+              "runner_index": 4,
+              "params_raw": [
+                4,
+                1210767
+              ],
+              "start_distance_m": 1872.989258,
+              "finish_distance_m": 2590.831299
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 3087,
+        "min": 73.859505,
+        "p25": 83.116486,
+        "median": 89.776184,
+        "p75": 114.017487,
+        "p90": 125.87175,
+        "p99": 136.261826,
+        "max": 152.313538,
+        "mean": 97.386821
+      },
+      "finish_time_sec": {
+        "count": 3087,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 118.546,
+        "p99": 177.4234,
+        "max": 185.8822,
+        "mean": 16.750981
+      },
+      "start_distance_rate": {
+        "count": 3087,
+        "min": 0.674828,
+        "p25": 0.697647,
+        "median": 0.711662,
+        "p75": 0.729781,
+        "p90": 0.744301,
+        "p99": 0.762643,
+        "max": 0.811447,
+        "mean": 0.714684
+      },
+      "samples": [
+        {
+          "packet": "0013-10105.msgpack",
+          "time_sec": 89.709587,
+          "runner_index": 3,
+          "params_raw": [
+            3,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 1786.744019,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0013-10105.msgpack",
+          "time_sec": 89.975975,
+          "runner_index": 2,
+          "params_raw": [
+            2,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 1787.165771,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0013-10105.msgpack",
+          "time_sec": 91.441109,
+          "runner_index": 7,
+          "params_raw": [
+            7,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 1815.99939,
+          "finish_distance_m": 0.0
+        }
+      ]
+    },
+    "8": {
+      "name": "CompeteBeforeSpurt",
+      "count": 31924,
+      "races": 1000,
+      "param_counts": {
+        "2": 31924
+      },
+      "payload_lengths": {
+        "23": 31924
+      },
+      "activate_counts": {
+        "1": 7919,
+        "10": 2,
+        "2": 7475,
+        "3": 6783,
+        "4": 5054,
+        "5": 2902,
+        "6": 1204,
+        "7": 382,
+        "8": 160,
+        "9": 43
+      },
+      "param1_classes": {
+        "nonzero": 31924
+      },
+      "param1_variants": {
+        "nonzero": {
+          "count": 31924,
+          "time_sec": {
+            "count": 31924,
+            "min": 19.380615,
+            "p25": 40.826073,
+            "median": 50.083584,
+            "p75": 61.272518,
+            "p90": 74.725266,
+            "p99": 101.364059,
+            "max": 121.875931,
+            "mean": 52.030701
+          },
+          "finish_time_sec": {
+            "count": 31924,
+            "min": 21.4452,
+            "p25": 42.8906,
+            "median": 52.1482,
+            "p75": 63.3371,
+            "p90": 76.7231,
+            "p99": 103.4285,
+            "max": 123.9404,
+            "mean": 54.0901
+          },
+          "start_distance_rate": {
+            "count": 31924,
+            "min": 0.416667,
+            "p25": 0.452525,
+            "median": 0.503435,
+            "p75": 0.564807,
+            "p90": 0.598505,
+            "p99": 0.61925,
+            "max": 0.624976,
+            "mean": 0.506552
+          },
+          "samples": [
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 19.713619,
+              "runner_index": 7,
+              "params_raw": [
+                7,
+                217782
+              ],
+              "start_distance_m": 416.743622,
+              "finish_distance_m": 463.39978
+            },
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 19.78022,
+              "runner_index": 6,
+              "params_raw": [
+                6,
+                218448
+              ],
+              "start_distance_m": 418.032715,
+              "finish_distance_m": 463.704498
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 31924,
+        "min": 19.380615,
+        "p25": 40.826073,
+        "median": 50.083584,
+        "p75": 61.272518,
+        "p90": 74.725266,
+        "p99": 101.364059,
+        "max": 121.875931,
+        "mean": 52.030701
+      },
+      "finish_time_sec": {
+        "count": 31924,
+        "min": 21.4452,
+        "p25": 42.8906,
+        "median": 52.1482,
+        "p75": 63.3371,
+        "p90": 76.7231,
+        "p99": 103.4285,
+        "max": 123.9404,
+        "mean": 54.0901
+      },
+      "start_distance_rate": {
+        "count": 31924,
+        "min": 0.416667,
+        "p25": 0.452525,
+        "median": 0.503435,
+        "p75": 0.564807,
+        "p90": 0.598505,
+        "p99": 0.61925,
+        "max": 0.624976,
+        "mean": 0.506552
+      },
+      "samples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 19.713619,
+          "runner_index": 7,
+          "params_raw": [
+            7,
+            217782
+          ],
+          "activate_count": 1,
+          "start_distance_m": 416.743622,
+          "finish_distance_m": 463.39978
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 19.78022,
+          "runner_index": 6,
+          "params_raw": [
+            6,
+            218448
+          ],
+          "activate_count": 1,
+          "start_distance_m": 418.032715,
+          "finish_distance_m": 463.704498
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 19.846821,
+          "runner_index": 8,
+          "params_raw": [
+            8,
+            219114
+          ],
+          "activate_count": 1,
+          "start_distance_m": 416.936676,
+          "finish_distance_m": 462.109955
+        }
+      ]
+    },
+    "9": {
+      "name": "StaminaKeep",
+      "count": 2002,
+      "races": 483,
+      "param_counts": {
+        "2": 2002
+      },
+      "payload_lengths": {
+        "23": 2002
+      },
+      "activate_counts": {
+        "1": 1560,
+        "2": 390,
+        "3": 47,
+        "4": 5
+      },
+      "param1_classes": {
+        "nonzero": 1521,
+        "zero": 481
+      },
+      "param1_variants": {
+        "nonzero": {
+          "count": 1521,
+          "time_sec": {
+            "count": 1521,
+            "min": 23.90947,
+            "p25": 55.012043,
+            "median": 69.397507,
+            "p75": 80.452606,
+            "p90": 93.705406,
+            "p99": 114.883247,
+            "max": 121.143364,
+            "mean": 69.241918
+          },
+          "finish_time_sec": {
+            "count": 1521,
+            "min": 34.2991,
+            "p25": 78.6544,
+            "median": 99.5659,
+            "p75": 122.5419,
+            "p90": 143.5217,
+            "p99": 170.1635,
+            "max": 182.0858,
+            "mean": 101.276225
+          },
+          "start_distance_rate": {
+            "count": 1521,
+            "min": 0.416667,
+            "p25": 0.416895,
+            "median": 0.429183,
+            "p75": 0.518411,
+            "p90": 0.578068,
+            "p99": 0.621364,
+            "max": 0.624911,
+            "mean": 0.46775
+          },
+          "samples": [
+            {
+              "packet": "0013-10105.msgpack",
+              "time_sec": 63.869949,
+              "runner_index": 6,
+              "params_raw": [
+                6,
+                693975
+              ],
+              "start_distance_m": 1247.97998,
+              "finish_distance_m": 1360.883423
+            },
+            {
+              "packet": "0013-10105.msgpack",
+              "time_sec": 69.397507,
+              "runner_index": 5,
+              "params_raw": [
+                5,
+                1142172
+              ],
+              "start_distance_m": 1330.760376,
+              "finish_distance_m": 2334.97998
+            }
+          ]
+        },
+        "zero": {
+          "count": 481,
+          "time_sec": {
+            "count": 481,
+            "min": 23.176861,
+            "p25": 53.680027,
+            "median": 69.131119,
+            "p75": 85.380783,
+            "p90": 100.165314,
+            "p99": 115.749008,
+            "max": 121.742737,
+            "mean": 69.949606
+          },
+          "finish_time_sec": {
+            "count": 481,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p99": 0.0,
+            "max": 0.0,
+            "mean": 0.0
+          },
+          "start_distance_rate": {
+            "count": 481,
+            "min": 0.416671,
+            "p25": 0.417023,
+            "median": 0.503048,
+            "p75": 0.5678,
+            "p90": 0.607278,
+            "p99": 0.622669,
+            "max": 0.623801,
+            "mean": 0.497556
+          },
+          "samples": [
+            {
+              "packet": "0013-10105.msgpack",
+              "time_sec": 69.464104,
+              "runner_index": 6,
+              "params_raw": [
+                6,
+                0
+              ],
+              "start_distance_m": 1362.300659,
+              "finish_distance_m": 0.0
+            },
+            {
+              "packet": "0014-10105.msgpack",
+              "time_sec": 76.523384,
+              "runner_index": 7,
+              "params_raw": [
+                7,
+                0
+              ],
+              "start_distance_m": 1499.623413,
+              "finish_distance_m": 0.0
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 2002,
+        "min": 23.176861,
+        "p25": 54.74564,
+        "median": 69.397507,
+        "p75": 80.852188,
+        "p90": 95.503525,
+        "p99": 115.216232,
+        "max": 121.742737,
+        "mean": 69.411947
+      },
+      "finish_time_sec": {
+        "count": 2002,
+        "min": 0.0,
+        "p25": 46.1541,
+        "median": 87.312,
+        "p75": 112.8853,
+        "p90": 138.5929,
+        "p99": 167.899,
+        "max": 182.0858,
+        "mean": 76.943625
+      },
+      "start_distance_rate": {
+        "count": 2002,
+        "min": 0.416667,
+        "p25": 0.416924,
+        "median": 0.433822,
+        "p75": 0.535162,
+        "p90": 0.587285,
+        "p99": 0.622428,
+        "max": 0.624911,
+        "mean": 0.474911
+      },
+      "samples": [
+        {
+          "packet": "0013-10105.msgpack",
+          "time_sec": 63.869949,
+          "runner_index": 6,
+          "params_raw": [
+            6,
+            693975
+          ],
+          "activate_count": 1,
+          "start_distance_m": 1247.97998,
+          "finish_distance_m": 1360.883423
+        },
+        {
+          "packet": "0013-10105.msgpack",
+          "time_sec": 69.397507,
+          "runner_index": 5,
+          "params_raw": [
+            5,
+            1142172
+          ],
+          "activate_count": 1,
+          "start_distance_m": 1330.760376,
+          "finish_distance_m": 2334.97998
+        },
+        {
+          "packet": "0013-10105.msgpack",
+          "time_sec": 69.464104,
+          "runner_index": 6,
+          "params_raw": [
+            6,
+            0
+          ],
+          "activate_count": 2,
+          "start_distance_m": 1362.300659,
+          "finish_distance_m": 0.0
+        }
+      ]
+    },
+    "10": {
+      "name": "SecureLead",
+      "count": 19713,
+      "races": 998,
+      "param_counts": {
+        "2": 19713
+      },
+      "payload_lengths": {
+        "23": 19713
+      },
+      "activate_counts": {
+        "1": 5701,
+        "2": 5077,
+        "3": 3980,
+        "4": 2535,
+        "5": 1346,
+        "6": 637,
+        "7": 287,
+        "8": 122,
+        "9": 28
+      },
+      "param1_classes": {
+        "nonzero": 19713
+      },
+      "param1_variants": {
+        "nonzero": {
+          "count": 19713,
+          "time_sec": {
+            "count": 19713,
+            "min": 19.380615,
+            "p25": 42.690895,
+            "median": 54.679039,
+            "p75": 69.99688,
+            "p90": 89.110214,
+            "p99": 113.351517,
+            "max": 127.536674,
+            "mean": 57.664381
+          },
+          "finish_time_sec": {
+            "count": 19713,
+            "min": 20.1798,
+            "p25": 44.7555,
+            "median": 56.7436,
+            "p75": 71.9947,
+            "p90": 91.1081,
+            "p99": 115.416,
+            "max": 129.6013,
+            "mean": 59.69447
+          },
+          "start_distance_rate": {
+            "count": 19713,
+            "min": 0.416667,
+            "p25": 0.459886,
+            "median": 0.518051,
+            "p75": 0.570404,
+            "p90": 0.604842,
+            "p99": 0.621006,
+            "max": 0.624984,
+            "mean": 0.515349
+          },
+          "samples": [
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 19.713619,
+              "runner_index": 5,
+              "params_raw": [
+                5,
+                217782
+              ],
+              "start_distance_m": 417.855743,
+              "finish_distance_m": 463.714539
+            },
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 19.713619,
+              "runner_index": 7,
+              "params_raw": [
+                7,
+                217782
+              ],
+              "start_distance_m": 416.743622,
+              "finish_distance_m": 463.39978
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 19713,
+        "min": 19.380615,
+        "p25": 42.690895,
+        "median": 54.679039,
+        "p75": 69.99688,
+        "p90": 89.110214,
+        "p99": 113.351517,
+        "max": 127.536674,
+        "mean": 57.664381
+      },
+      "finish_time_sec": {
+        "count": 19713,
+        "min": 20.1798,
+        "p25": 44.7555,
+        "median": 56.7436,
+        "p75": 71.9947,
+        "p90": 91.1081,
+        "p99": 115.416,
+        "max": 129.6013,
+        "mean": 59.69447
+      },
+      "start_distance_rate": {
+        "count": 19713,
+        "min": 0.416667,
+        "p25": 0.459886,
+        "median": 0.518051,
+        "p75": 0.570404,
+        "p90": 0.604842,
+        "p99": 0.621006,
+        "max": 0.624984,
+        "mean": 0.515349
+      },
+      "samples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 19.713619,
+          "runner_index": 5,
+          "params_raw": [
+            5,
+            217782
+          ],
+          "activate_count": 1,
+          "start_distance_m": 417.855743,
+          "finish_distance_m": 463.714539
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 19.713619,
+          "runner_index": 7,
+          "params_raw": [
+            7,
+            217782
+          ],
+          "activate_count": 1,
+          "start_distance_m": 416.743622,
+          "finish_distance_m": 463.39978
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 19.78022,
+          "runner_index": 6,
+          "params_raw": [
+            6,
+            218448
+          ],
+          "activate_count": 1,
+          "start_distance_m": 418.032715,
+          "finish_distance_m": 463.704498
+        }
+      ]
+    },
+    "11": {
+      "name": "Performance",
+      "count": 263,
+      "races": 10,
+      "param_counts": {
+        "3": 263
+      },
+      "payload_lengths": {
+        "27": 263
+      },
+      "activate_counts": {
+        "1": 10,
+        "10": 10,
+        "11": 10,
+        "12": 10,
+        "13": 10,
+        "14": 10,
+        "15": 10,
+        "16": 9,
+        "17": 9,
+        "18": 9,
+        "19": 8,
+        "2": 10,
+        "20": 7,
+        "21": 7,
+        "22": 7,
+        "23": 5,
+        "24": 5,
+        "25": 5,
+        "26": 5,
+        "27": 5,
+        "28": 5,
+        "29": 5,
+        "3": 10,
+        "30": 5,
+        "31": 4,
+        "32": 2,
+        "33": 2,
+        "34": 1,
+        "35": 1,
+        "36": 1,
+        "37": 1,
+        "38": 1,
+        "39": 1,
+        "4": 10,
+        "40": 1,
+        "41": 1,
+        "42": 1,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10,
+        "9": 10
+      },
+      "param1_classes": {
+        "nonzero": 263
+      },
+      "param1_variants": {
+        "nonzero": {
+          "count": 263,
+          "time_sec": {
+            "count": 263,
+            "min": 0.0,
+            "p25": 23.243462,
+            "median": 37.22963,
+            "p75": 51.282398,
+            "p90": 61.272518,
+            "p99": 72.19458,
+            "max": 75.05825,
+            "mean": 37.506414
+          },
+          "finish_time_sec": null,
+          "start_distance_rate": {
+            "count": 263,
+            "min": 0.0,
+            "p25": 0.194754,
+            "median": 0.316291,
+            "p75": 0.472468,
+            "p90": 0.515653,
+            "p99": 0.612844,
+            "max": 0.633347,
+            "mean": 0.319957
+          },
+          "samples": [
+            {
+              "packet": "0542-10604.msgpack",
+              "time_sec": 5.0616,
+              "runner_index": 2,
+              "params_raw": [
+                2,
+                1,
+                0
+              ],
+              "start_distance_m": 84.427628,
+              "finish_distance_m": 0.0
+            },
+            {
+              "packet": "0542-10604.msgpack",
+              "time_sec": 11.788184,
+              "runner_index": 2,
+              "params_raw": [
+                2,
+                2,
+                0
+              ],
+              "start_distance_m": 211.726791,
+              "finish_distance_m": 0.0
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 263,
+        "min": 0.0,
+        "p25": 23.243462,
+        "median": 37.22963,
+        "p75": 51.282398,
+        "p90": 61.272518,
+        "p99": 72.19458,
+        "max": 75.05825,
+        "mean": 37.506414
+      },
+      "finish_time_sec": null,
+      "start_distance_rate": {
+        "count": 263,
+        "min": 0.0,
+        "p25": 0.194754,
+        "median": 0.316291,
+        "p75": 0.472468,
+        "p90": 0.515653,
+        "p99": 0.612844,
+        "max": 0.633347,
+        "mean": 0.319957
+      },
+      "samples": [
+        {
+          "packet": "0542-10604.msgpack",
+          "time_sec": 5.0616,
+          "runner_index": 2,
+          "params_raw": [
+            2,
+            1,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 84.427628,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0542-10604.msgpack",
+          "time_sec": 11.788184,
+          "runner_index": 2,
+          "params_raw": [
+            2,
+            2,
+            0
+          ],
+          "activate_count": 2,
+          "start_distance_m": 211.726791,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0542-10604.msgpack",
+          "time_sec": 18.248402,
+          "runner_index": 2,
+          "params_raw": [
+            2,
+            3,
+            0
+          ],
+          "activate_count": 3,
+          "start_distance_m": 336.044556,
+          "finish_distance_m": 0.0
+        }
+      ]
+    },
+    "12": {
+      "name": "RunAtFullSpeed",
+      "count": 8028,
+      "races": 999,
+      "param_counts": {
+        "2": 8028
+      },
+      "payload_lengths": {
+        "23": 8028
+      },
+      "activate_counts": {
+        "1": 8028
+      },
+      "param1_classes": {
+        "zero": 8028
+      },
+      "param1_variants": {
+        "zero": {
+          "count": 8028,
+          "time_sec": {
+            "count": 8028,
+            "min": 32.767376,
+            "p25": 57.143269,
+            "median": 70.196671,
+            "p75": 83.715858,
+            "p90": 109.289101,
+            "p99": 136.261826,
+            "max": 181.419754,
+            "mean": 72.466377
+          },
+          "finish_time_sec": null,
+          "start_distance_rate": {
+            "count": 8028,
+            "min": 0.679123,
+            "p25": 0.714957,
+            "median": 0.737867,
+            "p75": 0.766125,
+            "p90": 0.803912,
+            "p99": 0.874333,
+            "max": 0.998496,
+            "mean": 0.745638
+          },
+          "samples": [
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 35.364807,
+              "runner_index": 8,
+              "params_raw": [
+                8,
+                0
+              ],
+              "start_distance_m": 772.026794,
+              "finish_distance_m": 0.0
+            },
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 35.764412,
+              "runner_index": 1,
+              "params_raw": [
+                1,
+                0
+              ],
+              "start_distance_m": 783.382874,
+              "finish_distance_m": 0.0
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 8028,
+        "min": 32.767376,
+        "p25": 57.143269,
+        "median": 70.196671,
+        "p75": 83.715858,
+        "p90": 109.289101,
+        "p99": 136.261826,
+        "max": 181.419754,
+        "mean": 72.466377
+      },
+      "finish_time_sec": null,
+      "start_distance_rate": {
+        "count": 8028,
+        "min": 0.679123,
+        "p25": 0.714957,
+        "median": 0.737867,
+        "p75": 0.766125,
+        "p90": 0.803912,
+        "p99": 0.874333,
+        "max": 0.998496,
+        "mean": 0.745638
+      },
+      "samples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 35.364807,
+          "runner_index": 8,
+          "params_raw": [
+            8,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 772.026794,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 35.764412,
+          "runner_index": 1,
+          "params_raw": [
+            1,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 783.382874,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 35.764412,
+          "runner_index": 7,
+          "params_raw": [
+            7,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 782.977295,
+          "finish_distance_m": 0.0
+        }
+      ]
+    },
+    "13": {
+      "name": "LastSpurt",
+      "count": 8942,
+      "races": 1000,
+      "param_counts": {
+        "2": 8942
+      },
+      "payload_lengths": {
+        "23": 8942
+      },
+      "activate_counts": {
+        "1": 8942
+      },
+      "param1_classes": {
+        "zero": 8942
+      },
+      "param1_variants": {
+        "zero": {
+          "count": 8942,
+          "time_sec": {
+            "count": 8942,
+            "min": 30.63615,
+            "p25": 51.881805,
+            "median": 65.668076,
+            "p75": 80.119621,
+            "p90": 105.426476,
+            "p99": 129.268341,
+            "max": 151.780701,
+            "mean": 67.231705
+          },
+          "finish_time_sec": {
+            "count": 8942,
+            "min": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p99": 0.0,
+            "max": 0.0,
+            "mean": 0.0
+          },
+          "start_distance_rate": {
+            "count": 8942,
+            "min": 0.667359,
+            "p25": 0.668092,
+            "median": 0.668481,
+            "p75": 0.669038,
+            "p90": 0.669733,
+            "p99": 0.690895,
+            "max": 0.957631,
+            "mean": 0.669306
+          },
+          "samples": [
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 30.969154,
+              "runner_index": 5,
+              "params_raw": [
+                5,
+                0
+              ],
+              "start_distance_m": 670.46759,
+              "finish_distance_m": 0.0
+            },
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 31.035755,
+              "runner_index": 0,
+              "params_raw": [
+                0,
+                0
+              ],
+              "start_distance_m": 669.874634,
+              "finish_distance_m": 0.0
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 8942,
+        "min": 30.63615,
+        "p25": 51.881805,
+        "median": 65.668076,
+        "p75": 80.119621,
+        "p90": 105.426476,
+        "p99": 129.268341,
+        "max": 151.780701,
+        "mean": 67.231705
+      },
+      "finish_time_sec": {
+        "count": 8942,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "start_distance_rate": {
+        "count": 8942,
+        "min": 0.667359,
+        "p25": 0.668092,
+        "median": 0.668481,
+        "p75": 0.669038,
+        "p90": 0.669733,
+        "p99": 0.690895,
+        "max": 0.957631,
+        "mean": 0.669306
+      },
+      "samples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 30.969154,
+          "runner_index": 5,
+          "params_raw": [
+            5,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 670.46759,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 31.035755,
+          "runner_index": 0,
+          "params_raw": [
+            0,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 669.874634,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 31.035755,
+          "runner_index": 7,
+          "params_raw": [
+            7,
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 670.346191,
+          "finish_distance_m": 0.0
+        }
+      ]
+    },
+    "14": {
+      "name": "Temptation",
+      "count": 815,
+      "races": 570,
+      "param_counts": {
+        "2": 815
+      },
+      "payload_lengths": {
+        "23": 815
+      },
+      "activate_counts": {
+        "1": 815
+      },
+      "param1_classes": {
+        "nonzero": 815
+      },
+      "param1_variants": {
+        "nonzero": {
+          "count": 815,
+          "time_sec": {
+            "count": 815,
+            "min": 2.5974,
+            "p25": 10.722587,
+            "median": 17.981998,
+            "p75": 27.172909,
+            "p90": 36.297218,
+            "p99": 56.144257,
+            "max": 63.203941,
+            "mean": 20.155757
+          },
+          "finish_time_sec": {
+            "count": 815,
+            "min": 5.7275,
+            "p25": 16.0505,
+            "median": 23.643,
+            "p75": 32.4343,
+            "p90": 42.2912,
+            "p99": 60.5399,
+            "max": 68.7315,
+            "mean": 25.413215
+          },
+          "start_distance_rate": {
+            "count": 815,
+            "min": 0.041669,
+            "p25": 0.125132,
+            "median": 0.208392,
+            "p75": 0.251136,
+            "p90": 0.333478,
+            "p99": 0.334087,
+            "max": 0.334434,
+            "mean": 0.191161
+          },
+          "samples": [
+            {
+              "packet": "0001-10301.msgpack",
+              "time_sec": 16.117176,
+              "runner_index": 7,
+              "params_raw": [
+                7,
+                281719
+              ],
+              "start_distance_m": 334.161591,
+              "finish_distance_m": 605.710999
+            },
+            {
+              "packet": "0003-10302.msgpack",
+              "time_sec": 13.186781,
+              "runner_index": 1,
+              "params_raw": [
+                1,
+                182484
+              ],
+              "start_distance_m": 251.385315,
+              "finish_distance_m": 360.037872
+            }
+          ]
+        }
+      },
+      "time_sec": {
+        "count": 815,
+        "min": 2.5974,
+        "p25": 10.722587,
+        "median": 17.981998,
+        "p75": 27.172909,
+        "p90": 36.297218,
+        "p99": 56.144257,
+        "max": 63.203941,
+        "mean": 20.155757
+      },
+      "finish_time_sec": {
+        "count": 815,
+        "min": 5.7275,
+        "p25": 16.0505,
+        "median": 23.643,
+        "p75": 32.4343,
+        "p90": 42.2912,
+        "p99": 60.5399,
+        "max": 68.7315,
+        "mean": 25.413215
+      },
+      "start_distance_rate": {
+        "count": 815,
+        "min": 0.041669,
+        "p25": 0.125132,
+        "median": 0.208392,
+        "p75": 0.251136,
+        "p90": 0.333478,
+        "p99": 0.334087,
+        "max": 0.334434,
+        "mean": 0.191161
+      },
+      "samples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 16.117176,
+          "runner_index": 7,
+          "params_raw": [
+            7,
+            281719
+          ],
+          "activate_count": 1,
+          "start_distance_m": 334.161591,
+          "finish_distance_m": 605.710999
+        },
+        {
+          "packet": "0003-10302.msgpack",
+          "time_sec": 13.186781,
+          "runner_index": 1,
+          "params_raw": [
+            1,
+            182484
+          ],
+          "activate_count": 1,
+          "start_distance_m": 251.385315,
+          "finish_distance_m": 360.037872
+        },
+        {
+          "packet": "0003-10302.msgpack",
+          "time_sec": 15.184776,
+          "runner_index": 7,
+          "params_raw": [
+            7,
+            213120
+          ],
+          "activate_count": 1,
+          "start_distance_m": 300.857727,
+          "finish_distance_m": 430.541199
+        }
+      ]
+    },
+    "15": {
+      "name": "BadStart",
+      "count": 1548,
+      "races": 812,
+      "param_counts": {
+        "1": 1548
+      },
+      "payload_lengths": {
+        "19": 1548
+      },
+      "activate_counts": {
+        "1": 1548
+      },
+      "param1_classes": {},
+      "param1_variants": {},
+      "time_sec": {
+        "count": 1548,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "finish_time_sec": null,
+      "start_distance_rate": {
+        "count": 1548,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "samples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "time_sec": 0.0,
+          "runner_index": 7,
+          "params_raw": [
+            7
+          ],
+          "activate_count": 1,
+          "start_distance_m": 0.0,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0002-10301.msgpack",
+          "time_sec": 0.0,
+          "runner_index": 0,
+          "params_raw": [
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 0.0,
+          "finish_distance_m": 0.0
+        },
+        {
+          "packet": "0003-10302.msgpack",
+          "time_sec": 0.0,
+          "runner_index": 0,
+          "params_raw": [
+            0
+          ],
+          "activate_count": 1,
+          "start_distance_m": 0.0,
+          "finish_distance_m": 0.0
+        }
+      ]
+    }
+  },
+  "no_activate_reasons": {
+    "Random": 33716,
+    "Condition": 192311
+  },
+  "skill_and_performance_param_values": {
+    "activate_type": {
+      "Null": 400042,
+      "OnlyShowSkillPlateAndEffect": 9003
+    },
+    "ability_value_status": {
+      "Default": 389600,
+      "NotValueMax": 6930,
+      "ValueMax": 12515
+    },
+    "ability_time_status": {
+      "Default": 408811,
+      "NotValueMax": 208,
+      "ValueMax": 26
+    },
+    "target_flags": {
+      "0": 31428,
+      "1": 40833,
+      "10": 98,
+      "100": 50,
+      "101": 7,
+      "102": 12,
+      "103": 5,
+      "104": 25,
+      "105": 16,
+      "106": 5,
+      "107": 8,
+      "108": 5,
+      "109": 6,
+      "11": 18,
+      "110": 15,
+      "111": 4,
+      "112": 18,
+      "113": 17,
+      "114": 7,
+      "115": 7,
+      "116": 10,
+      "117": 7,
+      "118": 4,
+      "119": 2,
+      "12": 81,
+      "120": 10,
+      "121": 4,
+      "122": 5,
+      "123": 2,
+      "124": 10,
+      "125": 4,
+      "126": 4,
+      "127": 1,
+      "128": 41058,
+      "129": 65,
+      "13": 21,
+      "130": 103,
+      "131": 19,
+      "132": 81,
+      "133": 32,
+      "134": 23,
+      "135": 11,
+      "136": 69,
+      "137": 9,
+      "138": 33,
+      "139": 4,
+      "14": 28,
+      "140": 14,
+      "141": 7,
+      "142": 14,
+      "143": 8,
+      "144": 93,
+      "145": 21,
+      "146": 33,
+      "147": 11,
+      "148": 19,
+      "149": 7,
+      "15": 10,
+      "150": 11,
+      "151": 11,
+      "152": 26,
+      "153": 8,
+      "154": 14,
+      "155": 8,
+      "156": 2,
+      "157": 10,
+      "158": 5,
+      "16": 41377,
+      "160": 134,
+      "161": 25,
+      "162": 32,
+      "163": 3,
+      "164": 23,
+      "165": 5,
+      "166": 9,
+      "167": 4,
+      "168": 36,
+      "169": 13,
+      "17": 126,
+      "170": 16,
+      "171": 2,
+      "172": 23,
+      "173": 6,
+      "174": 10,
+      "175": 1,
+      "176": 27,
+      "177": 12,
+      "178": 15,
+      "179": 4,
+      "18": 78,
+      "180": 5,
+      "181": 4,
+      "182": 8,
+      "183": 1,
+      "184": 17,
+      "185": 4,
+      "186": 7,
+      "187": 2,
+      "188": 7,
+      "19": 41,
+      "191": 2,
+      "192": 97,
+      "193": 13,
+      "194": 19,
+      "195": 10,
+      "196": 18,
+      "197": 10,
+      "198": 10,
+      "199": 9,
+      "2": 41298,
+      "20": 80,
+      "200": 21,
+      "201": 17,
+      "202": 8,
+      "203": 4,
+      "204": 11,
+      "205": 8,
+      "206": 8,
+      "207": 1,
+      "208": 22,
+      "209": 6,
+      "21": 39,
+      "210": 6,
+      "211": 7,
+      "212": 10,
+      "213": 9,
+      "214": 7,
+      "215": 7,
+      "216": 4,
+      "217": 5,
+      "218": 10,
+      "219": 1,
+      "22": 26,
+      "220": 7,
+      "221": 4,
+      "222": 5,
+      "223": 1,
+      "224": 35,
+      "225": 9,
+      "226": 15,
+      "227": 3,
+      "228": 7,
+      "229": 2,
+      "23": 9,
+      "230": 7,
+      "231": 2,
+      "232": 7,
+      "233": 6,
+      "234": 15,
+      "235": 5,
+      "236": 7,
+      "237": 4,
+      "238": 6,
+      "239": 3,
+      "24": 80,
+      "240": 20,
+      "241": 14,
+      "242": 7,
+      "243": 5,
+      "244": 2,
+      "245": 3,
+      "246": 5,
+      "247": 3,
+      "248": 9,
+      "249": 1,
+      "25": 35,
+      "250": 1,
+      "251": 2,
+      "252": 1,
+      "254": 1,
+      "255": 4,
+      "256": 41123,
+      "257": 102,
+      "258": 106,
+      "259": 32,
+      "26": 26,
+      "260": 101,
+      "261": 26,
+      "262": 29,
+      "263": 4,
+      "264": 75,
+      "265": 46,
+      "266": 6,
+      "267": 14,
+      "268": 32,
+      "269": 12,
+      "27": 24,
+      "270": 2,
+      "271": 6,
+      "272": 85,
+      "273": 27,
+      "274": 18,
+      "275": 4,
+      "276": 16,
+      "277": 12,
+      "278": 11,
+      "279": 7,
+      "28": 28,
+      "280": 26,
+      "281": 9,
+      "282": 5,
+      "283": 2,
+      "284": 13,
+      "285": 7,
+      "286": 3,
+      "287": 8,
+      "288": 52,
+      "289": 28,
+      "29": 15,
+      "290": 32,
+      "291": 11,
+      "292": 22,
+      "293": 10,
+      "294": 11,
+      "295": 5,
+      "296": 27,
+      "297": 12,
+      "298": 7,
+      "299": 8,
+      "3": 105,
+      "30": 6,
+      "300": 18,
+      "301": 7,
+      "302": 7,
+      "303": 1,
+      "304": 41,
+      "305": 7,
+      "306": 7,
+      "307": 4,
+      "308": 17,
+      "309": 4,
+      "31": 22,
+      "310": 3,
+      "311": 1,
+      "312": 10,
+      "313": 8,
+      "314": 8,
+      "315": 2,
+      "316": 6,
+      "317": 8,
+      "319": 5,
+      "32": 41259,
+      "320": 71,
+      "321": 11,
+      "322": 34,
+      "323": 17,
+      "324": 21,
+      "325": 8,
+      "326": 2,
+      "327": 8,
+      "328": 33,
+      "329": 1,
+      "33": 95,
+      "330": 10,
+      "331": 8,
+      "332": 20,
+      "334": 8,
+      "335": 7,
+      "336": 22,
+      "337": 9,
+      "338": 18,
+      "339": 5,
+      "34": 82,
+      "340": 10,
+      "341": 11,
+      "342": 6,
+      "343": 7,
+      "344": 10,
+      "345": 5,
+      "346": 4,
+      "347": 5,
+      "348": 6,
+      "349": 1,
+      "35": 20,
+      "350": 1,
+      "351": 4,
+      "352": 23,
+      "353": 7,
+      "354": 13,
+      "355": 1,
+      "356": 9,
+      "357": 10,
+      "358": 11,
+      "359": 1,
+      "36": 114,
+      "360": 14,
+      "361": 7,
+      "362": 5,
+      "363": 3,
+      "364": 12,
+      "365": 3,
+      "366": 1,
+      "367": 4,
+      "368": 5,
+      "369": 7,
+      "37": 31,
+      "372": 6,
+      "373": 1,
+      "374": 2,
+      "375": 2,
+      "376": 6,
+      "377": 1,
+      "379": 1,
+      "38": 28,
+      "380": 1,
+      "381": 4,
+      "383": 4,
+      "384": 67,
+      "385": 29,
+      "386": 25,
+      "387": 6,
+      "388": 23,
+      "389": 10,
+      "39": 11,
+      "390": 15,
+      "391": 5,
+      "392": 36,
+      "393": 5,
+      "394": 6,
+      "395": 9,
+      "396": 9,
+      "397": 5,
+      "398": 5,
+      "4": 40835,
+      "40": 75,
+      "400": 36,
+      "401": 11,
+      "402": 16,
+      "403": 13,
+      "404": 1,
+      "405": 3,
+      "406": 15,
+      "408": 12,
+      "409": 5,
+      "41": 11,
+      "410": 5,
+      "411": 2,
+      "412": 7,
+      "413": 2,
+      "414": 4,
+      "415": 4,
+      "416": 32,
+      "417": 7,
+      "418": 9,
+      "419": 10,
+      "42": 18,
+      "420": 10,
+      "421": 6,
+      "422": 9,
+      "424": 8,
+      "425": 6,
+      "426": 13,
+      "427": 2,
+      "428": 9,
+      "429": 5,
+      "43": 5,
+      "430": 1,
+      "431": 4,
+      "432": 12,
+      "433": 7,
+      "434": 3,
+      "435": 2,
+      "436": 6,
+      "438": 2,
+      "439": 4,
+      "44": 34,
+      "440": 1,
+      "442": 5,
+      "444": 1,
+      "445": 4,
+      "446": 2,
+      "447": 6,
+      "448": 19,
+      "449": 3,
+      "45": 16,
+      "450": 15,
+      "451": 11,
+      "452": 10,
+      "453": 5,
+      "454": 13,
+      "455": 3,
+      "456": 6,
+      "457": 2,
+      "458": 11,
+      "459": 2,
+      "46": 15,
+      "460": 5,
+      "462": 2,
+      "463": 3,
+      "464": 5,
+      "465": 12,
+      "466": 12,
+      "467": 3,
+      "468": 7,
+      "47": 4,
+      "470": 3,
+      "471": 2,
+      "472": 12,
+      "473": 2,
+      "474": 2,
+      "475": 3,
+      "476": 6,
+      "477": 2,
+      "478": 4,
+      "479": 8,
+      "48": 53,
+      "480": 23,
+      "481": 7,
+      "482": 14,
+      "483": 3,
+      "484": 7,
+      "485": 3,
+      "486": 1,
+      "487": 5,
+      "488": 10,
+      "489": 4,
+      "49": 35,
+      "490": 9,
+      "491": 1,
+      "492": 5,
+      "493": 2,
+      "495": 7,
+      "496": 5,
+      "497": 7,
+      "498": 4,
+      "499": 4,
+      "5": 79,
+      "50": 16,
+      "500": 5,
+      "501": 1,
+      "502": 3,
+      "503": 4,
+      "504": 7,
+      "505": 2,
+      "506": 2,
+      "507": 11,
+      "508": 4,
+      "509": 10,
+      "51": 10,
+      "510": 8,
+      "52": 25,
+      "53": 7,
+      "54": 10,
+      "55": 15,
+      "56": 27,
+      "57": 13,
+      "58": 11,
+      "59": 9,
+      "6": 72,
+      "60": 6,
+      "61": 3,
+      "62": 14,
+      "63": 4,
+      "64": 41085,
+      "65": 82,
+      "66": 77,
+      "67": 13,
+      "68": 81,
+      "69": 39,
+      "7": 27,
+      "70": 40,
+      "71": 18,
+      "72": 82,
+      "73": 19,
+      "74": 15,
+      "75": 7,
+      "76": 48,
+      "77": 13,
+      "78": 10,
+      "79": 8,
+      "8": 40867,
+      "80": 71,
+      "81": 22,
+      "82": 25,
+      "83": 12,
+      "84": 22,
+      "85": 15,
+      "86": 7,
+      "87": 7,
+      "88": 24,
+      "89": 19,
+      "9": 104,
+      "90": 6,
+      "91": 4,
+      "92": 24,
+      "93": 3,
+      "94": 11,
+      "95": 2,
+      "96": 89,
+      "97": 31,
+      "98": 17,
+      "99": 10
+    },
+    "caller_skill_id_nonzero": {
+      "102203111": 4,
+      "110071": 10,
+      "110502211": 2,
+      "910071": 3733
+    },
+    "performance_status": {
+      "None": 61,
+      "ValueMax": 192,
+      "ValueMaxFirst": 10
+    }
+  },
+  "defeat_types": {
+    "PassiveSkillNum": 2426,
+    "Lose": 948,
+    "Motivation": 2309,
+    "Speed": 918,
+    "Win": 1000,
+    "BlockFrontTime": 809,
+    "Temptaion": 79,
+    "GutsOrder": 321,
+    "Stamina": 97,
+    "LastSpurtTargetSpeedDec": 55,
+    "LastSpurtFalse": 7,
+    "RunningStyleMany": 31
+  },
+  "compete_fight_under_100m_by_course_set": {
+    "10301": 275
+  },
+  "official_threshold_raw_panel_checks": {
+    "type12_raw_panel_and_distance_pass": 8028,
+    "type12_total": 8028,
+    "type6_raw_panel_and_distance_pass": 8624,
+    "type6_total": 8637,
+    "type7_raw_panel_and_distance_pass": 3061,
+    "type7_total": 3087
+  },
+  "temptation_modes_in_frames": {
+    "0": 1367683,
+    "1": 18,
+    "2": 290,
+    "3": 2614,
+    "4": 1094
+  },
+  "temptation_event_vs_nonzero_frame_mode": {
+    "event_False:mode_False": 8185,
+    "event_True:mode_True": 815
+  },
+  "blocked_states": {
+    "-1": 1355127,
+    "0": 1646,
+    "1": 1831,
+    "2": 2030,
+    "3": 1922,
+    "4": 2100,
+    "5": 1836,
+    "6": 1882,
+    "7": 1913,
+    "8": 1412
+  },
+  "frame_dts": {
+    "0.0666": 65419,
+    "1.0656": 82387,
+    "1.0657": 3605
+  },
+  "bad_start_delay_sec": {
+    "with_BadStart_event": {
+      "count": 1548,
+      "min": 0.080019,
+      "p25": 0.084425,
+      "median": 0.089035,
+      "p75": 0.094446,
+      "p90": 0.0982,
+      "p99": 0.1,
+      "max": 0.1,
+      "mean": 0.089533
+    },
+    "without_BadStart_event": {
+      "count": 7452,
+      "min": 2e-06,
+      "p25": 0.017765,
+      "median": 0.035088,
+      "p75": 0.057273,
+      "p90": 0.070663,
+      "p99": 0.079053,
+      "max": 0.079945,
+      "mean": 0.037345
+    }
+  },
+  "guts_wiz_order_checks": {
+    "guts_total": 9000,
+    "wiz_total": 9000,
+    "guts_descending_ordinal_match": 3434,
+    "wiz_descending_ordinal_match": 2269
+  },
+  "overtake_position_sign_changes_by_5pct_distance_bin": {
+    "0": {
+      "count": 15230,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            6,
+            8
+          ],
+          "time_sec": 0.1998,
+          "distance_m": 0.697,
+          "distance_rate": 0.000697
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            3,
+            5
+          ],
+          "time_sec": 0.333,
+          "distance_m": 2.5231,
+          "distance_rate": 0.002523
+        }
+      ]
+    },
+    "1": {
+      "count": 4022,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            6
+          ],
+          "time_sec": 3.196801,
+          "distance_m": 55.3417,
+          "distance_rate": 0.055342
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            3,
+            6
+          ],
+          "time_sec": 3.196801,
+          "distance_m": 55.4208,
+          "distance_rate": 0.055421
+        }
+      ]
+    },
+    "2": {
+      "count": 2755,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            2
+          ],
+          "time_sec": 6.393597,
+          "distance_m": 119.0694,
+          "distance_rate": 0.119069
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            2,
+            3
+          ],
+          "time_sec": 6.393597,
+          "distance_m": 119.5418,
+          "distance_rate": 0.119542
+        }
+      ]
+    },
+    "3": {
+      "count": 1811,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            6,
+            8
+          ],
+          "time_sec": 8.524792,
+          "distance_m": 167.0747,
+          "distance_rate": 0.167075
+        },
+        {
+          "packet": "0002-10301.msgpack",
+          "pair": [
+            4,
+            6
+          ],
+          "time_sec": 8.524792,
+          "distance_m": 168.8231,
+          "distance_rate": 0.168823
+        }
+      ]
+    },
+    "4": {
+      "count": 1541,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            3,
+            4
+          ],
+          "time_sec": 10.655987,
+          "distance_m": 211.4471,
+          "distance_rate": 0.211447
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            4,
+            7
+          ],
+          "time_sec": 10.655987,
+          "distance_m": 211.3993,
+          "distance_rate": 0.211399
+        }
+      ]
+    },
+    "5": {
+      "count": 1569,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            4,
+            7
+          ],
+          "time_sec": 12.787182,
+          "distance_m": 260.2768,
+          "distance_rate": 0.260277
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            7,
+            8
+          ],
+          "time_sec": 13.852779,
+          "distance_m": 284.5652,
+          "distance_rate": 0.284565
+        }
+      ]
+    },
+    "6": {
+      "count": 1535,
+      "examples": [
+        {
+          "packet": "0004-10302.msgpack",
+          "pair": [
+            3,
+            6
+          ],
+          "time_sec": 19.180813,
+          "distance_m": 380.4216,
+          "distance_rate": 0.317018
+        },
+        {
+          "packet": "0004-10302.msgpack",
+          "pair": [
+            3,
+            8
+          ],
+          "time_sec": 20.246426,
+          "distance_m": 402.7068,
+          "distance_rate": 0.335589
+        }
+      ]
+    },
+    "7": {
+      "count": 1492,
+      "examples": [
+        {
+          "packet": "0002-10301.msgpack",
+          "pair": [
+            1,
+            6
+          ],
+          "time_sec": 17.049587,
+          "distance_m": 359.2528,
+          "distance_rate": 0.359253
+        },
+        {
+          "packet": "0002-10301.msgpack",
+          "pair": [
+            1,
+            4
+          ],
+          "time_sec": 18.1152,
+          "distance_m": 382.4438,
+          "distance_rate": 0.382444
+        }
+      ]
+    },
+    "8": {
+      "count": 1563,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            3,
+            4
+          ],
+          "time_sec": 20.246426,
+          "distance_m": 424.1924,
+          "distance_rate": 0.424192
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            6,
+            7
+          ],
+          "time_sec": 20.246426,
+          "distance_m": 428.3676,
+          "distance_rate": 0.428368
+        }
+      ]
+    },
+    "9": {
+      "count": 1517,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            3,
+            8
+          ],
+          "time_sec": 22.377651,
+          "distance_m": 472.573,
+          "distance_rate": 0.472573
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            5,
+            7
+          ],
+          "time_sec": 22.377651,
+          "distance_m": 477.0225,
+          "distance_rate": 0.477023
+        }
+      ]
+    },
+    "10": {
+      "count": 1797,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            4
+          ],
+          "time_sec": 24.508877,
+          "distance_m": 517.6284,
+          "distance_rate": 0.517628
+        },
+        {
+          "packet": "0005-10501.msgpack",
+          "pair": [
+            1,
+            7
+          ],
+          "time_sec": 29.836941,
+          "distance_m": 621.7671,
+          "distance_rate": 0.518139
+        }
+      ]
+    },
+    "11": {
+      "count": 1978,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            3
+          ],
+          "time_sec": 26.640102,
+          "distance_m": 568.4944,
+          "distance_rate": 0.568494
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            1,
+            4
+          ],
+          "time_sec": 26.640102,
+          "distance_m": 566.2289,
+          "distance_rate": 0.566229
+        }
+      ]
+    },
+    "12": {
+      "count": 1836,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            1
+          ],
+          "time_sec": 28.771328,
+          "distance_m": 618.2926,
+          "distance_rate": 0.618293
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            1,
+            6
+          ],
+          "time_sec": 28.771328,
+          "distance_m": 618.3407,
+          "distance_rate": 0.618341
+        }
+      ]
+    },
+    "13": {
+      "count": 2086,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            1
+          ],
+          "time_sec": 30.902554,
+          "distance_m": 666.6997,
+          "distance_rate": 0.6667
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            6,
+            8
+          ],
+          "time_sec": 30.902554,
+          "distance_m": 664.4915,
+          "distance_rate": 0.664492
+        }
+      ]
+    },
+    "14": {
+      "count": 2163,
+      "examples": [
+        {
+          "packet": "0002-10301.msgpack",
+          "pair": [
+            4,
+            7
+          ],
+          "time_sec": 34.099392,
+          "distance_m": 743.3491,
+          "distance_rate": 0.743349
+        },
+        {
+          "packet": "0004-10302.msgpack",
+          "pair": [
+            1,
+            5
+          ],
+          "time_sec": 40.493069,
+          "distance_m": 850.7662,
+          "distance_rate": 0.708972
+        }
+      ]
+    },
+    "15": {
+      "count": 1503,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            5
+          ],
+          "time_sec": 35.165005,
+          "distance_m": 770.5456,
+          "distance_rate": 0.770546
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            1,
+            7
+          ],
+          "time_sec": 35.165005,
+          "distance_m": 769.0325,
+          "distance_rate": 0.769033
+        }
+      ]
+    },
+    "16": {
+      "count": 1239,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            1
+          ],
+          "time_sec": 37.29623,
+          "distance_m": 827.3973,
+          "distance_rate": 0.827397
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            5
+          ],
+          "time_sec": 37.29623,
+          "distance_m": 827.1534,
+          "distance_rate": 0.827153
+        }
+      ]
+    },
+    "17": {
+      "count": 1339,
+      "examples": [
+        {
+          "packet": "0004-10302.msgpack",
+          "pair": [
+            2,
+            6
+          ],
+          "time_sec": 47.952358,
+          "distance_m": 1029.7691,
+          "distance_rate": 0.858141
+        },
+        {
+          "packet": "0005-10501.msgpack",
+          "pair": [
+            1,
+            5
+          ],
+          "time_sec": 47.952358,
+          "distance_m": 1036.7536,
+          "distance_rate": 0.863961
+        }
+      ]
+    },
+    "18": {
+      "count": 1362,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            5
+          ],
+          "time_sec": 40.493069,
+          "distance_m": 917.8733,
+          "distance_rate": 0.917873
+        },
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            0,
+            7
+          ],
+          "time_sec": 41.558681,
+          "distance_m": 948.9259,
+          "distance_rate": 0.948926
+        }
+      ]
+    },
+    "19": {
+      "count": 1303,
+      "examples": [
+        {
+          "packet": "0001-10301.msgpack",
+          "pair": [
+            1,
+            7
+          ],
+          "time_sec": 42.624294,
+          "distance_m": 979.699,
+          "distance_rate": 0.979699
+        },
+        {
+          "packet": "0003-10302.msgpack",
+          "pair": [
+            3,
+            4
+          ],
+          "time_sec": 52.214809,
+          "distance_m": 1145.7362,
+          "distance_rate": 0.95478
+        }
+      ]
+    },
+    "20": {
+      "count": 887,
+      "examples": [
+        {
+          "packet": "0003-10302.msgpack",
+          "pair": [
+            2,
+            3
+          ],
+          "time_sec": 54.279434,
+          "distance_m": 1201.7224,
+          "distance_rate": 1.001435
+        },
+        {
+          "packet": "0003-10302.msgpack",
+          "pair": [
+            0,
+            5
+          ],
+          "time_sec": 55.145245,
+          "distance_m": 1240.3803,
+          "distance_rate": 1.03365
+        }
+      ]
+    },
+    "21": {
+      "count": 50,
+      "examples": [
+        {
+          "packet": "0060-10301.msgpack",
+          "pair": [
+            1,
+            3
+          ],
+          "time_sec": 45.954334,
+          "distance_m": 1061.3818,
+          "distance_rate": 1.061382
+        },
+        {
+          "packet": "0292-10807.msgpack",
+          "pair": [
+            0,
+            8
+          ],
+          "time_sec": 99.832329,
+          "distance_m": 2101.1138,
+          "distance_rate": 1.050557
+        }
+      ]
+    },
+    "22": {
+      "count": 1,
+      "examples": [
+        {
+          "packet": "0839-10301.msgpack",
+          "pair": [
+            4,
+            6
+          ],
+          "time_sec": 50.682991,
+          "distance_m": 1114.3567,
+          "distance_rate": 1.114357
+        }
+      ]
+    }
+  },
+  "privacy": "No viewer/trainer/session/account identifiers emitted."
+}

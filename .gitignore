@@ -25,3 +25,6 @@ local/
 !track_model/il2cpp/interface-impl-scan.json
 !track_model/data/**/*.json
 !track_model/data/**/*.md
+!track_model/analysis/jp1000/*.json
+!track_model/analysis/jp1000/*.jsonl
+!track_model/analysis/jp1000/*.csv
