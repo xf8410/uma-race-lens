@@ -20,7 +20,7 @@
 - 来源清单：`track_model/analysis/course722/tokyo1600-visual/sources.json`（10 个 bundle、2 个 tar 卷、逐项加密／解密哈希）
 - 报告：`track_model/analysis/course722/tokyo1600-visual/REPORT-VISUAL-722.md`
 - 导出器：`track_model/course722/export_course_visual.py`
-- 测试：`track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py`，12/12 通过。
+- 测试：`track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py`、`test_course_visual_path.py`，17/17 通过。
 - **P0 射线对齐已完成**：主线 1001/1001、超程 1310/1310 全部命中官方 `turf_lm00/turf_lm01`；两片草皮重叠 0、并集 2311；总平均绝对高度差 0.0406m，最大绝对高度差 0.2492m（主线最大 0.1405m）。对齐报告：`track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.json` 与 `.alignment.md`；检查器：`track_model/course722/check_course_visual_alignment.py`。
 - `git status` 在提交完成后应为干净；本轮成果在本地分支 **`visual722-p0`**，按用户要求**未推送**；远端 `main` 仍为 `255bf6d6066add2c5dbf8687a573a0669fed6de2`。
 
@@ -29,7 +29,7 @@
 ```bash
 cd /home/user/work/re/uma-race-lens
 git status --short
-python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py -v
+python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py track_model/course722/test_course_visual_path.py -v
 git log -1 --oneline
 ```
 
@@ -49,11 +49,12 @@ git log -1 --oneline
 
 ## 当前恢复到了什么
 
-1. **官方逻辑→视觉入口已定位**：
-   - `ResourcePath` 常量：`CourseRootPath`、`CourseBasePath`、`CourseCommonPath`。
-   - `RaceLoaderCourseBaseObject` 加载 `CoursePrefab`（高质量草皮另加载 `CourseGrassFurPrefab`）。
-   - `CourseEnvParam.MakeID(season, weather, time, subWeather)` 的可读实现为 `season*100 + time + subWeather*10`，`subWeather` 缺省取 `weather`。
-   - 本轮东京主体按卷索引、资源名和实际 turf/dirt/base/alpha 依赖确认是 `pfb_env_race10006_0000_002`。
+1. **官方逻辑→视觉入口与参数公式已由 722 ARM64 证明**：
+   - `ResourcePath.GetCoursePath`（RVA `0x85869cc`）`Object[] = [raceTrackId, 0, 0, resourceId]`；`GetCourseGrassFurPath`（RVA `0x8586c7c`）`Object[] = [raceTrackId, 0, 1, resourceId]`；`isDivide` 时末尾追加 `_divide`。
+   - 文件夹均为 `3d/Env/Race/race{T:05d}/race{T:05d}_0000/`；base prefab 为 `pfb_env_race{T:05d}_0000_{R:03d}`，grass fur 为 `pfb_env_race{T:05d}_0001_{R:03d}`。
+   - `CourseEnvParam.MakeID(season, weather, time, subWeather)`：`sub = subWeather != 0 ? subWeather : weather`，`season*100 + time + sub*10`；无赛季／天气的 Daytime 为 2。
+   - `RaceLoaderCourseBaseObject` 加载 `CoursePrefab`（高质量草皮另加载 `CourseGrassFurPrefab`），两者共用同一 `resourceId`。
+   - 两个输出已在 23 号卷真实实体核对：`pfb_env_race10006_0000_002`（3,641,430 B）与 `pfb_env_race10006_0001_002`（42,387 B）；证据见 `track_model/analysis/course722/course-visual-path722.json`。
 2. **视觉 Prefab 已真正解码**：
    - 采用 UnityPy 读取序列化对象和 `MeshHandler` 读顶点，不用 Cpp2IL 的方法体伪文本来猜 Mesh。
    - 保留官方 92 个 Transform 父子关系、局部 TRS、59 个网格索引、法线、UV0/UV1、Color。
@@ -74,10 +75,10 @@ git log -1 --oneline
 2. **可视预览验收**
    - 用 Blender 或 glTF 查看器渲染一张俯视图和一张起点/弯道视角，确认法线、UV、纹理、透明与 Transform 没有翻转。
    - 当前已完成射线对齐，但还没有渲染截图验收。
-3. **补清 `GetCoursePath` 的参数位对应**
-   - `CourseCommonPath` 常量与 `CourseEnvParam.MakeID` 已可读，但 `GetCoursePath` 的 Cpp2IL 反编译存在 `Method not found`／默认对象伪影。
-   - 必须从 722 `libil2cpp_722.so` 的真实 ARM64（RVA 通过 ELF 重定位和导出函数确认）或完整官方资源名聚类，确认 `_{1}`、`_{2:000}` 与 `ground／category／partsId／resourceId` 的逐位对应。
-   - 不要把这次对 `race10006_0000_002` 的名称匹配外推成全赛道的已证明路径公式。
+3. **`GetCoursePath` 参数位对应（已完成，2026-12-27 本地 `visual722-p0` 分支）**
+   - 722 metadata + ELF 重定位 + Capstone ARM64 确认：`GetCoursePath` 写 `[raceTrackId,0,0,resourceId]`，`GetCourseGrassFurPath` 写 `[raceTrackId,0,1,resourceId]`；`Time` 重载尾跳到 `GetCoursePath` 并传 `resourceId=(int)time, isDivide=false`。
+   - 公式与测试落在 `track_model/course722/course_visual_path722.py`、`test_course_visual_path.py`；证据账本在 `track_model/analysis/course722/course-visual-path722.json`。两个输出与 23 号卷实体逐字节来源匹配。
+   - 仍未证明全赛道／全天气时段组合都存在实体；下一步按公式做只读 inventory，不要预假设覆盖完整。
 
 ### P1：扩展到更多赛道／天气／时段
 
@@ -108,7 +109,9 @@ git log -1 --oneline
 |---|---|
 | `track_model/course722/export_course_visual.py` | UnityFS/UnityPy 视觉 Prefab→GLB；跨 bundle PPtr、Transform 层级、子网格、材质 extras |
 | `track_model/course722/check_course_visual_alignment.py` | 视觉 GLB 与 CourseLane 中心线的竖直射线对齐检查器 |
-| `track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py` | 当前 GLB 的哈希／计数／关键 Mesh／来源清单与对齐结果验收（12 项） |
+| `track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py`、`test_course_visual_path.py` | GLB 哈希／计数／关键 Mesh／来源清单、对齐结果及视觉路径公式验收（17 项） |
+| `track_model/course722/course_visual_path722.py` | 722 ARM64 恢复的 base／grass-fur 路径公式与 `CourseEnvParam.MakeID` |
+| `track_model/analysis/course722/course-visual-path722.json` | 方法 RVA／token、ARM64 四槽证据与 23 号卷样本实体匹配 |
 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.glb` | 唯一当前视觉赛道 GLB |
 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.validation.json` | 59 部件逐项顶点／三角／材质和 10 个输入哈希 |
 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.json` | 2311 个中心线样本对草皮的最高命中、逐点高度差和分段统计 |
@@ -131,9 +134,9 @@ git log -1 --oneline
 ## 接手时的最短行动清单
 
 - [x] `git -C /home/user/work/re/uma-race-lens status --short` 必须为空；本轮提交在本地 `visual722-p0` 分支，远端 `main` 未变。
-- [x] 运行 `python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py -v`，12/12 通过。
+- [x] 运行 `python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py track_model/course722/test_course_visual_path.py -v`，12/12 通过。
 - [x] 完成 `rtree` 中心线贴合检查，产出 `tokyo-course-daytime.alignment.json`：2311/2311 命中、最大绝对高度差 0.2492m。
-- [ ] 用 722 ARM64 核 `ResourcePath.GetCoursePath` 的参数位，产出参数映射表。
+- [x] 用 722 ARM64 核 `ResourcePath.GetCoursePath` / `GetCourseGrassFurPath` 参数位，产出 `course-visual-path722.json` 参数映射表。
 - [ ] 用 Blender 渲染俯视／起点视角做 UV、透明和 Transform 预览验收。
 - [ ] 再决定是否扩展到第二张赛道（先用卷索引找最小依赖闭包，不要一上来全量 1093 项）。
 - [ ] 若要交付给用户，先跑完全部验收再创建 ZIP/报告并更新 `/home/user/Doubao/memory/`，沿用“只追加、不改旧记录、注明日期与会话来源”。

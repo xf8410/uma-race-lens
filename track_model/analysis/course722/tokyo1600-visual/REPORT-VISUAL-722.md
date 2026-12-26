@@ -17,7 +17,9 @@
 | 中心线对齐检查器 | `track_model/course722/check_course_visual_alignment.py` | 世界变换后的竖直射线；按主赛程／超程和 200m 分段统计高度差 |
 | 对齐验证账本 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.json` | 2311 个逐点命中、两片草皮分配、分段高度误差与全局统计 |
 | 对齐摘要 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.md` | 主线 1001/1001、超程 1310/1310 命中；平均绝对高度差 0.0406m |
-| 验收测试 | `track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py` | 共 12 项测试通过 |
+| 视觉路径公式 | `track_model/course722/course_visual_path722.py` | 722 ARM64 恢复的 `GetCoursePath` / `GetCourseGrassFurPath` / `CourseEnvParam.MakeID` |
+| 路径证据账本 | `track_model/analysis/course722/course-visual-path722.json` | 方法 RVA／token、四槽参数、格式串与 23 号卷实体匹配 |
+| 验收测试 | `track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py`、`test_course_visual_path.py` | 共 17 项测试通过 |
 
 GLB 汇总：**92 个 GameObject / Transform，59 个 MeshFilter / MeshRenderer / Mesh，219,220 顶点，178,164 三角形，11 个实际使用材质，5 张内嵌 PNG 主贴图，1 个根节点**。独立使用 `trimesh` 强制关闭处理（`process=False`）加载可得到 59 个 geometry，与报告一致。
 
@@ -54,17 +56,44 @@ GLB 汇总：**92 个 GameObject / Transform，59 个 MeshFilter / MeshRenderer 
 - 其他候选层 `base_lm`、`dirt_lm`、`terrain_base` 的竖直射线命中均为 0，说明本赛道逻辑线由 `turf` 草皮层承载，不是外围地形或泥地层。
 - 详细逐点数据包含每个样本的 `center_xyz`、`surface_y`、`surface_mesh`、`surface_height_error_m`，见 `tokyo-course-daytime.alignment.json`。
 
+## 视觉路径参数恢复（已完成）
+
+使用 722 `metadata722.dat` + `libil2cpp_722.so` 的真实 ARM64 方法体恢复，不采信 Cpp2IL 对参数列表的伪影：
+
+- `ResourcePath.GetCoursePath(int raceTrackId, int resourceId, bool isDivide)`：RVA `0x85869cc`，method 63295，token `0x600f740`。
+- `ResourcePath.GetCourseGrassFurPath(int raceTrackId, int resourceId, bool isDivide)`：RVA `0x8586c7c`，method 63296，token `0x600f741`。
+- `ResourcePath.GetCoursePath(int raceTrackId, RaceDefine.Time time)`：RVA `0x8587170`，method 63298，token `0x600f743`；只把 `w2=wzr` 后尾跳到 `0x85869cc`，所以 `resourceId=(int)time`、`isDivide=false`。
+
+`GetCoursePath` 在正常与 divide 两个分支都把 `Object[]` 写成 `[raceTrackId, 0, 0, resourceId]`；`GetCourseGrassFurPath` 写成 `[raceTrackId, 0, 1, resourceId]`。因此路径固定为：
+
+```text
+base:      3d/Env/Race/race{T:05d}/race{T:05d}_0000/pfb_env_race{T:05d}_0000_{R:03d}
+grass fur: 3d/Env/Race/race{T:05d}/race{T:05d}_0000/pfb_env_race{T:05d}_0001_{R:03d}
+divide:    上述任一路径末尾追加 _divide
+```
+
+文件夹 `race{T}_0000` 是两者共用的；`0000` / `0001` 是 prefab 文件名中的第三段，不是另一个文件夹。`CourseEnvParam.MakeID(season, weather, time, subWeather=0)` 计算 `subWeather = subWeather != 0 ? subWeather : weather; season*100 + time + subWeather*10`；无赛季、无天气、`Daytime=2` 时 `resourceId=2`。
+
+用 23 号卷实际索引核对，两个输出都命中实体且哈希／大小一致：
+
+| 方法 | 输出（归档小写名） | 大小 | 加密 SHA-256 |
+|---|---|---:|---|
+| `GetCoursePath(10006,2,false)` | `3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002` | 3,641,430 B | `c985b684...f092` |
+| `GetCourseGrassFurPath(10006,2,false)` | `3d/env/race/race10006/race10006_0000/pfb_env_race10006_0001_002` | 42,387 B | `12f68597...14ac` |
+
+`RaceLoaderCourseBaseObject` 的 `Load/LoadSync` 使用同一 `resourceId` 和 `_isDivideModel` 分别调用 base 与 grass-fur 路径，和上述公式一致。完整 RVA、逐条 ARM64 槽位证据及样本条目见 `track_model/analysis/course722/course-visual-path722.json`。
+
 ## 本轮验证结果
 
 - 10 个 bundle 的加密大小／SHA-256 均与官方 `vol-*.json` 一致，解密后前 7 字节均为 `UnityFS`。
 - `export_course_visual.py` 对全部 59 个 `MeshRenderer` 完成 MeshFilter→Mesh、Renderer→Material 的跨文件和同文件 PPtr 解析；无未解析引用，脚本输出 `unresolved optional references=0`。
 - 材质依赖递归补齐后，11 个材质全部绑定成功；其中东京草地的 `turf00_lm00/lm01` 来自 26 号卷的外部材质包，草地主贴图和副贴图来自 23 号卷。
 - `trimesh` 独立加载成功，59 个 geometry 与报告一致；GLB 文件 SHA-256 与报告一致。
-- `python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py -v`：12/12 通过。
+- `python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py test_course_visual_path.py -v`：17/17 通过。
 
 ## 尚未完成
 
-1. **722 参数化路径的完整对应**：`ResourcePath` 的 `CourseRootPath` / `CourseBasePath` / `CourseCommonPath` 常量和 `CourseEnvParam.MakeID` 已定位，但 Cpp2IL 的 `GetCoursePath` 仍有参数装配伪影；`pfb_env_race10006_0000_002` 是依据卷索引、名称和实际 turf/dirt/base 依赖确认的东京白天主体，不代表 `_{1}`、`_{2:000}` 与 Category/PartsID 的每一位关系已经证明。批量前需用 722 ARM64 或官方资源清单补齐。
+1. **路径参数已恢复，批量覆盖仍待做**：`GetCoursePath` / `GetCourseGrassFurPath` 的四槽参数与字符串公式已由 ARM64 证明，并在 23 号卷真实实体上核对；下一步可据此枚举其他 track、resourceId（时段／天气／赛季）和 `_divide` 分支。尚不能假设每个组合都在当前归档卷中存在。
 2. **其他赛道、天气、时段、草皮 Fur、门闸、观众、树、天空、旗、车等**：本轮只导出一个东京主体 Prefab；全量视觉资源索引中 `/pfb_env_race` 共 1,093 项，不能把东京的依赖集合外推到其他赛道。
 3. **渲染预览验收**：已完成射线对齐与 `trimesh` 加载，但还没有 Blender 俯视／起点视角截图来确认 UV 朝向、透明和 Transform 在实机风格渲染下的表现。
 4. **官方 Shader 视觉复现**：目前是 glTF PBR 近似，需要另行处理 `shader` 包、`_LightTex`、`_SubTex`、光照探针与材质变体，不能把当前 GLB 当作实机画面等价物。
