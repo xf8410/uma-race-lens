@@ -94,7 +94,8 @@
    "venue": "札幌",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10001
   },
   {
    "course_id": 10102,
@@ -181,7 +182,8 @@
    "venue": "札幌",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10001
   },
   {
    "course_id": 10103,
@@ -289,7 +291,8 @@
    "venue": "札幌",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10001
   },
   {
    "course_id": 10104,
@@ -381,7 +384,8 @@
    "venue": "札幌",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10001
   },
   {
    "course_id": 10105,
@@ -496,7 +500,8 @@
    "venue": "札幌",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10001
   },
   {
    "course_id": 10106,
@@ -564,7 +569,8 @@
    "venue": "札幌",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10001
   },
   {
    "course_id": 10107,
@@ -656,7 +662,8 @@
    "venue": "札幌",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10001
   },
   {
    "course_id": 10108,
@@ -759,7 +766,8 @@
    "venue": "札幌",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10001
   },
   {
    "course_id": 10201,
@@ -832,7 +840,8 @@
    "venue": "函館",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10002
   },
   {
    "course_id": 10202,
@@ -922,7 +931,8 @@
    "venue": "函館",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10002
   },
   {
    "course_id": 10203,
@@ -1024,7 +1034,8 @@
    "venue": "函館",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10002
   },
   {
    "course_id": 10204,
@@ -1126,7 +1137,8 @@
    "venue": "函館",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10002
   },
   {
    "course_id": 10205,
@@ -1239,7 +1251,8 @@
    "venue": "函館",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10002
   },
   {
    "course_id": 10206,
@@ -1307,7 +1320,8 @@
    "venue": "函館",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10002
   },
   {
    "course_id": 10207,
@@ -1417,7 +1431,8 @@
    "venue": "函館",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10002
   },
   {
    "course_id": 10208,
@@ -1515,7 +1530,8 @@
    "venue": "函館",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10002
   },
   {
    "course_id": 10301,
@@ -1603,7 +1619,8 @@
    "venue": "新潟",
    "surface": "芝",
    "rotation": "直線",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10003
   },
   {
    "course_id": 10302,
@@ -1671,7 +1688,8 @@
    "venue": "新潟",
    "surface": "芝",
    "rotation": "左回り（内）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10003
   },
   {
    "course_id": 10303,
@@ -1764,7 +1782,8 @@
    "venue": "新潟",
    "surface": "芝",
    "rotation": "左回り（内）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10003
   },
   {
    "course_id": 10304,
@@ -1867,7 +1886,8 @@
    "venue": "新潟",
    "surface": "芝",
    "rotation": "左回り（外）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10003
   },
   {
    "course_id": 10305,
@@ -1954,7 +1974,8 @@
    "venue": "新潟",
    "surface": "芝",
    "rotation": "左回り（外）",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10003
   },
   {
    "course_id": 10306,
@@ -2037,7 +2058,8 @@
    "venue": "新潟",
    "surface": "芝",
    "rotation": "左回り（内）",
-   "bonus": "スタミナ、パワー"
+   "bonus": "スタミナ、パワー",
+   "race_track_id": 10003
   },
   {
    "course_id": 10307,
@@ -2132,7 +2154,8 @@
    "venue": "新潟",
    "surface": "芝",
    "rotation": "左回り（外）",
-   "bonus": "スタミナ、パワー"
+   "bonus": "スタミナ、パワー",
+   "race_track_id": 10003
   },
   {
    "course_id": 10308,
@@ -2215,7 +2238,8 @@
    "venue": "新潟",
    "surface": "芝",
    "rotation": "左回り（内）",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10003
   },
   {
    "course_id": 10309,
@@ -2298,7 +2322,8 @@
    "venue": "新潟",
    "surface": "芝",
    "rotation": "左回り（内）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10003
   },
   {
    "course_id": 10310,
@@ -2375,7 +2400,8 @@
    "venue": "新潟",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10003
   },
   {
    "course_id": 10311,
@@ -2475,7 +2501,8 @@
    "venue": "新潟",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "賢さ"
+   "bonus": "賢さ",
+   "race_track_id": 10003
   },
   {
    "course_id": 10312,
@@ -2573,7 +2600,8 @@
    "venue": "新潟",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10003
   },
   {
    "course_id": 10401,
@@ -2663,7 +2691,8 @@
    "venue": "福島",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10004
   },
   {
    "course_id": 10402,
@@ -2776,7 +2805,8 @@
    "venue": "福島",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10004
   },
   {
    "course_id": 10403,
@@ -2889,7 +2919,8 @@
    "venue": "福島",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10004
   },
   {
    "course_id": 10404,
@@ -2997,7 +3028,8 @@
    "venue": "福島",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10004
   },
   {
    "course_id": 10405,
@@ -3065,7 +3097,8 @@
    "venue": "福島",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10004
   },
   {
    "course_id": 10406,
@@ -3170,7 +3203,8 @@
    "venue": "福島",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10004
   },
   {
    "course_id": 10407,
@@ -3268,7 +3302,8 @@
    "venue": "福島",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10004
   },
   {
    "course_id": 10501,
@@ -3411,7 +3446,8 @@
    "venue": "中山",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10005
   },
   {
    "course_id": 10502,
@@ -3596,7 +3632,8 @@
    "venue": "中山",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10005
   },
   {
    "course_id": 10503,
@@ -3740,7 +3777,8 @@
    "venue": "中山",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10005
   },
   {
    "course_id": 10504,
@@ -3908,7 +3946,8 @@
    "venue": "中山",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10005
   },
   {
    "course_id": 10505,
@@ -4036,7 +4075,8 @@
    "venue": "中山",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "スタミナ、根性"
+   "bonus": "スタミナ、根性",
+   "race_track_id": 10005
   },
   {
    "course_id": 10506,
@@ -4171,7 +4211,8 @@
    "venue": "中山",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "スタミナ、根性"
+   "bonus": "スタミナ、根性",
+   "race_track_id": 10005
   },
   {
    "course_id": 10507,
@@ -4328,7 +4369,8 @@
    "venue": "中山",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10005
   },
   {
    "course_id": 10508,
@@ -4447,7 +4489,8 @@
    "venue": "中山",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10005
   },
   {
    "course_id": 10509,
@@ -4599,7 +4642,8 @@
    "venue": "中山",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10005
   },
   {
    "course_id": 10510,
@@ -4697,7 +4741,8 @@
    "venue": "中山",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10005
   },
   {
    "course_id": 10511,
@@ -4795,7 +4840,8 @@
    "venue": "中山",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10005
   },
   {
    "course_id": 10601,
@@ -4919,7 +4965,8 @@
    "venue": "東京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スタミナ、パワー"
+   "bonus": "スタミナ、パワー",
+   "race_track_id": 10006
   },
   {
    "course_id": 10602,
@@ -5091,7 +5138,8 @@
    "venue": "東京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スタミナ、根性"
+   "bonus": "スタミナ、根性",
+   "race_track_id": 10006
   },
   {
    "course_id": 10603,
@@ -5249,7 +5297,8 @@
    "venue": "東京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10006
   },
   {
    "course_id": 10604,
@@ -5391,7 +5440,8 @@
    "venue": "東京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10006
   },
   {
    "course_id": 10605,
@@ -5489,7 +5539,8 @@
    "venue": "東京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10006
   },
   {
    "course_id": 10606,
@@ -5633,7 +5684,8 @@
    "venue": "東京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10006
   },
   {
    "course_id": 10607,
@@ -5753,7 +5805,8 @@
    "venue": "東京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10006
   },
   {
    "course_id": 10608,
@@ -5890,7 +5943,8 @@
    "venue": "東京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10006
   },
   {
    "course_id": 10609,
@@ -5968,7 +6022,8 @@
    "venue": "東京",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10006
   },
   {
    "course_id": 10610,
@@ -6095,7 +6150,8 @@
    "venue": "東京",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10006
   },
   {
    "course_id": 10611,
@@ -6246,7 +6302,8 @@
    "venue": "東京",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スピード、スタミナ"
+   "bonus": "スピード、スタミナ",
+   "race_track_id": 10006
   },
   {
    "course_id": 10612,
@@ -6364,7 +6421,8 @@
    "venue": "東京",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10006
   },
   {
    "course_id": 10613,
@@ -6447,7 +6505,8 @@
    "venue": "東京",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10006
   },
   {
    "course_id": 10701,
@@ -6542,7 +6601,8 @@
    "venue": "中京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10007
   },
   {
    "course_id": 10702,
@@ -6637,7 +6697,8 @@
    "venue": "中京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10007
   },
   {
    "course_id": 10703,
@@ -6750,7 +6811,8 @@
    "venue": "中京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10007
   },
   {
    "course_id": 10704,
@@ -6873,7 +6935,8 @@
    "venue": "中京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10007
   },
   {
    "course_id": 10705,
@@ -6976,7 +7039,8 @@
    "venue": "中京",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10007
   },
   {
    "course_id": 10706,
@@ -7044,7 +7108,8 @@
    "venue": "中京",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10007
   },
   {
    "course_id": 10707,
@@ -7147,7 +7212,8 @@
    "venue": "中京",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10007
   },
   {
    "course_id": 10708,
@@ -7270,7 +7336,8 @@
    "venue": "中京",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10007
   },
   {
    "course_id": 10709,
@@ -7353,7 +7420,8 @@
    "venue": "中京",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10007
   },
   {
    "course_id": 10801,
@@ -7480,7 +7548,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10008
   },
   {
    "course_id": 10802,
@@ -7558,7 +7627,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10008
   },
   {
    "course_id": 10803,
@@ -7714,7 +7784,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10008
   },
   {
    "course_id": 10804,
@@ -7797,7 +7868,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10008
   },
   {
    "course_id": 10805,
@@ -7950,7 +8022,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10008
   },
   {
    "course_id": 10806,
@@ -8079,7 +8152,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10008
   },
   {
    "course_id": 10807,
@@ -8221,7 +8295,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10008
   },
   {
    "course_id": 10808,
@@ -8344,7 +8419,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10008
   },
   {
    "course_id": 10809,
@@ -8459,7 +8535,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10008
   },
   {
    "course_id": 10810,
@@ -8604,7 +8681,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "パワー、賢さ"
+   "bonus": "パワー、賢さ",
+   "race_track_id": 10008
   },
   {
    "course_id": 10811,
@@ -8741,7 +8819,8 @@
    "venue": "京都",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10008
   },
   {
    "course_id": 10812,
@@ -8852,7 +8931,8 @@
    "venue": "京都",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10008
   },
   {
    "course_id": 10813,
@@ -8968,7 +9048,8 @@
    "venue": "京都",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10008
   },
   {
    "course_id": 10814,
@@ -9094,7 +9175,8 @@
    "venue": "京都",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10008
   },
   {
    "course_id": 10815,
@@ -9204,7 +9286,8 @@
    "venue": "京都",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10008
   },
   {
    "course_id": 10901,
@@ -9315,7 +9398,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10009
   },
   {
    "course_id": 10902,
@@ -9434,7 +9518,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10009
   },
   {
    "course_id": 10903,
@@ -9601,7 +9686,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10009
   },
   {
    "course_id": 10904,
@@ -9712,7 +9798,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10009
   },
   {
    "course_id": 10905,
@@ -9872,7 +9959,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "根性"
+   "bonus": "根性",
+   "race_track_id": 10009
   },
   {
    "course_id": 10906,
@@ -9992,7 +10080,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10009
   },
   {
    "course_id": 10907,
@@ -10104,7 +10193,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10009
   },
   {
    "course_id": 10908,
@@ -10207,7 +10297,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（外）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10009
   },
   {
    "course_id": 10909,
@@ -10334,7 +10425,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（内）",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10009
   },
   {
    "course_id": 10910,
@@ -10412,7 +10504,8 @@
    "venue": "阪神",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10009
   },
   {
    "course_id": 10911,
@@ -10531,7 +10624,8 @@
    "venue": "阪神",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10009
   },
   {
    "course_id": 10912,
@@ -10654,7 +10748,8 @@
    "venue": "阪神",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10009
   },
   {
    "course_id": 10913,
@@ -10774,7 +10869,8 @@
    "venue": "阪神",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "スタミナ、パワー"
+   "bonus": "スタミナ、パワー",
+   "race_track_id": 10009
   },
   {
    "course_id": 10914,
@@ -10892,7 +10988,8 @@
    "venue": "阪神",
    "surface": "芝",
    "rotation": "右回り（外→内）",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10009
   },
   {
    "course_id": 11001,
@@ -10998,7 +11095,8 @@
    "venue": "小倉",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10010
   },
   {
    "course_id": 11002,
@@ -11103,7 +11201,8 @@
    "venue": "小倉",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10010
   },
   {
    "course_id": 11003,
@@ -11200,7 +11299,8 @@
    "venue": "小倉",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10010
   },
   {
    "course_id": 11004,
@@ -11303,7 +11403,8 @@
    "venue": "小倉",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10010
   },
   {
    "course_id": 11005,
@@ -11371,7 +11472,8 @@
    "venue": "小倉",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10010
   },
   {
    "course_id": 11006,
@@ -11468,7 +11570,8 @@
    "venue": "小倉",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10010
   },
   {
    "course_id": 11007,
@@ -11566,7 +11669,8 @@
    "venue": "小倉",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10010
   },
   {
    "course_id": 11101,
@@ -11659,7 +11763,8 @@
    "venue": "大井",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "根性、賢さ"
+   "bonus": "根性、賢さ",
+   "race_track_id": 10101
   },
   {
    "course_id": 11102,
@@ -11772,7 +11877,8 @@
    "venue": "大井",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10101
   },
   {
    "course_id": 11103,
@@ -11888,7 +11994,8 @@
    "venue": "大井",
    "surface": "ダート",
    "rotation": "右回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10101
   },
   {
    "course_id": 11201,
@@ -11935,7 +12042,8 @@
    "venue": "ロンシャン",
    "surface": "芝",
    "rotation": "直線",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10201
   },
   {
    "course_id": 11202,
@@ -11982,7 +12090,8 @@
    "venue": "ロンシャン",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10201
   },
   {
    "course_id": 11203,
@@ -12095,7 +12204,8 @@
    "venue": "ロンシャン",
    "surface": "芝",
    "rotation": "右回り",
-   "bonus": "スタミナ、パワー"
+   "bonus": "スタミナ、パワー",
+   "race_track_id": 10201
   },
   {
    "course_id": 11301,
@@ -12178,7 +12288,8 @@
    "venue": "川崎",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "賢さ"
+   "bonus": "賢さ",
+   "race_track_id": 10103
   },
   {
    "course_id": 11302,
@@ -12283,7 +12394,8 @@
    "venue": "川崎",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "賢さ"
+   "bonus": "賢さ",
+   "race_track_id": 10103
   },
   {
    "course_id": 11303,
@@ -12406,7 +12518,8 @@
    "venue": "川崎",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スタミナ、賢さ"
+   "bonus": "スタミナ、賢さ",
+   "race_track_id": 10103
   },
   {
    "course_id": 11401,
@@ -12474,7 +12587,8 @@
    "venue": "船橋",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10104
   },
   {
    "course_id": 11402,
@@ -12574,7 +12688,8 @@
    "venue": "船橋",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10104
   },
   {
    "course_id": 11403,
@@ -12679,7 +12794,8 @@
    "venue": "船橋",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "なし"
+   "bonus": "なし",
+   "race_track_id": 10104
   },
   {
    "course_id": 11404,
@@ -12786,7 +12902,8 @@
    "venue": "船橋",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10104
   },
   {
    "course_id": 11501,
@@ -12883,7 +13000,8 @@
    "venue": "盛岡",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10105
   },
   {
    "course_id": 11502,
@@ -12980,7 +13098,8 @@
    "venue": "盛岡",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スタミナ、賢さ"
+   "bonus": "スタミナ、賢さ",
+   "race_track_id": 10105
   },
   {
    "course_id": 11503,
@@ -13078,7 +13197,8 @@
    "venue": "盛岡",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スタミナ、賢さ"
+   "bonus": "スタミナ、賢さ",
+   "race_track_id": 10105
   },
   {
    "course_id": 11504,
@@ -13195,7 +13315,8 @@
    "venue": "盛岡",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10105
   },
   {
    "course_id": 11612,
@@ -13303,7 +13424,8 @@
    "venue": "サンタアニタパーク",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スタミナ"
+   "bonus": "スタミナ",
+   "race_track_id": 10202
   },
   {
    "course_id": 11613,
@@ -13380,7 +13502,8 @@
    "venue": "サンタアニタパーク",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スピード、パワー"
+   "bonus": "スピード、パワー",
+   "race_track_id": 10202
   },
   {
    "course_id": 11614,
@@ -13472,7 +13595,8 @@
    "venue": "サンタアニタパーク",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "賢さ"
+   "bonus": "賢さ",
+   "race_track_id": 10202
   },
   {
    "course_id": 11615,
@@ -13579,7 +13703,8 @@
    "venue": "サンタアニタパーク",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スタミナ、賢さ"
+   "bonus": "スタミナ、賢さ",
+   "race_track_id": 10202
   },
   {
    "course_id": 11616,
@@ -13686,7 +13811,8 @@
    "venue": "サンタアニタパーク",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スタミナ、根性"
+   "bonus": "スタミナ、根性",
+   "race_track_id": 10202
   },
   {
    "course_id": 11617,
@@ -13768,7 +13894,8 @@
    "venue": "サンタアニタパーク",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スピード、パワー"
+   "bonus": "スピード、パワー",
+   "race_track_id": 10202
   },
   {
    "course_id": 11618,
@@ -13850,7 +13977,8 @@
    "venue": "サンタアニタパーク",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10202
   },
   {
    "course_id": 11619,
@@ -13947,7 +14075,8 @@
    "venue": "サンタアニタパーク",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "パワー、賢さ"
+   "bonus": "パワー、賢さ",
+   "race_track_id": 10202
   },
   {
    "course_id": 11620,
@@ -14039,7 +14168,8 @@
    "venue": "サンタアニタパーク",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10202
   },
   {
    "course_id": 11621,
@@ -14136,7 +14266,8 @@
    "venue": "サンタアニタパーク",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "パワー、賢さ"
+   "bonus": "パワー、賢さ",
+   "race_track_id": 10202
   },
   {
    "course_id": 11701,
@@ -14218,7 +14349,8 @@
    "venue": "デルマー",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スピード、パワー"
+   "bonus": "スピード、パワー",
+   "race_track_id": 10203
   },
   {
    "course_id": 11702,
@@ -14310,7 +14442,8 @@
    "venue": "デルマー",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "賢さ"
+   "bonus": "賢さ",
+   "race_track_id": 10203
   },
   {
    "course_id": 11703,
@@ -14417,7 +14550,8 @@
    "venue": "デルマー",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "パワー、賢さ"
+   "bonus": "パワー、賢さ",
+   "race_track_id": 10203
   },
   {
    "course_id": 11704,
@@ -14524,7 +14658,8 @@
    "venue": "デルマー",
    "surface": "芝",
    "rotation": "左回り",
-   "bonus": "スタミナ、根性"
+   "bonus": "スタミナ、根性",
+   "race_track_id": 10203
   },
   {
    "course_id": 11705,
@@ -14606,7 +14741,8 @@
    "venue": "デルマー",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スピード、パワー"
+   "bonus": "スピード、パワー",
+   "race_track_id": 10203
   },
   {
    "course_id": 11706,
@@ -14688,7 +14824,8 @@
    "venue": "デルマー",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "スピード"
+   "bonus": "スピード",
+   "race_track_id": 10203
   },
   {
    "course_id": 11707,
@@ -14785,7 +14922,8 @@
    "venue": "デルマー",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "パワー、賢さ"
+   "bonus": "パワー、賢さ",
+   "race_track_id": 10203
   },
   {
    "course_id": 11708,
@@ -14877,7 +15015,8 @@
    "venue": "デルマー",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "パワー"
+   "bonus": "パワー",
+   "race_track_id": 10203
   },
   {
    "course_id": 11709,
@@ -14974,7 +15113,8 @@
    "venue": "デルマー",
    "surface": "ダート",
    "rotation": "左回り",
-   "bonus": "パワー、賢さ"
+   "bonus": "パワー、賢さ",
+   "race_track_id": 10203
   }
  ]
 }

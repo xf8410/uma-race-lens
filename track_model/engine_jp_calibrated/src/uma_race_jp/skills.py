@@ -21,6 +21,7 @@ from .constants import (ABILITY_ACCEL, ABILITY_CURRENT_SPEED,
                         ABILITY_TEMPTATION_TIME, ABILITY_VISION, PERCENT,
                         HALF, PHASE_BOUNDS, PHASE_LAST_INDEX,
                         QUARTER, RANDOM_ZONE_M, SKILL_BRANCHES,
+                        SKILL_COOLDOWN_DEFAULT_RAW, SKILL_COOLDOWN_DIVISOR,
                         SKILL_EFFECT_SLOTS, SKILL_TIME_DIVISOR,
                         SKILL_VALUE_DIVISOR, TARGET_SELF, TARGET_STYLE_MASK)
 
@@ -100,7 +101,13 @@ def condition_ok_terms(groups, ctx, unknown_keys):
                 unknown_keys.add(key)
                 ok = False
                 break
-            hit = _compare(ctx[key], op, value)
+            actual = ctx[key]
+            if isinstance(actual, (set, frozenset)):
+                # is_activate_other_skill_detail：本技能已发动分支号集合
+                hit = value in actual if op == "==" else \
+                    value not in actual if op == "!=" else False
+            else:
+                hit = _compare(actual, op, value)
             if neg:
                 hit = not hit
             if not hit:
@@ -307,6 +314,8 @@ def prepare_horse(params, horse, course, skills, static_ctx, rng,
                 effects,
                 horse.random_zones.get((skill_id, branch), ()),
                 row[f"float_ability_time_{branch}"] / SKILL_TIME_DIVISOR,
+                (row.get(f"float_cooldown_time_{branch}")
+                 or SKILL_COOLDOWN_DEFAULT_RAW) / SKILL_COOLDOWN_DIVISOR,
                 "run_at_full_speed_random" in (
                     row.get(f"condition_{branch}", "") or ""),
                 "same_skill_horse_count" in (
@@ -362,6 +371,8 @@ def _fallback_plan(horse, skills):
                 parse_condition(row.get(f"condition_{branch}", "")),
                 effects, (),
                 row[f"float_ability_time_{branch}"] / SKILL_TIME_DIVISOR,
+                (row.get(f"float_cooldown_time_{branch}")
+                 or SKILL_COOLDOWN_DEFAULT_RAW) / SKILL_COOLDOWN_DIVISOR,
                 False, False, None, None))
         if branches:
             plan.append((skill_id, row, branches))
@@ -373,15 +384,18 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
     plan = horse.skill_plan if horse.skill_prepared \
         else _fallback_plan(horse, skills)
     for skill_id, row, branches in plan:
-        if skill_id in horse.fired_skill_ids:
-            continue
         for branch, pre_terms, cond_terms, effects, zones, \
-                duration_base, full_speed, same_skill, \
+                duration_base, cooldown_base, full_speed, same_skill, \
                 zone_lo, zone_hi in branches:
+            if time_s < horse.branch_cooldown_until.get(
+                    (skill_id, branch), 0.0):
+                continue
             if zone_lo is not None and not zone_lo <= horse.pos_m <= zone_hi:
                 continue
+            local = dict(ctx)
+            local["is_activate_other_skill_detail"] = frozenset(
+                horse.fired_branches.get(skill_id, ()))
             if zones or full_speed or same_skill:
-                local = dict(ctx)
                 local["same_skill_horse_count"] = sum(
                     1 for h in horses if h is not horse
                     and skill_id in h.spec.skill_ids)
@@ -391,8 +405,6 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
                 if full_speed:
                     local["run_at_full_speed_random"] = \
                         1 if horse.extra_active else -1
-            else:
-                local = ctx
             if pre_terms and (skill_id, branch) not in horse.pre_latched:
                 if condition_ok_terms(pre_terms, local, unknown_keys):
                     horse.pre_latched.add((skill_id, branch))
@@ -406,6 +418,10 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
                 for target in _targets(row, branch, slot, horse, horses):
                     _apply(target, kind, value, duration_s, time_s)
             horse.fired_skill_ids.add(skill_id)
+            horse.fired_branches.setdefault(skill_id, set()).add(branch)
+            horse.branch_cooldown_until[(skill_id, branch)] = time_s \
+                + cooldown_base * distance_m \
+                / params.num("Skill.CoolDownTimeDivideDistance")
             horse.fired_by_phase[min(ctx.get("phase", 0), PHASE_LAST_INDEX)] += 1
             if any(kind == ABILITY_HP and value > 0
                    for _, kind, value in effects):

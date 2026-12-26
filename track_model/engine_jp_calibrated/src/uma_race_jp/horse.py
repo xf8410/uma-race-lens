@@ -106,6 +106,9 @@ class HorseState:
     # 技能
     active_effects: list = field(default_factory=list)   # dict(kind,value,until_s)
     fired_skill_ids: set = field(default_factory=set)
+    # 分支级冷却/发动史（lens 范式）：(skill_id, branch) -> 冷却结束时刻
+    branch_cooldown_until: dict = field(default_factory=dict)
+    fired_branches: dict = field(default_factory=dict)  # skill_id -> set(branch)
     passive_skill_ids: set = field(default_factory=set)
     skill_plan: list = field(default_factory=list)
     skill_prepared: bool = False
