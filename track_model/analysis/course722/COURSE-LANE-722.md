@@ -1,12 +1,12 @@
 # 722 CourseLaneAnim 与东京 1600m 逻辑中心线恢复
 
-日期：2026-12-26
+日期：初版 2026-12-26；真实超程实体更新 2026-12-27
 
 ## 结论与边界
 
 本轮以日服 Android **versionCode 722 / 2.34.0** 的真实 `libil2cpp_722.so` 为主样本，恢复了 `CourseLaneAnim` 的距离映射、位置插值、旋转插值，`CourseLane` 的固定旋转、超程循环采样与无超程曲线时的 goal 外推，以及 `ResourcePath` 的 `an_pos` 后缀到 `course_id` 的确定映射。
 
-已导出东京芝 1600m（`course_id=10602`）的 1001 个逻辑中心线样本、原始旋转和正式赛程内车道旋转，并生成仅含中心线的 GLB。**这不是完整视觉 3D 赛道**：不包含路面 Mesh、车道宽度、地形、围栏、看台或材质。超程公式已经恢复并通过合成曲线测试，但东京芝超程 raw JSON 实体尚未检出，因此没有用主线数据伪造超程曲线。
+已导出东京芝 1600m（`course_id=10602`）的 1001 个正式赛程逻辑中心线样本，并从官方资源归档补齐真实超程曲线，另行导出 `0…3695m` 的 2311 点主线＋完整超程 GLB。**这不是完整视觉 3D 赛道**：不包含路面 Mesh、车道宽度、地形、围栏、看台或材质。主线终点与超程起点的位置逐值完全一致；超程自身首尾存在小间隙，按官方 `fmodf` 回绕，不做人为修补。
 
 ## 1. 样本身份与证据
 
@@ -99,7 +99,7 @@ q_{lane}=q_{raw}\times q_{fix}
 | 输出四元数最大模长误差 | 2.4675216248049026e-07 |
 | 中点位置插值 | 通过 |
 | 正式赛程内车道旋转 | 已恢复 |
-| 超程变换 | 两条公式分支均已实现并通过测试；东京超程 raw 实体未检出 |
+| 超程变换 | 两条公式分支均已实现；真实超程已在独立目录导出 |
 | 后缀到 course_id 唯一映射 | 已完成；本样例为 10602 |
 | goal 外推检查 | 通过 |
 
@@ -168,17 +168,40 @@ P(d)=goalPos+goalDir\times(d-D),\qquad q(d)=goalRot
 
 这里使用终点前 10m 的位置弦，不归一化，也不再次乘固定旋转。东京 10602 实值：`goalPos=(-217.3055877685547, 0, 180.10000610351562)`，`goalDir=(-1.0011062622070312, -0.00009173410944640636, -0.03444519266486168)`。
 
-东京芝超程索引项声明 `Distance=2095`、1001 点，但当前数据目录没有对应 raw JSON 实体；因此本轮只确认公式和索引，不宣称已验证主线终点与超程起点的几何连续性，也未生成伪造的超程 GLB。
+### 真实超程实体与来源校验
+
+东京芝超程已从官方归档 `xf8410/uma-android-assets-06` 的 `assets-v1/android-029-race.tar` 精确解出，路径为 `bundles/VP/VPBXGQH4K6MVGPXMQBVA7Y6CR2LYAIR3`：
+
+- 加密 bundle：30198 B，SHA-256 `1f0ed293e2b82f8caf878fce4c06b8643d4f231b2ea30cf8a49dbdd2145a68ba`，与卷索引完全一致。
+- 解密 bundle：SHA-256 `de7da82f1690c2dfd681d10224b2939adc7a27ff75137ae952b93e5a4a61668c`；UnityFS v8、LZ4 块结构验证通过。
+- MonoBehaviour：`CourseLaneAnim`，Unity `2022.3.62f2`，`Distance=2095`，XYZ 与 rotation 各 1001 点。
+- 规范化 raw JSON：`track_model/data/cdn-extra/an_pos_race10006_01_0000_00_0_0.json`，SHA-256 `a6b1f1be7ccd4d3c6291fa2869e2e658097cdf39de11f5a411e22c8212b4aaab`，内嵌上述来源与哈希。
+
+### 真实接缝与完整超程导出
+
+| 检查项 | 实值 |
+|---|---:|
+| 主线终点 → 超程起点位置间隙 | **0m，XYZ 逐值完全一致** |
+| 主线终点 → 超程起点旋转差 | 0.05674539098981343° |
+| 超程第 0 帧 ↔ 第 1000 帧位置差 | 0.3543853759765625m |
+| 超程第 0 帧 ↔ 第 1000 帧旋转差 | 0.049919796650226424° |
+| `D+Overrun.Distance` 周期采样 | 通过，回到超程第 0 帧 |
+| 主线／超程整数位置键 | 全部精确一致 |
+
+超程自身首尾不是数学上的完美闭合曲线；官方 `fmodf` 回绕时会有上述约 0.354m 小跳变。导出器保留这一实值，不将末点改写成首点。
+
+独立扩展产物覆盖 `0…3695m`，即正式 1600m 加一个完整 2095m 超程周期，共 2311 个样本；折线弧长 3697.74777464018m，输出四元数最大模长误差 `2.73803926864602e-07`。原有 `tokyo1600/` 的 1001 点正式赛程产物不被覆盖。
 
 ## 6. 产物与复现
 
 - `course722/export_course_lane_anim.py`：主线、超程与 goal 外推导出器。
 - `course722/resource_path722.py`：资源名生成、解析与 master 全量映射器。
-- `course722/test_export_course_lane_anim.py`、`test_resource_path722.py`：合计 14 项单元测试，全部通过。
+- `course722/test_export_course_lane_anim.py`、`test_resource_path722.py`：合计 16 项单元测试，全部通过。
+- `data/cdn-extra/an_pos_race10006_01_0000_00_0_0.json`：带来源校验的真实超程 raw JSON。
 - `analysis/course722/course-resource-map722.json`：140 个 `course_id` 的普通／超程资源名和覆盖统计。
 - `analysis/course722/tokyo1600/*.centerline.json`：1001 个样本，schema `course-lane-anim-722-3`，含 10602 验证与 goal 参数。
 - `analysis/course722/tokyo1600/*.glb`：正式赛程中心线 GLB。
-- `analysis/course722/tokyo1600/*.validation.json`：机器可读验收结果。
+- `analysis/course722/tokyo1600-overrun/*`：2311 点主线＋完整真实超程的 JSON、GLB 和接缝验收结果。
 
 ```bash
 python3 track_model/course722/resource_path722.py \
@@ -191,14 +214,20 @@ python3 track_model/course722/export_course_lane_anim.py \
   --out-dir track_model/analysis/course722/tokyo1600 \
   --course-id 10602 --master-db "$MASTER_MDB" --course-turn left
 
-# 取得真实超程 raw JSON 后，可加 --overrun-source 与 --end-distance；
+# 真实超程：正式1600m + 完整2095m周期，独立输出目录。
+python3 track_model/course722/export_course_lane_anim.py \
+  track_model/data/cdn-extra/an_pos_race10006_00_1600_00_0_0.json \
+  --out-dir track_model/analysis/course722/tokyo1600-overrun \
+  --course-id 10602 --master-db "$MASTER_MDB" --course-turn left \
+  --overrun-source track_model/data/cdn-extra/an_pos_race10006_01_0000_00_0_0.json \
+  --end-distance 3695
+
 # 无 --overrun-source 时，Distance 之后使用 goal 直线外推。
 python3 -m unittest discover -s track_model/course722 -p 'test*.py' -v
 ```
 
 ## 7. 尚未完成
 
-1. 东京芝及其余赛道的超程 raw-json 实体补齐；随后验证主线／超程接缝并批量导出真实超程曲线。
-2. 批量主线 raw-json 实体补齐及全赛道导出。
-3. 路面、宽度、地形、围栏和材质等视觉 3D 资产。第三方 `courses.json` 不能替代这些官方资源。
-4. 当前 `CourseLane` 恢复的是逻辑车道变换，不包含完整比赛服务端 PRNG、速度、HP、追比、焦躁、位置保持或超车公式。
+1. 其余赛道的主线／超程 raw-json 实体批量补齐、接缝检查与全赛道导出。
+2. 路面、宽度、地形、围栏和材质等视觉 3D 资产。第三方 `courses.json` 不能替代这些官方资源。
+3. 当前 `CourseLane` 恢复的是逻辑车道变换，不包含完整比赛服务端 PRNG、速度、HP、追比、焦躁、位置保持或超车公式。

@@ -16,6 +16,7 @@
   "world_rotation_complete": false,
   "overrun_transform_complete": true,
   "overrun_curve_source_loaded": false,
+  "overrun_continuity": null,
   "course_suffix_mapping_complete": true,
   "course_id_verified_against_master": true
 }

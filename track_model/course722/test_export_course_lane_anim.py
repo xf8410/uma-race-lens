@@ -4,8 +4,9 @@ import unittest
 from pathlib import Path
 
 from export_course_lane_anim import (
-    CourseLane, F32, distance_to_time, fmodf, load_source, position_lerp,
-    quaternion_lerp, quaternion_multiply, rotation_fix, sample,
+    CourseLane, F32, distance_to_time, fmodf, load_course_lane, load_source,
+    overrun_continuity, position_lerp, quaternion_lerp, quaternion_multiply,
+    rotation_fix, sample,
 )
 
 
@@ -50,6 +51,30 @@ class CourseLaneAnim722Test(unittest.TestCase):
             p, q = sample(points, rotations, i)
             self.assertEqual(p, [F32(x) for x in points[i]])
             self.assertAlmostEqual(sum(x * x for x in q), 1.0, places=5)
+
+    def test_tokyo_overrun_integer_position_keys(self):
+        path = Path(__file__).resolve().parents[1] / "data/cdn-extra/an_pos_race10006_01_0000_00_0_0.json"
+        raw, doc, data, points, rotations = load_source(path)
+        self.assertEqual(data["Distance"], 2095)
+        self.assertEqual(data["m_Name"], "an_pos_race10006_01_0000_00_0_0")
+        for i in (0, 1, 500, 999, 1000):
+            p, q = sample(points, rotations, i)
+            self.assertEqual(p, [F32(x) for x in points[i]])
+            self.assertAlmostEqual(sum(x * x for x in q), 1.0, places=5)
+
+    def test_tokyo_real_overrun_seam(self):
+        root = Path(__file__).resolve().parents[1] / "data/cdn-extra"
+        main, lane, over = load_course_lane(
+            root / "an_pos_race10006_00_1600_00_0_0.json", "left",
+            root / "an_pos_race10006_01_0000_00_0_0.json")
+        continuity = overrun_continuity(lane)
+        self.assertTrue(continuity["main_to_overrun_position_exact"])
+        self.assertEqual(continuity["main_to_overrun_position_gap_m"], 0.0)
+        self.assertAlmostEqual(continuity["main_to_overrun_rotation_gap_deg"], 0.05674539098981343, places=9)
+        self.assertAlmostEqual(continuity["overrun_endpoint_position_gap_m"], 0.3543853759765625, places=9)
+        self.assertTrue(continuity["overrun_periodic_sample_check"])
+        self.assertTrue(continuity["overrun_integer_position_keys_exact"])
+
     def test_goal_fallback_uses_ten_metre_chord(self):
         points = [(float(i), 0.0, 0.0) for i in range(1001)]
         rotations = [(0.0, 0.0, 0.0, 1.0)] * 1001

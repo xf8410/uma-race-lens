@@ -1,0 +1,40 @@
+{
+  "source_sha256": "14e81348148090e52185987ae296d399212e6e9d83f81f1ada6586de6e11b1ac",
+  "sample_count": 2311,
+  "distance_m": 1600,
+  "export_end_distance_m": 3695.0,
+  "first_frame": 0.0,
+  "last_main_frame": 1000.0,
+  "integer_position_keys_exact": true,
+  "polyline_arc_length_m": 3697.74777464018,
+  "arc_minus_Distance_m": 2097.74777464018,
+  "max_sample_quaternion_norm_error": 2.73803926864602e-07,
+  "max_raw_quaternion_norm_error": 2.73803926864602e-07,
+  "midpoint_position_check": true,
+  "goal_fallback_check": true,
+  "in_course_world_rotation_complete": true,
+  "world_rotation_complete": false,
+  "overrun_transform_complete": true,
+  "overrun_curve_source_loaded": true,
+  "overrun_continuity": {
+    "main_end_position": [
+      -217.3055877685547,
+      0.0,
+      180.10000610351562
+    ],
+    "overrun_start_position": [
+      -217.3055877685547,
+      0.0,
+      180.10000610351562
+    ],
+    "main_to_overrun_position_gap_m": 0.0,
+    "main_to_overrun_position_exact": true,
+    "main_to_overrun_rotation_gap_deg": 0.05674539098981343,
+    "overrun_endpoint_position_gap_m": 0.3543853759765625,
+    "overrun_endpoint_rotation_gap_deg": 0.049919796650226424,
+    "overrun_periodic_sample_check": true,
+    "overrun_integer_position_keys_exact": true
+  },
+  "course_suffix_mapping_complete": true,
+  "course_id_verified_against_master": true
+}
