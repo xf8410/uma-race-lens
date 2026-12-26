@@ -43,6 +43,16 @@ def vec(v, fields):
     return [float(getattr(v, f)) for f in fields]
 
 
+def gltf_translation(v):
+    x, y, z = vec(v, "xyz")
+    return [-x, y, z]
+
+
+def gltf_rotation(v):
+    x, y, z, w = vec(v, "xyzw")
+    return [x, -y, -z, w]
+
+
 def kv(item):
     return item if isinstance(item, tuple) else (item.first, item.second)
 
@@ -303,6 +313,8 @@ def export_course(prefab, dependencies, output, report_path):
         vertex_count = len(positions) // 3
         if vertex_count != handler.m_VertexCount or not vertex_count:
             raise ValueError(f"bad vertex count for {mesh.m_Name}")
+        for i in range(0, len(positions), 3):
+            positions[i] = -positions[i]  # Unity left-handed -> glTF right-handed (negate X)
         material_keys = [index.resolve(ptr, renderer_key[0]) for ptr in renderer.m_Materials]
         cache_key = (mesh_key, tuple(material_keys))
         if cache_key in mesh_cache:
@@ -310,6 +322,8 @@ def export_course(prefab, dependencies, output, report_path):
         attributes = {"POSITION": builder.add_accessor(positions, 5126, "VEC3", 34962, True)}
         normals = flatten(handler.m_Normals, 3)
         if normals and len(normals) == vertex_count * 3:
+            for i in range(0, len(normals), 3):
+                normals[i] = -normals[i]
             attributes["NORMAL"] = builder.add_accessor(normals, 5126, "VEC3", 34962)
         uv0 = flatten(handler.m_UV0, 2)
         if uv0 and len(uv0) == vertex_count * 2:
@@ -321,9 +335,12 @@ def export_course(prefab, dependencies, output, report_path):
             for i in range(1, len(uv1), 2):
                 uv1[i] = 1.0 - uv1[i]
             attributes["TEXCOORD_1"] = builder.add_accessor(uv1, 5126, "VEC2", 34962)
+        # Cygames meshes store per-vertex byte data in m_Colors (observed 0..255
+        # raw float values, e.g. 128 neutral / 0 for audience boards) that is
+        # consumed by custom shaders, not a glTF base-color multiplier. Writing
+        # it as COLOR_0 makes standard glTF viewers multiply textures to black.
         colors = flatten(handler.m_Colors, 4)
-        if colors and len(colors) == vertex_count * 4:
-            attributes["COLOR_0"] = builder.add_accessor(colors, 5126, "VEC4", 34962)
+        has_source_vertex_colors = bool(colors and len(colors) == vertex_count * 4)
         index_size = 2 if handler.m_Use16BitIndices else 4
         all_indices = list(handler.m_IndexBuffer)
         primitives = []
@@ -335,6 +352,9 @@ def export_course(prefab, dependencies, output, report_path):
             indices = all_indices[start:start + submesh.indexCount]
             if len(indices) != submesh.indexCount or any(i < 0 or i >= vertex_count for i in indices):
                 raise ValueError(f"invalid submesh indices in {mesh.m_Name}")
+            # Reflection X reverses triangle orientation; swap winding to keep front faces.
+            indices = [indices[i + (1 if j % 3 == 1 else (2 if j % 3 == 2 else 0))]
+                       for i in range(0, len(indices), 3) for j in range(3)]
             primitive = {
                 "attributes": attributes,
                 "indices": builder.add_accessor(indices, 5125, "SCALAR", 34963),
@@ -361,7 +381,8 @@ def export_course(prefab, dependencies, output, report_path):
             "has_normals": "NORMAL" in attributes,
             "has_uv0": "TEXCOORD_0" in attributes,
             "has_uv1": "TEXCOORD_1" in attributes,
-            "has_color": "COLOR_0" in attributes,
+            "has_color": False,
+            "source_vertex_color_omitted": has_source_vertex_colors,
         })
 
     transform_node = {}
@@ -372,8 +393,8 @@ def export_course(prefab, dependencies, output, report_path):
         go = gameobjects[go_key]
         node = {
             "name": go.m_Name,
-            "translation": vec(transform.m_LocalPosition, "xyz"),
-            "rotation": vec(transform.m_LocalRotation, "xyzw"),
+            "translation": gltf_translation(transform.m_LocalPosition),
+            "rotation": gltf_rotation(transform.m_LocalRotation),
             "scale": vec(transform.m_LocalScale, "xyz"),
             "extras": {"unity_transform_path_id": transform_key[1], "unity_gameobject_path_id": go_key[1]},
         }
@@ -405,7 +426,7 @@ def export_course(prefab, dependencies, output, report_path):
         "output": str(Path(output).resolve()),
         "output_size": size,
         "output_sha256": sha256(raw),
-        "coordinate_frame": "Unity raw Y-up; identical coordinate values to CourseLaneAnim GLB; no axis reflection",
+        "coordinate_frame": "glTF right-handed Y-up; Unity local coordinates converted with X negation + triangle winding reversal (Unity left-handed -> glTF right-handed), UV V flipped",
         "uv_v_flipped_for_gltf": True,
         "custom_shader_fidelity": "bindings and parameters preserved; core glTF PBR is approximate, not shader-equivalent",
         "counts": {

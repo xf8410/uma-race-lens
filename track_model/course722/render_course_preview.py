@@ -19,9 +19,11 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-# Blender's glTF importer maps Unity/glTF Y-up (x,y,z) to Blender Z-up (x,-z,y).
+# Exporter writes right-handed glTF coordinates: Unity (x,y,z) -> glTF (-x,y,z).
+# Blender's glTF importer then maps glTF (X,Y,Z) to Blender Z-up (X,-Z,Y),
+# so a Unity-space point maps to Blender (-x,-z,y).
 def u2b(p):
-    return Vector((p[0], -p[2], p[1]))
+    return Vector((-p[0], -p[2], p[1]))
 
 
 def parse_args():
@@ -34,15 +36,39 @@ def parse_args():
     parser.add_argument("--height", type=int, default=720)
     parser.add_argument("--samples", type=int, default=16)
     parser.add_argument("--engine", default="CYCLES")
+    parser.add_argument("--exclude-from-top", default="skydome",
+                        help="comma-separated name/material substring filters hidden for top-view bounds/render")
+    parser.add_argument("--exclude-always", default="",
+                        help="comma-separated substring filters hidden for bounds and every render (e.g. skydome)")
     return parser.parse_args(argv)
 
 
-def scene_bounds():
+def object_names_for_filter(obj):
+    names = [obj.name]
+    if getattr(obj, "data", None) is not None and getattr(obj.data, "name", None):
+        names.append(obj.data.name)
+    for slot in getattr(obj, "material_slots", []):
+        mat = getattr(slot, "material", None)
+        if mat is not None and mat.name:
+            names.append(mat.name)
+    return names
+
+
+def match_excluded(obj, filters):
+    if not filters:
+        return False
+    names = object_names_for_filter(obj)
+    return any(any(f and f in name for f in filters) for name in names)
+
+
+def scene_bounds(exclude_filters=None):
     lo = Vector((1e9, 1e9, 1e9))
     hi = Vector((-1e9, -1e9, -1e9))
     n_mesh = 0
     for obj in bpy.context.scene.objects:
         if obj.type != "MESH":
+            continue
+        if match_excluded(obj, exclude_filters or []):
             continue
         n_mesh += 1
         for corner in obj.bound_box:
@@ -114,22 +140,36 @@ def main():
     bpy.ops.import_scene.gltf(filepath=args.glb)
     configure_scene(args)
     add_sun()
-    lo, hi, n_mesh = scene_bounds()
+    always_filters = [x.strip() for x in args.exclude_always.split(",") if x.strip()]
+    top_exclude_filters = [x.strip() for x in args.exclude_from_top.split(",") if x.strip()] + always_filters
+    always_excluded = [o for o in bpy.context.scene.objects
+                       if o.type == "MESH" and match_excluded(o, always_filters)]
+    top_excluded = [o for o in bpy.context.scene.objects
+                    if o.type == "MESH" and match_excluded(o, top_exclude_filters)]
+    lo, hi, n_mesh = scene_bounds(top_exclude_filters)
+    for obj in always_excluded:
+        obj.hide_render = True
     center = (lo + hi) * 0.5
     span_x = hi.x - lo.x
     span_y = hi.y - lo.y
     span_z = hi.z - lo.z
     print(json.dumps({
         "meshes": n_mesh,
+        "top_excluded_meshes": [o.name for o in top_excluded],
         "bounds_blender": {"min": list(lo), "max": list(hi), "size": [span_x, span_y, span_z]},
     }, ensure_ascii=False))
 
     # 1) Orthographic top view in Blender Z-up.
+    for obj in top_excluded:
+        obj.hide_render = True
     top = add_camera("TopCamera", (center.x, center.y, hi.z + 300.0),
                      target=center, ortho_scale=max(span_x, span_y) * 1.05)
     bpy.context.scene.camera = top
     bpy.context.scene.render.filepath = str(out_dir / "top-ortho.png")
     bpy.ops.render.render(write_still=True)
+    for obj in top_excluded:
+        if obj not in always_excluded:
+            obj.hide_render = False
 
     # 2) Start-line perspective: eye 3m above first lane sample, look 30m ahead.
     doc = json.loads(Path(args.centerline).read_text(encoding="utf-8"))
