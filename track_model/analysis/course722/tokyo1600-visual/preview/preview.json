@@ -1,0 +1,94 @@
+{
+  "schema": "course-visual-preview-722-1",
+  "client": "JP Android 722 / 2.34.0",
+  "blender_version": "5.3.1",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 32,
+  "resolution": [
+    1280,
+    720
+  ],
+  "inputs": {
+    "visual_glb": {
+      "path": "track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.glb",
+      "sha256": "1fa372cfbecebec601db1ecacd517215715fdd034d18376d9490aa6fdef36693"
+    },
+    "centerline": {
+      "path": "track_model/analysis/course722/tokyo1600-overrun/an_pos_race10006_00_1600_00_0_0.centerline.json",
+      "sha256": "8f4f8aa786910a8a5f7ece28523d815249830eed8d93678c13c2865f3624ad07"
+    }
+  },
+  "bounds_blender": {
+    "min": [
+      -690.6331787109375,
+      -427.92498779296875,
+      -5.937602996826172
+    ],
+    "max": [
+      738.1900024414062,
+      550.9236450195312,
+      56.62532043457031
+    ],
+    "size": [
+      1428.8231811523438,
+      978.8486328125,
+      62.562923431396484
+    ]
+  },
+  "camera": {
+    "top": {
+      "type": "orthographic",
+      "location": [
+        23.778411865234375,
+        61.49932861328125,
+        356.6253204345703
+      ],
+      "ortho_scale": 1500.2642791748046,
+      "note": "computed from imported mesh bounds in Blender Z-up"
+    },
+    "start": {
+      "type": "perspective",
+      "lens_mm": 30,
+      "eye_blender": [
+        -270.4320068359375,
+        181.5,
+        2.135999917984009
+      ],
+      "target_blender": [
+        -230.36993408203125,
+        180.83677673339844,
+        -0.355338454246521
+      ],
+      "eye_height_above_first_lane_sample_m": 3.0,
+      "look_ahead_samples": 25,
+      "note": "Unity (x,y,z) -> Blender (x,-z,y) applied to centerline sample 0 and sample 25"
+    }
+  },
+  "images": [
+    {
+      "file": "top-ortho.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1275453,
+      "sha256": "5fbce516db71e33d824351cec6a5dc5b79ac86893f0a3428246c66ffacba8403"
+    },
+    {
+      "file": "start-view.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1206230,
+      "sha256": "fab99aa437b1fa839102ff01dc1fa9941ab18594b2dbdb96c19b14a175bcf3f5"
+    }
+  ],
+  "observations": [
+    "Top view shows complete Tokyo oval, inner dirt course, infield buildings, grandstands, fence and light-pole placement with expected texture and transform orientation.",
+    "Start view shows green turf texture, white rails, light poles and grandstand edge continuous along the course; no mirrored UV or flipped world transform is visible.",
+    "A dark strip/overlay is visible near the inner rail in the start view. The GLB uses glTF alpha MASK approximation for alpha00 and glTF PBR approximation for shadow00; official Cygames shader blending/cutoff behavior is not reproduced, so this strip must not be treated as final appearance."
+  ],
+  "limitations": [
+    "Cycles preview verifies geometry/texture/transform integrity only; it is not an official shader render.",
+    "No official lightmap/_LightTex/_SubTex/specular/shadow shader evaluation."
+  ],
+  "command": "blender -b --python track_model/course722/render_course_preview.py -- --glb <glb> --centerline <centerline> --out-dir <preview> --width 1280 --height 720 --samples 32"
+}

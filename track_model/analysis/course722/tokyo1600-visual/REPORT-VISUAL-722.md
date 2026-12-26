@@ -19,7 +19,9 @@
 | 对齐摘要 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.md` | 主线 1001/1001、超程 1310/1310 命中；平均绝对高度差 0.0406m |
 | 视觉路径公式 | `track_model/course722/course_visual_path722.py` | 722 ARM64 恢复的 `GetCoursePath` / `GetCourseGrassFurPath` / `CourseEnvParam.MakeID` |
 | 路径证据账本 | `track_model/analysis/course722/course-visual-path722.json` | 方法 RVA／token、四槽参数、格式串与 23 号卷实体匹配 |
-| 验收测试 | `track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py`、`test_course_visual_path.py` | 共 17 项测试通过 |
+| Blender 预览 | `track_model/analysis/course722/tokyo1600-visual/preview/` | 1280×720 俯视正交图与起点透视图；`preview.json` 记录相机／哈希／边界 |
+| 预览生成器 | `track_model/course722/render_course_preview.py` | Cycles CPU；只用于几何／贴图／Transform 验收 |
+| 验收测试 | `track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py`、`test_course_visual_path.py`、`test_course_preview.py` | 共 20 项测试通过 |
 
 GLB 汇总：**92 个 GameObject / Transform，59 个 MeshFilter / MeshRenderer / Mesh，219,220 顶点，178,164 三角形，11 个实际使用材质，5 张内嵌 PNG 主贴图，1 个根节点**。独立使用 `trimesh` 强制关闭处理（`process=False`）加载可得到 59 个 geometry，与报告一致。
 
@@ -89,14 +91,24 @@ divide:    上述任一路径末尾追加 _divide
 - `export_course_visual.py` 对全部 59 个 `MeshRenderer` 完成 MeshFilter→Mesh、Renderer→Material 的跨文件和同文件 PPtr 解析；无未解析引用，脚本输出 `unresolved optional references=0`。
 - 材质依赖递归补齐后，11 个材质全部绑定成功；其中东京草地的 `turf00_lm00/lm01` 来自 26 号卷的外部材质包，草地主贴图和副贴图来自 23 号卷。
 - `trimesh` 独立加载成功，59 个 geometry 与报告一致；GLB 文件 SHA-256 与报告一致。
-- `python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py test_course_visual_path.py -v`：17/17 通过。
+- `python3 -m unittest discover -s track_model/course722 -p 'test_course_*.py' -v`：20/20 通过。
+
+## Blender 预览验收（已完成）
+
+用 Blender 5.3.1 Cycles CPU（32 samples，1280×720）直接导入当前 GLB，生成两张预览：
+
+- `preview/top-ortho.png`：世界 Z-up 俯视正交图，可见完整东京椭圆草地、内圈泥地、内场建筑、看台、围栏与灯杆，Transform 与贴图方向正常。
+- `preview/start-view.png`：从扩展中心线第 0 个样本上方 3m、朝第 25 个样本方向看的透视图。可见草地贴图、白色护栏、灯杆与看台边缘连续，未发现整体镜像或坐标翻转。
+- 起点视图内栏附近有一条深色贴片。它是 `alpha00` / `shadow00` 在 glTF 近似材质下的表现；GLB 不能用 Cygames 自定义 Shader 的 `_Cutoff` / `_Cull` / `_LightTex` / `_SubTex` 与透明混合，因此该深色带**不能**作为最终实机外观结论。该限制已写入 `preview/preview.json`。
+
+预览只验证几何、UV、透明遮罩近似和 Transform 完整性，不是官方 Shader 渲染或实机画面对照。相机与哈希见 `preview/preview.json`，生成器为 `track_model/course722/render_course_preview.py`。
 
 ## 尚未完成
 
 1. **路径参数已恢复，批量覆盖仍待做**：`GetCoursePath` / `GetCourseGrassFurPath` 的四槽参数与字符串公式已由 ARM64 证明，并在 23 号卷真实实体上核对；下一步可据此枚举其他 track、resourceId（时段／天气／赛季）和 `_divide` 分支。尚不能假设每个组合都在当前归档卷中存在。
 2. **其他赛道、天气、时段、草皮 Fur、门闸、观众、树、天空、旗、车等**：本轮只导出一个东京主体 Prefab；全量视觉资源索引中 `/pfb_env_race` 共 1,093 项，不能把东京的依赖集合外推到其他赛道。
-3. **渲染预览验收**：已完成射线对齐与 `trimesh` 加载，但还没有 Blender 俯视／起点视角截图来确认 UV 朝向、透明和 Transform 在实机风格渲染下的表现。
-4. **官方 Shader 视觉复现**：目前是 glTF PBR 近似，需要另行处理 `shader` 包、`_LightTex`、`_SubTex`、光照探针与材质变体，不能把当前 GLB 当作实机画面等价物。
+3. **渲染预览**：基础俯视／起点预览已完成，UV 朝向与 Transform 未见整体翻转；但 alpha/shadow 贴片在 glTF 近似下偏深，不能代替实机风格验收。
+4. **官方 Shader 视觉复现**：目前是 glTF PBR 近似，且预览已暴露 alpha/shadow 合成与官方差异；需要另行处理 `shader` 包、`_LightTex`、`_SubTex`、光照探针与材质变体，不能把当前 GLB 当作实机画面等价物。
 5. **比赛服务端公式**：速度、HP、追比、焦躁、位置保持、超车和 PRNG 仍未恢复；这是独立主线，不要和视觉 Mesh 混为一谈。
 
 ## 可重复命令（在已有 23/26 整卷及解密工具的环境）
