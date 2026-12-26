@@ -1,0 +1,319 @@
+{
+  "schema": "horse-parameter-order-722-panel-models-4",
+  "code_evidence": {
+    "client": "JP Android versionCode 722 / 2.34.0",
+    "so_sha256": "beb7a3850ce3669b1770f9d1be6e8302aa81c5354d6bf06e6aeb59037077e271",
+    "comparator_rva": "0x74a902c",
+    "approximately_rva": "0x848e70c",
+    "rule": "adjusted stat descending; abs(a-b)<1e-6 ties by HorseIndex ascending; order is zero based",
+    "base_model": "raw>1200 => 1200+(raw-1200)*0.5, then motivation coefficient; team bonus zero; clamp [1,2000]",
+    "race_adjusted_model": "base model; Wiz additionally multiplied by active running-style aptitude coefficient, then clamp [1,2000]",
+    "event_passive_adjusted_model": "race-adjusted model plus Guts/Wiz/AllStatus abilities from actual time-zero replay skill events; detail index selects master ability group; final clamp [1,2000]",
+    "master_sha256": "5025d7cf8a448d6edfdc54ece62e472e5d249c36c4373252a830a2619e82b47d",
+    "motivation_coefficients_from_master": {
+      "1": 0.96,
+      "2": 0.98,
+      "3": 1.0,
+      "4": 1.02,
+      "5": 1.04
+    },
+    "proper_running_style_coefficients_from_master": {
+      "0": 0.0,
+      "1": 0.1,
+      "2": 0.2,
+      "3": 0.4,
+      "4": 0.6,
+      "5": 0.75,
+      "6": 0.85,
+      "7": 1.0,
+      "8": 1.1
+    }
+  },
+  "capture_client": "JP Android versionCode 742 / 2.51.1",
+  "cross_version_warning": "722 code applied to 742 captures; the event model consumes actual passive activation outcomes and does not rederive the server PRNG",
+  "motivation_distribution": {
+    "1": 1530,
+    "2": 1539,
+    "3": 1555,
+    "4": 1556,
+    "5": 2820
+  },
+  "team_rank_distribution": {
+    "0": 9000
+  },
+  "active_running_style_proper_distribution": {
+    "1:7": 1891,
+    "1:8": 307,
+    "2:7": 2126,
+    "2:8": 1301,
+    "3:7": 2235,
+    "3:8": 364,
+    "4:7": 613,
+    "4:8": 163
+  },
+  "passive_skill_activation_counts": {
+    "200211": 82,
+    "200212": 610,
+    "200221": 8,
+    "200222": 88,
+    "200231": 18,
+    "200232": 78,
+    "200241": 3,
+    "200242": 6,
+    "200251": 30,
+    "200252": 188,
+    "200291": 71,
+    "200292": 420,
+    "201521": 193,
+    "201522": 239,
+    "201531": 282,
+    "201532": 789,
+    "201541": 16,
+    "201542": 77,
+    "201551": 25,
+    "201552": 72,
+    "202161": 1098,
+    "202231": 2,
+    "202232": 27,
+    "202241": 25,
+    "202242": 131,
+    "202442": 2,
+    "203781": 79,
+    "203952": 252,
+    "210141": 615,
+    "102602211": 25,
+    "103003211": 1,
+    "103102111": 16,
+    "103703111": 1,
+    "104301221": 6,
+    "104901211": 8,
+    "105502211": 5,
+    "106302111": 21,
+    "109802221": 22,
+    "111302111": 2
+  },
+  "horses_with_passive_stat_effect": {
+    "wiz": 3382,
+    "guts": 1980
+  },
+  "counts": {
+    "raw_guts_total": 9000,
+    "raw_guts_match": 3434,
+    "raw_guts_mismatch": 5566,
+    "raw_wiz_total": 9000,
+    "raw_wiz_match": 2269,
+    "raw_wiz_mismatch": 6731,
+    "base_adjusted_guts_total": 9000,
+    "base_adjusted_guts_match": 6400,
+    "base_adjusted_guts_mismatch": 2600,
+    "base_adjusted_wiz_total": 9000,
+    "base_adjusted_wiz_match": 2929,
+    "base_adjusted_wiz_mismatch": 6071,
+    "race_adjusted_guts_total": 9000,
+    "race_adjusted_guts_match": 6400,
+    "race_adjusted_guts_mismatch": 2600,
+    "race_adjusted_wiz_total": 9000,
+    "race_adjusted_wiz_match": 5154,
+    "race_adjusted_wiz_mismatch": 3846,
+    "event_passive_adjusted_guts_total": 9000,
+    "event_passive_adjusted_guts_match": 9000,
+    "event_passive_adjusted_guts_mismatch": 0,
+    "event_passive_adjusted_wiz_total": 9000,
+    "event_passive_adjusted_wiz_match": 9000,
+    "event_passive_adjusted_wiz_mismatch": 0,
+    "raw_guts_horses_in_exact_ties": 188,
+    "raw_guts_races_with_exact_ties": 90,
+    "raw_wiz_horses_in_exact_ties": 720,
+    "raw_wiz_races_with_exact_ties": 307,
+    "base_adjusted_guts_horses_in_exact_ties": 77,
+    "base_adjusted_guts_races_with_exact_ties": 37,
+    "base_adjusted_wiz_horses_in_exact_ties": 197,
+    "base_adjusted_wiz_races_with_exact_ties": 93,
+    "race_adjusted_guts_horses_in_exact_ties": 77,
+    "race_adjusted_guts_races_with_exact_ties": 37,
+    "race_adjusted_wiz_horses_in_exact_ties": 106,
+    "race_adjusted_wiz_races_with_exact_ties": 51,
+    "event_passive_adjusted_guts_horses_in_exact_ties": 46,
+    "event_passive_adjusted_guts_races_with_exact_ties": 22,
+    "event_passive_adjusted_wiz_horses_in_exact_ties": 38,
+    "event_passive_adjusted_wiz_races_with_exact_ties": 19
+  },
+  "race_counts": {
+    "raw_guts_races": 1000,
+    "raw_guts_perfect_races": 49,
+    "raw_wiz_races": 1000,
+    "raw_wiz_perfect_races": 4,
+    "base_adjusted_guts_races": 1000,
+    "base_adjusted_guts_perfect_races": 333,
+    "base_adjusted_wiz_races": 1000,
+    "base_adjusted_wiz_perfect_races": 28,
+    "race_adjusted_guts_races": 1000,
+    "race_adjusted_guts_perfect_races": 333,
+    "race_adjusted_wiz_races": 1000,
+    "race_adjusted_wiz_perfect_races": 134,
+    "event_passive_adjusted_guts_races": 1000,
+    "event_passive_adjusted_guts_perfect_races": 1000,
+    "event_passive_adjusted_wiz_races": 1000,
+    "event_passive_adjusted_wiz_perfect_races": 1000
+  },
+  "mismatch_actual_minus_expected": {
+    "raw_guts": {
+      "-7": 7,
+      "-6": 33,
+      "-5": 65,
+      "-4": 165,
+      "-3": 377,
+      "-2": 730,
+      "-1": 1326,
+      "1": 1501,
+      "2": 760,
+      "3": 367,
+      "4": 165,
+      "5": 56,
+      "6": 12,
+      "7": 1,
+      "8": 1
+    },
+    "raw_wiz": {
+      "-8": 12,
+      "-7": 62,
+      "-6": 126,
+      "-5": 249,
+      "-4": 428,
+      "-3": 519,
+      "-2": 776,
+      "-1": 1096,
+      "1": 1250,
+      "2": 850,
+      "3": 581,
+      "4": 392,
+      "5": 215,
+      "6": 120,
+      "7": 48,
+      "8": 7
+    },
+    "base_adjusted_guts": {
+      "-6": 2,
+      "-5": 5,
+      "-4": 39,
+      "-3": 114,
+      "-2": 307,
+      "-1": 635,
+      "1": 1257,
+      "2": 200,
+      "3": 37,
+      "4": 4
+    },
+    "base_adjusted_wiz": {
+      "-8": 8,
+      "-7": 36,
+      "-6": 103,
+      "-5": 200,
+      "-4": 305,
+      "-3": 469,
+      "-2": 619,
+      "-1": 830,
+      "1": 1678,
+      "2": 975,
+      "3": 517,
+      "4": 232,
+      "5": 75,
+      "6": 21,
+      "7": 3
+    },
+    "race_adjusted_guts": {
+      "-6": 2,
+      "-5": 5,
+      "-4": 39,
+      "-3": 114,
+      "-2": 307,
+      "-1": 635,
+      "1": 1257,
+      "2": 200,
+      "3": 37,
+      "4": 4
+    },
+    "race_adjusted_wiz": {
+      "-7": 4,
+      "-6": 8,
+      "-5": 21,
+      "-4": 76,
+      "-3": 206,
+      "-2": 425,
+      "-1": 888,
+      "1": 1713,
+      "2": 403,
+      "3": 88,
+      "4": 12,
+      "5": 2
+    },
+    "event_passive_adjusted_guts": {},
+    "event_passive_adjusted_wiz": {}
+  },
+  "models": {
+    "raw": {
+      "guts": {
+        "match": 3434,
+        "total": 9000,
+        "match_rate": 0.38155555555555554,
+        "perfect_races": 49,
+        "perfect_race_rate": 0.049
+      },
+      "wiz": {
+        "match": 2269,
+        "total": 9000,
+        "match_rate": 0.2521111111111111,
+        "perfect_races": 4,
+        "perfect_race_rate": 0.004
+      }
+    },
+    "base_adjusted": {
+      "guts": {
+        "match": 6400,
+        "total": 9000,
+        "match_rate": 0.7111111111111111,
+        "perfect_races": 333,
+        "perfect_race_rate": 0.333
+      },
+      "wiz": {
+        "match": 2929,
+        "total": 9000,
+        "match_rate": 0.3254444444444444,
+        "perfect_races": 28,
+        "perfect_race_rate": 0.028
+      }
+    },
+    "race_adjusted": {
+      "guts": {
+        "match": 6400,
+        "total": 9000,
+        "match_rate": 0.7111111111111111,
+        "perfect_races": 333,
+        "perfect_race_rate": 0.333
+      },
+      "wiz": {
+        "match": 5154,
+        "total": 9000,
+        "match_rate": 0.5726666666666667,
+        "perfect_races": 134,
+        "perfect_race_rate": 0.134
+      }
+    },
+    "event_passive_adjusted": {
+      "guts": {
+        "match": 9000,
+        "total": 9000,
+        "match_rate": 1.0,
+        "perfect_races": 1000,
+        "perfect_race_rate": 1.0
+      },
+      "wiz": {
+        "match": 9000,
+        "total": 9000,
+        "match_rate": 1.0,
+        "perfect_races": 1000,
+        "perfect_race_rate": 1.0
+      }
+    }
+  }
+}

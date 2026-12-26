@@ -1,0 +1,17 @@
+{
+  "source_sha256": "14e81348148090e52185987ae296d399212e6e9d83f81f1ada6586de6e11b1ac",
+  "sample_count": 1001,
+  "distance_m": 1600,
+  "first_frame": 0.0,
+  "last_frame": 1000.0,
+  "integer_position_keys_exact": true,
+  "polyline_arc_length_m": 1602.7131144519108,
+  "arc_minus_Distance_m": 2.7131144519107693,
+  "max_sample_quaternion_norm_error": 2.4675216248049026e-07,
+  "max_raw_quaternion_norm_error": 2.4675216248049026e-07,
+  "midpoint_position_check": true,
+  "in_course_world_rotation_complete": true,
+  "world_rotation_complete": false,
+  "overrun_transform_complete": false,
+  "course_suffix_mapping_complete": false
+}

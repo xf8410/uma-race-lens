@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+import math
+import unittest
+from pathlib import Path
+
+from export_course_lane_anim import (
+    F32, distance_to_time, load_source, position_lerp, quaternion_lerp,
+    quaternion_multiply, rotation_fix, sample,
+)
+
+
+class CourseLaneAnim722Test(unittest.TestCase):
+    def test_distance_to_time_uses_1000_not_length(self):
+        self.assertEqual(distance_to_time(0, 1600), 0.0)
+        self.assertEqual(distance_to_time(800, 1600), 500.0)
+        self.assertEqual(distance_to_time(1600, 1600), 1000.0)
+        self.assertEqual(distance_to_time(400, 1600), 250.0)
+
+    def test_position_linear_half_step(self):
+        self.assertEqual(position_lerp([1, 2, 3], [3, 6, 7], 0.5), [2.0, 4.0, 5.0])
+
+    def test_quaternion_half_identity(self):
+        q = quaternion_lerp([0, 0, 0, 1], [0, 0, 1, 0], 0.5)
+        self.assertAlmostEqual(q[2], math.sqrt(0.5), places=6)
+        self.assertAlmostEqual(q[3], math.sqrt(0.5), places=6)
+        self.assertAlmostEqual(sum(x * x for x in q), 1.0, places=6)
+
+    def test_quaternion_shortest_hemisphere(self):
+        # q and -q encode the same orientation. The result must remain finite
+        # and normalized rather than passing through a zero quaternion.
+        q = quaternion_lerp([0, 0, 0, 1], [0, 0, 0, -1], 0.5)
+        self.assertAlmostEqual(sum(x * x for x in q), 1.0, places=6)
+
+    def test_course_lane_rotation_fix(self):
+        left = rotation_fix("left")
+        raw = [0.1, 0.2, 0.3, 0.9]
+        self.assertEqual(quaternion_multiply(raw, left), [F32(x) for x in raw])
+        right = rotation_fix("right")
+        self.assertEqual(right[:3], [0.0, 1.0, 0.0])
+        self.assertAlmostEqual(right[3], 0.0, places=7)
+        self.assertEqual(quaternion_multiply([0, 0, 0, 1], right), right)
+
+    def test_tokyo_integer_position_keys(self):
+        path = Path(__file__).resolve().parents[1] / "data/cdn-extra/an_pos_race10006_00_1600_00_0_0.json"
+        raw, doc, data, points, rotations = load_source(path)
+        self.assertEqual(len(raw), 242150)
+        self.assertEqual(data["Distance"], 1600)
+        self.assertNotEqual(data["length"], 1000.0)
+        for i in (0, 1, 500, 999, 1000):
+            p, q = sample(points, rotations, i)
+            self.assertEqual(p, [F32(x) for x in points[i]])
+            self.assertAlmostEqual(sum(x * x for x in q), 1.0, places=5)
+
+
+if __name__ == "__main__":
+    unittest.main()
