@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "client_sample": "JP Android 722 / 2.34.0",
+  "official_logical_resource": "3d/env/race/race10203/race10203_0000/pfb_env_race10203_0000_002",
+  "archive_bundle_root": "bundles/<hash[:2]>/<hash>",
+  "encrypted_sha256_matches_vol_index": true,
+  "manifest_keys_saved": false,
+  "volumes": [
+    {
+      "volume": 23,
+      "repo": "xf8410/uma-android-assets-05",
+      "index_asset": "vol-023.json",
+      "tar_asset": "android-023-_3d_cutt.tar",
+      "tar_size": 1606922240,
+      "tar_sha256": "df3017e9bd4aea5af9db1013722f164d869c30433e95fd8e05a4af241bca9846"
+    },
+    {
+      "volume": 26,
+      "repo": "xf8410/uma-android-assets-06",
+      "index_asset": "vol-026.json",
+      "tar_asset": "android-026-_3d_cutt.tar",
+      "tar_size": 268933120,
+      "tar_sha256": "53466889d7a9ffe250c265da6a342f58ae58fedd419d1f260556085f33f6ccbc"
+    }
+  ],
+  "entries": [
+    {
+      "name": "3d/env/race/race10203/race10203_0000/pfb_env_race10203_0000_002",
+      "hash": "2YMBBYM5IJOSH6BRCWBS3P2DNPM75IDX",
+      "size": 2313933,
+      "cs": "8651249499178322421",
+      "sha256": "bbc2c2964f53b0de56623e819305efa3f1634b15ff5e514acab5c612b417dc49",
+      "repo": "xf8410/uma-android-assets-05",
+      "volume": 23,
+      "category": "_3d_cutt",
+      "index_asset": "vol-023.json",
+      "tar_asset": "android-023-_3d_cutt.tar",
+      "tar_path": "bundles/2Y/2YMBBYM5IJOSH6BRCWBS3P2DNPM75IDX",
+      "decrypted_sha256": "1774e375a025a2b37fb9880b59bc4e9a8d46a24ce4d50464ae6cc2f29e10ffc7",
+      "decrypted_size": 2313933,
+      "local_file": "/home/hatch/workspace/projects/uma-track-model/visual722-p1/bundles-10203/pfb_env_race10203_0000_002.bundle"
+    },
+    {
+      "name": "sourceresources/3d/env/race/race10203/race10203_0000/materials/mtl_env_race10203_0000_002_turf00_lm00",
+      "hash": "6EOANY5ML6IRJTU7I6OZCTMAKZAISYVO",
+      "size": 2638144,
+      "cs": "5745038297947391788",
+      "sha256": "5b5d97d73e230ffd9efa31e5ccf3589142c374c1b8de3d6a9ab477e1e39b3572",
+      "repo": "xf8410/uma-android-assets-06",
+      "volume": 26,
+      "category": "_3d_cutt",
+      "index_asset": "vol-026.json",
+      "tar_asset": "android-026-_3d_cutt.tar",
+      "tar_path": "bundles/6E/6EOANY5ML6IRJTU7I6OZCTMAKZAISYVO",
+      "decrypted_sha256": "936fe21f6452695b0368b2d1683368567b29c6456a1cc8be934686fd746a6bae",
+      "decrypted_size": 2638144,
+      "local_file": "/home/hatch/workspace/projects/uma-track-model/visual722-p1/bundles-10203/mtl_env_race10203_0000_002_turf00_lm00.bundle"
+    },
+    {
+      "name": "sourceresources/3d/env/race/race10203/race10203_0000/materials/mtl_env_race10203_0000_002_turf00_lm01",
+      "hash": "LMMBNSBISMZVKHZVLEP635Q2OTU3LRT2",
+      "size": 2089496,
+      "cs": "12932127826770776494",
+      "sha256": "ab21443c30b0ef58774308b26d3c7e04f3c70f63757e530720f2bb379879ef40",
+      "repo": "xf8410/uma-android-assets-06",
+      "volume": 26,
+      "category": "_3d_cutt",
+      "index_asset": "vol-026.json",
+      "tar_asset": "android-026-_3d_cutt.tar",
+      "tar_path": "bundles/LM/LMMBNSBISMZVKHZVLEP635Q2OTU3LRT2",
+      "decrypted_sha256": "86179dc9b2bfdcb380bc67dfa55983e0ed89afe79c8e89c00dc809f603572f1d",
+      "decrypted_size": 2089496,
+      "local_file": "/home/hatch/workspace/projects/uma-track-model/visual722-p1/bundles-10203/mtl_env_race10203_0000_002_turf00_lm01.bundle"
+    },
+    {
+      "name": "sourceresources/3d/env/set/set70002/main/materials/mtl_env_set70002_main000_000_monitor00",
+      "hash": "MLNQONHBISUVAF7EPW7RIGRXDAUGBTKY",
+      "size": 3942,
+      "cs": "8442609785548464528",
+      "sha256": "bd0e0b5a3f2458b8e5d3818636263f3f09025e1b776692a84b579aa691f5f6a4",
+      "repo": "xf8410/uma-android-assets-06",
+      "volume": 26,
+      "category": "_3d_cutt",
+      "index_asset": "vol-026.json",
+      "tar_asset": "android-026-_3d_cutt.tar",
+      "tar_path": "bundles/ML/MLNQONHBISUVAF7EPW7RIGRXDAUGBTKY",
+      "decrypted_sha256": "4e052bd236b59181f31730b62145c64b1358494b4912c3436bbb0c49fa106203",
+      "decrypted_size": 3942,
+      "local_file": "/home/hatch/workspace/projects/uma-track-model/visual722-p1/bundles-10203/mtl_env_set70002_main000_000_monitor00.bundle"
+    }
+  ]
+}
