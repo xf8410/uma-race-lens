@@ -1,0 +1,1683 @@
+{
+  "schema": 1,
+  "prefab": "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/6QJI6KMP3GGM7RTPG23NFE3Z5IJZWQXL.bundle",
+  "main_cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+  "official_logical_name": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002",
+  "output": "/home/user/work/re/uma-race-lens/track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.glb",
+  "output_size": 16329756,
+  "output_sha256": "1fa372cfbecebec601db1ecacd517215715fdd034d18376d9490aa6fdef36693",
+  "coordinate_frame": "Unity raw Y-up; identical coordinate values to CourseLaneAnim GLB; no axis reflection",
+  "uv_v_flipped_for_gltf": true,
+  "custom_shader_fidelity": "bindings and parameters preserved; core glTF PBR is approximate, not shader-equivalent",
+  "counts": {
+    "gameobjects": 92,
+    "transforms": 92,
+    "mesh_filters": 59,
+    "mesh_renderers": 59,
+    "exported_mesh_parts": 59,
+    "vertices": 219220,
+    "triangles": 178164,
+    "materials": 11,
+    "textures": 5,
+    "root_nodes": 1
+  },
+  "main_object_types": {
+    "AssetBundle": 1,
+    "GameObject": 92,
+    "Material": 9,
+    "Mesh": 59,
+    "MeshFilter": 59,
+    "MeshRenderer": 59,
+    "MonoBehaviour": 1,
+    "MonoScript": 1,
+    "Texture2D": 2,
+    "Transform": 92
+  },
+  "sources": {
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/6QJI6KMP3GGM7RTPG23NFE3Z5IJZWQXL.bundle": {
+      "size": 3641430,
+      "sha256": "9d3c307073447ddb2db48cc0ca46a89f124d03ee773d9164d24fd4e59bcf4e33"
+    },
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/5CQHW2D6IW5F26PDTAOKNWX2JKR4DJ77.bundle": {
+      "size": 2198459,
+      "sha256": "70e0662a7c833fcf529eb97858072ff6709ba83699caef7c143b3a8705ff5b27"
+    },
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/7PE5CKWCZMPT64QOSXW232MZDY5LPUWC.bundle": {
+      "size": 871623,
+      "sha256": "072b6ddcca795320ef55826d1cb57e3bfb3e2648c2c1ffffbf66c1b7dac9cb1a"
+    },
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/KPTCPL3R6O427ZZBO4XYMYWPIYQTTGM7.bundle": {
+      "size": 444675,
+      "sha256": "87cec08946e753860ef8414cd0aef1ac97bcdfcc63aaa22998900537260a328f"
+    },
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/KZXP73ZOTUEK6ZX6BMEERH3M24GY3GJJ.bundle": {
+      "size": 20348,
+      "sha256": "4f008309d3a574d86af28aaf6df13933ad8423f5cfd002ebf1a0047cc8bb5be7"
+    },
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/MLNQONHBISUVAF7EPW7RIGRXDAUGBTKY.bundle": {
+      "size": 3942,
+      "sha256": "4e052bd236b59181f31730b62145c64b1358494b4912c3436bbb0c49fa106203"
+    },
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/POGAJ42I3XMWQLKJN7LSJ4CY3B3FVNLR.bundle": {
+      "size": 2353856,
+      "sha256": "d326d79120223e489a93d1d955833b23ffd78473dd87bc7bedc6be586da034e8"
+    },
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/RCY3JKYXMU3N3NODGARXS5BYQY7BZ4HU.bundle": {
+      "size": 58332,
+      "sha256": "2ba6346ad5e39531aae04f042bc0333a7150ae44a6bee10362d4cced5cfad6c2"
+    },
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/XAQ3KNAMIBG4JQUGBKUAC4QTILRW5UBL.bundle": {
+      "size": 1590694,
+      "sha256": "00def239c93ed01e56c1911bb3947bb0888c90ffa3801f9922e11ee68aab0345"
+    },
+    "/home/user/.doubao/agent_mode/workspace/.sessions/38461142379816962/agents/m_0cwrmnJuhJc/visual722/dec/XBBMGXGPZPV4ZJ3UBKMWQTRI2VCKQXKL.bundle": {
+      "size": 2658,
+      "sha256": "35d740b7d3d72d9a524b503b0eb58e0165128f47ea958017dc7c32597012e34e"
+    }
+  },
+  "parts": [
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4171950123315036291
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -6657443659638279930
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -6584371039885573539
+      ],
+      "mesh_name": "alpha",
+      "gltf_mesh_index": 18,
+      "vertices": 154,
+      "triangles": 82,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_alpha00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        102996848034293148
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -1416129890114035378
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8367806719926146386
+      ],
+      "mesh_name": "base01",
+      "gltf_mesh_index": 0,
+      "vertices": 24401,
+      "triangles": 19919,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        6202647213427573399
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1592737499141183282
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        6236996480072165587
+      ],
+      "mesh_name": "base01_far",
+      "gltf_mesh_index": 5,
+      "vertices": 765,
+      "triangles": 733,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5290420777495974855
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -392029953571238445
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        2434018423479798394
+      ],
+      "mesh_name": "base02",
+      "gltf_mesh_index": 50,
+      "vertices": 10724,
+      "triangles": 8976,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        8940850038031836119
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8644451528769606705
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        6623814479116598351
+      ],
+      "mesh_name": "base02_far",
+      "gltf_mesh_index": 30,
+      "vertices": 4179,
+      "triangles": 3025,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4803346487845198572
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5858036163871166707
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1458002204571612740
+      ],
+      "mesh_name": "base03",
+      "gltf_mesh_index": 34,
+      "vertices": 15838,
+      "triangles": 12726,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        4626553243852755442
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -2440932056296975020
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7099019590537033738
+      ],
+      "mesh_name": "base03_far",
+      "gltf_mesh_index": 11,
+      "vertices": 2617,
+      "triangles": 2276,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5034163224256469347
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        8244693552471113268
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -2243994118653301957
+      ],
+      "mesh_name": "base04",
+      "gltf_mesh_index": 3,
+      "vertices": 14055,
+      "triangles": 11552,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        8122673128677125860
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        2737681522158685061
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8773048409730940612
+      ],
+      "mesh_name": "base04_far",
+      "gltf_mesh_index": 21,
+      "vertices": 1211,
+      "triangles": 1173,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4473540279217235430
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -3771589432977836107
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        2886409479873231201
+      ],
+      "mesh_name": "base_lm00",
+      "gltf_mesh_index": 58,
+      "vertices": 5068,
+      "triangles": 3683,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_lm00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5785733133284258854
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8240725323482499643
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8394725042137858186
+      ],
+      "mesh_name": "base_lm01",
+      "gltf_mesh_index": 24,
+      "vertices": 7397,
+      "triangles": 5180,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_lm01"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -3163693781427491007
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8275283009333463216
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        9065100354308721527
+      ],
+      "mesh_name": "dirt_lm00",
+      "gltf_mesh_index": 53,
+      "vertices": 517,
+      "triangles": 389,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_dirt00_lm00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -2239361244287749637
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -6621407140881045762
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -1098898048288113601
+      ],
+      "mesh_name": "dirt_lm01",
+      "gltf_mesh_index": 26,
+      "vertices": 384,
+      "triangles": 254,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_dirt00_lm01"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7096594054008722640
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        7787627236042004102
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        8262142843330416201
+      ],
+      "mesh_name": "fence01",
+      "gltf_mesh_index": 52,
+      "vertices": 11300,
+      "triangles": 10272,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        8872144186972597914
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        96177813590429627
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7835268023609934333
+      ],
+      "mesh_name": "fence01_H",
+      "gltf_mesh_index": 7,
+      "vertices": 2483,
+      "triangles": 1414,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -1647060194463848152
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4760258502512265849
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        522354600752889241
+      ],
+      "mesh_name": "fence02",
+      "gltf_mesh_index": 19,
+      "vertices": 16080,
+      "triangles": 14072,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -819964342870498749
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -6005003463507363873
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        785097377955051785
+      ],
+      "mesh_name": "fence02_H",
+      "gltf_mesh_index": 20,
+      "vertices": 3904,
+      "triangles": 2106,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8179001014535647385
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1644472766524572534
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4904815102806265239
+      ],
+      "mesh_name": "fence03",
+      "gltf_mesh_index": 23,
+      "vertices": 14452,
+      "triangles": 12230,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5307634673448420164
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -1094359058080615491
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7771472959995484731
+      ],
+      "mesh_name": "fence03_H",
+      "gltf_mesh_index": 16,
+      "vertices": 3128,
+      "triangles": 1671,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4298870922405197806
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -779919202719091082
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1450049106760979510
+      ],
+      "mesh_name": "fence04",
+      "gltf_mesh_index": 12,
+      "vertices": 9434,
+      "triangles": 8904,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        2760757422667223895
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5465330360133820601
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        9083358440352599117
+      ],
+      "mesh_name": "fence04_H",
+      "gltf_mesh_index": 14,
+      "vertices": 2700,
+      "triangles": 1438,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        6672303942209629323
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -95855656617197969
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5114667644696084998
+      ],
+      "mesh_name": "fence05",
+      "gltf_mesh_index": 46,
+      "vertices": 12536,
+      "triangles": 10960,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5769104648257804851
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -1072642094108725589
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7089412558257064096
+      ],
+      "mesh_name": "fence05_H",
+      "gltf_mesh_index": 56,
+      "vertices": 3138,
+      "triangles": 1674,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8471248582207269585
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        9050685704383670154
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        2137520181786451252
+      ],
+      "mesh_name": "fence06",
+      "gltf_mesh_index": 2,
+      "vertices": 10248,
+      "triangles": 8976,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -6316886620471104750
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        843305804375183808
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        2546424374679321051
+      ],
+      "mesh_name": "fence06_H",
+      "gltf_mesh_index": 8,
+      "vertices": 2581,
+      "triangles": 1392,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8855838075116095341
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        8013518596181669431
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        995902049760062668
+      ],
+      "mesh_name": "fence07",
+      "gltf_mesh_index": 43,
+      "vertices": 11102,
+      "triangles": 9888,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5802577067161710378
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5196953613149631517
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -467110410483082297
+      ],
+      "mesh_name": "fence07_H",
+      "gltf_mesh_index": 35,
+      "vertices": 2702,
+      "triangles": 1472,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -9201483797975672578
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4493762662470640480
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        4917437607061833543
+      ],
+      "mesh_name": "fence08",
+      "gltf_mesh_index": 31,
+      "vertices": 10592,
+      "triangles": 9384,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        3971064537846064007
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5273390994601878167
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -9194422653465829601
+      ],
+      "mesh_name": "fence08_H",
+      "gltf_mesh_index": 15,
+      "vertices": 2439,
+      "triangles": 1328,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        6554325547915916904
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        4778043431161546046
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -964208403299299348
+      ],
+      "mesh_name": "halon_alpha",
+      "gltf_mesh_index": 29,
+      "vertices": 156,
+      "triangles": 78,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_alpha00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5004786821625070287
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4943713895376833511
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5581516865194072761
+      ],
+      "mesh_name": "halon_base",
+      "gltf_mesh_index": 37,
+      "vertices": 1776,
+      "triangles": 1614,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7904607776675242052
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -9082492797370310822
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        421365216195980636
+      ],
+      "mesh_name": "halon_offset_shadow",
+      "gltf_mesh_index": 40,
+      "vertices": 44,
+      "triangles": 26,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5433258666234870645
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        4501886122701582691
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -3937487877250182152
+      ],
+      "mesh_name": "halon_shadow",
+      "gltf_mesh_index": 49,
+      "vertices": 52,
+      "triangles": 28,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5563430602550109885
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        217142160444522245
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        7260318047550294694
+      ],
+      "mesh_name": "monitor_A",
+      "gltf_mesh_index": 57,
+      "vertices": 4,
+      "triangles": 2,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_monitor00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": false
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        4412752808737423422
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8757870058734333874
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -9116847954515864756
+      ],
+      "mesh_name": "monitor_B",
+      "gltf_mesh_index": 33,
+      "vertices": 4,
+      "triangles": 2,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_monitor00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": false
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1136207028342796566
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7815958021145029384
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5692932452143839861
+      ],
+      "mesh_name": "rachi_01_001",
+      "gltf_mesh_index": 22,
+      "vertices": 1242,
+      "triangles": 1576,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7820051771310239549
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -3481051713254239988
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8698940704744707184
+      ],
+      "mesh_name": "rachi_01_offset_shadow",
+      "gltf_mesh_index": 13,
+      "vertices": 228,
+      "triangles": 162,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -6673526651256570792
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1774842085063269145
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1399551458451914508
+      ],
+      "mesh_name": "rachi_02_001",
+      "gltf_mesh_index": 44,
+      "vertices": 938,
+      "triangles": 1192,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        8230136479018617653
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1890727105056117170
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        2728977707914236818
+      ],
+      "mesh_name": "rachi_02_offset_shadow",
+      "gltf_mesh_index": 10,
+      "vertices": 172,
+      "triangles": 122,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        9146555826016667900
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        7185902319645726498
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        194570607485955533
+      ],
+      "mesh_name": "rachi_03_001",
+      "gltf_mesh_index": 48,
+      "vertices": 864,
+      "triangles": 672,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1655257397284866405
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        7423105095442842437
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -6480160447254853251
+      ],
+      "mesh_name": "rachi_03_H",
+      "gltf_mesh_index": 38,
+      "vertices": 134,
+      "triangles": 76,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        4335378357845508939
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        3423225239396222969
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4287202589690875208
+      ],
+      "mesh_name": "rachi_03_offset_shadow",
+      "gltf_mesh_index": 1,
+      "vertices": 70,
+      "triangles": 36,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4147572939777020846
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5723618278703682656
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5929092284509370344
+      ],
+      "mesh_name": "rachi_04_001",
+      "gltf_mesh_index": 39,
+      "vertices": 952,
+      "triangles": 714,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1846011599818174439
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5440982473527956583
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7953569421307575395
+      ],
+      "mesh_name": "rachi_04_H",
+      "gltf_mesh_index": 32,
+      "vertices": 134,
+      "triangles": 76,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7690735385889558341
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -3467156532074512181
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        2078375419297883253
+      ],
+      "mesh_name": "rachi_04_offset_shadow",
+      "gltf_mesh_index": 55,
+      "vertices": 68,
+      "triangles": 34,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -314585943714926114
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -8241619827503055926
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        8009475802449958659
+      ],
+      "mesh_name": "rachi_05_001",
+      "gltf_mesh_index": 42,
+      "vertices": 768,
+      "triangles": 588,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        7468296881933113003
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1095087167479503069
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -2553261642603685640
+      ],
+      "mesh_name": "rachi_05_H",
+      "gltf_mesh_index": 9,
+      "vertices": 106,
+      "triangles": 60,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7345558750941698201
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        866692988499219633
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -1559284590046168044
+      ],
+      "mesh_name": "rachi_05_offset_shadow",
+      "gltf_mesh_index": 27,
+      "vertices": 60,
+      "triangles": 30,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5632599666087830613
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5268044024549362776
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -3831289348871932190
+      ],
+      "mesh_name": "rachi_06_001",
+      "gltf_mesh_index": 54,
+      "vertices": 1093,
+      "triangles": 840,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        5370517531808445074
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        88005445891821871
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        3519229635314673562
+      ],
+      "mesh_name": "rachi_06_H",
+      "gltf_mesh_index": 28,
+      "vertices": 146,
+      "triangles": 84,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        2675962682345125012
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -3071049554176493471
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        4462747089371294423
+      ],
+      "mesh_name": "rachi_06_offset_shadow",
+      "gltf_mesh_index": 51,
+      "vertices": 84,
+      "triangles": 42,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -4508716126105335799
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -866434165678056170
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -325582605988092918
+      ],
+      "mesh_name": "rachi_07_001",
+      "gltf_mesh_index": 25,
+      "vertices": 900,
+      "triangles": 756,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -990059707683625132
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -3213935060611814229
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        1438150913572365415
+      ],
+      "mesh_name": "rachi_07_H",
+      "gltf_mesh_index": 47,
+      "vertices": 151,
+      "triangles": 76,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        3758064743705502609
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        4325092249040780813
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7085900280057465182
+      ],
+      "mesh_name": "rachi_07_offset_shadow",
+      "gltf_mesh_index": 45,
+      "vertices": 76,
+      "triangles": 38,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        3071852496540884403
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -1493461993308775159
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        126145138593062971
+      ],
+      "mesh_name": "rachi_08_001",
+      "gltf_mesh_index": 41,
+      "vertices": 392,
+      "triangles": 294,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        7946899171715176458
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        147839978616175869
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        8408890883630750292
+      ],
+      "mesh_name": "rachi_08_H",
+      "gltf_mesh_index": 17,
+      "vertices": 64,
+      "triangles": 36,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_base00_H"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5697441337353847563
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -2886271739416061969
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -9060546723904833559
+      ],
+      "mesh_name": "rachi_08_offset_shadow",
+      "gltf_mesh_index": 36,
+      "vertices": 28,
+      "triangles": 14,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_shadow00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": false,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -2037065507739861880
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        3702425983585693398
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        6564456262867796788
+      ],
+      "mesh_name": "turf_lm00",
+      "gltf_mesh_index": 6,
+      "vertices": 952,
+      "triangles": 649,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_turf00_lm00"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    },
+    {
+      "go_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5564224329177846220
+      ],
+      "transform_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -7746043507893280607
+      ],
+      "mesh_key": [
+        "CAB-53e73c60f1a3f074bbac7160e82d3711",
+        -5145692619460259495
+      ],
+      "mesh_name": "turf_lm01",
+      "gltf_mesh_index": 4,
+      "vertices": 1433,
+      "triangles": 1098,
+      "submeshes": 1,
+      "materials": [
+        "mtl_env_race10006_0000_002_turf00_lm01"
+      ],
+      "has_normals": false,
+      "has_uv0": true,
+      "has_uv1": true,
+      "has_color": true
+    }
+  ],
+  "materials": {
+    "mtl_env_race10006_0000_002_alpha00": {
+      "cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+      "path_id": -852107252243197431,
+      "gltf_index": 5,
+      "source": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002"
+    },
+    "mtl_env_race10006_0000_002_base00": {
+      "cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+      "path_id": 7830205142156436736,
+      "gltf_index": 0,
+      "source": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002"
+    },
+    "mtl_env_race10006_0000_002_base00_H": {
+      "cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+      "path_id": 1735760832563120778,
+      "gltf_index": 4,
+      "source": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002"
+    },
+    "mtl_env_race10006_0000_002_base00_lm00": {
+      "cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+      "path_id": -8047572856822065111,
+      "gltf_index": 10,
+      "source": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002"
+    },
+    "mtl_env_race10006_0000_002_base00_lm01": {
+      "cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+      "path_id": 1800594572064025397,
+      "gltf_index": 6,
+      "source": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002"
+    },
+    "mtl_env_race10006_0000_002_dirt00_lm00": {
+      "cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+      "path_id": -2652254912894749871,
+      "gltf_index": 9,
+      "source": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002"
+    },
+    "mtl_env_race10006_0000_002_dirt00_lm01": {
+      "cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+      "path_id": -5055826203614632329,
+      "gltf_index": 7,
+      "source": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002"
+    },
+    "mtl_env_race10006_0000_002_monitor00": {
+      "cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+      "path_id": -3960880354599894983,
+      "gltf_index": 8,
+      "source": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002"
+    },
+    "mtl_env_race10006_0000_002_shadow00": {
+      "cab": "CAB-53e73c60f1a3f074bbac7160e82d3711",
+      "path_id": -7432146705792212110,
+      "gltf_index": 1,
+      "source": "3d/env/race/race10006/race10006_0000/pfb_env_race10006_0000_002"
+    },
+    "mtl_env_race10006_0000_002_turf00_lm00": {
+      "cab": "CAB-5ff69a29844d8fd1da67348b0cc77dcd",
+      "path_id": 7366266402730896355,
+      "gltf_index": 3,
+      "source": "sourceresources/3d/env/race/race10006/race10006_0000/materials/mtl_env_race10006_0000_002_turf00_lm00"
+    },
+    "mtl_env_race10006_0000_002_turf00_lm01": {
+      "cab": "CAB-ac785d3c05d96f006898981f3a49bc17",
+      "path_id": 1963261436671097560,
+      "gltf_index": 2,
+      "source": "sourceresources/3d/env/race/race10006/race10006_0000/materials/mtl_env_race10006_0000_002_turf00_lm01"
+    }
+  },
+  "unresolved_optional_shader_or_lightmap_references": []
+}
