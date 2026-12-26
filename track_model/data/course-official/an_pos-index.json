@@ -1,6 +1,6 @@
 {
  "count": 204,
- "note": "suffix_fields semantics unverified; candidate courses by (race_track_id,Distance) only, not asserted mapping",
+ "note": "Legacy geometry index. suffix_fields are now decoded by 722 ResourcePath as ground-1, around-1, pathType; candidate_course_ids_by_track_distance remains a historical coarse filter only. Use analysis/course722/course-resource-map722.json for the verified course_id mapping.",
  "entries": [
   {
    "name": "an_pos_race10001_00_1000_00_0_0",

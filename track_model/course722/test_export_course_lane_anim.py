@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 
 from export_course_lane_anim import (
-    F32, distance_to_time, load_source, position_lerp, quaternion_lerp,
-    quaternion_multiply, rotation_fix, sample,
+    CourseLane, F32, distance_to_time, fmodf, load_source, position_lerp,
+    quaternion_lerp, quaternion_multiply, rotation_fix, sample,
 )
 
 
@@ -50,6 +50,35 @@ class CourseLaneAnim722Test(unittest.TestCase):
             p, q = sample(points, rotations, i)
             self.assertEqual(p, [F32(x) for x in points[i]])
             self.assertAlmostEqual(sum(x * x for x in q), 1.0, places=5)
+    def test_goal_fallback_uses_ten_metre_chord(self):
+        points = [(float(i), 0.0, 0.0) for i in range(1001)]
+        rotations = [(0.0, 0.0, 0.0, 1.0)] * 1001
+        lane = CourseLane(points, rotations, 1000, "left")
+        self.assertEqual(lane.goal_pos, [1000.0, 0.0, 0.0])
+        self.assertEqual(lane.goal_dir, [1.0, 0.0, 0.0])
+        p, q = lane.get_lane_transform(1010)
+        self.assertEqual(p, [1010.0, 0.0, 0.0])
+        self.assertEqual(q, lane.goal_rot)
+
+    def test_overrun_uses_fmodf_and_strictly_after_goal(self):
+        main_points = [(float(i), 0.0, 0.0) for i in range(1001)]
+        over_points = [(float(2 * i), 1.0, 0.0) for i in range(1001)]
+        rotations = [(0.0, 0.0, 0.0, 1.0)] * 1001
+        lane = CourseLane(main_points, rotations, 1000, "left",
+                          overrun=(over_points, rotations, 100))
+        self.assertEqual(lane.get_lane_transform(1000)[0], [1000.0, 0.0, 0.0])
+        self.assertEqual(lane.get_lane_transform(1100)[0], [0.0, 1.0, 0.0])
+        # over_d=25 maps to frame 250 because Overrun.Distance=100.
+        self.assertEqual(lane.get_lane_transform(1125)[0], [500.0, 1.0, 0.0])
+        self.assertEqual(lane.transform_details(1125)["overrun_distance_m"], 25.0)
+        self.assertEqual(fmodf(125, 100), 25.0)
+
+    def test_overrun_uses_same_rotation_fix(self):
+        points = [(float(i), 0.0, 0.0) for i in range(1001)]
+        rotations = [(0.0, 0.0, 0.0, 1.0)] * 1001
+        lane = CourseLane(points, rotations, 1000, "right",
+                          overrun=(points, rotations, 100))
+        self.assertEqual(lane.get_lane_transform(1100)[1], rotation_fix("right"))
 
 
 if __name__ == "__main__":

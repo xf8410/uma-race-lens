@@ -6,10 +6,13 @@ Evidence: libil2cpp_722.so SHA256 beb7a385...e271
   GetPosition    RVA 0x8e3ac9c: adjacent XYZ vector lerp
   GetRotation    RVA 0x8e3ab0c: System.Numerics Quaternion.Lerp
 
-This exports the CourseLaneAnim centerline and in-course CourseLane rotation.
-CourseLane._InitRotationFix uses Euler (0,180,0) for right-turn courses and
-(0,0,0) for left-turn courses. GetLaneTransform computes rawRotation * fix.
-Over-run extrapolation and visual road meshes are outside this exporter.
+  CourseLane._InitRotationFix RVA 0x8cb2e9c: rawRotation * rotationFix
+  CourseLane.GetLaneTransform   RVA 0x8cb3400: main/over-run/goal branches
+  CourseLane._InitGoal          RVA 0x8cb3060: goal position/direction/rotation
+  ResourcePath.GetLanePath      RVA 0x8589510: suffix = ground-1, around-1, pathType
+
+This exports the logical centerline and in-course CourseLane rotation. Visual
+road meshes, width, terrain, fences and materials remain outside this exporter.
 """
 import argparse
 import hashlib
@@ -17,6 +20,8 @@ import json
 import math
 import struct
 from pathlib import Path
+
+from resource_path722 import decode_resource_name, get_lane_path
 
 F32 = lambda x: struct.unpack("<f", struct.pack("<f", float(x)))[0]
 LANE_FRAME_NUM = F32(1000.0)
@@ -103,6 +108,68 @@ def sample(points, rotations, frame):
     return position_lerp(points[index], points[index + 1], t), quaternion_lerp(rotations[index], rotations[index + 1], t)
 
 
+def fmodf(a, b):
+    """The imported C fmodf used by 722 GetLaneTransform, rounded to binary32."""
+    return F32(math.fmod(F32(a), F32(b)))
+
+
+class CourseLane:
+    """CourseLane main, over-run and goal fallback transforms from 722 ARM64."""
+
+    def __init__(self, points, rotations, distance, course_turn, overrun=None):
+        self.points, self.rotations = points, rotations
+        self.distance = int(distance)
+        self.course_turn = course_turn
+        self.fix = rotation_fix(course_turn)
+        self.overrun = overrun  # (points, rotations, Distance), or None
+        # _InitGoal samples D-10 and D. At D, GetLaneTransform still uses the
+        # main curve because its ARM64 branch is main.Distance >= distance.
+        previous, _ = self.get_lane_transform(F32(self.distance - 10))
+        self.goal_pos, self.goal_rot = self.get_lane_transform(self.distance)
+        self.goal_dir = [F32(F32(self.goal_pos[i] - previous[i]) * F32(0.1)) for i in range(3)]
+
+    def _sample_anim(self, points, rotations, distance, course_distance):
+        frame = distance_to_time(distance, course_distance)
+        position, raw_rotation = sample(points, rotations, frame)
+        return position, quaternion_multiply(raw_rotation, self.fix), frame
+
+    def transform_details(self, distance):
+        distance = F32(distance)
+        if distance <= F32(self.distance):
+            p, q, frame = self._sample_anim(self.points, self.rotations, distance, self.distance)
+            # Return the true raw curve rotation directly; no inverse-fix approximation.
+            _, raw_q = sample(self.points, self.rotations, frame)
+            return {"position": p, "rotation_xyzw": q, "raw_rotation_xyzw": raw_q,
+                    "frame": frame, "branch": "main", "overrun_distance_m": None}
+        remaining = F32(distance - F32(self.distance))
+        if self.overrun is not None:
+            over_points, over_rotations, over_distance = self.overrun
+            wrapped = fmodf(remaining, over_distance)
+            p, q, frame = self._sample_anim(over_points, over_rotations, wrapped, over_distance)
+            _, raw_q = sample(over_points, over_rotations, frame)
+            return {"position": p, "rotation_xyzw": q, "raw_rotation_xyzw": raw_q,
+                    "frame": frame, "branch": "overrun", "overrun_distance_m": wrapped}
+        position = [F32(self.goal_pos[i] + F32(self.goal_dir[i] * remaining)) for i in range(3)]
+        return {"position": position, "rotation_xyzw": [F32(x) for x in self.goal_rot],
+                "raw_rotation_xyzw": None, "frame": None, "branch": "goal_fallback",
+                "overrun_distance_m": remaining}
+
+    def get_lane_transform(self, distance):
+        detail = self.transform_details(distance)
+        return detail["position"], detail["rotation_xyzw"]
+
+
+def load_course_lane(main_source, course_turn, overrun_source=None):
+    raw, doc, data, points, rotations = load_source(main_source)
+    overrun = None
+    overrun_loaded = None
+    if overrun_source:
+        over_raw, over_doc, over_data, over_points, over_rotations = load_source(overrun_source)
+        overrun = (over_points, over_rotations, int(over_data["Distance"]))
+        overrun_loaded = (over_raw, over_doc, over_data)
+    return (raw, doc, data, points, rotations), CourseLane(points, rotations, data["Distance"], course_turn, overrun), overrun_loaded
+
+
 def make_glb(samples, source_name):
     # glTF is right-handed/Y-up. Reflect Unity X and conjugate raw rotations if
     # later adding oriented nodes. This GLB contains only converted XYZ lines.
@@ -140,51 +207,94 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("source")
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--course-id-candidates", nargs="*", type=int, default=[])
+    ap.add_argument("--course-id", type=int)
+    ap.add_argument("--course-id-candidates", nargs="*", type=int, default=[],
+                    help="Legacy track+distance candidates; prefer --course-id with --master-db")
+    ap.add_argument("--master-db", help="Verify --course-id against race_course_set")
     ap.add_argument("--course-turn", choices=("left", "right"), required=True)
+    ap.add_argument("--overrun-source", help="Optional raw CourseOverRunLaneAnim JSON")
+    ap.add_argument("--end-distance", type=float, help="Export beyond Distance; default is Distance")
     args = ap.parse_args()
-    raw, doc, data, points, rotations = load_source(args.source)
+    (raw, doc, data, points, rotations), lane, overrun_loaded = load_course_lane(
+        args.source, args.course_turn, args.overrun_source)
     source_name = doc.get("objects", [{}])[0].get("path", Path(args.source).stem) if "objects" in doc else Path(args.source).stem
     distance = int(data["Distance"])
     if distance <= 0:
         raise ValueError("Distance must be positive")
+    resource_name = data.get("name") or data.get("m_Name") or Path(args.source).stem
+    decoded = decode_resource_name(resource_name)
+    course_id_verified = False
+    master_verification = None
+    if args.master_db:
+        if args.course_id is None:
+            raise ValueError("--master-db requires --course-id")
+        import sqlite3
+        master_raw = Path(args.master_db).read_bytes()
+        db = sqlite3.connect(f"file:{Path(args.master_db).resolve()}?mode=ro", uri=True)
+        row = db.execute("SELECT race_track_id, distance, ground, inout FROM race_course_set WHERE id=?",
+                         (args.course_id,)).fetchone()
+        db.close()
+        if row is None:
+            raise ValueError(f"course_id {args.course_id} not in race_course_set")
+        expected = get_lane_path(*row)
+        course_id_verified = expected == resource_name
+        master_verification = {"sha256": hashlib.sha256(master_raw).hexdigest(),
+                               "expected_resource": expected, "matches": course_id_verified}
+        if not course_id_verified:
+            raise ValueError(f"course {args.course_id} expects {expected}, got {resource_name}")
+    end_distance = F32(args.end_distance) if args.end_distance is not None else F32(distance)
+    if end_distance < distance:
+        raise ValueError("--end-distance must be >= Distance")
+    distances = [F32(F32(distance) * F32(F32(i) / LANE_FRAME_NUM)) for i in range(1001)]
+    if end_distance > distance:
+        step = F32(F32(distance) / LANE_FRAME_NUM)
+        count = int(math.ceil(F32(end_distance - F32(distance)) / step))
+        distances.extend(F32(min(F32(distance + F32(j * step)), end_distance)) for j in range(1, count + 1))
     samples = []
-    fix = rotation_fix(args.course_turn)
-    for i in range(1001):
-        d = F32(F32(distance) * F32(F32(i) / LANE_FRAME_NUM))
-        frame = distance_to_time(d, distance)
-        p, raw_q = sample(points, rotations, frame)
-        q = quaternion_multiply(raw_q, fix)
-        samples.append({"index": i, "distance_m": d, "frame": frame, "position": p, "raw_rotation_xyzw": raw_q, "rotation_xyzw": q})
+    for i, d in enumerate(distances):
+        detail = lane.transform_details(d)
+        samples.append({"index": i, "distance_m": d, **detail})
     arc = sum(math.dist(a["position"], b["position"]) for a, b in zip(samples, samples[1:]))
     max_qerr = max(abs(sum(x * x for x in s["rotation_xyzw"]) - 1.0) for s in samples)
+    goal_check_pos, goal_check_rot = lane.get_lane_transform(F32(distance + 10))
+    if lane.overrun is None:
+        expected_goal = [F32(lane.goal_pos[i] + F32(lane.goal_dir[i] * F32(10))) for i in range(3)]
+        goal_check = goal_check_pos == expected_goal and goal_check_rot == lane.goal_rot
+    else:
+        goal_check = True
     payload = {
-        "schema": "course-lane-anim-722-2",
-        "source": {"name": source_name, "sha256": hashlib.sha256(raw).hexdigest(), "client": "JP Android versionCode 722 / 2.34.0", "method_rvas": {"Distance2Time": "0x8e3b004", "GetPosition": "0x8e3ac9c", "GetRotation": "0x8e3ab0c", "CourseLane._InitRotationFix": "0x8cb2e9c", "CourseLane.GetLaneTransform": "0x8cb3400", "StaticVariableDefine.Race.CourseLane.cctor": "0xa476294"}},
-        "track_id": int(data["name"].split("race")[-1].split("_")[0]) if "race" in data.get("name", "") else None,
-        "resource_name": data.get("name"), "distance_m": distance, "length_field": data.get("length"),
-        "course_id_candidates_by_track_distance_only": args.course_id_candidates,
+        "schema": "course-lane-anim-722-3",
+        "source": {"name": source_name, "sha256": hashlib.sha256(raw).hexdigest(), "client": "JP Android versionCode 722 / 2.34.0", "method_rvas": {"Distance2Time": "0x8e3b004", "GetPosition": "0x8e3ac9c", "GetRotation": "0x8e3ab0c", "CourseLane._InitRotationFix": "0x8cb2e9c", "CourseLane._InitGoal": "0x8cb3060", "CourseLane.GetLaneTransform": "0x8cb3400", "ResourcePath.GetLanePath": "0x8589510", "ResourcePath.GetRoundLanePath": "0x85897f8", "StaticVariableDefine.Race.CourseLane.cctor": "0xa476294"}},
+        "track_id": decoded["track_id"], "resource_name": resource_name, "distance_m": distance, "length_field": data.get("length"),
+        "resource_semantics": decoded, "course_id": args.course_id,
+        "course_id_verified_against_master": course_id_verified, "master_verification": master_verification,
+        "course_id_candidates_by_track_distance_only_legacy": args.course_id_candidates,
         "coordinate_system": "Unity raw XYZ positions; rotation_xyzw is in-course CourseLane rotation after the fixed turn correction",
-        "course_turn": args.course_turn, "rotation_fix_xyzw": fix,
-        "interpolation": {"distance_to_frame": "distance / Distance * 1000 (binary32)", "position": "adjacent XYZ lerp", "raw_rotation": "System.Numerics.Quaternion.Lerp, shortest hemisphere + normalize", "lane_rotation": "raw_rotation * rotation_fix; right=(0,180,0) Euler, left=identity"},
-        "limitations": ["Logical centerline only; no road mesh, width, terrain, fence or materials", "Only the normal 0..Distance domain is exported; over-run goal/straight extrapolation is not included", "Course ID candidates are not a verified suffix-to-course mapping"],
+        "course_turn": args.course_turn, "rotation_fix_xyzw": lane.fix,
+        "interpolation": {"distance_to_frame": "distance / Distance * 1000 (binary32)", "position": "adjacent XYZ lerp", "raw_rotation": "System.Numerics.Quaternion.Lerp, shortest hemisphere + normalize", "lane_rotation": "raw_rotation * rotation_fix; right=(0,180,0) Euler, left=identity", "overrun": "for distance > Distance: fmodf(distance-Distance, Overrun.Distance), then sample overrun and apply the same rotation fix", "goal_fallback": "goalPos + goalDir * (distance-Distance), goalRot; goalDir=(position(D)-position(D-10))*0.1"},
+        "goal": {"position": lane.goal_pos, "direction": lane.goal_dir, "rotation_xyzw": lane.goal_rot},
+        "overrun_source": None if overrun_loaded is None else {"name": overrun_loaded[2].get("name") or overrun_loaded[2].get("m_Name"), "sha256": hashlib.sha256(overrun_loaded[0]).hexdigest(), "distance_m": int(overrun_loaded[2]["Distance"])},
+        "export_end_distance_m": end_distance,
+        "limitations": ["Logical centerline only; no road mesh, width, terrain, fence or materials"] + ([] if overrun_loaded else ["No over-run raw JSON was supplied; over-run curve output is unavailable, while the no-curve goal fallback is implemented"]),
         "samples": samples,
     }
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    stem = data.get("name") or Path(args.source).stem
+    stem = resource_name or Path(args.source).stem
     (out / f"{stem}.centerline.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
     (out / f"{stem}.glb").write_bytes(make_glb(samples, stem))
     validation = {
         "source_sha256": payload["source"]["sha256"], "sample_count": len(samples), "distance_m": distance,
-        "first_frame": samples[0]["frame"], "last_frame": samples[-1]["frame"],
+        "export_end_distance_m": end_distance, "first_frame": samples[0]["frame"], "last_main_frame": samples[1000]["frame"],
         "integer_position_keys_exact": all(sample(points, rotations, i)[0] == [F32(x) for x in points[i]] for i in range(1001)),
         "polyline_arc_length_m": arc, "arc_minus_Distance_m": arc - distance,
         "max_sample_quaternion_norm_error": max_qerr,
-        "max_raw_quaternion_norm_error": max(abs(sum(x * x for x in s["raw_rotation_xyzw"]) - 1.0) for s in samples),
+        "max_raw_quaternion_norm_error": max(abs(sum(x * x for x in s["raw_rotation_xyzw"]) - 1.0) for s in samples if s["raw_rotation_xyzw"] is not None),
         "midpoint_position_check": sample(points, rotations, 500.5)[0] == position_lerp(points[500], points[501], 0.5),
+        "goal_fallback_check": goal_check,
         "in_course_world_rotation_complete": True, "world_rotation_complete": False,
-        "overrun_transform_complete": False, "course_suffix_mapping_complete": False,
+        "overrun_transform_complete": True, "overrun_curve_source_loaded": overrun_loaded is not None,
+        "course_suffix_mapping_complete": True, "course_id_verified_against_master": course_id_verified,
     }
     (out / f"{stem}.validation.json").write_text(json.dumps(validation, indent=2) + "\n")
     print(json.dumps(validation, indent=2))
