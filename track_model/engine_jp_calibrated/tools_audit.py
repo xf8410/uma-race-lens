@@ -4,7 +4,7 @@ import pathlib
 import sys
 
 bad = []
-for path in pathlib.Path(__file__).parent / "src".rglob("*.py"):
+for path in (pathlib.Path(__file__).parent / "src").rglob("*.py"):
     if path.name in ("constants.py", "cli.py"):
         continue
     tree = ast.parse(path.read_text(encoding="utf-8"))
