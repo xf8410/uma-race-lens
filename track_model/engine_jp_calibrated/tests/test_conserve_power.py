@@ -65,7 +65,7 @@ class ConservePowerTest(unittest.TestCase):
         original = base.simulate(self.params, self.course, specs, seed=7, sample=True)
         disabled = experiment.simulate(
             self.params, self.course, specs, seed=7, sample=True,
-            enable_conserve_power=False)
+            enable_conserve_power=False, enable_stamina_limit=False)
         self.assertEqual(original["events"], disabled["events"])
         self.assertEqual(original["samples"], disabled["samples"])
         self.assertEqual(

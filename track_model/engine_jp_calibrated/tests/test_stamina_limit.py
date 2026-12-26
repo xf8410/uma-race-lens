@@ -103,7 +103,7 @@ class StaminaLimitTest(unittest.TestCase):
             self.params, self.courses[10605], specs, seed=7, sample=True)
         disabled = experiment.simulate(
             self.params, self.courses[10605], specs, seed=7, sample=True,
-            enable_stamina_limit=False)
+            enable_stamina_limit=False, enable_conserve_power=False)
         self.assertEqual(original["events"], disabled["events"])
         self.assertEqual(original["samples"], disabled["samples"])
         self.assertEqual(
