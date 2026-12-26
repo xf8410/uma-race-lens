@@ -14,7 +14,10 @@
 | 逐部件／材质验证账本 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.validation.json` | 59 个部件、11 个材质、5 张内嵌 PNG、10 个输入包 |
 | 可移植来源清单 | `track_model/analysis/course722/tokyo1600-visual/sources.json` | 10 个官方 bundle 的归档仓、卷号、归档路径、加密 SHA-256、解密 SHA-256 |
 | 导出器 | `track_model/course722/export_course_visual.py` | 使用 UnityPy 解码；跨 bundle 解析 PPtr；GLB 编码由脚本自己完成 |
-| 验收测试 | `track_model/course722/test_course_visual.py` | 5 项测试通过，校验 GLB 哈希、数量、关键网格、材质与来源清单 |
+| 中心线对齐检查器 | `track_model/course722/check_course_visual_alignment.py` | 世界变换后的竖直射线；按主赛程／超程和 200m 分段统计高度差 |
+| 对齐验证账本 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.json` | 2311 个逐点命中、两片草皮分配、分段高度误差与全局统计 |
+| 对齐摘要 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.md` | 主线 1001/1001、超程 1310/1310 命中；平均绝对高度差 0.0406m |
+| 验收测试 | `track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py` | 共 12 项测试通过 |
 
 GLB 汇总：**92 个 GameObject / Transform，59 个 MeshFilter / MeshRenderer / Mesh，219,220 顶点，178,164 三角形，11 个实际使用材质，5 张内嵌 PNG 主贴图，1 个根节点**。独立使用 `trimesh` 强制关闭处理（`process=False`）加载可得到 59 个 geometry，与报告一致。
 
@@ -32,10 +35,24 @@ GLB 汇总：**92 个 GameObject / Transform，59 个 MeshFilter / MeshRenderer 
 
 ## 坐标、网格与材质边界
 
-- 顶点保持 Unity 原始 Y-up 坐标，没有轴反射或居中平移；其目的是让视觉网格与同仓已导出的 `CourseLaneAnim` GLB 使用同一原始数值坐标。**目前只完成坐标范围和资源身份核对，还没有完成全区段垂直贴合射线验收**，所以不要宣称已经证明每条网格与逻辑中心线逐点贴合。
+- 顶点保持 Unity 原始 Y-up 坐标，没有轴反射或居中平移；其目的是让视觉网格与同仓已导出的 `CourseLaneAnim` GLB 使用同一原始数值坐标。**2026-12-27 的 P0 对齐验收已完成**：对世界变换后的官方 `turf_lm00/turf_lm01` 做竖直向下射线，主线 1001/1001、超程 1310/1310 全部命中，两片草皮重叠 0 次；平均绝对高度差 0.0406m，最大绝对高度差 0.2492m（主线最大 0.1405m）。详见 `tokyo-course-daytime.alignment.md` 与 `.alignment.json`。该结论证明逻辑线横向落在草皮上，不证明赛道宽度、碰撞或官方 Shader。
 - 保留官方 Transform 层级、局部平移／旋转／缩放、59 个网格的索引、法线（有则导出）、UV0、UV1 与 Color。UV 的 V 仅因 glTF 原点规则翻转一次。
 - 核心 glTF 材质仅能表达 `_MainTex` 的 baseColor、`_MulColor0`、双面／`MASK` 透明等近似字段。`_LightTex`、`_SubTex`、`_Cull`、`_Cutoff`、`_MultimapRate`、`_MonitorColorIntensity` 等 Cygames 自定义 shader 参数保存在每个材质的 `extras` 中；**视觉材质绑定和源参数已恢复，不等于官方 Shader 已复刻**。
 - 5 张内嵌 PNG 是主要 `_MainTex`：`base00`、`base01`（阴影）、`turf00`（草地）、`dirt00`（泥地）、`alpha00`。`_LightTex` 与 `_SubTex` 只记录到外部 Texture2D 的名称／CAB／PathID，没有在图集为 PBR 贴图；若下一步做接近官方光照的预览，需要继续处理这些外部贴图和 shader。
+
+## 逻辑中心线与草皮对齐验收（P0 已完成）
+
+检查器：`track_model/course722/check_course_visual_alignment.py`；输入为本目录 `tokyo-course-daytime.glb` 与 `tokyo1600-overrun/an_pos_race10006_00_1600_00_0_0.centerline.json`。对每个中心线样本从 y=156.625（场景最高点上方 100m）竖直向下发射射线，取世界变换后 `turf_lm00/turf_lm01` 的最高命中；不修改中心线和网格。
+
+| 分支 | 命中 | 平均绝对高度差 | RMSE | 最大绝对高度差 |
+|---|---:|---:|---:|---:|
+| main（0–1600m） | 1001/1001 | 0.0279m | 0.0365m | 0.1405m |
+| overrun（1600–3695m） | 1310/1310 | 0.0503m | 0.0779m | 0.2492m |
+| 合计 | 2311/2311 | 0.0406m | — | 0.2492m |
+
+- 两片官方草皮在 2311 个逻辑样本上无重叠：`turf_lm00` 命中 1428，`turf_lm01` 命中 883，并集 2311；不存在“中心线在道路外”的样本。
+- 其他候选层 `base_lm`、`dirt_lm`、`terrain_base` 的竖直射线命中均为 0，说明本赛道逻辑线由 `turf` 草皮层承载，不是外围地形或泥地层。
+- 详细逐点数据包含每个样本的 `center_xyz`、`surface_y`、`surface_mesh`、`surface_height_error_m`，见 `tokyo-course-daytime.alignment.json`。
 
 ## 本轮验证结果
 
@@ -43,13 +60,13 @@ GLB 汇总：**92 个 GameObject / Transform，59 个 MeshFilter / MeshRenderer 
 - `export_course_visual.py` 对全部 59 个 `MeshRenderer` 完成 MeshFilter→Mesh、Renderer→Material 的跨文件和同文件 PPtr 解析；无未解析引用，脚本输出 `unresolved optional references=0`。
 - 材质依赖递归补齐后，11 个材质全部绑定成功；其中东京草地的 `turf00_lm00/lm01` 来自 26 号卷的外部材质包，草地主贴图和副贴图来自 23 号卷。
 - `trimesh` 独立加载成功，59 个 geometry 与报告一致；GLB 文件 SHA-256 与报告一致。
-- `python3 -m unittest test_course_visual -v`：5/5 通过。
+- `python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py -v`：12/12 通过。
 
 ## 尚未完成
 
 1. **722 参数化路径的完整对应**：`ResourcePath` 的 `CourseRootPath` / `CourseBasePath` / `CourseCommonPath` 常量和 `CourseEnvParam.MakeID` 已定位，但 Cpp2IL 的 `GetCoursePath` 仍有参数装配伪影；`pfb_env_race10006_0000_002` 是依据卷索引、名称和实际 turf/dirt/base 依赖确认的东京白天主体，不代表 `_{1}`、`_{2:000}` 与 Category/PartsID 的每一位关系已经证明。批量前需用 722 ARM64 或官方资源清单补齐。
 2. **其他赛道、天气、时段、草皮 Fur、门闸、观众、树、天空、旗、车等**：本轮只导出一个东京主体 Prefab；全量视觉资源索引中 `/pfb_env_race` 共 1,093 项，不能把东京的依赖集合外推到其他赛道。
-3. **Ray-vs-mesh 贴合检查**：当前环境缺 `rtree`，`trimesh.ray` 未跑通；应安装 `rtree` 或改用 Blender/其他 BVH 加速器，对 1600m 逻辑线逐点检查路面高度、边界和超程分支。
+3. **渲染预览验收**：已完成射线对齐与 `trimesh` 加载，但还没有 Blender 俯视／起点视角截图来确认 UV 朝向、透明和 Transform 在实机风格渲染下的表现。
 4. **官方 Shader 视觉复现**：目前是 glTF PBR 近似，需要另行处理 `shader` 包、`_LightTex`、`_SubTex`、光照探针与材质变体，不能把当前 GLB 当作实机画面等价物。
 5. **比赛服务端公式**：速度、HP、追比、焦躁、位置保持、超车和 PRNG 仍未恢复；这是独立主线，不要和视觉 Mesh 混为一谈。
 

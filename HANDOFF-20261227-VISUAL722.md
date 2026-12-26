@@ -20,14 +20,16 @@
 - 来源清单：`track_model/analysis/course722/tokyo1600-visual/sources.json`（10 个 bundle、2 个 tar 卷、逐项加密／解密哈希）
 - 报告：`track_model/analysis/course722/tokyo1600-visual/REPORT-VISUAL-722.md`
 - 导出器：`track_model/course722/export_course_visual.py`
-- 测试：`track_model/course722/test_course_visual.py`，5/5 通过。
-- `git status` 在提交完成后应为干净；本文件旁边就是该提交的说明。
+- 测试：`track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py`，12/12 通过。
+- **P0 射线对齐已完成**：主线 1001/1001、超程 1310/1310 全部命中官方 `turf_lm00/turf_lm01`；两片草皮重叠 0、并集 2311；总平均绝对高度差 0.0406m，最大绝对高度差 0.2492m（主线最大 0.1405m）。对齐报告：`track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.json` 与 `.alignment.md`；检查器：`track_model/course722/check_course_visual_alignment.py`。
+- `git status` 在提交完成后应为干净；本轮成果在本地分支 **`visual722-p0`**，按用户要求**未推送**；远端 `main` 仍为 `255bf6d6066add2c5dbf8687a573a0669fed6de2`。
 
 快速复核：
 
 ```bash
 cd /home/user/work/re/uma-race-lens
-python3 -m unittest track_model/course722/test_course_visual.py -v
+git status --short
+python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py -v
 git log -1 --oneline
 ```
 
@@ -64,14 +66,14 @@ git log -1 --oneline
 
 ### P0：先把东京这一张做“可证明正确”
 
-1. **逻辑中心线与视觉路面的贴合验证**
-   - 用 `track_model/analysis/course722/tokyo1600-overrun/an_pos_race10006_00_1600_00_0_0.centerline.json` 或同路径 raw 的 1001 个位置，对视觉 GLB 的 `base_lm00/01`、`turf_lm00/01`、`dirt_lm00/01` 做竖直射线／最近三角形检查。
-   - 当前环境缺少 `rtree`，`trimesh.ray` 直接抛 `ModuleNotFoundError: No module named 'rtree'`；安装 `rtree` 或改用 Blender BVH 后跑。
-   - 输出每点高度差、悬空／穿入比例、在道路外的点，主赛程 1600m 与超程 2095m 分支都要查。
-   - **在完成该步前，不要宣称视觉网格与逻辑中心线已逐点对齐。**
+1. **逻辑中心线与视觉路面的贴合验证（已完成，2026-12-27 本地 `visual722-p0` 分支）**
+   - 已安装 `rtree 1.4.1` 并运行 `track_model/course722/check_course_visual_alignment.py`，对视觉 GLB 世界变换后的官方 `turf_lm00/turf_lm01` 做竖直向下射线；中心线共 2311 样本：main 1001/1001、overrun 1310/1310 全部命中。
+   - `turf_lm00` 命中 1428，`turf_lm01` 命中 883，重叠 0，并集 2311；`base_lm`、`dirt_lm`、`terrain_base` 命中均为 0。总平均绝对高度差 0.0406m，最大 0.2492m；主线最大 0.1405m，超程最大 0.2492m。
+   - 逐点账本：`tokyo-course-daytime.alignment.json`（含 `center_xyz`、`surface_y`、`surface_mesh`、`surface_height_error_m`）；摘要：`tokyo-course-daytime.alignment.md`。
+   - 该步证明横向落在官方草皮上、高度差有界，**不**证明道路宽度、碰撞或官方 Shader。
 2. **可视预览验收**
    - 用 Blender 或 glTF 查看器渲染一张俯视图和一张起点/弯道视角，确认法线、UV、纹理、透明与 Transform 没有翻转。
-   - 当前只做了 `trimesh` 加载、计数、边界和哈希核对，没有做渲染截图验收。
+   - 当前已完成射线对齐，但还没有渲染截图验收。
 3. **补清 `GetCoursePath` 的参数位对应**
    - `CourseCommonPath` 常量与 `CourseEnvParam.MakeID` 已可读，但 `GetCoursePath` 的 Cpp2IL 反编译存在 `Method not found`／默认对象伪影。
    - 必须从 722 `libil2cpp_722.so` 的真实 ARM64（RVA 通过 ELF 重定位和导出函数确认）或完整官方资源名聚类，确认 `_{1}`、`_{2:000}` 与 `ground／category／partsId／resourceId` 的逐位对应。
@@ -105,16 +107,19 @@ git log -1 --oneline
 | 文件 | 用途 |
 |---|---|
 | `track_model/course722/export_course_visual.py` | UnityFS/UnityPy 视觉 Prefab→GLB；跨 bundle PPtr、Transform 层级、子网格、材质 extras |
-| `track_model/course722/test_course_visual.py` | 当前 GLB 的哈希／计数／关键 Mesh／来源清单验收 |
+| `track_model/course722/check_course_visual_alignment.py` | 视觉 GLB 与 CourseLane 中心线的竖直射线对齐检查器 |
+| `track_model/course722/test_course_visual.py`、`test_course_visual_alignment.py` | 当前 GLB 的哈希／计数／关键 Mesh／来源清单与对齐结果验收（12 项） |
 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.glb` | 唯一当前视觉赛道 GLB |
 | `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.validation.json` | 59 部件逐项顶点／三角／材质和 10 个输入哈希 |
+| `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.json` | 2311 个中心线样本对草皮的最高命中、逐点高度差和分段统计 |
+| `track_model/analysis/course722/tokyo1600-visual/tokyo-course-daytime.alignment.md` | 对齐验收摘要 |
 | `track_model/analysis/course722/tokyo1600-visual/sources.json` | 官方卷、归档路径、加密与解密 SHA-256 |
 | `track_model/course722/resource_path722.py` | 722 路径与资源名辅助（前序逻辑赛道恢复） |
 | `track_model/course722/export_course_lane_anim.py` | 逻辑中心线导出器，不要改坏已交付的 161 个逻辑 GLB |
 
 ## 已知坑与约束
 
-1. **不能使用 VM 直接 `git push`**：云主机无 GitHub 凭据。先在 VM 提交，再生成只含该提交的增量 bundle；在本地 Windows 环境（`client:582478:1633199750672491`）校验远端基线、bundle SHA-256、提交祖先后用普通快进推送，最后双端回读。禁止 force push、禁止把 token 写进仓库或输出。
+1. **推送策略**：2026-12-27 用户明确要求“本轮不要推送到 main，只存入仓库数据”，因此当前成果只在本地分支 `visual722-p0` 提交，远端 `main` 保持 `255bf6d6066add2c5dbf8687a573a0669fed6de2`。未获用户明确同意前不要 push。若后续获授权，再按既有无令牌流程：VM 生成单提交增量 bundle，本地 Windows 环境（`client:582478:1633199750672491`）校验远端基线、bundle SHA-256、提交 id 和祖先关系后普通快进推送并双端回读。禁止 force push、禁止把 token 写进仓库或输出。
 2. **不要开子代理**；这是用户明确的长期偏好。
 3. **不要用 719 样本、Cpp2IL 签名桩、`return 0`、NotImplementedException 或社区伪源码冒充 722 官方实现。**
 4. UnityPy 的 `MeshHandler` 能正确读出本 Prefab 的 59 个网格；但其他赛道可能出现多 stream、压缩 Mesh、16-bit/32-bit 索引或顶点通道不同，先读 `Mesh.m_MeshCompression`、`MeshRenderer` 和 `m_SubMeshes`，不要硬编码通道数。
@@ -125,9 +130,10 @@ git log -1 --oneline
 
 ## 接手时的最短行动清单
 
-- [ ] `git -C /home/user/work/re/uma-race-lens status --short` 必须为空，`git log -1` 确认本轮视觉提交存在。
-- [ ] 运行 `python3 -m unittest track_model/course722/test_course_visual.py -v`，5/5 通过。
-- [ ] 完成 `rtree`/Blender 中心线贴合检查，产出 `tokyo-course-daytime.alignment.json`。
+- [x] `git -C /home/user/work/re/uma-race-lens status --short` 必须为空；本轮提交在本地 `visual722-p0` 分支，远端 `main` 未变。
+- [x] 运行 `python3 -m unittest track_model/course722/test_course_visual.py track_model/course722/test_course_visual_alignment.py -v`，12/12 通过。
+- [x] 完成 `rtree` 中心线贴合检查，产出 `tokyo-course-daytime.alignment.json`：2311/2311 命中、最大绝对高度差 0.2492m。
 - [ ] 用 722 ARM64 核 `ResourcePath.GetCoursePath` 的参数位，产出参数映射表。
+- [ ] 用 Blender 渲染俯视／起点视角做 UV、透明和 Transform 预览验收。
 - [ ] 再决定是否扩展到第二张赛道（先用卷索引找最小依赖闭包，不要一上来全量 1093 项）。
 - [ ] 若要交付给用户，先跑完全部验收再创建 ZIP/报告并更新 `/home/user/Doubao/memory/`，沿用“只追加、不改旧记录、注明日期与会话来源”。
