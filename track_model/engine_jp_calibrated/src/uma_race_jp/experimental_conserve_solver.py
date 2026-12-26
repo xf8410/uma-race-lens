@@ -1,7 +1,7 @@
-"""校准版求解器（同步自 jp-sim 实验分支 6ea88be）：积蓄/耐力候选默认开，变道默认关。"""
+"""独立机制实验求解器；不改原研究分支 simulate 的默认行为。"""
 import math
 
-from . import (block, compete_fight, conserve_power, lane_move, physics,
+from . import (block, compete_fight, conserve_power, lane_move, physics, slope,
                position_keep,
                skills as skill_layer, spurt, solver as base, stamina_limit,
                temptation)
@@ -16,9 +16,9 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              ground_condition=1, season=1, track_id=None, weather=1,
              enable_compete_fight=True, enable_extra=True,
              enable_conserve_power=True, enable_stamina_limit=True,
-             enable_lane_move=False,
+             enable_lane_move=False, enable_slope=True,
              stamina_limit_trigger="max_spurt_speed"):
-    """校准求解器：追比/全开/积蓄/耐力候选默认开【候选未升定版】，变道默认关（净退化）。"""
+    """原研究求解器 + 默认关闭的积蓄脚力、耐力胜负、变道独立开关。"""
     rng = Rng(seed)
     distance_m = course.distance_m
     distance_type = base._distance_type(distance_m)
@@ -86,6 +86,10 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                                  time_s, rng, tick)
             if enable_compete_fight:
                 compete_fight.update(params, horse, horses, course, time_s, events)
+            if enable_slope:
+                horse.slope_per = course.slope_at(horse.pos_m)
+                slope.update_down_slope_mode(
+                    params, horse, horse.slope_per, time_s, rng)
             if skill_table and horse.spec.skill_ids:
                 ctx = base._skill_ctx(horse, horses, ranked, course, phase,
                                       section, time_s, ground_condition, season,
@@ -120,6 +124,9 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                 accel_bonus += conserve_power.accel_bonus(horse, time_s)
             if enable_stamina_limit:
                 speed_bonus += stamina_limit.target_speed_bonus(horse)
+            if enable_slope:
+                speed_bonus += slope.target_speed_add(
+                    params, horse, horse.slope_per)
             target = base._target_speed(params, horse, base_ms, phase, speed_bonus)
             blocker, gap_m = block.front_blocker(params, horse, horses)
             horse.blocked_by = blocker.index if blocker else -1
@@ -166,6 +173,7 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         "enable_conserve_power": enable_conserve_power,
         "enable_stamina_limit": enable_stamina_limit,
         "enable_lane_move": enable_lane_move,
+        "enable_slope": enable_slope,
         "stamina_limit_trigger": stamina_limit_trigger,
         "results": [{"order": rank, "name": h.spec.name,
                      "finish_time_s": h.finish_time_s, "hp_left": h.hp,
@@ -181,6 +189,7 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                      "conserve_duration_s": h.conserve_duration_s,
                      "conserve_gauge": h.conserve_gauge,
                      "lane": h.lane, "blocked_ticks": h.blocked_ticks,
+                     "down_slope_count": h.down_slope_count,
                      "skills_fired": sorted(h.fired_skill_ids),
                      "passive_skills": sorted(h.passive_skill_ids)}
                     for rank, h in enumerate(ranked, start=1)],

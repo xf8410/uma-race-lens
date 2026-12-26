@@ -7,7 +7,7 @@
 """
 import math
 
-from . import (block, compete_fight, physics, position_keep,
+from . import (block, compete_fight, physics, position_keep, slope,
                skills as skill_layer, spurt, temptation)
 from .constants import (BASIS_DISTANCE_M, BASHIN_M, DISTANCE_TYPE_LIMITS,
                         DISTANCE_TYPE_LONG, EPS, GROUND_DIRT, GROUND_TURF,
@@ -70,7 +70,7 @@ def _static_ctx(horse, course, ground_condition, season, track_id=None,
 
 def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              ground_condition=1, season=1, track_id=None, weather=1,
-             enable_compete_fight=True, enable_extra=True):
+             enable_compete_fight=True, enable_extra=True, enable_slope=False):
     """enable_compete_fight / enable_extra 为机制消融实验开关。
 
     默认双开，与 2026-12-26 校准版输出一致；关闭追比时不更新追比
@@ -152,6 +152,10 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             if enable_compete_fight:
                 compete_fight.update(params, horse, horses, course, time_s,
                                      events)
+            if enable_slope:
+                horse.slope_per = course.slope_at(horse.pos_m)
+                slope.update_down_slope_mode(
+                    params, horse, horse.slope_per, time_s, rng)
             if skill_table and horse.spec.skill_ids:
                 ctx = _skill_ctx(horse, horses, ranked, course, phase,
                                  section, time_s, ground_condition, season,
@@ -175,6 +179,9 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             if enable_compete_fight:
                 speed_bonus += compete_fight.target_speed_bonus(params, horse)
                 accel_bonus += compete_fight.accel_bonus(params, horse)
+            if enable_slope:
+                speed_bonus += slope.target_speed_add(
+                    params, horse, horse.slope_per)
             target = _target_speed(params, horse, base_ms, phase,
                                    speed_bonus)
             blocker, gap_m = block.front_blocker(params, horse, horses)
@@ -216,6 +223,7 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         "params_version": params.version,
         "enable_compete_fight": enable_compete_fight,
         "enable_extra": enable_extra,
+        "enable_slope": enable_slope,
         "results": [{"order": rank, "name": h.spec.name,
                      "finish_time_s": h.finish_time_s, "hp_left": h.hp,
                      "max_velocity": h.max_velocity,
@@ -271,10 +279,15 @@ def _target_speed(params, horse, base_ms, phase, speed_bonus):
 def _integrate_velocity(params, horse, target_ms, phase, base_ms,
                         distance_m, accel_bonus, time_s, move_dt):
     if horse.velocity < target_ms:
-        rate = physics.acceleration(params, horse, phase) + accel_bonus
+        rate = physics.acceleration(
+            params, horse, phase,
+            **({"upslope": True} if horse.slope_per > 0 else {})) \
+            + accel_bonus
         if horse.extra_active and horse.velocity >= horse.spurt_speed_ms:
             # 全开加速抑制 [候选]：力量来源加速度被压制
-            base_rate = physics.acceleration(params, horse, phase)
+            base_rate = physics.acceleration(
+                params, horse, phase,
+                **({"upslope": True} if horse.slope_per > 0 else {}))
             rate = params.num("ExtraTargetSpeed.ExtraAccelSuppressCoef") \
                 * base_rate / (distance_m / params.num(
                     "Skill.AbilityTimeDivideDistance")) ** params.num(

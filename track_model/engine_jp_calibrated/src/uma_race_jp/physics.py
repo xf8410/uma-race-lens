@@ -80,6 +80,8 @@ def hp_per_sec(params, horse, velocity_ms, base_ms, phase, *,
             rate *= params.num("Hp.HpDecRateBaseTemptation")
         if horse.pk_mode == "pace_down":
             rate *= params.num("Hp.HpDecRateBasePositionKeepPaseDown")
+        if getattr(horse, "down_slope_mode", False):
+            rate *= params.num("Hp.HpDecRateMultiplyDownSlopeAccelMode")
     if phase >= PHASE_END:
         rate *= 1.0 + params.num("Hp.HpGutsCoef") / math.sqrt(
             params.num("Hp.HpGutsCoefSqrt") * max(STAT_MIN, horse.stat("guts")))

@@ -1,4 +1,4 @@
-"""赛道层：日服 courses.json（140 条）。坡度数据本地包未含，标未知不猜。"""
+"""赛道层：日服 courses.json（140 条）+ 官方 slope-table 231 段。"""
 import json
 
 from .params import DEFAULT_COURSES
@@ -41,8 +41,9 @@ class Course:
         return float(max(seg["from_m"] for seg in straights))
 
     def slope_at(self, pos_m):
-        """坡度：本地赛道包无坡度字段，返回 0 并由调用方登记缺口。"""
-        return 0.0
+        """坡度百分比（正上坡/负下坡）：官方 slope-table，单位推断。"""
+        from .slope import slope_per_at
+        return slope_per_at(self.course_id, pos_m)
 
 
 def load_courses(path=None):

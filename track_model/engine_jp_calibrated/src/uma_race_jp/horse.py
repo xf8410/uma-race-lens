@@ -97,6 +97,12 @@ class HorseState:
     conserve_duration_s: float = 0.0
     conserve_release_until_s: float = 0.0
     conserve_accel: float = 0.0
+    # 坡度（实验开关）
+    down_slope_mode: bool = False
+    down_slope_count: int = 0
+    down_slope_check_count: int = 0
+    down_slope_next_check_s: float = 0.0
+    slope_per: float = 0.0
     # 技能
     active_effects: list = field(default_factory=list)   # dict(kind,value,until_s)
     fired_skill_ids: set = field(default_factory=set)
