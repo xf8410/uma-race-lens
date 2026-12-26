@@ -1,4 +1,4 @@
-"""实验求解器守门：新开关全关时必须与校准版 simulate 逐项一致；
+"""校准求解器守门（同步版积蓄/耐力默认开）：显式全关时必须与基础 simulate 逐项一致；
 单独开积蓄/耐力时只允许对应事件出现（同马对照，防复制求解器漂移）。"""
 import os
 import sys
@@ -25,7 +25,9 @@ class ExperimentalEquivalenceTest(unittest.TestCase):
         course = self.courses[10602]  # 东京 1600
         base = simulate(self.params, course, specs(), seed=7, sample=True)
         exp = experiment.simulate(self.params, course, specs(), seed=7,
-                                  sample=True)
+                                  sample=True, enable_conserve_power=False,
+                                  enable_stamina_limit=False,
+                                  enable_lane_move=False)
         self.assertEqual(
             [(r["name"], r["finish_time_s"], r["order"])
              for r in base["results"]],
@@ -39,7 +41,7 @@ class ExperimentalEquivalenceTest(unittest.TestCase):
     def test_conserve_only_adds_release_events(self):
         course = self.courses[10602]
         exp = experiment.simulate(self.params, course, specs(), seed=7,
-                                  enable_conserve_power=True)
+                                  enable_conserve_power=True, enable_stamina_limit=False)
         self.assertTrue(all(r["stamina_limit_count"] == 0
                             for r in exp["results"]))
         self.assertGreater(
@@ -56,7 +58,8 @@ class ExperimentalEquivalenceTest(unittest.TestCase):
         long_course = next(c for c in self.courses.values()
                            if c.distance_m == 3200)
         exp = experiment.simulate(self.params, long_course, specs(),
-                                  seed=7, enable_stamina_limit=True)
+                                  seed=7, enable_stamina_limit=True,
+                                  enable_conserve_power=False)
         self.assertTrue(all(r["conserve_release_count"] == 0
                             for r in exp["results"]))
         short = next(c for c in self.courses.values()
