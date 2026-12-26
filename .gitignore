@@ -28,3 +28,7 @@ local/
 !track_model/analysis/jp1000/*.json
 !track_model/analysis/jp1000/*.jsonl
 !track_model/analysis/jp1000/*.csv
+
+!track_model/analysis/course722/tokyo1600-visual-full/*.json
+!track_model/analysis/course722/tokyo1600-visual-full/preview/*.png
+!track_model/analysis/course722/tokyo1600-visual-full/textures/*.png

@@ -1,0 +1,75 @@
+{
+  "name": "tokyo1600_full_daytime_722",
+  "main": {
+    "label": "course_base_0000_002",
+    "path": "/home/user/work/cache722/t/dec/6QJI6KMP3GGM7RTPG23NFE3Z5IJZWQXL.bundle"
+  },
+  "prefabs": [
+    {
+      "label": "grass_fur_0001_002",
+      "path": "/home/user/work/cache722/t/dec/6PJKMNQIAFHBFTBJAE2O37Q3NWDZIAUU.bundle"
+    },
+    {
+      "label": "tree_6000_100_spring",
+      "path": "/home/user/work/cache722/t/dec/YXOUX73L73463I6VM3LNRCYVBJPJISW6.bundle"
+    },
+    {
+      "label": "audience_7003_010_soldout",
+      "path": "/home/user/work/cache722/t/dec/ZZD74LDXF36I5GJA6VV7RELD3KYIQH7Q.bundle"
+    },
+    {
+      "label": "skydome_race00000_9000_112",
+      "path": "/home/user/work/cache722/global/dec/S6SY7JODBZMA5JTN6HTG7IL3DRJU364U.bundle"
+    },
+    {
+      "label": "goal_gate_turf_2000_000",
+      "path": "/home/user/work/cache722/t/dec/IRU27MWRKAXODSWK7X5JCMFWMIM2CCMA.bundle",
+      "attach_to": "pos_goal_turf"
+    },
+    {
+      "label": "goal_flower_turf_4000_100",
+      "path": "/home/user/work/cache722/t/dec/OXB2ZLKPUZYPDHN2IADTTXINFI6GIZJM.bundle",
+      "attach_to": "pos_goal_flower_turf"
+    },
+    {
+      "label": "flag_8000_000_at_01",
+      "path": "/home/user/work/cache722/global/dec/IUFEHEGFZBOOU3BXT7P2DILUMHBYR2EM.bundle",
+      "attach_to": "pos_flag01"
+    },
+    {
+      "label": "flag_8000_000_at_02",
+      "path": "/home/user/work/cache722/global/dec/IUFEHEGFZBOOU3BXT7P2DILUMHBYR2EM.bundle",
+      "attach_to": "pos_flag02"
+    },
+    {
+      "label": "start_gate_base_race00000_gate000_000",
+      "path": "/home/user/work/cache722/global/dec/4TTDHFDILX653KNJYNBNQ4NUMCXFECNF.bundle",
+      "world_transform": {
+        "translation": [
+          -270.528,
+          -0.864,
+          -176.0008
+        ],
+        "rotation": [
+          0.0008074594661593437,
+          0.7009096741676331,
+          -0.0007934900932013988,
+          0.7132492065429688
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "label": "start_gate_panel_tokyo_1000_000",
+      "path": "/home/user/work/cache722/t/dec/46XR3DKAQ6GWUI3GYK35TTYMWG5V2GMC.bundle",
+      "attach_to": "pos_name_plate"
+    }
+  ],
+  "material_texture_overrides": {
+    "mtl_env_race10006_7000_002_alpha00": "tex_env_race10006_7000_210_alpha00"
+  }
+}

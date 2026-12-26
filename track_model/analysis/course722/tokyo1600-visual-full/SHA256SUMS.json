@@ -1,0 +1,52 @@
+{
+  "files": {
+    "REPORT-VISUAL-FULL-722.md": {
+      "size": 10326,
+      "sha256": "da8ccdf096784d7cc4f5b1621de119840bbcc620476ef7ac589e99cbd45f6068"
+    },
+    "env_param_112.json": {
+      "size": 3606,
+      "sha256": "966edba2642c1d7733aee8893b14f7a612f327acc5daaaed6df079ec1a36b7dc"
+    },
+    "preview/oblique-3q.png": {
+      "size": 788731,
+      "sha256": "5d410fe393012bdb1b84b489bb3fccff8a5e741c339868076f060566e0deb1c5"
+    },
+    "preview/start-gate-back.png": {
+      "size": 1010136,
+      "sha256": "91198e667e2cbdb1eebd6fa9d32860cd35986972214db9e2f1e6ab58bd36eae3"
+    },
+    "preview/start-gate-front.png": {
+      "size": 946743,
+      "sha256": "44ff412bda310ee756bd84adf88b1930519e1435ef800a5ee2ed1d7915b07c71"
+    },
+    "preview/start-view.png": {
+      "size": 875871,
+      "sha256": "00512ce3d18a5944cf60182b646ef6d15de8c9a3d5233b4dedcc16c34104cef8"
+    },
+    "preview/top-ortho.png": {
+      "size": 804707,
+      "sha256": "8f573157c0a0446c52bb5fe191193ac53d99f9d70fefec54b5d051dfb34dbbfd"
+    },
+    "scene_spec.json": {
+      "size": 2310,
+      "sha256": "df3f6bc7003cbe99e8da8ce50233e1c25f6e2418e0ec5f3936a6bb99fc66d924"
+    },
+    "sources.json": {
+      "size": 53172,
+      "sha256": "2b73d9290515f48d9a176495e9721898edf9e0912b2f5571f6dd1ab34ea7d4aa"
+    },
+    "textures/tex_env_race00000_9000_112.png": {
+      "size": 279234,
+      "sha256": "19479200642d4fe9c167334757764d0e37790eef3d7a72c76723cdbcaa28d9b0"
+    },
+    "tokyo-course-full-daytime.glb": {
+      "size": 16567948,
+      "sha256": "778fd131a0fb2246ff0e521218a70104da7edf10fb4ed65e84c368607807b051"
+    },
+    "tokyo-course-full-daytime.report.json": {
+      "size": 271858,
+      "sha256": "5b384a77c37a978e0df9acacc7f14eb2ed956e7ae945ac08114ef732ef1f9357"
+    }
+  }
+}

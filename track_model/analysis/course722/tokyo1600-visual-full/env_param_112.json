@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "source_bundle_logical_name": "race/env/race10006/ast_race10006_112",
+  "source_bundle_hash": "PXNCUF5QQQWH7GPGGET5NS4VUZAG7REG",
+  "source_archive_volume": 29,
+  "source_archive_file": "android-029-race.tar",
+  "source_repo": "xf8410/uma-android-assets-06",
+  "official_entry_sha256": "c7b55dfda8597ff698b5394f9b8a9f8a86d262b3bf8288ff44197e242a1cf0bf",
+  "decrypted_bundle_sha256": "ee9faad917908ea4a734fb39d52dd9410c59d407a2c9bce10e1c4a870fcde54c",
+  "env_id": 112,
+  "resolved_path_formula": "Race/Env/race{track:05d}/ast_race{track:05d}_{resourceId:03d}",
+  "values": {
+    "m_Name": "ast_race10006_112",
+    "courseBaseResourceId": 2,
+    "courseStartGateReourceId": 10006,
+    "CourseStartGateBaseResourceId": 0,
+    "CourseStartGateTypeId": 0,
+    "audiencePrefabId": 10,
+    "audienceTextureId": 210,
+    "treeResourceId": 100,
+    "skydomeUseCourseId": 0,
+    "skydomeGroupId": 0,
+    "skydomeResourceId": 112,
+    "skydomeRotationAngle": 0.15000000596046448,
+    "lightProbeId": 112,
+    "IsUseCar": 0,
+    "CarPrefabId": 0,
+    "courseEffectName": "",
+    "courseAttachEffectName": "",
+    "CourseAttachEffectNameOnlyRace": ""
+  },
+  "swapTextures": [
+    {
+      "materialName": "material_dirt00_00",
+      "textureName": "tex_env_race10006_0000_112_dirt00"
+    },
+    {
+      "materialName": "material_dirt00_01",
+      "textureName": "tex_env_race10006_0000_112_dirt00"
+    },
+    {
+      "materialName": "material_turf00_00",
+      "textureName": "tex_env_race10006_0000_112_turf00"
+    },
+    {
+      "materialName": "material_turf00_01",
+      "textureName": "tex_env_race10006_0000_112_turf00"
+    },
+    {
+      "materialName": "material_base00_00",
+      "textureName": "tex_env_race10006_0000_112_base00"
+    },
+    {
+      "materialName": "material_base00_01",
+      "textureName": "tex_env_race10006_0000_112_base00"
+    },
+    {
+      "materialName": "material_base00_02",
+      "textureName": "tex_env_race10006_0000_112_base00"
+    },
+    {
+      "materialName": "material_base00_rachi",
+      "textureName": "tex_env_race10006_0000_112_base00"
+    }
+  ],
+  "swapSubTextures": [
+    {
+      "materialName": "sub_material_dirt00_00",
+      "textureName": "tex_env_race10006_0000_112_dirt00_sub"
+    },
+    {
+      "materialName": "sub_material_dirt00_01",
+      "textureName": "tex_env_race10006_0000_112_dirt00_sub"
+    },
+    {
+      "materialName": "sub_material_turf00_00",
+      "textureName": "tex_env_race10006_0000_112_turf00_sub"
+    },
+    {
+      "materialName": "sub_material_turf00_01",
+      "textureName": "tex_env_race10006_0000_112_turf00_sub"
+    }
+  ],
+  "GrassParam": {
+    "ShellAmountMax": 50,
+    "ShellStep": 0.0010000000474974513,
+    "AddedShellAmountMax": 50,
+    "AddedShellStep": 0.003000000026077032,
+    "RachiOffset": [
+      0.0,
+      0.05000000074505806,
+      0.0
+    ],
+    "Param.AlphaCutout": 0.5,
+    "Param.BaseMove": [
+      3.0,
+      1.0,
+      -2.0,
+      4.0
+    ],
+    "Param.GrassFadeBeginDistLandscape": 2000.0,
+    "Param.GrassFadeBeginDistPortrait": 2000.0,
+    "Param.GrassFadeEndDistLandscape": 2000.0,
+    "Param.GrassFadeEndDistPortrait": 2000.0,
+    "Param.GrassFadeOffsetPowerLandscape": 0.0,
+    "Param.GrassFadeOffsetPowerPortrait": 0.0,
+    "Param.NoiseTexSize": [
+      15.0,
+      15.0
+    ],
+    "Param.Occlusion": 0.10000000149011612,
+    "Param.ShellAmount": 50,
+    "Param.ShellStepScale": 0.3400000035762787,
+    "Param.WindFreq": [
+      0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Param.WindMove": [
+      0.20000000298023224,
+      1.0,
+      0.20000000298023224,
+      12.0
+    ]
+  }
+}
