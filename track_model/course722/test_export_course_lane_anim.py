@@ -40,6 +40,8 @@ class CourseLaneAnim722Test(unittest.TestCase):
         self.assertEqual(right[:3], [0.0, 1.0, 0.0])
         self.assertAlmostEqual(right[3], 0.0, places=7)
         self.assertEqual(quaternion_multiply([0, 0, 0, 1], right), right)
+        # 722 _InitRotationFix tests turn&1: straight=4 and left=2 both identity.
+        self.assertEqual(rotation_fix("straight"), left)
 
     def test_tokyo_integer_position_keys(self):
         path = Path(__file__).resolve().parents[1] / "data/cdn-extra/an_pos_race10006_00_1600_00_0_0.json"

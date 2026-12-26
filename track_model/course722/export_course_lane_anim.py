@@ -77,7 +77,9 @@ def quaternion_multiply(a, b):
 
 def rotation_fix(course_turn):
     # StaticVariableDefine.Race.CourseLane::.cctor, 722 RVA 0xa476294.
-    if course_turn == "left":
+    # _InitRotationFix RVA 0x8cb2e9c uses `tst w20,#1`: odd turn selects the
+    # 180-degree Y quaternion; even turn (left=2 and straight=4) selects identity.
+    if course_turn in ("left", "straight"):
         return [F32(0), F32(0), F32(0), F32(1)]
     if course_turn == "right":
         half_angle = F32(F32(F32(180.0) * F32(0.01745329238474369)) * F32(0.5))
@@ -238,7 +240,7 @@ def main():
     ap.add_argument("--course-id-candidates", nargs="*", type=int, default=[],
                     help="Legacy track+distance candidates; prefer --course-id with --master-db")
     ap.add_argument("--master-db", help="Verify --course-id against race_course_set")
-    ap.add_argument("--course-turn", choices=("left", "right"), required=True)
+    ap.add_argument("--course-turn", choices=("left", "right", "straight"), required=True)
     ap.add_argument("--overrun-source", help="Optional raw CourseOverRunLaneAnim JSON")
     ap.add_argument("--end-distance", type=float, help="Export beyond Distance; default is Distance")
     args = ap.parse_args()

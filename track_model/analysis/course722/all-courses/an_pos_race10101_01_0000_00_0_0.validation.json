@@ -1,0 +1,21 @@
+{
+  "name": "an_pos_race10101_01_0000_00_0_0",
+  "kind": "standalone_overrun_without_matching_positive_distance_main_resource",
+  "track_id": 10101,
+  "ground": 1,
+  "path_type": 0,
+  "internal_Distance_m": 1604,
+  "course_turn": "right",
+  "turn_evidence": "unique non-straight turn for this track in race_course_set; over-run has no course_id row",
+  "raw_sha256": "a8bab692a12e7cefee35b5d9a233c29744850052b9865c365644552c0de09cfa",
+  "sample_count": 1001,
+  "integer_position_keys_exact": true,
+  "endpoint_position_gap_m": 0.0,
+  "endpoint_rotation_gap_deg": 0.9718223827427521,
+  "glb": "track_model/analysis/course722/all-courses/an_pos_race10101_01_0000_00_0_0.glb",
+  "glb_size": 20924,
+  "glb_sha256": "b896130eafadc71c7f7879bccb10eaf3267b710704a6dc32fd90a58f4025227b",
+  "limitations": [
+    "Standalone logical over-run centerline; no positive-Distance main resource has the same track/ground/pathType key"
+  ]
+}

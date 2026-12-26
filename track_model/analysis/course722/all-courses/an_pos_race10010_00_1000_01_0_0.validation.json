@@ -1,0 +1,56 @@
+{
+  "name": "an_pos_race10010_00_1000_01_0_0",
+  "track_id": 10010,
+  "ground": 2,
+  "around": 1,
+  "path_type": 0,
+  "encoded_distance_m": 1000,
+  "internal_Distance_m": 1000,
+  "encoded_distance_matches_internal": true,
+  "course_ids": [
+    11005
+  ],
+  "race_course_set_turn_values": [
+    1
+  ],
+  "course_turn": "right",
+  "turn_evidence": "race_course_set exact resource mapping",
+  "main_raw_sha256": "c17fd0a2b70c88d88359cac9283860ba98a0652e99e638a8217b35ccd6eaabe2",
+  "overrun_name": "an_pos_race10010_01_0000_01_0_0",
+  "overrun_raw_sha256": "90c109e8fb3d58558001d1d437e326d81a17eff939a8d9b183cde1cb40bf3fb5",
+  "overrun_Distance_m": 1463,
+  "export_end_distance_m": 2463.0,
+  "sample_count": 2464,
+  "main_sample_count": 1001,
+  "overrun_sample_count": 1464,
+  "polyline_arc_length_m": 2478.493837035478,
+  "max_sample_quaternion_norm_error": 3.1020896407163434e-07,
+  "main_integer_position_keys_exact": true,
+  "overrun_integer_position_keys_exact": true,
+  "overrun_periodic_sample_check": true,
+  "overrun_continuity": {
+    "main_end_position": [
+      116.9439926147461,
+      0.0,
+      31.0
+    ],
+    "overrun_start_position": [
+      116.9439926147461,
+      0.0,
+      31.0
+    ],
+    "main_to_overrun_position_gap_m": 0.0,
+    "main_to_overrun_position_exact": true,
+    "main_to_overrun_rotation_gap_deg": 0.055782195227239074,
+    "overrun_endpoint_position_gap_m": 0.4239997863769531,
+    "overrun_endpoint_rotation_gap_deg": 0.1623393448552145,
+    "overrun_periodic_sample_check": true,
+    "overrun_integer_position_keys_exact": true
+  },
+  "glb": "track_model/analysis/course722/all-courses/an_pos_race10010_00_1000_01_0_0.glb",
+  "glb_size": 50216,
+  "glb_sha256": "4f2e8876a17b6e3b73bd851a7bf665cc558b1db15efbac75f9005bb09b86ae93",
+  "limitations": [
+    "Logical centerline only; no road mesh, width, terrain, fence or materials"
+  ]
+}

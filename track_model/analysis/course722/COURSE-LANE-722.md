@@ -1,6 +1,6 @@
-# 722 CourseLaneAnim 与东京 1600m 逻辑中心线恢复
+# 722 CourseLaneAnim 与官方逻辑中心线恢复
 
-日期：初版 2026-12-26；真实超程实体更新 2026-12-27
+日期：初版 2026-12-26；真实超程实体与全赛道批量更新 2026-12-27
 
 ## 结论与边界
 
@@ -21,7 +21,7 @@
 | `CourseLaneAnim.Distance2Time` | `0x8e3b004` | 距离映射到 0–1000 帧 |
 | `CourseLaneAnim.GetPosition` | `0x8e3ac9c` | 相邻 XYZ 关键帧线性插值 |
 | `CourseLaneAnim.GetRotation` | `0x8e3ab0c` | 最短半球 Quaternion.Lerp 并归一化 |
-| `CourseLane._InitRotationFix` | `0x8cb2e9c` | 左右回り固定 Euler 修正 |
+| `CourseLane._InitRotationFix` | `0x8cb2e9c` | `turn&1` 奇偶分支的固定 Euler 修正 |
 | `CourseLane.GetLaneTransform` | `0x8cb3400` | 主线、超程与 goal 三分支；原始旋转乘固定旋转 |
 | `CourseLane._InitGoal` | `0x8cb3060` | 终点位置、旋转与 10m 弦方向 |
 | `ResourcePath.GetLanePath` | `0x8589510` | 正式赛程资源名六个格式化参数 |
@@ -66,7 +66,8 @@ P(t)=a+(b-a)t
 722 静态构造器实读：
 
 - 右回り：Euler `(0, 180, 0)`，常量 VA `0x219efa8` 为 `(0.0f, 180.0f)`，Z 为 0。
-- 左回り：Euler `(0, 0, 0)`，即恒等旋转。
+- 左回り（`turn=2`）：Euler `(0, 0, 0)`，即恒等旋转。
+- 直线（`turn=4`）：与左回り相同取恒等旋转。真实 ARM64 为 `tst w20,#1`，奇数取右回修正，偶数取恒等，不按名称猜测。
 - 角度转弧度常量 VA `0x21e3ac0` 为 `0.01745329238474369f`。
 
 `GetLaneTransform` 的四元数乘法顺序为：
@@ -192,11 +193,45 @@ P(d)=goalPos+goalDir\times(d-D),\qquad q(d)=goalRot
 
 独立扩展产物覆盖 `0…3695m`，即正式 1600m 加一个完整 2095m 超程周期，共 2311 个样本；折线弧长 3697.74777464018m，输出四元数最大模长误差 `2.73803926864602e-07`。原有 `tokyo1600/` 的 1001 点正式赛程产物不被覆盖。
 
-## 6. 产物与复现
+## 6. 全赛道 raw 实体与批量 GLB
+
+已从同一个官方 `android-029-race.tar` 批量恢复索引中的 **204/204** 条 `CourseLaneAnim`，每条均通过：加密 size/SHA-256、解密后 UnityFS 严格结构、TypeTree 解码、`m_Name`、`Distance`、XYZ/rotation 各 1001 点检查。规范化 raw 总计 46,314,629 B，位于 `data/course-official/raw-json/an_pos/`；每条都内嵌官方归档路径、加密／解密哈希和 Unity 版本，不保存 manifest key。
+
+| 批量导出项 | 结果 |
+|---|---:|
+| 正 Distance 主线 | 160 条 |
+| 正 Distance 超程 | 37 条 |
+| 主线＋精确同 key 超程组合 GLB | 160 个 |
+| 无同地面主线的独立超程 GLB | 1 个 |
+| GLB 总数 | **161 个** |
+| `Distance=0` 旧资源 | 7 条，仅保留 raw，不导出为有效比赛线 |
+| 主线终点→超程起点位置完全一致 | 125/160 |
+| 非零主线／超程位置间隙 | 35/160，全部保留实值 |
+| 最大主线／超程位置间隙 | 23.38789762171579m（10201 StoryRace） |
+| 最大超程自身首尾位置差 | 1.28399658203125m |
+| 全部 GLB 大小合计 | 6,438,036 B |
+| 输出四元数最大模长误差 | 3.7973950250957955e-07 |
+
+配对 key 为 `(track_id, ground, pathType)`，与 722 `GetRoundLanePath` 不含正式 distance/around 的规则一致。160 条主线全部有精确配对；36 条超程被至少一条主线使用。`an_pos_race10101_01_0000_00_0_0` 是草地超程，但现有 10101 正 Distance 主线全是泥地，不能跨地面硬拼，因此作为独立超程 GLB 导出。这样 197 条正 Distance 曲线全部有几何产物。
+
+两条 Dirt StoryRace 的文件名距离与实体内部值不同，导出以内部 `Distance` 为准并显式标记，不改写资源：
+
+- `an_pos_race10202_00_1600_01_0_0`：文件名 1600，内部 **1650**。
+- `an_pos_race10203_00_1600_01_0_0`：文件名 1600，内部 **1660**。
+
+批量 GLB 仍只是**逻辑中心线**，不是道路视觉 Mesh。非零接缝、超程首尾间隙和内部距离差异均是实资源结果，不做平滑或伪造闭环。
+
+## 7. 产物与复现
 
 - `course722/export_course_lane_anim.py`：主线、超程与 goal 外推导出器。
 - `course722/resource_path722.py`：资源名生成、解析与 master 全量映射器。
-- `course722/test_export_course_lane_anim.py`、`test_resource_path722.py`：合计 16 项单元测试，全部通过。
+- `course722/test_export_course_lane_anim.py`、`test_resource_path722.py`、`test_batch_course_lanes.py`：合计 20 项测试，全部通过。
+- `course722/batch_recover_course_lanes.py`、`batch_decrypt_course_lanes.js`：官方整卷到 204 条规范化 raw 的可复现恢复器。
+- `course722/batch_export_course_lanes.py`：160 条组合线＋1 条独立超程 GLB 的批量导出器。
+- `analysis/course722/course-lane-batch-recovery.json`：204 条 raw 的来源、哈希和验收统计。
+- `analysis/course722/course-lane-batch-export.json`：161 个 GLB、接缝、turn、内部距离和机器验收总账。
+- `analysis/course722/all-courses/`：160 个主线＋超程 GLB、1 个独立超程 GLB及逐线 validation。
+- `data/course-official/raw-json/an_pos/`：204 条带来源记录的官方 `CourseLaneAnim` 实体。
 - `data/cdn-extra/an_pos_race10006_01_0000_00_0_0.json`：带来源校验的真实超程 raw JSON。
 - `analysis/course722/course-resource-map722.json`：140 个 `course_id` 的普通／超程资源名和覆盖统计。
 - `analysis/course722/tokyo1600/*.centerline.json`：1001 个样本，schema `course-lane-anim-722-3`，含 10602 验证与 goal 参数。
@@ -223,11 +258,18 @@ python3 track_model/course722/export_course_lane_anim.py \
   --end-distance 3695
 
 # 无 --overrun-source 时，Distance 之后使用 goal 直线外推。
+# 全量恢复（路径按本机工具位置替换；local-work 不入仓）。
+python3 track_model/course722/batch_recover_course_lanes.py \
+  --volume-json "$VOL_029_JSON" --hash-key-map "$HASH_KEY_MAP" \
+  --archive "$ANDROID_029_RACE_TAR" --abdecrypt "$ABDECRYPT_JS" \
+  --a2u-parse "$A2U_PARSE_JS" --common-strings "$COMMON_STRINGS_JSON" \
+  --bundle-verify "$BUNDLE_VERIFY_JS" --work "$LOCAL_WORK"
+
+python3 track_model/course722/batch_export_course_lanes.py --master-db "$MASTER_MDB"
 python3 -m unittest discover -s track_model/course722 -p 'test*.py' -v
 ```
 
-## 7. 尚未完成
+## 8. 尚未完成
 
-1. 其余赛道的主线／超程 raw-json 实体批量补齐、接缝检查与全赛道导出。
-2. 路面、宽度、地形、围栏和材质等视觉 3D 资产。第三方 `courses.json` 不能替代这些官方资源。
-3. 当前 `CourseLane` 恢复的是逻辑车道变换，不包含完整比赛服务端 PRNG、速度、HP、追比、焦躁、位置保持或超车公式。
+1. 路面、宽度、地形、围栏和材质等视觉 3D 资产。第三方 `courses.json` 不能替代这些官方资源。
+2. 当前 `CourseLane` 恢复的是逻辑车道变换，不包含完整比赛服务端 PRNG、速度、HP、追比、焦躁、位置保持或超车公式。
