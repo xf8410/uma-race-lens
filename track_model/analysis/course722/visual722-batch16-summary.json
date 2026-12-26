@@ -1,0 +1,1555 @@
+[
+  {
+    "track": "10001",
+    "name_zh": "札幌",
+    "root": "3d/env/race/race10001/race10001_0000/pfb_env_race10001_0000_002",
+    "closure_bundles": 4,
+    "volumes": [
+      23,
+      25,
+      26
+    ],
+    "glb_file": "race10001-course-daytime.glb",
+    "glb_size": 10324448,
+    "glb_sha256": "c304a29d3c587aa0c2530524d4e1f3e51e6bcaf00a4859f55fb1db5998eb9876",
+    "counts": {
+      "gameobjects": 67,
+      "transforms": 67,
+      "mesh_filters": 40,
+      "mesh_renderers": 40,
+      "exported_mesh_parts": 40,
+      "vertices": 222098,
+      "triangles": 170388,
+      "materials": 11,
+      "textures": 2,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 10324448 bytes sha256=c304a29d3c587aa0c2530524d4e1f3e51e6bcaf00a4859f55fb1db5998eb9876",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 10102,
+        "distance_m": 1500,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10001_00_1500_00_0_0",
+        "overrun": {
+          "resource": "an_pos_race10001_01_0000_00_0_0",
+          "distance_m": 1665
+        },
+        "points": 2111
+      },
+      "road_triangles": 4589,
+      "all": {
+        "points": 2111,
+        "hit": 2111,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.021452019375994724,
+        "dy_p05": -0.01524413791671929,
+        "dy_median": 0.01773258917575582,
+        "dy_p95": 0.07770774700178859,
+        "dy_max": 0.09750375731949812,
+        "abs_dy_max": 0.09750375731949812,
+        "abs_dy_le_0_1m": 2111,
+        "abs_dy_le_0_5m": 2111,
+        "abs_dy_le_1m": 2111,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.0015018890794201156,
+        "dy_p05": -0.0003490726894295748,
+        "dy_median": 0.013270691823030811,
+        "dy_p95": 0.03920329907212569,
+        "dy_max": 0.06957161881275975,
+        "abs_dy_max": 0.06957161881275975,
+        "abs_dy_le_0_1m": 1001,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 1110,
+        "hit": 1110,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.021452019375994724,
+        "dy_p05": -0.019768632500810762,
+        "dy_median": 0.028236787835277083,
+        "dy_p95": 0.09007292259218377,
+        "dy_max": 0.09750375731949812,
+        "abs_dy_max": 0.09750375731949812,
+        "abs_dy_le_0_1m": 1110,
+        "abs_dy_le_0_5m": 1110,
+        "abs_dy_le_1m": 1110,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 979,
+        "turf_lm01": 1132,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10002",
+    "name_zh": "函馆",
+    "root": "3d/env/race/race10002/race10002_0000/pfb_env_race10002_0000_002",
+    "closure_bundles": 4,
+    "volumes": [
+      23,
+      25,
+      26
+    ],
+    "glb_file": "race10002-course-daytime.glb",
+    "glb_size": 8994624,
+    "glb_sha256": "3106210fd51092d4a3c8899237ff61f6b0852e54f3ef1d9d818cce156dabbdac",
+    "counts": {
+      "gameobjects": 66,
+      "transforms": 66,
+      "mesh_filters": 40,
+      "mesh_renderers": 40,
+      "exported_mesh_parts": 40,
+      "vertices": 182704,
+      "triangles": 157530,
+      "materials": 11,
+      "textures": 2,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 8994624 bytes sha256=3106210fd51092d4a3c8899237ff61f6b0852e54f3ef1d9d818cce156dabbdac",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 10203,
+        "distance_m": 1800,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10002_00_1800_00_0_0",
+        "overrun": {
+          "resource": "an_pos_race10002_01_0000_00_0_0",
+          "distance_m": 1600
+        },
+        "points": 1890
+      },
+      "road_triangles": 4869,
+      "all": {
+        "points": 1890,
+        "hit": 1890,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.1330973738271304,
+        "dy_p05": -0.013848983479745725,
+        "dy_median": 0.0197284072637558,
+        "dy_p95": 0.11846634270124312,
+        "dy_max": 0.251339222359265,
+        "abs_dy_max": 0.251339222359265,
+        "abs_dy_le_0_1m": 1757,
+        "abs_dy_le_0_5m": 1890,
+        "abs_dy_le_1m": 1890,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.026711099893900192,
+        "dy_p05": -0.0018289038409622371,
+        "dy_median": 0.019668904287614808,
+        "dy_p95": 0.09175049478574704,
+        "dy_max": 0.251339222359265,
+        "abs_dy_max": 0.251339222359265,
+        "abs_dy_le_0_1m": 960,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 889,
+        "hit": 889,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.1330973738271304,
+        "dy_p05": -0.017984880069384923,
+        "dy_median": 0.020240004975164094,
+        "dy_p95": 0.1591693347910348,
+        "dy_max": 0.22366569211206055,
+        "abs_dy_max": 0.22366569211206055,
+        "abs_dy_le_0_1m": 797,
+        "abs_dy_le_0_5m": 889,
+        "abs_dy_le_1m": 889,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 901,
+        "turf_lm01": 989,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10003",
+    "name_zh": "新潟",
+    "root": "3d/env/race/race10003/race10003_0000/pfb_env_race10003_0000_002",
+    "closure_bundles": 5,
+    "volumes": [
+      23,
+      25,
+      26
+    ],
+    "glb_file": "race10003-course-daytime.glb",
+    "glb_size": 8880476,
+    "glb_sha256": "a5720d2d61757d13f9389c9ef5eb1f2e0bd13e06f6efe4ac8ee9c42632daaac5",
+    "counts": {
+      "gameobjects": 104,
+      "transforms": 104,
+      "mesh_filters": 69,
+      "mesh_renderers": 69,
+      "exported_mesh_parts": 69,
+      "vertices": 183364,
+      "triangles": 142643,
+      "materials": 13,
+      "textures": 3,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 8880476 bytes sha256=a5720d2d61757d13f9389c9ef5eb1f2e0bd13e06f6efe4ac8ee9c42632daaac5",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 10304,
+        "distance_m": 1600,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10003_00_1600_00_2_0",
+        "overrun": {
+          "resource": "an_pos_race10003_01_0000_00_0_0",
+          "distance_m": 1630
+        },
+        "points": 2020
+      },
+      "road_triangles": 7465,
+      "all": {
+        "points": 2020,
+        "hit": 2020,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.04682739650640577,
+        "dy_p05": -2.6613656728402546e-06,
+        "dy_median": 0.004100433521594217,
+        "dy_p95": 0.07221991992459964,
+        "dy_max": 0.10598950556263698,
+        "abs_dy_max": 0.10598950556263698,
+        "abs_dy_le_0_1m": 2016,
+        "abs_dy_le_0_5m": 2020,
+        "abs_dy_le_1m": 2020,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.0048833122871752566,
+        "dy_p05": 0.0003698479267791299,
+        "dy_median": 0.003626084897882336,
+        "dy_p95": 0.06681695148700766,
+        "dy_max": 0.09105667503082504,
+        "abs_dy_max": 0.09105667503082504,
+        "abs_dy_le_0_1m": 1001,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 1019,
+        "hit": 1019,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.04682739650640577,
+        "dy_p05": -3.0994415283203125e-06,
+        "dy_median": 0.008174457714126504,
+        "dy_p95": 0.08049756409388048,
+        "dy_max": 0.10598950556263698,
+        "abs_dy_max": 0.10598950556263698,
+        "abs_dy_le_0_1m": 1015,
+        "abs_dy_le_0_5m": 1019,
+        "abs_dy_le_1m": 1019,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 821,
+        "turf_lm01": 1199,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10004",
+    "name_zh": "福岛",
+    "root": "3d/env/race/race10004/race10004_0000/pfb_env_race10004_0000_002",
+    "closure_bundles": 4,
+    "volumes": [
+      23,
+      25,
+      26
+    ],
+    "glb_file": "race10004-course-daytime.glb",
+    "glb_size": 8102260,
+    "glb_sha256": "22e4efb75c9b200750fb28b4dd15a12bc326f415fdeaafb850ab470250cf5107",
+    "counts": {
+      "gameobjects": 74,
+      "transforms": 74,
+      "mesh_filters": 45,
+      "mesh_renderers": 45,
+      "exported_mesh_parts": 45,
+      "vertices": 170564,
+      "triangles": 130026,
+      "materials": 11,
+      "textures": 2,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 8102260 bytes sha256=22e4efb75c9b200750fb28b4dd15a12bc326f415fdeaafb850ab470250cf5107",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 10402,
+        "distance_m": 1800,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10004_00_1800_00_0_0",
+        "overrun": {
+          "resource": "an_pos_race10004_01_0000_00_0_0",
+          "distance_m": 1627
+        },
+        "points": 1905
+      },
+      "road_triangles": 3874,
+      "all": {
+        "points": 1905,
+        "hit": 1905,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.02978870680287886,
+        "dy_p05": -0.005205614530067848,
+        "dy_median": 0.018728977504922698,
+        "dy_p95": 0.14717870293154522,
+        "dy_max": 0.2633094771192619,
+        "abs_dy_max": 0.2633094771192619,
+        "abs_dy_le_0_1m": 1694,
+        "abs_dy_le_0_5m": 1905,
+        "abs_dy_le_1m": 1905,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.012781026465106522,
+        "dy_p05": -0.0019287419613496226,
+        "dy_median": 0.01515332781398937,
+        "dy_p95": 0.1013144457785653,
+        "dy_max": 0.2633094771192619,
+        "abs_dy_max": 0.2633094771192619,
+        "abs_dy_le_0_1m": 947,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 904,
+        "hit": 904,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.02978870680287886,
+        "dy_p05": -0.007920918549602085,
+        "dy_median": 0.025971386903937604,
+        "dy_p95": 0.15836788642257393,
+        "dy_max": 0.21802810103040832,
+        "abs_dy_max": 0.21802810103040832,
+        "abs_dy_le_0_1m": 747,
+        "abs_dy_le_0_5m": 904,
+        "abs_dy_le_1m": 904,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 950,
+        "turf_lm01": 955,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10005",
+    "name_zh": "中山",
+    "root": "3d/env/race/race10005/race10005_0000/pfb_env_race10005_0000_002",
+    "closure_bundles": 7,
+    "volumes": [
+      23,
+      25,
+      26
+    ],
+    "glb_file": "race10005-course-daytime.glb",
+    "glb_size": 9444172,
+    "glb_sha256": "5e18cd07740c602e28228b1827c002702e389e2d01d6c17563f8a29718e95ac6",
+    "counts": {
+      "gameobjects": 105,
+      "transforms": 105,
+      "mesh_filters": 64,
+      "mesh_renderers": 64,
+      "exported_mesh_parts": 64,
+      "vertices": 201858,
+      "triangles": 146618,
+      "materials": 12,
+      "textures": 3,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 9444172 bytes sha256=5e18cd07740c602e28228b1827c002702e389e2d01d6c17563f8a29718e95ac6",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 10502,
+        "distance_m": 1600,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10005_00_1600_00_2_0",
+        "overrun": {
+          "resource": "an_pos_race10005_01_0000_00_0_0",
+          "distance_m": 1694
+        },
+        "points": 2060
+      },
+      "road_triangles": 5099,
+      "all": {
+        "points": 2060,
+        "hit": 2060,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.07656490907228886,
+        "dy_p05": -4.7191650989208966e-05,
+        "dy_median": 0.031478046586007835,
+        "dy_p95": 0.18293887706421116,
+        "dy_max": 0.30786135621025434,
+        "abs_dy_max": 0.30786135621025434,
+        "abs_dy_le_0_1m": 1799,
+        "abs_dy_le_0_5m": 2060,
+        "abs_dy_le_1m": 2060,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.01830180556560279,
+        "dy_p05": 0.0013868067408009388,
+        "dy_median": 0.026353305786305015,
+        "dy_p95": 0.09988271897759493,
+        "dy_max": 0.15615373430522173,
+        "abs_dy_max": 0.15615373430522173,
+        "abs_dy_le_0_1m": 952,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 1059,
+        "hit": 1059,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.07656490907228886,
+        "dy_p05": -0.003644050354685735,
+        "dy_median": 0.0366809873354379,
+        "dy_p95": 0.21982303924589586,
+        "dy_max": 0.30786135621025434,
+        "abs_dy_max": 0.30786135621025434,
+        "abs_dy_le_0_1m": 847,
+        "abs_dy_le_0_5m": 1059,
+        "abs_dy_le_1m": 1059,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 869,
+        "turf_lm01": 1191,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10007",
+    "name_zh": "中京",
+    "root": "3d/env/race/race10007/race10007_0000/pfb_env_race10007_0000_002",
+    "closure_bundles": 4,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10007-course-daytime.glb",
+    "glb_size": 8981548,
+    "glb_sha256": "5c450e03609bb74d0ce8dbe2906e67b8339739453740afe6a1bc9fb71680d1a8",
+    "counts": {
+      "gameobjects": 89,
+      "transforms": 89,
+      "mesh_filters": 52,
+      "mesh_renderers": 52,
+      "exported_mesh_parts": 52,
+      "vertices": 191253,
+      "triangles": 144464,
+      "materials": 11,
+      "textures": 2,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 8981548 bytes sha256=5c450e03609bb74d0ce8dbe2906e67b8339739453740afe6a1bc9fb71680d1a8",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 10703,
+        "distance_m": 1600,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10007_00_1600_00_0_0",
+        "overrun": {
+          "resource": "an_pos_race10007_01_0000_00_0_0",
+          "distance_m": 1764
+        },
+        "points": 2104
+      },
+      "road_triangles": 8153,
+      "all": {
+        "points": 2104,
+        "hit": 2104,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.018217291632083188,
+        "dy_p05": 0.00026005559565703273,
+        "dy_median": 0.033786715773583165,
+        "dy_p95": 0.10339430753217094,
+        "dy_max": 0.24493787153145785,
+        "abs_dy_max": 0.24493787153145785,
+        "abs_dy_le_0_1m": 1988,
+        "abs_dy_le_0_5m": 2104,
+        "abs_dy_le_1m": 2104,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.0020725424174914383,
+        "dy_p05": 0.002996079282174602,
+        "dy_median": 0.035023793625612115,
+        "dy_p95": 0.09145982731880695,
+        "dy_max": 0.12847599703327,
+        "abs_dy_max": 0.12847599703327,
+        "abs_dy_le_0_1m": 963,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 1103,
+        "hit": 1103,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.018217291632083188,
+        "dy_p05": -0.0014216491751466442,
+        "dy_median": 0.03278200578572332,
+        "dy_p95": 0.1099045718312963,
+        "dy_max": 0.24493787153145785,
+        "abs_dy_max": 0.24493787153145785,
+        "abs_dy_le_0_1m": 1025,
+        "abs_dy_le_0_5m": 1103,
+        "abs_dy_le_1m": 1103,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 1276,
+        "turf_lm01": 828,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10008",
+    "name_zh": "京都",
+    "root": "3d/env/race/race10008/race10008_0000/pfb_env_race10008_0000_002",
+    "closure_bundles": 8,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10008-course-daytime.glb",
+    "glb_size": 10700328,
+    "glb_sha256": "5f12258ca4cc3b38d0dd0f18539d533fc016b3bbbe453ea06f568849af65a598",
+    "counts": {
+      "gameobjects": 99,
+      "transforms": 99,
+      "mesh_filters": 61,
+      "mesh_renderers": 61,
+      "exported_mesh_parts": 61,
+      "vertices": 212667,
+      "triangles": 151408,
+      "materials": 13,
+      "textures": 3,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 10700328 bytes sha256=5f12258ca4cc3b38d0dd0f18539d533fc016b3bbbe453ea06f568849af65a598",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 10804,
+        "distance_m": 1600,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10008_00_1600_00_1_0",
+        "overrun": {
+          "resource": "an_pos_race10008_01_0000_00_0_0",
+          "distance_m": 1787
+        },
+        "points": 2118
+      },
+      "road_triangles": 4979,
+      "all": {
+        "points": 2118,
+        "hit": 2118,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.03128544684622736,
+        "dy_p05": -0.002005537645344085,
+        "dy_median": 0.0011071916669607162,
+        "dy_p95": 0.14660432694351988,
+        "dy_max": 0.36104087383972594,
+        "abs_dy_max": 0.36104087383972594,
+        "abs_dy_le_0_1m": 1920,
+        "abs_dy_le_0_5m": 2118,
+        "abs_dy_le_1m": 2118,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.008130746951414025,
+        "dy_p05": -0.0021244199015200056,
+        "dy_median": 0.005670309066772461,
+        "dy_p95": 0.06987850294012032,
+        "dy_max": 0.11244864159233126,
+        "abs_dy_max": 0.11244864159233126,
+        "abs_dy_le_0_1m": 984,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 1117,
+        "hit": 1117,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.03128544684622736,
+        "dy_p05": -0.0020020977452201386,
+        "dy_median": 0.0,
+        "dy_p95": 0.1987794087843997,
+        "dy_max": 0.36104087383972594,
+        "abs_dy_max": 0.36104087383972594,
+        "abs_dy_le_0_1m": 936,
+        "abs_dy_le_0_5m": 1117,
+        "abs_dy_le_1m": 1117,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 668,
+        "turf_lm01": 1450,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10009",
+    "name_zh": "阪神",
+    "root": "3d/env/race/race10009/race10009_0000/pfb_env_race10009_0000_002",
+    "closure_bundles": 4,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10009-course-daytime.glb",
+    "glb_size": 10547484,
+    "glb_sha256": "4880fa2616dc25d0c6d63111920831814391d41a4b22c7e68b582ac9c53dcd9f",
+    "counts": {
+      "gameobjects": 106,
+      "transforms": 106,
+      "mesh_filters": 65,
+      "mesh_renderers": 65,
+      "exported_mesh_parts": 65,
+      "vertices": 212982,
+      "triangles": 165222,
+      "materials": 12,
+      "textures": 3,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 10547484 bytes sha256=4880fa2616dc25d0c6d63111920831814391d41a4b22c7e68b582ac9c53dcd9f",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 10903,
+        "distance_m": 1600,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10009_00_1600_00_2_0",
+        "overrun": {
+          "resource": "an_pos_race10009_01_0000_00_0_0",
+          "distance_m": 1675
+        },
+        "points": 2048
+      },
+      "road_triangles": 7086,
+      "all": {
+        "points": 2048,
+        "hit": 2048,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.010975415122182341,
+        "dy_p05": 0.0,
+        "dy_median": 0.018165556713938713,
+        "dy_p95": 0.08289892896419226,
+        "dy_max": 0.30267195685654835,
+        "abs_dy_max": 0.30267195685654835,
+        "abs_dy_le_0_1m": 1975,
+        "abs_dy_le_0_5m": 2048,
+        "abs_dy_le_1m": 2048,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.004421771913973194,
+        "dy_p05": 0.0012017227152885113,
+        "dy_median": 0.030358469113707542,
+        "dy_p95": 0.0773507253340111,
+        "dy_max": 0.14950311183929466,
+        "abs_dy_max": 0.14950311183929466,
+        "abs_dy_le_0_1m": 986,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 1047,
+        "hit": 1047,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.010975415122182341,
+        "dy_p05": 0.0,
+        "dy_median": 0.0,
+        "dy_p95": 0.11543680568439108,
+        "dy_max": 0.30267195685654835,
+        "abs_dy_max": 0.30267195685654835,
+        "abs_dy_le_0_1m": 989,
+        "abs_dy_le_0_5m": 1047,
+        "abs_dy_le_1m": 1047,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 809,
+        "turf_lm01": 1239,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10010",
+    "name_zh": "小仓",
+    "root": "3d/env/race/race10010/race10010_0000/pfb_env_race10010_0000_002",
+    "closure_bundles": 5,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10010-course-daytime.glb",
+    "glb_size": 10061468,
+    "glb_sha256": "7770ab8f7658042d7b7d564801b3970e58b986979bebd622ddeac258a38960ad",
+    "counts": {
+      "gameobjects": 72,
+      "transforms": 72,
+      "mesh_filters": 44,
+      "mesh_renderers": 44,
+      "exported_mesh_parts": 44,
+      "vertices": 209367,
+      "triangles": 151783,
+      "materials": 15,
+      "textures": 3,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 10061468 bytes sha256=7770ab8f7658042d7b7d564801b3970e58b986979bebd622ddeac258a38960ad",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 11002,
+        "distance_m": 1800,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10010_00_1800_00_0_0",
+        "overrun": {
+          "resource": "an_pos_race10010_01_0000_00_0_0",
+          "distance_m": 1636
+        },
+        "points": 1910
+      },
+      "road_triangles": 5807,
+      "all": {
+        "points": 1910,
+        "hit": 1910,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.025911184993564484,
+        "dy_p05": -0.0018825584164818832,
+        "dy_median": 0.012304268906254912,
+        "dy_p95": 0.10583337350627309,
+        "dy_max": 0.19534280603579376,
+        "abs_dy_max": 0.19534280603579376,
+        "abs_dy_le_0_1m": 1804,
+        "abs_dy_le_0_5m": 1910,
+        "abs_dy_le_1m": 1910,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.007158819052077381,
+        "dy_p05": -0.0030098111325261856,
+        "dy_median": 0.006653832425596029,
+        "dy_p95": 0.07444442843034516,
+        "dy_max": 0.1210670005577039,
+        "abs_dy_max": 0.1210670005577039,
+        "abs_dy_le_0_1m": 995,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 909,
+        "hit": 909,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.025911184993564484,
+        "dy_p05": -5.494697051740274e-05,
+        "dy_median": 0.03052114220880875,
+        "dy_p95": 0.13927864909622878,
+        "dy_max": 0.19534280603579376,
+        "abs_dy_max": 0.19534280603579376,
+        "abs_dy_le_0_1m": 809,
+        "abs_dy_le_0_5m": 909,
+        "abs_dy_le_1m": 909,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 872,
+        "turf_lm01": 1038,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10101",
+    "name_zh": "大井",
+    "root": "3d/env/race/race10101/race10101_0000/pfb_env_race10101_0000_002",
+    "closure_bundles": 8,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10101-course-daytime.glb",
+    "glb_size": 11229076,
+    "glb_sha256": "f39557820b8623aa01ce34dfc95dcf84a3684be3ee966f190e101b4dbc7ee818",
+    "counts": {
+      "gameobjects": 89,
+      "transforms": 89,
+      "mesh_filters": 56,
+      "mesh_renderers": 56,
+      "exported_mesh_parts": 56,
+      "vertices": 240172,
+      "triangles": 180504,
+      "materials": 12,
+      "textures": 3,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 11229076 bytes sha256=f39557820b8623aa01ce34dfc95dcf84a3684be3ee966f190e101b4dbc7ee818",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 11102,
+        "distance_m": 1800,
+        "ground": "Dirt",
+        "normal_resource": "an_pos_race10101_00_1800_01_0_0",
+        "overrun": {
+          "resource": "an_pos_race10101_01_0000_01_0_0",
+          "distance_m": 1604
+        },
+        "points": 1893
+      },
+      "road_triangles": 6400,
+      "all": {
+        "points": 1893,
+        "hit": 1893,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -4.5855426109950527e-20,
+        "dy_p05": -1.6056101058856753e-20,
+        "dy_median": 0.0,
+        "dy_p95": 0.0,
+        "dy_max": 0.0,
+        "abs_dy_max": 4.5855426109950527e-20,
+        "abs_dy_le_0_1m": 1893,
+        "abs_dy_le_0_5m": 1893,
+        "abs_dy_le_1m": 1893,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -4.5855426109950527e-20,
+        "dy_p05": -1.732005171335765e-20,
+        "dy_median": 0.0,
+        "dy_p95": 0.0,
+        "dy_max": 0.0,
+        "abs_dy_max": 4.5855426109950527e-20,
+        "abs_dy_le_0_1m": 1001,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 892,
+        "hit": 892,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -4.5855426109950527e-20,
+        "dy_p05": -1.2663860065850074e-20,
+        "dy_median": 0.0,
+        "dy_p95": 0.0,
+        "dy_max": 0.0,
+        "abs_dy_max": 4.5855426109950527e-20,
+        "abs_dy_le_0_1m": 892,
+        "abs_dy_le_0_5m": 892,
+        "abs_dy_le_1m": 892,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 0,
+        "turf_lm01": 0,
+        "dirt_lm00": 943,
+        "dirt_lm01": 950
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10103",
+    "name_zh": "川崎",
+    "root": "3d/env/race/race10103/race10103_0000/pfb_env_race10103_0000_002",
+    "closure_bundles": 6,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10103-course-daytime.glb",
+    "glb_size": 8475332,
+    "glb_sha256": "4f059bae5d69930d7696ffd6b8324888b1628f09c4964ecb0a86f9d4f1387370",
+    "counts": {
+      "gameobjects": 63,
+      "transforms": 63,
+      "mesh_filters": 35,
+      "mesh_renderers": 35,
+      "exported_mesh_parts": 35,
+      "vertices": 181689,
+      "triangles": 134712,
+      "materials": 9,
+      "textures": 2,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 8475332 bytes sha256=4f059bae5d69930d7696ffd6b8324888b1628f09c4964ecb0a86f9d4f1387370",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 11302,
+        "distance_m": 1600,
+        "ground": "Dirt",
+        "normal_resource": "an_pos_race10103_00_1600_01_0_0",
+        "overrun": {
+          "resource": "an_pos_race10103_01_0000_01_0_0",
+          "distance_m": 1220
+        },
+        "points": 1764
+      },
+      "road_triangles": 10959,
+      "all": {
+        "points": 1764,
+        "hit": 1764,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.00047582335537299514,
+        "dy_p05": -0.0001260535791516304,
+        "dy_median": 0.0028022058865391332,
+        "dy_p95": 0.00922972708940506,
+        "dy_max": 0.009408320300281048,
+        "abs_dy_max": 0.009408320300281048,
+        "abs_dy_le_0_1m": 1764,
+        "abs_dy_le_0_5m": 1764,
+        "abs_dy_le_1m": 1764,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.00047582335537299514,
+        "dy_p05": -0.00035856151953339577,
+        "dy_median": 0.004737867508083582,
+        "dy_p95": 0.009349954314529896,
+        "dy_max": 0.009408320300281048,
+        "abs_dy_max": 0.009408320300281048,
+        "abs_dy_le_0_1m": 1001,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 763,
+        "hit": 763,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": 0.0019490385225775545,
+        "dy_p05": 0.0019515665538120464,
+        "dy_median": 0.002380352295538197,
+        "dy_p95": 0.002990748397395259,
+        "dy_max": 0.003000000026077032,
+        "abs_dy_max": 0.003000000026077032,
+        "abs_dy_le_0_1m": 763,
+        "abs_dy_le_0_5m": 763,
+        "abs_dy_le_1m": 763,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 1,
+        "base_lm01": 1,
+        "turf_lm00": 0,
+        "turf_lm01": 0,
+        "dirt_lm00": 876,
+        "dirt_lm01": 886
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10104",
+    "name_zh": "船桥",
+    "root": "3d/env/race/race10104/race10104_0000/pfb_env_race10104_0000_002",
+    "closure_bundles": 8,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10104-course-daytime.glb",
+    "glb_size": 10642352,
+    "glb_sha256": "9f0d80901cf342751cfd4555ba5f02c1db42649940e52948c585afa9d64c8793",
+    "counts": {
+      "gameobjects": 62,
+      "transforms": 62,
+      "mesh_filters": 35,
+      "mesh_renderers": 35,
+      "exported_mesh_parts": 35,
+      "vertices": 232612,
+      "triangles": 156551,
+      "materials": 10,
+      "textures": 3,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 10642352 bytes sha256=9f0d80901cf342751cfd4555ba5f02c1db42649940e52948c585afa9d64c8793",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 11402,
+        "distance_m": 1600,
+        "ground": "Dirt",
+        "normal_resource": "an_pos_race10104_00_1600_01_0_0",
+        "overrun": {
+          "resource": "an_pos_race10104_01_0000_01_0_0",
+          "distance_m": 1400
+        },
+        "points": 1876
+      },
+      "road_triangles": 7829,
+      "all": {
+        "points": 1876,
+        "hit": 1876,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": 0.00032831908902153373,
+        "dy_p05": 0.0003299228847026825,
+        "dy_median": 0.00037228307337500155,
+        "dy_p95": 0.0017579974373802543,
+        "dy_max": 0.0020000000949949026,
+        "abs_dy_max": 0.0020000000949949026,
+        "abs_dy_le_0_1m": 1876,
+        "abs_dy_le_0_5m": 1876,
+        "abs_dy_le_1m": 1876,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": 0.00032831908902153373,
+        "dy_p05": 0.0003288014850113541,
+        "dy_median": 0.00036881142295897007,
+        "dy_p95": 0.001721111824735999,
+        "dy_max": 0.0020000000949949026,
+        "abs_dy_max": 0.0020000000949949026,
+        "abs_dy_le_0_1m": 1001,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 875,
+        "hit": 875,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": 0.00033946207258850336,
+        "dy_p05": 0.0003398778790142387,
+        "dy_median": 0.00037566795279937135,
+        "dy_p95": 0.0017844491106058873,
+        "dy_max": 0.0020000000949949026,
+        "abs_dy_max": 0.0020000000949949026,
+        "abs_dy_le_0_1m": 875,
+        "abs_dy_le_0_5m": 875,
+        "abs_dy_le_1m": 875,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 10,
+        "base_lm01": 0,
+        "turf_lm00": 0,
+        "turf_lm01": 0,
+        "dirt_lm00": 870,
+        "dirt_lm01": 996
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10105",
+    "name_zh": "盛冈",
+    "root": "3d/env/race/race10105/race10105_0000/pfb_env_race10105_0000_002",
+    "closure_bundles": 12,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10105-course-daytime.glb",
+    "glb_size": 17921976,
+    "glb_sha256": "8104401dab1e4150f8c78abc662e983dcbfba05cbfdacf1d3612ade3a8831234",
+    "counts": {
+      "gameobjects": 66,
+      "transforms": 66,
+      "mesh_filters": 36,
+      "mesh_renderers": 36,
+      "exported_mesh_parts": 36,
+      "vertices": 247872,
+      "triangles": 177369,
+      "materials": 11,
+      "textures": 5,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 17921976 bytes sha256=8104401dab1e4150f8c78abc662e983dcbfba05cbfdacf1d3612ade3a8831234",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 11502,
+        "distance_m": 1600,
+        "ground": "Dirt",
+        "normal_resource": "an_pos_race10105_00_1600_01_0_0",
+        "overrun": {
+          "resource": "an_pos_race10105_01_0000_01_0_0",
+          "distance_m": 1600
+        },
+        "points": 2001
+      },
+      "road_triangles": 7951,
+      "all": {
+        "points": 2001,
+        "hit": 2001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.0031305694928823735,
+        "dy_p05": -0.0006824171506378818,
+        "dy_median": 0.0038525199728864923,
+        "dy_p95": 0.013825283219865092,
+        "dy_max": 0.024132734595965766,
+        "abs_dy_max": 0.024132734595965766,
+        "abs_dy_le_0_1m": 2001,
+        "abs_dy_le_0_5m": 2001,
+        "abs_dy_le_1m": 2001,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.0025729275040502486,
+        "dy_p05": -0.0004946519314171782,
+        "dy_median": 0.003920112918530894,
+        "dy_p95": 0.013751132255379162,
+        "dy_max": 0.024132734595965766,
+        "abs_dy_max": 0.024132734595965766,
+        "abs_dy_le_0_1m": 1001,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 1000,
+        "hit": 1000,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.0031305694928823735,
+        "dy_p05": -0.0007984603829538361,
+        "dy_median": 0.003783329258999664,
+        "dy_p95": 0.013979519257213302,
+        "dy_max": 0.023490349188033006,
+        "abs_dy_max": 0.023490349188033006,
+        "abs_dy_le_0_1m": 1000,
+        "abs_dy_le_0_5m": 1000,
+        "abs_dy_le_1m": 1000,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 0,
+        "turf_lm01": 0,
+        "dirt_lm00": 1398,
+        "dirt_lm01": 603
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10201",
+    "name_zh": "隆尚（ロンシャン）",
+    "root": "3d/env/race/race10201/race10201_0000/pfb_env_race10201_0000_002",
+    "closure_bundles": 6,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10201-course-daytime.glb",
+    "glb_size": 11801192,
+    "glb_sha256": "2b7949e8aa3d5dc19742a034c926cb9e0fedd9bc84cc49c4cd72e6128293c504",
+    "counts": {
+      "gameobjects": 109,
+      "transforms": 109,
+      "mesh_filters": 72,
+      "mesh_renderers": 72,
+      "exported_mesh_parts": 72,
+      "vertices": 228935,
+      "triangles": 149406,
+      "materials": 10,
+      "textures": 2,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 11801192 bytes sha256=2b7949e8aa3d5dc19742a034c926cb9e0fedd9bc84cc49c4cd72e6128293c504",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 11203,
+        "distance_m": 2400,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10201_00_2400_00_0_0",
+        "overrun": {
+          "resource": "an_pos_race10201_01_0000_00_0_0",
+          "distance_m": 2646
+        },
+        "points": 2104
+      },
+      "road_triangles": 8318,
+      "all": {
+        "points": 2104,
+        "hit": 2104,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -1.4854503923106446,
+        "dy_p05": -0.02056339488694725,
+        "dy_median": 0.0320218950510025,
+        "dy_p95": 1.3800284306505342,
+        "dy_max": 2.6399433421035665,
+        "abs_dy_max": 2.6399433421035665,
+        "abs_dy_le_0_1m": 1489,
+        "abs_dy_le_0_5m": 1825,
+        "abs_dy_le_1m": 1902,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.008119492680116025,
+        "dy_p05": -0.00015967113722581416,
+        "dy_median": 0.020614987431770704,
+        "dy_p95": 0.09644734114408493,
+        "dy_max": 0.1177470060085053,
+        "abs_dy_max": 0.1177470060085053,
+        "abs_dy_le_0_1m": 967,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 1103,
+        "hit": 1103,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -1.4854503923106446,
+        "dy_p05": -0.40473969836313883,
+        "dy_median": 0.0702241842472364,
+        "dy_p95": 1.9429409014135395,
+        "dy_max": 2.6399433421035665,
+        "abs_dy_max": 2.6399433421035665,
+        "abs_dy_le_0_1m": 522,
+        "abs_dy_le_0_5m": 824,
+        "abs_dy_le_1m": 901,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 18,
+        "base_lm01": 238,
+        "turf_lm00": 862,
+        "turf_lm01": 986,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "10202",
+    "name_zh": "圣安妮塔公园（サンタアニタパーク）",
+    "root": "3d/env/race/race10202/race10202_0000/pfb_env_race10202_0000_002",
+    "closure_bundles": 9,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race10202-course-daytime.glb",
+    "glb_size": 16266884,
+    "glb_sha256": "a461160fcdc6685df5ffa17e3ccadc6e6e50d3d19033fbb8031d8d3ee2b9e23d",
+    "counts": {
+      "gameobjects": 72,
+      "transforms": 72,
+      "mesh_filters": 44,
+      "mesh_renderers": 44,
+      "exported_mesh_parts": 44,
+      "vertices": 209253,
+      "triangles": 176038,
+      "materials": 11,
+      "textures": 5,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 16266884 bytes sha256=a461160fcdc6685df5ffa17e3ccadc6e6e50d3d19033fbb8031d8d3ee2b9e23d",
+      "unresolved optional references=0"
+    ],
+    "alignment": {
+      "centerline_meta": {
+        "course_id": 11614,
+        "distance_m": 1600,
+        "ground": "Turf",
+        "normal_resource": "an_pos_race10202_00_1600_00_0_0",
+        "overrun": {
+          "resource": "an_pos_race10202_01_0000_00_0_0",
+          "distance_m": 1400
+        },
+        "points": 1876
+      },
+      "road_triangles": 19233,
+      "all": {
+        "points": 1876,
+        "hit": 1876,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.0017074441969044535,
+        "dy_p05": 0.0011842821378898333,
+        "dy_median": 0.018919642913953368,
+        "dy_p95": 0.08474360820816693,
+        "dy_max": 0.09999116297279086,
+        "abs_dy_max": 0.09999116297279086,
+        "abs_dy_le_0_1m": 1876,
+        "abs_dy_le_0_5m": 1876,
+        "abs_dy_le_1m": 1876,
+        "miss_distances": []
+      },
+      "main": {
+        "points": 1001,
+        "hit": 1001,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.0006248081422200041,
+        "dy_p05": 0.002083031460642811,
+        "dy_median": 0.01060347817838192,
+        "dy_p95": 0.03899290479641422,
+        "dy_max": 0.05477470818913489,
+        "abs_dy_max": 0.05477470818913489,
+        "abs_dy_le_0_1m": 1001,
+        "abs_dy_le_0_5m": 1001,
+        "abs_dy_le_1m": 1001,
+        "miss_distances": []
+      },
+      "overrun": {
+        "points": 875,
+        "hit": 875,
+        "miss": 0,
+        "hit_rate": 1.0,
+        "dy_min": -0.0017074441969044535,
+        "dy_p05": 0.00028047840696639875,
+        "dy_median": 0.03731082778956206,
+        "dy_p95": 0.09270679159443682,
+        "dy_max": 0.09999116297279086,
+        "abs_dy_max": 0.09999116297279086,
+        "abs_dy_le_0_1m": 875,
+        "abs_dy_le_0_5m": 875,
+        "abs_dy_le_1m": 875,
+        "miss_distances": []
+      },
+      "by_mesh": {
+        "base_lm00": 0,
+        "base_lm01": 0,
+        "turf_lm00": 1022,
+        "turf_lm01": 854,
+        "dirt_lm00": 0,
+        "dirt_lm01": 0
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "track": "11008",
+    "name_zh": "未知（master/course表无此track，见报告）",
+    "root": "3d/env/race/race11008/race11008_0000/pfb_env_race11008_0000_002",
+    "closure_bundles": 8,
+    "volumes": [
+      23,
+      26
+    ],
+    "glb_file": "race11008-course-daytime.glb",
+    "glb_size": 10466616,
+    "glb_sha256": "696dfb6ec7b3421168521a160d0e7b30be2ee6bf4e33077ead4bd123426ddb5e",
+    "counts": {
+      "gameobjects": 70,
+      "transforms": 70,
+      "mesh_filters": 40,
+      "mesh_renderers": 40,
+      "exported_mesh_parts": 40,
+      "vertices": 207042,
+      "triangles": 146876,
+      "materials": 14,
+      "textures": 4,
+      "root_nodes": 1
+    },
+    "unresolved": [],
+    "export_tail": [
+      "GLB 10466616 bytes sha256=696dfb6ec7b3421168521a160d0e7b30be2ee6bf4e33077ead4bd123426ddb5e",
+      "unresolved optional references=0"
+    ],
+    "alignment": null,
+    "alignment_failure": "无 an_pos 中心线资源（course-resource-map722 无此 track；vol 索引无 an_pos_race11008）",
+    "status": "ok"
+  }
+]
