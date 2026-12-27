@@ -4,9 +4,15 @@
   正值 27/22），见 docs/WIZ-LIMIT-BREAK-20261227.md；1000 场消融
   MAE 1.5812→1.4917、命中 407→415，用户批准候选默认开。
 - 终盘机制群（全开 ExtraTargetSpeed / 耐力
-  StaminaLimitBreakBuff / 积蓄 ConservePower / 取位 CompeteBeforeSpurt /
-  领先 SecureLead）：常数在 paramdefine，公式未接入，接入前逐项用日服1000包验证。
-- 坡度：courses.json 无坡度数值（官方 slope-table 231 段未入包），下坡模式未启用。
+  StaminaLimitBreakBuff / 积蓄 ConservePower / 领先 SecureLead）：
+  常数在 paramdefine，公式未接入，接入前逐项用日服1000包验证。
+- 取位 CompeteBeforeSpurt（type8）+ 持久力温存 StaminaKeep（type9）：
+  2026-12-27 候选默认开（实验求解器，未定版），见
+  docs/STAMINA-KEEP-20261227.md。type8 仍为已证伪旧候选公式
+  （事件量约真实 1/3），新方向（far/near 分支概率）未实现；
+  SK 两段式 need coef=1.09 候选、通知概率分段经验值、
+  SK 活跃期直接作用量未量化；fast 求解器未接入两机制。
+- 坡度：官方 slope-table 231 段/87 赛道已入 data/slopes.json，722 公式接入 enable_slope 开关（默认关），单位百分比为推断，1000 场消融判定启用。
 - 技能条件键：只覆盖 phase/order/order_rate/distance_rate/running_style/
   ground_type/distance_type/corner/is_finalcorner/is_last_straight/
   is_lastspurt/remain_distance/course_distance/accumulatetime/

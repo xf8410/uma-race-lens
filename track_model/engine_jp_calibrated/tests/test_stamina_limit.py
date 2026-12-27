@@ -104,7 +104,8 @@ class StaminaLimitTest(unittest.TestCase):
         disabled = experiment.simulate(
             self.params, self.courses[10605], specs, seed=7, sample=True,
             enable_stamina_limit=False, enable_conserve_power=False,
-            enable_slope=False, green_fixes=frozenset())
+            enable_slope=False, green_fixes=frozenset(),
+            enable_compete_before_spurt=False, enable_stamina_keep=False)
         self.assertEqual(original["events"], disabled["events"])
         self.assertEqual(original["samples"], disabled["samples"])
         self.assertEqual(
@@ -140,3 +141,4 @@ class StaminaLimitTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

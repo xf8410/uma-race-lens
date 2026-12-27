@@ -1,13 +1,13 @@
 """独立机制实验求解器；不改原研究分支 simulate 的默认行为。"""
 import math
 
-from . import (block, compete_fight, conserve_power, lane_move, physics, slope,
-               position_keep,
-               skills as skill_layer, spurt, solver as base, stamina_limit,
-               temptation)
+from . import (block, compete_before_spurt, compete_fight, conserve_power,
+               lane_move, physics, slope, position_keep,
+               skills as skill_layer, spurt, solver as base, stamina_keep,
+               stamina_limit, temptation)
 from .constants import (EPS, LANE_SPACING, MAX_TIME_FACTOR, PHASE_END,
-                        SECTION_COUNT, TICK_SECONDS, WISDOM_SECTION_DIVISOR,
-                        PERCENT)
+                        SECTION_COUNT, STAMINA_KEEP_COEF_CANDIDATE,
+                        TICK_SECONDS, WISDOM_SECTION_DIVISOR, PERCENT)
 from .horse import HorseState
 from .rng import Rng
 
@@ -27,6 +27,14 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              # lot_green/random_lot/team_course_bonus 保持关（见
              # docs/GREEN-FIX-20261227.md 逐项归因与缺口）
              green_fixes=skill_layer.GREEN_FIXES_CANDIDATE,
+             # 取位 type8（旧候选公式已证伪、事件量约真实1/3）与
+             # 持久力温存 StaminaKeep type9（两段式 need 候选）：
+             # 候选默认开【未定版，2026-12-27 本地1000场四组消融：
+             # 同开 MAE 1.4722→1.4470、命中417→419、Spearman不降，
+             # SK精确率79.9%/召回74.8%；CI待账单恢复补跑】
+             enable_compete_before_spurt=True,
+             enable_stamina_keep=True,
+             stamina_keep_coef=STAMINA_KEEP_COEF_CANDIDATE,
              course_type_bonus=None):
     """原研究求解器 + 默认关闭的积蓄脚力、耐力胜负、变道独立开关。"""
     rng = Rng(seed)
@@ -121,6 +129,15 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                         {"mode": wiz_limit_break_mode,
                          "alignment": wiz_limit_break_alignment}
                         if enable_wiz_limit_break else None))
+            if enable_stamina_keep:
+                stamina_keep.update(
+                    params, horse, distance_m, base_ms, section, time_s,
+                    tick, rng, events, stamina_keep_coef)
+            if enable_compete_before_spurt:
+                compete_before_spurt.update(
+                    params, horse, horses, distance_m, section, time_s,
+                    tick, rng, events,
+                    suppressed=horse.stamina_keep_active)
             move_dt = min(TICK_SECONDS, time_s - horse.start_delay_s)
             if move_dt > 0:
                 if enable_conserve_power:
@@ -144,6 +161,8 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             if enable_compete_fight:
                 speed_bonus += compete_fight.target_speed_bonus(params, horse)
                 accel_bonus += compete_fight.accel_bonus(params, horse)
+            if enable_compete_before_spurt:
+                speed_bonus += compete_before_spurt.target_speed_bonus(horse)
             if enable_conserve_power:
                 accel_bonus += conserve_power.accel_bonus(horse, time_s)
             if enable_stamina_limit:
@@ -203,12 +222,17 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         "wiz_limit_break_mode": wiz_limit_break_mode,
         "wiz_limit_break_alignment": wiz_limit_break_alignment,
         "green_fixes": sorted(green_fixes),
+        "enable_compete_before_spurt": enable_compete_before_spurt,
+        "enable_stamina_keep": enable_stamina_keep,
+        "stamina_keep_coef": stamina_keep_coef,
         "results": [{"order": rank, "name": h.spec.name,
                      "finish_time_s": h.finish_time_s, "hp_left": h.hp,
                      "max_velocity": h.max_velocity,
                      "spurt_start_m": h.spurt_start_m,
                      "extra_active": h.extra_active,
                      "compete_fight_count": h.compete_fight_count,
+                     "compete_bs_count": h.compete_bs_count,
+                     "stamina_keep_count": h.stamina_keep_count,
                      "stamina_limit_count": h.stamina_limit_count,
                      "stamina_limit_add": h.stamina_limit_add,
                      "stamina_limit_input": h.stamina_limit_input,

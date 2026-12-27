@@ -21,6 +21,11 @@ class TestSyncDefaults(unittest.TestCase):
         self.assertFalse(sig.parameters["enable_lane_move"].default)
         # 贤さ突破候选默认开【候选未升定版，2026-12-27 用户批准】
         self.assertTrue(sig.parameters["enable_wiz_limit_break"].default)
+        # 取位/持久力温存候选默认开【候选未定版，2026-12-27
+        # 本地1000场四组消融 MAE 1.4722→1.4470/命中417→419】
+        self.assertTrue(
+            sig.parameters["enable_compete_before_spurt"].default)
+        self.assertTrue(sig.parameters["enable_stamina_keep"].default)
         # 绿修复候选子集默认开【候选未定版】，其余三项保持关
         self.assertEqual(
             sig.parameters["green_fixes"].default,
@@ -38,3 +43,4 @@ class TestSyncDefaults(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

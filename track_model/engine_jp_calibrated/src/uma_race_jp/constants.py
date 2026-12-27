@@ -165,3 +165,18 @@ LANE_ORDER_COEF = 0.01       # [实物] 722 终盘变道速度名次系数
 LANE_MOVE_SPEED_MAX = 0.6    # [实物] 722 RaceUtil 常量
 LANE_SLOT_STEP = LANE_SPACING  # [候选] 个体槽位步长=闸位间距（v4边界）
 # 真实中盘 lane 全场散布中位约 0.11，全员同 lane 会永久封堵（v1 实测退化）
+
+# ---- 取位 CompeteBeforeSpurt（type8）/ 持久力温存 StaminaKeep（type9）
+# [候选未定版] 2026-12-27 两段式 need 反推（STAMINA-KEEP-TRIGGER 报告）：
+# 赛段 11-15、入口 tick 对齐的 31-tick 检查网格（paramdefine
+# StaminaKeepCheckIntervalSec=2 的实现口径为 31 tick，非精确 2.0s）[验证]；
+# need=2/3 前中盘目标速度耗体力 + 2/3 后最高冲刺速度耗体力（含根性
+# 终盘倍率），q=hp/need 有效阈值 coef≈1.09（过渡带 1.04-1.12，
+# 不是 paramdefine 的 1.035-1.04，拟合值不写成官方常数）[候选]；
+# 通知概率低智力约 2/3、高智力≈1 的分段经验值 [候选，低智样本少]。
+PER_MILLE = 1000.0  # [定义] 千分位换算（取位近马系数分母口径）
+STAMINA_KEEP_CHECK_TICKS = 31
+STAMINA_KEEP_COEF_CANDIDATE = 1.09
+STAMINA_KEEP_WIZ_THRESHOLD = 300.0
+STAMINA_KEEP_NOTICE_LOW_WIZ = 0.67
+STAMINA_KEEP_NOTICE_HIGH_WIZ = 0.99

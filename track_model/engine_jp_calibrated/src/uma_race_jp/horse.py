@@ -136,6 +136,18 @@ class HorseState:
     # 变道（实验）
     lane_move_speed: float = 0.0
     blocked_ticks: int = 0
+    # 取位 CompeteBeforeSpurt（type8，实验）/ 持久力温存 StaminaKeep
+    # （type9，实验）：SK active 时 type8 不启动
+    compete_bs_active: bool = False
+    compete_bs_until_s: float = 0.0
+    compete_bs_next_check_s: float = 0.0
+    compete_bs_count: int = 0
+    compete_bs_bonus: float = 0.0
+    stamina_keep_active: bool = False
+    stamina_keep_count: int = 0
+    stamina_keep_check_count: int = 0
+    stamina_keep_next_check_tick: object = None
+    stamina_keep_heal_seen: int = 0
     # 追比（CompeteFight）
     compete_active: bool = False
     compete_timer_s: float = 0.0

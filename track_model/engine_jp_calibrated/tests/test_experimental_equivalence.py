@@ -29,7 +29,9 @@ class ExperimentalEquivalenceTest(unittest.TestCase):
                                   enable_stamina_limit=False,
                                   enable_lane_move=False, enable_slope=False,
                                   enable_wiz_limit_break=False,
-                                  green_fixes=frozenset())
+                                  green_fixes=frozenset(),
+                                  enable_compete_before_spurt=False,
+                                  enable_stamina_keep=False)
         self.assertEqual(
             [(r["name"], r["finish_time_s"], r["order"])
              for r in base["results"]],
@@ -74,3 +76,4 @@ class ExperimentalEquivalenceTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
