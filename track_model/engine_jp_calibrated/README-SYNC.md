@@ -89,3 +89,21 @@ PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
   team_course_bonus 保持关、缺口标注（见 docs/GREEN-FIX-20261227.md）。
 - 基础 solver 默认空集、fast 路径未接入绿修复，黄金哈希不变；
   跑批/构筑走 fast 路径的结论不含绿修复与贤さ，引用须标注。
+
+## 2026-12-27 fast 接入贤さ+绿候选子集同步
+
+- 来源：jp-sim `perf/fast-wiz-green-20261227` 合并 main `3aa897057303`
+  （本地全套测试 OK、等价 27 场逐场全等、69 技能 fuzz 30 场 0 差；
+  分支 CI 在账单限额前 success，最终提交 CI 因 GitHub 账单/支出限额
+  未启动，非代码失败，待恢复后复跑）。
+- fast 默认口径与实验求解器一致：贤さ突破候选默认开 raw/floor +
+  绿候选子集 wiz_aptitude_order/mixed_green/ground_separate/
+  extra_power；积蓄/耐力/变道仍只在实验求解器（明示不一致面）。
+- 黄金哈希默认口径更新为
+  `2ff7224a542da2ba85defa8887dfb55d6870f617446401ded613f2cd5c5b9ba4`；
+  关贤さ+绿空集逐位复现旧哈希 `e644462a…1777be`。
+- 1000 场 CI 对账：E 组复现 MAE 1.4722/命中 417；fast vs 实验
+  （积蓄/耐力关）977/1000 逐场全等，23 场差归因混合技能
+  activate_lot 种子相关赛前结算被模板烘焙，已修为整场回退实验
+  求解器（全表仅 2 个此类技能），fuzz 复验 0 差；修复后 1000 场
+  CI 复跑被账单限额挡，待恢复补跑。

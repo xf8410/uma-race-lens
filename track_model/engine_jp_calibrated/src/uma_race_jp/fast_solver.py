@@ -13,6 +13,12 @@ b_active 跳过，与分支不存在等价）、绿结算结果、未知键静�
 赛段、智力检定 lot、随机区抽取（抽取规格缓存、按本场种子重抽，
 绝不缓存抽中值）。模板构建走 Python 原 setup 路径保证口径。
 不支持 sample 采样；缓冲区溢出时回退 Python 版，保证正确性优先。
+2026-12-27 接入贤さ突破+绿修复候选子集（与实验求解器默认口径一致，
+候选未定版）：绿结算走 prepare_horse 同路径进模板（wiz_aptitude_order/
+mixed_green/ground_separate 在 setup 层生效，extra_power 在 kernel 全开
+段生效）；贤さ增幅按分支×阶段在模板预计算（入参智力开赛恒定），
+kernel 发动时对正值 27/22 效果乘 (1+boost)，与 skills.check_and_fire
+同式。积蓄/耐力/变道仍只在实验求解器，fast 不含（明示不一致面）。
 """
 import math
 from collections import OrderedDict
@@ -20,8 +26,10 @@ from collections import OrderedDict
 import numpy as np
 from numba import njit
 
-from . import physics, skills as skill_layer, slope as slope_mod, spurt, temptation
-from .constants import (BASIS_DISTANCE_M, BASHIN_M, DISTANCE_TYPE_LIMITS,
+from . import (physics, skills as skill_layer, slope as slope_mod, spurt,
+               temptation, wiz_limit_break as wiz_mod)
+from .constants import (APTITUDE_SPEED, APTITUDE_STYLE_WIZ,
+                        BASIS_DISTANCE_M, BASHIN_M, DISTANCE_TYPE_LIMITS,
                         DISTANCE_TYPE_LONG, EPS, GROUND_DIRT, GROUND_TURF,
                         HALF, LANE_SPACING, MAX_TIME_FACTOR, NO_HORSE_BASHIN,
                         PERCENT, PHASE_BOUNDS, PHASE_END, PHASE_LAST_INDEX,
@@ -113,6 +121,14 @@ _PARAM_KEYS = [
     "lastSpurtStep2PerVal1", "lastSpurtStep2PerVal2",
     "BasetTargetSpeed.BaseTargetSpeedRandomMinusVal2",
     "BasetTargetSpeed.BaseTargetSpeedRandomMinusVal1",
+    "ExtraTargetSpeed.ExtraTargetRawSpeedParam",   # 72 extra_power 门槛
+    "ExtraTargetSpeed.ExtraPowerAdjustCoef",       # 73 extra_power 系数
+    "CompeteFight.AddParam1Coef1", "CompeteFight.AddParam1Coef2",
+    "CompeteFight.AddParam1Coef3", "CompeteFight.AddParam2Coef1",
+    "CompeteFight.AddParam2Coef2", "CompeteFight.AddParam2Coef3",
+    "LastSpurtTargetSpeedGutsCoef1", "LastSpurtTargetSpeedGutsPow",
+    "LastSpurtTargetSpeedGutsCoef2", "lastSpurtBaseTargetSpeedAddCoef",
+    "baseTargetSpeedCoef", "AccelPowCoefSqrt", "addSpeedParamCoef",
 ]
 _OPS = {">=": 0, "<=": 1, "==": 2, "!=": 3, ">": 4, "<": 5}
 # term kind: 0 ctx / 1 unknown / 2 random zone / 3 full_speed / 4 const /
@@ -404,9 +420,10 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
             z_a, z_b, e_kind, e_ttype, e_tvalue, e_value,
             skill_mask, pre_latched, cooldown_until, unknown_flags,
             fired_by_phase, eff_kind, eff_value, eff_until, eff_count,
-            ev_type, ev_horse, ev_skill, ev_branch, ev_time, ev_pos,
+            ev_type, ev_horse, ev_skill, ev_branch, ev_time, ev_pos, ev_boost,
+            b_boost, e_boostable, wiz_count, wiz_total,
             purpose_bytes, purpose_len, enable_compete, enable_extra,
-            enable_slope):
+            enable_slope, enable_extra_power, wiz_apt_order):
     n = F.shape[0]
     distance_m = G[0]
     base_ms = G[1]
@@ -884,10 +901,19 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                             B[h, 3], mask, unknown_flags):
                         continue
                     duration_s = b_duration[bi] * distance_m / P[58]
+                    boost = b_boost[bi, phase]
+                    if boost > 0.0:
+                        for ei in range(b_eff_s[bi], b_eff_e[bi]):
+                            if e_boostable[ei] and e_value[ei] > 0.0:
+                                wiz_count[h] += 1
+                                wiz_total[h] += boost
+                                break
                     heal = False
                     for ei in range(b_eff_s[bi], b_eff_e[bi]):
                         kind = e_kind[ei]
                         value = e_value[ei]
+                        if boost > 0.0 and value > 0.0 and e_boostable[ei]:
+                            value = value * (1.0 + boost)
                         if kind == 9 and value > 0.0:
                             heal = True
                         for o in range(n):
@@ -919,6 +945,35 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                             elif kind == 13:
                                 if B[o, 1]:
                                     F[o, 15] += value
+                            elif kind >= 1 and kind <= 5 or kind == 32:
+                                # 动态属性效果（混合技能未赛前结算分支）：
+                                # 与 skills._apply 同口径累加 stat_bonus，
+                                # 同步 kernel 读到的派生量；_derived 缓存
+                                # 量（加速度/HP/最低速）Python 版亦不更新
+                                for si in range(5):
+                                    if kind == 32 or si == kind - 1:
+                                        dv = value
+                                        if si == 4 and not wiz_apt_order:
+                                            dv = value * D[o, 45]
+                                        D[o, 28 + si] += dv
+                                if kind == 1 or kind == 32:
+                                    D[o, 38] += value
+                                    sb = np.sqrt(P[85] * D[o, 28]) \
+                                        * D[o, 43] * P[86]
+                                    D[o, 5] += sb - D[o, 44]
+                                    D[o, 44] = sb
+                                if kind == 3 or kind == 32:
+                                    D[o, 42] += value
+                                if kind == 1 or kind == 4 or kind == 32:
+                                    guts = D[o, 31]
+                                    if guts < 1.0:
+                                        guts = 1.0
+                                    D[o, 39] = P[76] * (P[74] * guts) ** P[75]
+                                    D[o, 40] = P[79] * (P[77] * guts) ** P[78]
+                                    gt = (P[80] * D[o, 31]) ** P[81] * P[82]
+                                    sp = (D[o, 5] + P[83] * base_ms) * P[84] \
+                                        + D[o, 44] + gt
+                                    D[o, 41] = sp if sp > D[o, 5] else D[o, 5]
                     B[h, 8] = True
                     skill_mask[b_skill_idx[bi]] = mask \
                         | (1 << b_branch_no[bi])
@@ -932,6 +987,7 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                         ev_skill[ev_n] = b_skill_id[bi]
                         ev_branch[ev_n] = b_branch_no[bi]
                         ev_time[ev_n] = time_s; ev_pos[ev_n] = F[h, 0]
+                        ev_boost[ev_n] = boost
                         ev_n += 1
                     else:
                         overflow = True
@@ -1017,11 +1073,16 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                 F[h, 9] = F[h, 0] + (budget_m - cand_m[pick]) \
                     if cand_m[pick] > 0.0 else distance_m
                 B[h, 2] = True
+            extra_start = P[72] if enable_extra_power else P[52]
             if enable_extra and not B[h, 3] and B[h, 2] \
                     and F[h, 0] >= F[h, 9] and F[h, 4] > 0.0 \
                     and F[h, 2] >= F[h, 10] - 1e-9 \
-                    and D[h, 38] > P[52]:
-                frac_e = (D[h, 38] - P[52]) / max(1.0, P[53] - P[52])
+                    and D[h, 38] > extra_start:
+                eff_speed = D[h, 38]
+                if enable_extra_power:
+                    eff_speed += D[h, 42] * D[h, 42] / P[73]
+                frac_e = (eff_speed - extra_start) / max(
+                    1.0, P[53] - extra_start)
                 F[h, 11] = P[54] + (P[55] - P[54]) \
                     * min(1.0, max(0.0, frac_e))
                 B[h, 3] = True
@@ -1307,7 +1368,9 @@ class _Template:
         "z_len", "effect_arrays", "unknown_names", "unknown_static",
         "plan_skill_ids", "passive", "oonige_after", "delay_factors",
         "start_delay_max", "tempt_start_per", "tempt_lo", "tempt_span",
-        "lots", "lot_branches", "entries", "zone_branches", "nb")
+        "lots", "lot_branches", "entries", "zone_branches", "nb",
+        "b_boost", "e_boostable", "wiz_input", "green_fixes", "dyn_fallback",
+        "wiz_enabled", "wiz_mode", "wiz_alignment")
 
 
 _TEMPLATE_CACHE = OrderedDict()
@@ -1331,16 +1394,22 @@ def _spec_key(spec):
 
 
 def _template_key(params, course, specs, skill_table, ground_condition,
-                  season, track_id, weather):
+                  season, track_id, weather, green_fixes,
+                  enable_wiz_limit_break, wiz_limit_break_mode,
+                  wiz_limit_break_alignment):
     # course/params/skill_table 按对象身份（模板持有引用防 id 复用）：
     # 同对象复用是跑批常态；换对象即使同 course_id 也重建，不吃陈旧数据。
     return (id(params), id(skill_table), id(course), course.course_id,
             ground_condition, season, track_id, weather,
-            tuple(_spec_key(s) for s in specs))
+            tuple(_spec_key(s) for s in specs),
+            frozenset(green_fixes), bool(enable_wiz_limit_break),
+            wiz_limit_break_mode, wiz_limit_break_alignment)
 
 
 def _build_template(params, course, specs, skill_table, ground_condition,
-                    season, track_id, weather):
+                    season, track_id, weather, green_fixes,
+                    enable_wiz_limit_break, wiz_limit_break_mode,
+                    wiz_limit_break_alignment):
     """走原 setup 路径构建模板（dummy 种子，lot/随机区抽中值丢弃）。"""
     rng = Rng(0)
     distance_m = course.distance_m
@@ -1365,12 +1434,18 @@ def _build_template(params, course, specs, skill_table, ground_condition,
                 params, state, course, skill_table,
                 _static_ctx(state, course, ground_condition, season,
                             track_id, weather),
-                rng, unknown_keys)
+                rng, unknown_keys, green_fixes=green_fixes)
         delay_factors.append(tuple(delay.factors))
-        state.stat_bonus["speed"] = state.stat_bonus.get("speed", 0.0) \
-            + ground_mod["addSpeed"]
-        state.stat_bonus["power"] = state.stat_bonus.get("power", 0.0) \
-            + ground_mod["addPower"]
+        if not (skill_table and spec.skill_ids):
+            state.green_fixes = frozenset(green_fixes)
+        if "ground_separate" in green_fixes:
+            state.ground_bonus["speed"] = ground_mod["addSpeed"]
+            state.ground_bonus["power"] = ground_mod["addPower"]
+        else:
+            state.stat_bonus["speed"] = state.stat_bonus.get("speed", 0.0) \
+                + ground_mod["addSpeed"]
+            state.stat_bonus["power"] = state.stat_bonus.get("power", 0.0) \
+                + ground_mod["addPower"]
         state.hp_sub_mult = ground_mod["multiHpSub"]
         state.hp = state.hp_max = physics.initial_hp(params, state,
                                                      distance_m)
@@ -1389,7 +1464,7 @@ def _build_template(params, course, specs, skill_table, ground_condition,
     F = np.zeros((n, 25), dtype=np.float64)
     I = np.zeros((n, 17), dtype=np.int64)
     B = np.zeros((n, 9), dtype=np.bool_)
-    D = np.zeros((n, 43), dtype=np.float64)
+    D = np.zeros((n, 46), dtype=np.float64)
     S = np.zeros((n, 10), dtype=np.float64)
     for h, st in enumerate(horses):
         F[h, 1] = st.lane
@@ -1436,6 +1511,10 @@ def _build_template(params, course, specs, skill_table, ground_condition,
             params.num("CompeteFight.AddParam2Coef1") * guts) ** params.num(
                 "CompeteFight.AddParam2Coef2")
         D[h, 41] = spurt.max_spurt_speed(params, st, base_ms)
+        D[h, 42] = st.mech_stat("power")
+        D[h, 43] = APTITUDE_SPEED[st.spec.distance_aptitude]
+        D[h, 44] = physics.speed_stat_bonus(params, st)
+        D[h, 45] = APTITUDE_STYLE_WIZ[st.spec.style_aptitude]
         for j, style in enumerate((1, 2, 3, 4)):
             S[h, j * 2] = sum(1 for o in horses
                               if o is not st and o.spec.style == style)
@@ -1476,6 +1555,9 @@ def _build_template(params, course, specs, skill_table, ground_condition,
     lot_dedup = {}
     unknown_names, unknown_idx = [], {}
     groups_t, terms, effects, branches = [], [], [], []
+    branch_boosts, effect_boostable = [], []
+    wiz_tables = wiz_mod.load_tables(params) \
+        if enable_wiz_limit_break else None
     plan_off = [0]
     plan_skill_ids = []
     zone_branches = []  # (branch_idx, tuple(entry_idx))
@@ -1578,6 +1660,10 @@ def _build_template(params, course, specs, skill_table, ground_condition,
                 brs = []
                 for branch in skill_layer.SKILL_BRANCHES:
                     effs = list(skill_layer._branch_effects(row, branch))
+                    if "mixed_green" in green_fixes \
+                            and skill_id in st.passive_skill_ids:
+                        effs = [e for e in effs
+                                if e[1] not in skill_layer.PASSIVE_TYPES]
                     if not effs:
                         continue
                     cond_groups = skill_layer.parse_condition(
@@ -1631,6 +1717,19 @@ def _build_template(params, course, specs, skill_table, ground_condition,
                         effects.append(
                             (kind_e, row[f"target_type_{branch}_{slot}"],
                              row[f"target_value_{branch}_{slot}"], value_e))
+                        effect_boostable.append(
+                            wiz_tables is not None
+                            and kind_e in wiz_tables["target_types"])
+                    if wiz_tables is not None \
+                            and wiz_mod.eligible(row, wiz_tables):
+                        branch_boosts.append(tuple(
+                            wiz_mod.boost_pct(
+                                params, st, ph, distance_m,
+                                mode=wiz_limit_break_mode,
+                                alignment=wiz_limit_break_alignment)
+                            for ph in range(4)))
+                    else:
+                        branch_boosts.append((0.0, 0.0, 0.0, 0.0))
                     branch_idx = len(branches)
                     branches.append((skill_idx, branch, skill_id,
                                      duration_base, cooldown_base,
@@ -1708,6 +1807,41 @@ def _build_template(params, course, specs, skill_table, ground_condition,
                         for e in entries)
     tpl.zone_branches = tuple(zone_branches)
     tpl.nb = nb
+    tpl.b_boost = np.array(branch_boosts, dtype=np.float64).reshape(nb, 4) \
+        if nb else np.zeros((0, 4), dtype=np.float64)
+    tpl.e_boostable = np.array(effect_boostable, dtype=np.bool_)
+    tpl.wiz_input = tuple(
+        wiz_mod.wiz_input(st, wiz_limit_break_mode)
+        if enable_wiz_limit_break else 0.0 for st in horses)
+    # 种子相关赛前结算不可烘焙进模板：混合技能带 activate_lot 时
+    # lot_gate 决定属性部分是否结算（全表 2 个）；lot_green/random_lot
+    # 开时纯绿结算亦随种子变。命中整场回退实验求解器保逐场精确。
+    seed_settle = False
+    if skill_table:
+        for spec in specs:
+            for sid in spec.skill_ids:
+                row = skill_table.get(sid)
+                if row is None:
+                    continue
+                has_passive = any(
+                    kind in skill_layer.PASSIVE_TYPES
+                    for branch in (1, 2, 3)
+                    for _, kind, _ in skill_layer._branch_effects(row, branch))
+                if ("mixed_green" in green_fixes and row.get("activate_lot")
+                        and has_passive
+                        and not skill_layer.is_passive(row)):
+                    seed_settle = True
+                if ("lot_green" in green_fixes and row.get("activate_lot")
+                        and skill_layer.is_passive(row)):
+                    seed_settle = True
+                if "random_lot" in green_fixes and has_passive:
+                    seed_settle = True
+    tpl.dyn_fallback = seed_settle or any(e[0] in (6, 10, 29)
+                                          for e in effects)
+    tpl.green_fixes = frozenset(green_fixes)
+    tpl.wiz_enabled = bool(enable_wiz_limit_break)
+    tpl.wiz_mode = wiz_limit_break_mode
+    tpl.wiz_alignment = wiz_limit_break_alignment
     return tpl
 
 
@@ -1717,6 +1851,18 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
     """模板命中路径：注入种子量 -> kernel -> 结果组装。"""
     rng = Rng(seed)
     n = tpl.n
+    if tpl.dyn_fallback:
+        from .experimental_conserve_solver import simulate as _simulate_exp
+        return _simulate_exp(
+            params, course, specs, seed=seed, skill_table=skill_table,
+            ground_condition=ground_condition, season=season,
+            track_id=track_id, weather=weather,
+            enable_compete_fight=enable_compete_fight,
+            enable_extra=enable_extra, enable_slope=enable_slope,
+            enable_wiz_limit_break=tpl.wiz_enabled,
+            wiz_limit_break_mode=tpl.wiz_mode,
+            wiz_limit_break_alignment=tpl.wiz_alignment,
+            green_fixes=tpl.green_fixes)
     for h in range(n):
         if tpl.oonige_after[h]:
             specs[h].oonige = True  # 与原路径绿结算副作用一致
@@ -1802,8 +1948,11 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
     ev_branch = np.empty(MAX_EVENTS, dtype=np.int64)
     ev_time = np.empty(MAX_EVENTS, dtype=np.float64)
     ev_pos = np.empty(MAX_EVENTS, dtype=np.float64)
+    ev_boost = np.zeros(MAX_EVENTS, dtype=np.float64)
+    wiz_count = np.zeros(n, dtype=np.int64)
+    wiz_total = np.zeros(n, dtype=np.float64)
     ev_n, overflow = _kernel(
-        np.int64(seed), tpl.params_arr, tpl.G, F, I, B, tpl.D, tpl.S,
+        np.int64(seed), tpl.params_arr, tpl.G, F, I, B, tpl.D.copy(), tpl.S,
         bounds, iv_corner, iv_straight, iv_corner_no, slopes,
         tpl.cand, tpl.cand_off, tpl.plan_off,
         ba[0], ba[1], ba[2], ba[3], ba[4],
@@ -1820,26 +1969,36 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
         skill_mask, np.zeros(tpl.nb, dtype=np.bool_),
         np.zeros(tpl.nb, dtype=np.float64), unknown_flags, fired_by_phase,
         eff_kind, eff_value, eff_until, eff_count,
-        ev_type, ev_horse, ev_skill, ev_branch, ev_time, ev_pos,
+        ev_type, ev_horse, ev_skill, ev_branch, ev_time, ev_pos, ev_boost,
+        tpl.b_boost, tpl.e_boostable, wiz_count, wiz_total,
         _PURPOSE_BYTES, _PURPOSE_LEN,
-        bool(enable_compete_fight), bool(enable_extra), bool(enable_slope))
+        bool(enable_compete_fight), bool(enable_extra), bool(enable_slope),
+        "extra_power" in tpl.green_fixes,
+        "wiz_aptitude_order" in tpl.green_fixes)
     if overflow:
-        return _simulate_py(params, course, specs, seed=seed,
-                            skill_table=skill_table,
-                            ground_condition=ground_condition, season=season,
-                            track_id=track_id, weather=weather,
-                            enable_compete_fight=enable_compete_fight,
-                            enable_extra=enable_extra,
-                            enable_slope=enable_slope)
+        from .experimental_conserve_solver import simulate as _simulate_exp
+        return _simulate_exp(
+            params, course, specs, seed=seed, skill_table=skill_table,
+            ground_condition=ground_condition, season=season,
+            track_id=track_id, weather=weather,
+            enable_compete_fight=enable_compete_fight,
+            enable_extra=enable_extra, enable_slope=enable_slope,
+            enable_wiz_limit_break=tpl.wiz_enabled,
+            wiz_limit_break_mode=tpl.wiz_mode,
+            wiz_limit_break_alignment=tpl.wiz_alignment,
+            green_fixes=tpl.green_fixes)
     events = []
     for i in range(ev_n):
         t, h = int(ev_type[i]), int(ev_horse[i])
         if t == 0:
-            events.append({"type": "skill", "horse": specs[h].name,
-                           "skill_id": int(ev_skill[i]),
-                           "branch": int(ev_branch[i]),
-                           "time_s": float(ev_time[i]),
-                           "pos_m": float(ev_pos[i])})
+            event = {"type": "skill", "horse": specs[h].name,
+                     "skill_id": int(ev_skill[i]),
+                     "branch": int(ev_branch[i]),
+                     "time_s": float(ev_time[i]),
+                     "pos_m": float(ev_pos[i])}
+            if tpl.wiz_enabled:
+                event["wiz_boost_pct"] = float(ev_boost[i])
+            events.append(event)
         elif t == 3:
             events.append({"type": "compete_fight", "horse": h,
                            "time_s": float(ev_time[i]),
@@ -1865,8 +2024,10 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
         "seed": seed, "params_version": tpl.params_version,
         "enable_compete_fight": enable_compete_fight,
         "enable_extra": enable_extra, "enable_slope": enable_slope,
-        # fast 路径未接入绿修复，恒空集（与基础 simulate 默认一致）
-        "green_fixes": [],
+        "enable_wiz_limit_break": tpl.wiz_enabled,
+        "wiz_limit_break_mode": tpl.wiz_mode,
+        "wiz_limit_break_alignment": tpl.wiz_alignment,
+        "green_fixes": sorted(tpl.green_fixes),
         "results": [{"order": rank, "name": specs[h].name,
                      "finish_time_s": float(F[h, 23]),
                      "hp_left": float(F[h, 4]),
@@ -1874,6 +2035,10 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
                      "spurt_start_m": float(F[h, 9]),
                      "extra_active": bool(B[h, 3]),
                      "compete_fight_count": int(I[h, 10]),
+                     "wiz_limit_break_count": int(wiz_count[h]),
+                     "wiz_limit_break_boost_total": float(wiz_total[h]),
+                     "wiz_limit_break_input": float(tpl.wiz_input[h])
+                     if wiz_count[h] else 0.0,
                      "skills_fired": sorted(fired[h]),
                      "passive_skills": list(tpl.passive[h])}
                     for rank, h in enumerate(order_idx, start=1)],
@@ -1885,22 +2050,37 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
 def simulate_fast(params, course, specs, seed=0, skill_table=None,
                   sample=False, ground_condition=1, season=1, track_id=None,
                   weather=1, enable_compete_fight=True, enable_extra=True,
-                  enable_slope=False):
+                  enable_slope=False,
+                  # 贤さ突破+绿候选子集候选默认开【候选未定版】，
+                  # 与实验求解器默认口径一致
+                  enable_wiz_limit_break=True,
+                  wiz_limit_break_mode="raw",
+                  wiz_limit_break_alignment="floor",
+                  green_fixes=skill_layer.GREEN_FIXES_CANDIDATE):
     if sample or not isinstance(seed, int):
-        return _simulate_py(params, course, specs, seed=seed,
-                            skill_table=skill_table, sample=sample,
-                            ground_condition=ground_condition, season=season,
-                            track_id=track_id, weather=weather,
-                            enable_compete_fight=enable_compete_fight,
-                            enable_extra=enable_extra,
-                            enable_slope=enable_slope)
+        from .experimental_conserve_solver import simulate as _simulate_exp
+        return _simulate_exp(
+            params, course, specs, seed=seed, skill_table=skill_table,
+            sample=sample, ground_condition=ground_condition, season=season,
+            track_id=track_id, weather=weather,
+            enable_compete_fight=enable_compete_fight,
+            enable_extra=enable_extra, enable_slope=enable_slope,
+            enable_wiz_limit_break=enable_wiz_limit_break,
+            wiz_limit_break_mode=wiz_limit_break_mode,
+            wiz_limit_break_alignment=wiz_limit_break_alignment,
+            green_fixes=green_fixes)
     key = _template_key(params, course, specs, skill_table,
-                        ground_condition, season, track_id, weather)
+                        ground_condition, season, track_id, weather,
+                        green_fixes, enable_wiz_limit_break,
+                        wiz_limit_break_mode, wiz_limit_break_alignment)
     tpl = _TEMPLATE_CACHE.get(key)
     if tpl is None:
         _TEMPLATE_STATS["miss"] += 1
         tpl = _build_template(params, course, specs, skill_table,
-                              ground_condition, season, track_id, weather)
+                              ground_condition, season, track_id, weather,
+                              green_fixes, enable_wiz_limit_break,
+                              wiz_limit_break_mode,
+                              wiz_limit_break_alignment)
         _TEMPLATE_CACHE[key] = tpl
         while len(_TEMPLATE_CACHE) > _TEMPLATE_CACHE_MAX:
             _TEMPLATE_CACHE.popitem(last=False)

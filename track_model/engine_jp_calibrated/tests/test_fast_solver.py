@@ -14,6 +14,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from uma_race_jp import HorseSpec, Params, load_courses, simulate
+from uma_race_jp.experimental_conserve_solver import simulate as exp_simulate
 from uma_race_jp.skills import load_skills
 
 REQUIRE_NUMBA = os.environ.get("REQUIRE_NUMBA", "").lower() in ("1", "true", "yes")
@@ -24,8 +25,12 @@ except ImportError:
         raise
     fast_solver = None
 
-GOLDEN_SHA256 = ("e644462a456a9d237e71e869424a0cb95c0308dd7ad352a2685c"
-                 "21cffe0177be")
+# 默认口径（贤さ突破+绿候选子集候选默认开，2026-12-27 接入 fast）；
+# 关贤さ+绿空集复现旧哈希 e644462a…1777be（见等价测试 off 对照）
+GOLDEN_SHA256 = ("2ff7224a542da2ba85defa8887dfb55d6870f617446401ded613f"
+                 "2cd5c5b9ba4")
+GOLDEN_SHA256_OFF = ("e644462a456a9d237e71e869424a0cb95c0308dd7ad352a2685c"
+                     "21cffe0177be")
 
 
 def make_specs(sids):
@@ -43,8 +48,8 @@ class LazyWiringTest(unittest.TestCase):
         from uma_race_jp import simulate_fast
         self.assertTrue(callable(simulate_fast))
         if fast_solver is None:
-            # 无 numba 保底：回退纯 Python 版（同签名同结果）
-            self.assertIs(simulate_fast, simulate)
+            # 无 numba 保底：回退实验求解器（同默认口径含贤さ/绿）
+            self.assertIs(simulate_fast, exp_simulate)
         else:
             self.assertIs(simulate_fast, fast_solver.simulate_fast)
 
@@ -60,24 +65,52 @@ class FastSolverEquivalenceTest(unittest.TestCase):
             (120611, 10271, 10321, 200851)
 
     def test_full_json_equality_and_template_hit(self):
+        # 默认口径：fast 与实验求解器（积蓄/耐力/变道关、坡度开、
+        # 贤さ+绿候选子集默认开）逐场对账
         fast_solver._clear_template_cache()
         for seed in (0, 1):
             sp_py = make_specs(self.some)
+            for s in sp_py:
+                s.wisdom = 1700
             sp_fast = copy.deepcopy(sp_py)
-            r_py = simulate(self.params, self.courses[10606], sp_py,
-                            seed=seed, skill_table=self.skills,
-                            enable_slope=True)
+            r_py = exp_simulate(self.params, self.courses[10606], sp_py,
+                                seed=seed, skill_table=self.skills,
+                                enable_slope=True)
             r_fast = fast_solver.simulate_fast(
                 self.params, self.courses[10606], sp_fast, seed=seed,
                 skill_table=self.skills, enable_slope=True)
+            keys = ("name", "finish_time_s", "hp_left", "order",
+                    "skills_fired", "passive_skills", "max_velocity",
+                    "spurt_start_m", "extra_active", "compete_fight_count",
+                    "wiz_limit_break_count", "wiz_limit_break_boost_total",
+                    "wiz_limit_break_input")
             self.assertEqual(
-                json.dumps(r_py, sort_keys=True, ensure_ascii=False,
-                           default=str),
-                json.dumps(r_fast, sort_keys=True, ensure_ascii=False,
-                           default=str),
-                f"seed={seed} 全量 JSON 不一致")
+                [{k: x[k] for k in keys} for x in r_py["results"]],
+                [{k: x[k] for k in keys} for x in r_fast["results"]],
+                f"seed={seed} 默认口径 results 不一致")
+            self.assertEqual(r_py["events"], r_fast["events"])
+            self.assertEqual(r_py["unknown_condition_keys"],
+                             r_fast["unknown_condition_keys"])
+            self.assertEqual(r_fast["green_fixes"],
+                             sorted(r_py["green_fixes"]))
+            self.assertTrue(r_fast["enable_wiz_limit_break"])
             self.assertEqual([s.oonige for s in sp_py],
                              [s.oonige for s in sp_fast])
+            # 关贤さ+绿空集：与基础 simulate 对账（旧口径复现）
+            r_base = simulate(self.params, self.courses[10606],
+                              make_specs(self.some), seed=seed,
+                              skill_table=self.skills, enable_slope=True)
+            r_off = fast_solver.simulate_fast(
+                self.params, self.courses[10606], make_specs(self.some),
+                seed=seed, skill_table=self.skills, enable_slope=True,
+                enable_wiz_limit_break=False, green_fixes=frozenset())
+            self.assertEqual(
+                [(x["name"], x["finish_time_s"], x["hp_left"],
+                  x["skills_fired"]) for x in r_base["results"]],
+                [(x["name"], x["finish_time_s"], x["hp_left"],
+                  x["skills_fired"]) for x in r_off["results"]])
+            self.assertEqual(r_base["events"], r_off["events"])
+            self.assertEqual(r_off["green_fixes"], [])
         # 同构型第二场（仅种子不同）必须命中 setup 模板缓存
         self.assertGreaterEqual(fast_solver._TEMPLATE_STATS["hit"], 1,
                                 fast_solver._TEMPLATE_STATS)
