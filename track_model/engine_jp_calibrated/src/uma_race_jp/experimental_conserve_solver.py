@@ -2,7 +2,7 @@
 import math
 
 from . import (block, compete_before_spurt, compete_fight, conserve_power,
-               lane_move, physics, slope, position_keep,
+               lane_move, physics, secure_lead, slope, position_keep,
                skills as skill_layer, spurt, solver as base, stamina_keep,
                stamina_limit, temptation)
 from .constants import (EPS, LANE_SPACING, MAX_TIME_FACTOR, PHASE_END,
@@ -35,6 +35,15 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              enable_compete_before_spurt=True,
              enable_stamina_keep=True,
              stamina_keep_coef=STAMINA_KEEP_COEF_CANDIDATE,
+             # 取位 type8 新方向候选默认开【未定版，2026-12-27
+             # 本地1000场消融：MAE 1.4470→1.4001、事件31017 vs
+             # 真实31924、精确率95.3%/召回95.9%，命中419→412
+             # 明示；CI待账单恢复补跑】；"old" 为已证伪对照。
+             # 领先确保 type10 新候选 MAE 退化（长距离显著），
+             # 开关默认关禁止升默认。fast 未接入三机制。
+             compete_before_spurt_formula="new",
+             enable_secure_lead=False,
+             secure_lead_formula="new",
              course_type_bonus=None):
     """原研究求解器 + 默认关闭的积蓄脚力、耐力胜负、变道独立开关。"""
     rng = Rng(seed)
@@ -136,8 +145,12 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             if enable_compete_before_spurt:
                 compete_before_spurt.update(
                     params, horse, horses, distance_m, section, time_s,
-                    tick, rng, events,
+                    tick, rng, events, formula=compete_before_spurt_formula,
                     suppressed=horse.stamina_keep_active)
+            if enable_secure_lead:
+                secure_lead.update(
+                    params, horse, horses, distance_m, section, time_s,
+                    tick, rng, events, formula=secure_lead_formula)
             move_dt = min(TICK_SECONDS, time_s - horse.start_delay_s)
             if move_dt > 0:
                 if enable_conserve_power:
@@ -163,6 +176,8 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                 accel_bonus += compete_fight.accel_bonus(params, horse)
             if enable_compete_before_spurt:
                 speed_bonus += compete_before_spurt.target_speed_bonus(horse)
+            if enable_secure_lead:
+                speed_bonus += secure_lead.target_speed_bonus(horse)
             if enable_conserve_power:
                 accel_bonus += conserve_power.accel_bonus(horse, time_s)
             if enable_stamina_limit:
@@ -223,6 +238,9 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         "wiz_limit_break_alignment": wiz_limit_break_alignment,
         "green_fixes": sorted(green_fixes),
         "enable_compete_before_spurt": enable_compete_before_spurt,
+        "compete_before_spurt_formula": compete_before_spurt_formula,
+        "secure_lead_formula": secure_lead_formula,
+        "enable_secure_lead": enable_secure_lead,
         "enable_stamina_keep": enable_stamina_keep,
         "stamina_keep_coef": stamina_keep_coef,
         "results": [{"order": rank, "name": h.spec.name,
@@ -232,6 +250,9 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                      "extra_active": h.extra_active,
                      "compete_fight_count": h.compete_fight_count,
                      "compete_bs_count": h.compete_bs_count,
+                     "compete_bs_sk_suppressed_checks":
+                         h.compete_bs_sk_suppressed_checks,
+                     "secure_lead_count": h.secure_lead_count,
                      "stamina_keep_count": h.stamina_keep_count,
                      "stamina_limit_count": h.stamina_limit_count,
                      "stamina_limit_add": h.stamina_limit_add,

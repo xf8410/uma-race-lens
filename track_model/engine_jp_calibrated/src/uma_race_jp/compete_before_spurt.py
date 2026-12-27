@@ -1,29 +1,37 @@
-"""取位 / CompeteBeforeSpurt（事件 type8），独立候选实验。
+"""取位 / CompeteBeforeSpurt（事件 type8），新方向候选实验。
 
-证据分层（候选不写成定版）：
+证据分层（候选不写成定版，只在实验求解器接入；
+compete_before_spurt_formula 开关切换，现默认 old）：
 - [实物] paramdefine CompeteBeforeSpurt 组：赛段 11–15、检查间隔 2s、
-  冷却 1s、持续 2s、各跑法系数表、力量/根性增幅项、体力消耗表。
-- [验证] 日服 1000 场 31,924 条 type8：start_ratio 全落 0.4167–0.625
-  （第 11–15 赛段）；持续距离中位 42.93m，按中盘约 21 m/s 折约 2.0s，
-  与 ActiveSec 2s 一致；每匹中位 3 次、最多 10 次。
-- [候选] 触发概率形式、体力门形式、体力消耗口径：服务端公式未读到，
-  本模块按常数名字面含义搭最小形式，只用于消融对照，不作定版。
-
-- [1000 场校验 2026-12-27] 以下旧候选均被真实数据否定，仅保留作消融对照：
-  真实 StaminaKeep active 硬抑制 type8（904 行首次触发 0）；无 SK 的 far 组
-  首次 84.65%（不是 0.15）；旧 hp_gate 9000/9000 全过；near-only 首次 18.0%。
-  不要把本模块参数当定版。详见 docs/COMPETE-LEAD-1000-20261227.md。
+  冷却 1s、持续 2s、far 距离阈值表（逃 0 / 先 2.5 / 差 5 / 追 10）、
+  力量/根性增幅项、体力消耗表。
+- [验证] 日服 1000 场 31,924 条 type8：持续 31 tick（中位 2.065s）；
+  同马间隔中位 63 tick，即 31-tick 检查网格上发动后跳过一格
+  （持续 31 + 冷却 15 tick 覆盖下一格）；首次检查（进入 11 段）
+  StaminaKeep 已启动 904 行触发率 0.0%，无 SK 且 far 成立 7080 行
+  84.65%，near-only 1016 行 18.01% 且 near=0 时严格 0。
+- [候选] 新公式（formula="new"）：31-tick 网格检查；
+  horse.stamina_keep_active 为真时硬抑制（SK 状态由 SK 机制模块或
+  消融 oracle 区间写入，本模块不判定 SK 触发）；far 分支每次检查
+  概率取首次检查率 0.8465（经验外推，非官方常数、非每 tick 概率）；
+  near-only 分支按近马数经验分档。速度增量与体力消耗沿用旧候选
+  结构（GlobalSim + paramdefine 常数），未被 1000 场证伪也未定版。
+- [已证伪] formula="old" 保留旧候选（固定 0.15 + 30% 百分比体力门 +
+  2s/3s 非网格时序）仅供同口径消融对照，禁止升默认。
+  详见 docs/COMPETE-LEAD-1000-20261227.md。
 
 未接入（语义未证实，不猜）：DistanceFromTopPerCoef /
 DistanceFromTopPerExponent / NearDistancePerExponent /
-MinorBonusNearDistance / MinorBonusPerThreshold /
-MinorBonusRunningStyleCoefArray / ConsumeStaminaValueRateAddend。
-开关默认关闭，只在实验求解器接入。
-2026-12-27 移植入 main 实验求解器（默认关）作 StaminaKeep 交互
-消融对照组；公式仍为已被证伪的旧候选，不作定版。新增 suppressed
-入参：StaminaKeep active 时不启动（观测互斥，见 stamina_keep.py）。
+SameRunnnigStyleCoefOfNearCharaNumCoef / MinorBonus* /
+ConsumeStaminaValueRateAddend；hp/remaining 阈值带与 SK 共线，
+只在事件里记录 hp_ratio，不单独入式。
 """
-from .constants import EPS, PERCENT, PER_MILLE, STAT_MIN, STYLE_NIGE
+from .constants import (COMPETE_BS_FAR_PROBABILITY,
+                        COMPETE_BS_NEAR_PROBABILITY,
+                        COMPETE_LEAD_ACTIVE_TICKS,
+                        COMPETE_LEAD_CHECK_TICKS,
+                        COMPETE_LEAD_COOLDOWN_TICKS, EPS, PERCENT,
+                        PER_MILLE, STAT_MIN, STYLE_NIGE, TICK_SECONDS)
 
 GROUP = "CompeteBeforeSpurt"
 
@@ -89,40 +97,18 @@ def gap_to_top(horse, horses):
 
 
 def condition_met(params, horse, horses):
-    """距领头马超跑法阈值，或前后近马数 > 0 [候选口径]。"""
+    """far（距领头超跑法阈值）或 near>0；返回 (far, near, same, gap)。"""
     near, same = near_counts(params, horse, horses)
     gap = gap_to_top(horse, horses)
-    return (gap > far_from_top_threshold(params, horse) or near > 0), \
-        near, same, gap
+    return gap > far_from_top_threshold(params, horse), near, same, gap
 
 
-def stamina_keep_ok(params, horse, rng, tick):
-    """保体力门：剩余体力百分比低于 30% × (智力/1000)^0.03 × 随机(1.035–1.04) 就不发动。"""
-    notice = params.num(
-        f"{GROUP}.CompeteBeforeSpurtStaminaKeepCheckNoticePerCoef")
-    wisdom = max(STAT_MIN, horse.stat("wisdom"))
-    scale = (wisdom / params.num(
-        f"{GROUP}.CompeteBeforeSpurtStaminaKeepWizDivisor")) ** params.num(
-        f"{GROUP}.CompeteBeforeSpurtStaminaKeepWizExponent")
-    roll = rng.uniform(
-        horse.index, "compete_bs_stamina_keep", tick,
-        params.num(f"{GROUP}.CompeteBeforeSpurtStaminaKeepRandomRangeMin"),
-        params.num(f"{GROUP}.CompeteBeforeSpurtStaminaKeepRandomRangeMax"))
-    threshold = notice * scale * roll
-    if horse.hp_max <= 0:
-        return True
-    return horse.hp / horse.hp_max * PERCENT >= threshold
-
-
-def activation_probability(params, near, same):
-    """[候选] 每次检查的发动概率 = CoefOfNearCharaNumCoef / 1000 = 0.15。
-
-    近马数（near / same）只随事件记录、不参与概率：按字面把 150 当
-    「每多一匹近马加 15%」时，9 匹密集模拟里每匹发动 6 次，远高于
-    真实 4.03 次/匹（1000 场 31,924 条 / 7,919 匹），故本版不用近马加权。
-    """
-    return min(1.0, params.num(
-        f"{GROUP}.CompeteBeforeSpurtCoefOfNearCharaNumCoef") / PER_MILLE)
+def activation_probability(far, near):
+    """[候选经验式] far 分支 0.8465；near-only 按近马数分档，near=0 为 0。"""
+    if far:
+        return COMPETE_BS_FAR_PROBABILITY
+    index = min(near, len(COMPETE_BS_NEAR_PROBABILITY) - 1)
+    return COMPETE_BS_NEAR_PROBABILITY[index]
 
 
 def speed_bonus(params, horse):
@@ -142,11 +128,89 @@ def speed_bonus(params, horse):
                      horse)
 
 
-def update(params, horse, horses, distance_m, section, time_s, tick, rng,
-           events, suppressed=False):
-    """每 tick 更新一匹：到点检查 → 条件 → 保体力门 → 概率 → 发动。
-    suppressed=True（StaminaKeep active）时到点检查照常推进网格，
-    但不启动。"""
+def _fire(params, horse, distance_m, section, time_s, events, probability,
+          near, same, gap, branch, formula):
+    active_sec = params.num(f"{GROUP}.CompeteBeforeSpurtActiveSec")
+    bonus = speed_bonus(params, horse)
+    cost = params.num(f"{GROUP}.CompeteBeforeSpurtConsumeStaminaValue") \
+        * distance_coef(params, distance_m) \
+        * style_coef(params,
+                     "CompeteBeforeSpurtConsumeStaminaRunningStyleCoefArray",
+                     horse) * active_sec
+    horse.compete_bs_active = True
+    horse.compete_bs_count += 1
+    horse.compete_bs_bonus = bonus
+    horse.hp = max(0.0, horse.hp - cost)
+    remaining_m = max(EPS, distance_m - horse.pos_m)
+    events.append({
+        "type": "compete_before_spurt", "horse": horse.index,
+        "time_s": time_s, "pos_m": horse.pos_m, "section": section,
+        "bonus": bonus, "hp_cost": cost, "probability": probability,
+        "branch": branch, "near_count": near,
+        "same_style_near_count": same, "gap_to_top_m": gap,
+        "hp_ratio": horse.hp / remaining_m,
+        "stamina_keep_active": horse.stamina_keep_active,
+        "formula": formula,
+        "formula_status": "candidate_empirical_20261227"
+        if formula == "new" else "falsified_old_candidate_ablation_only",
+    })
+
+
+def _update_new(params, horse, horses, distance_m, section, time_s, tick,
+                rng, events, suppressed=False):
+    if horse.compete_bs_active \
+            and tick >= horse.compete_bs_active_until_tick:
+        horse.compete_bs_active = False
+    if not (params.num(f"{GROUP}.CompeteBeforeSpurtStartSection") <= section
+            <= params.num(f"{GROUP}.CompeteBeforeSpurtEndSection")):
+        return
+    if horse.compete_bs_next_check_tick < 0:
+        # 首次检查锚定进入 11 段的 tick，与 SK 31-tick 网格同锚。
+        horse.compete_bs_next_check_tick = tick
+    if tick < horse.compete_bs_next_check_tick:
+        return
+    while horse.compete_bs_next_check_tick <= tick:
+        horse.compete_bs_next_check_tick += COMPETE_LEAD_CHECK_TICKS
+    if tick < horse.compete_bs_cooldown_until_tick:
+        return  # 网格点落在持续+冷却内，跳过（真实间隔中位 63 tick）
+    if suppressed or horse.stamina_keep_active:
+        horse.compete_bs_sk_suppressed_checks += 1
+        return  # [验证] SK active 硬抑制，首次触发 0/904
+    far, near, same, gap = condition_met(params, horse, horses)
+    probability = activation_probability(far, near)
+    if probability <= 0:
+        return
+    if rng.random(horse.index, "compete_bs_roll", tick) >= probability:
+        return
+    horse.compete_bs_active_until_tick = tick + COMPETE_LEAD_ACTIVE_TICKS
+    horse.compete_bs_cooldown_until_tick = \
+        tick + COMPETE_LEAD_ACTIVE_TICKS + COMPETE_LEAD_COOLDOWN_TICKS
+    _fire(params, horse, distance_m, section, time_s, events, probability,
+          near, same, gap, "far" if far else "near", "new")
+
+
+def _stamina_keep_ok_old(params, horse, rng, tick):
+    """[已证伪] 旧 30% 百分比门：1000 场 9000/9000 全过，仅消融对照。"""
+    notice = params.num(
+        f"{GROUP}.CompeteBeforeSpurtStaminaKeepCheckNoticePerCoef")
+    wisdom = max(STAT_MIN, horse.stat("wisdom"))
+    scale = (wisdom / params.num(
+        f"{GROUP}.CompeteBeforeSpurtStaminaKeepWizDivisor")) ** params.num(
+        f"{GROUP}.CompeteBeforeSpurtStaminaKeepWizExponent")
+    roll = rng.uniform(
+        horse.index, "compete_bs_stamina_keep", tick,
+        params.num(f"{GROUP}.CompeteBeforeSpurtStaminaKeepRandomRangeMin"),
+        params.num(f"{GROUP}.CompeteBeforeSpurtStaminaKeepRandomRangeMax"))
+    if horse.hp_max <= 0:
+        return True
+    return horse.hp / horse.hp_max * PERCENT >= notice * scale * roll
+
+
+def _update_old(params, horse, horses, distance_m, section, time_s, tick,
+                rng, events, suppressed=False):
+    """[已证伪] 旧候选原样：固定概率 + 百分比门 + 非网格时序。
+    suppressed=True（StaminaKeep active）时到点检查照常推进，
+    但不启动（与现默认 main 行为逐字一致）。"""
     if horse.compete_bs_active and time_s >= horse.compete_bs_until_s - EPS:
         horse.compete_bs_active = False
     if not (params.num(f"{GROUP}.CompeteBeforeSpurtStartSection") <= section
@@ -158,35 +222,39 @@ def update(params, horse, horses, distance_m, section, time_s, tick, rng,
         f"{GROUP}.CompeteBeforeSpurtCheckIntervalSec")
     if suppressed:
         return
-    met, near, same, gap = condition_met(params, horse, horses)
-    if not met:
+    far, near, same, gap = condition_met(params, horse, horses)
+    if not far and near <= 0:
         return
-    if not stamina_keep_ok(params, horse, rng, tick):
+    if not _stamina_keep_ok_old(params, horse, rng, tick):
         return
-    probability = activation_probability(params, near, same)
+    probability = min(1.0, params.num(
+        f"{GROUP}.CompeteBeforeSpurtCoefOfNearCharaNumCoef") / PER_MILLE)
     if rng.random(horse.index, "compete_bs_roll", tick) >= probability:
         return
     active_sec = params.num(f"{GROUP}.CompeteBeforeSpurtActiveSec")
-    bonus = speed_bonus(params, horse)
-    cost = params.num(f"{GROUP}.CompeteBeforeSpurtConsumeStaminaValue") \
-        * distance_coef(params, distance_m) \
-        * style_coef(params, "CompeteBeforeSpurtConsumeStaminaRunningStyleCoefArray",
-                     horse) * active_sec
-    horse.compete_bs_active = True
     horse.compete_bs_until_s = time_s + active_sec
     horse.compete_bs_next_check_s = time_s + active_sec + params.num(
         f"{GROUP}.CompeteBeforeSpurtCoolDownSec")
-    horse.compete_bs_count += 1
-    horse.compete_bs_bonus = bonus
-    horse.hp = max(0.0, horse.hp - cost)
-    events.append({
-        "type": "compete_before_spurt", "horse": horse.index,
-        "time_s": time_s, "pos_m": horse.pos_m, "section": section,
-        "bonus": bonus, "hp_cost": cost, "probability": probability,
-        "near_count": near, "same_style_near_count": same,
-        "gap_to_top_m": gap, "formula_status": "candidate_unverified_server_formula",
-    })
+    _fire(params, horse, distance_m, section, time_s, events, probability,
+          near, same, gap, "old", "old")
+
+
+def update(params, horse, horses, distance_m, section, time_s, tick, rng,
+           events, formula="new", suppressed=False):
+    """每 tick 更新一匹。formula=new 为新方向候选（读
+    horse.stamina_keep_active 硬抑制，suppressed 入参同义或入）；
+    old 为现默认已证伪对照，suppressed 语义与 main 一致。"""
+    if formula == "old":
+        _update_old(params, horse, horses, distance_m, section, time_s,
+                    tick, rng, events, suppressed=suppressed)
+    else:
+        _update_new(params, horse, horses, distance_m, section, time_s,
+                    tick, rng, events, suppressed=suppressed)
 
 
 def target_speed_bonus(horse):
     return horse.compete_bs_bonus if horse.compete_bs_active else 0.0
+
+
+# 持续秒数（tick 口径）供测试与报告引用
+ACTIVE_SECONDS = COMPETE_LEAD_ACTIVE_TICKS * TICK_SECONDS

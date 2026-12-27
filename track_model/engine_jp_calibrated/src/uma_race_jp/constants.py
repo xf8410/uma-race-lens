@@ -180,3 +180,28 @@ STAMINA_KEEP_COEF_CANDIDATE = 1.09
 STAMINA_KEEP_WIZ_THRESHOLD = 300.0
 STAMINA_KEEP_NOTICE_LOW_WIZ = 0.67
 STAMINA_KEEP_NOTICE_HIGH_WIZ = 0.99
+
+# ---- 取位 type8 / 领先确保 SecureLead（type10）新方向候选
+# （2026-12-27，formula="new" 开关切换、未定版；现默认仍旧候选）。
+# 证据：日服 1000 场真实包首次检查与事件间隔复核，见
+# docs/COMPETE-LEAD-REWRITE-20261227.md。
+# [验证] 检查网格 31 tick（paramdefine CheckIntervalSec=2 实现口径，
+# 与 SK 网格同锚）；持续 31 tick（中位 2.065s）；同马间隔中位
+# 63 tick ≈ 两格（发动后下一格落在持续+冷却内被跳过）。
+COMPETE_LEAD_CHECK_TICKS = 31
+COMPETE_LEAD_ACTIVE_TICKS = 31
+COMPETE_LEAD_COOLDOWN_TICKS = 15  # [实物] CoolDownSec=1s × 15 tick/s
+# [验证-经验拟合] type8 无 SK 且 far 成立首次检查触发率 0.8465
+# （7080 行）；用作每次检查概率是候选外推，非官方常数、非每 tick 概率。
+COMPETE_BS_FAR_PROBABILITY = 0.8465
+# [验证-经验拟合] type8 near-only（far 不成立、无 SK）首次触发率
+# 按近马数分档（near=0 严格 0；样本 1016 行，分档样本小）。
+COMPETE_BS_NEAR_PROBABILITY = (0.0, 0.2159, 0.2800, 0.2727, 0.3830, 0.4762)
+# [验证-经验拟合] type10 连续概率门：横轴 = min_opponent
+# |纵向间距| / 安全领先距离 base（前后都算，×1.5 绝对距离分类
+# acc 0.8031）；纵轴 = 每次检查发动概率。干净子集 gap<1.5×base
+# 首次约 0.62-0.70，1.6-2.1×base 平滑衰减，>2.3×base ≤0.07。
+# 分段线性是拟合候选，非官方公式；PerCoef=20 语义仍未解。
+SECURE_LEAD_GATE_POINTS = ((0.0, 0.65), (1.5, 0.65), (1.6, 0.60),
+                           (2.0, 0.25), (2.1, 0.15), (2.3, 0.05),
+                           (2.6, 0.0))

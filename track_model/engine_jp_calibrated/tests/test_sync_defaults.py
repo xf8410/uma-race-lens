@@ -26,6 +26,11 @@ class TestSyncDefaults(unittest.TestCase):
         self.assertTrue(
             sig.parameters["enable_compete_before_spurt"].default)
         self.assertTrue(sig.parameters["enable_stamina_keep"].default)
+        # 取位 type8 新候选默认开【未定版，2026-12-27 本地1000场
+        # MAE 1.4470→1.4001】；领先 type10 MAE 退化默认关
+        self.assertEqual(
+            sig.parameters["compete_before_spurt_formula"].default, "new")
+        self.assertFalse(sig.parameters["enable_secure_lead"].default)
         # 绿修复候选子集默认开【候选未定版】，其余三项保持关
         self.assertEqual(
             sig.parameters["green_fixes"].default,

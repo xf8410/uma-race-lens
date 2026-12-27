@@ -136,8 +136,9 @@ class StaminaKeepTest(unittest.TestCase):
                    750, FixedRng(0.0), events, suppressed=True)
         self.assertEqual(horse.compete_bs_count, 0)
         self.assertEqual(events, [])
-        # 未抑制且掷骰 0 时旧候选启动（对照）
+        # 未抑制且掷骰 0 时新候选启动（对照）
         horse.compete_bs_next_check_s = 0.0
+        horse.compete_bs_next_check_tick = -1
         cbs.update(self.params, horse, horses, self.distance, 11, 50.0,
                    750, FixedRng(0.0), events, suppressed=False)
         self.assertEqual(horse.compete_bs_count, 1)

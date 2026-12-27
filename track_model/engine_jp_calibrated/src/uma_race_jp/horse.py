@@ -141,8 +141,21 @@ class HorseState:
     compete_bs_active: bool = False
     compete_bs_until_s: float = 0.0
     compete_bs_next_check_s: float = 0.0
+    compete_bs_next_check_tick: int = -1
+    compete_bs_active_until_tick: int = 0
+    compete_bs_cooldown_until_tick: int = 0
     compete_bs_count: int = 0
     compete_bs_bonus: float = 0.0
+    compete_bs_sk_suppressed_checks: int = 0
+    # 领先确保 SecureLead（type10，实验开关默认关、候选未定版）
+    secure_lead_active: bool = False
+    secure_lead_until_s: float = 0.0
+    secure_lead_next_check_s: float = 0.0
+    secure_lead_next_check_tick: int = -1
+    secure_lead_active_until_tick: int = 0
+    secure_lead_cooldown_until_tick: int = 0
+    secure_lead_count: int = 0
+    secure_lead_bonus: float = 0.0
     stamina_keep_active: bool = False
     stamina_keep_count: int = 0
     stamina_keep_check_count: int = 0
