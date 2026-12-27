@@ -17,3 +17,8 @@
   口径）；退出条件与效果量未逐帧定版，标候选。
 - 整场校准：2026-12-26 已用日服1000包整场对账迭代，见
   docs/CALIBRATION-1000-20261226.md；面板拉满口径，胜率不可外推。
+- 绿技能 8 项遗漏：2026-12-27 候选子集默认开（实验求解器；
+  wiz_aptitude_order/mixed_green/ground_separate/extra_power，
+  后两项未定版），见 docs/GREEN-FIX-20261227.md；lot_green
+  （检定入参待核）/random_lot（语义推断）/team_course_bonus
+  （队伍/赛道加成数值表未入仓、默认 0）保持关，重复绿双计未处理。

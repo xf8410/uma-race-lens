@@ -26,6 +26,7 @@
 | 耐力胜负 stamina_limit | 开 | 候选：身份精确率 99.97%，时机/随机表未定版 |
 | 变道 lane_move | **关** | 打开后与封堵限速耦合净退化（MAE 1.806→1.892 秒起） |
 | 贤さ突破 wiz_limit_break | 开 | 候选：原始侧含绿不含适性、只放大正值27/22，1000场 MAE 1.5812→1.4917、命中407→415，合成式未定版 |
+| 绿修复 green_fixes | 候选子集开 | 候选：wiz_aptitude_order/mixed_green/ground_separate/extra_power 默认开（后两项未定版）；lot_green/random_lot/team_course_bonus 关（数值/语义缺口）；贤さ同开 MAE 1.4722/命中417，见 docs/GREEN-FIX-20261227.md |
 
 ## 四组数字来源（不在本仓重跑原始包）
 1000 场同输入同种子、按真实时间戳对齐的消融在 jp-sim 实验分支 +
@@ -76,3 +77,15 @@ PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
 - 保留 lens 适配：数据路径指向 `track_model/data/`、校准求解器
   积蓄/耐力/坡度/贤さ候选默认开、CLI 入口不变。基础 solver 与
   fast_solver 未接入贤さ（与积蓄/耐力同口径），黄金哈希不变。
+
+## 2026-12-27 绿修复候选子集默认开同步（main 合并后）
+
+- 来源：本仓分支 `research/green-stat-20261227` @ `a8c227d9642e`
+  （守门测试+魔法数字审计修复后 CI 全绿）三方移植到 main 镜像
+  （main 已含审计/courses/提速/贤さ，移植只带绿修复本体，
+  缓存统一为 main 的 _stats/_mech_stats 口径）。
+- 判定：逐项归因合法 + 贤さ交互近可加不退化（E 组 MAE 1.4722），
+  候选子集默认开合入 main 并同步 jp-sim；lot_green/random_lot/
+  team_course_bonus 保持关、缺口标注（见 docs/GREEN-FIX-20261227.md）。
+- 基础 solver 默认空集、fast 路径未接入绿修复，黄金哈希不变；
+  跑批/构筑走 fast 路径的结论不含绿修复与贤さ，引用须标注。

@@ -28,7 +28,8 @@ class ExperimentalEquivalenceTest(unittest.TestCase):
                                   sample=True, enable_conserve_power=False,
                                   enable_stamina_limit=False,
                                   enable_lane_move=False, enable_slope=False,
-                                  enable_wiz_limit_break=False)
+                                  enable_wiz_limit_break=False,
+                                  green_fixes=frozenset())
         self.assertEqual(
             [(r["name"], r["finish_time_s"], r["order"])
              for r in base["results"]],
