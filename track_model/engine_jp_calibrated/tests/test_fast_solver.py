@@ -28,8 +28,10 @@ except ImportError:
 # 默认口径（贤さ+绿候选子集+SK 两段式+type8 新候选默认开，
 # 2026-12-27 接入 fast；type10 默认关）；
 # 关贤さ+绿空集+SK/type8 关复现旧哈希 e644462a…1777be
-GOLDEN_SHA256 = ("1228479994f6f06e56bab961c6486fd3ccbba1f4ec87dd69463d65c1b"
-                 "0ce0965")
+# 2026-12-27 类型18跑法编号修正+类型9/10目标接入，黄金哈希变更
+# 12284799…→501048c4…（机制变更非回归）
+GOLDEN_SHA256 = ("501048c469f3dab5dbf0b35890a8f8146b6049688b8f5a308db4f44441"
+                 "d7dc31")
 GOLDEN_SHA256_OFF = ("e644462a456a9d237e71e869424a0cb95c0308dd7ad352a2685c"
                      "21cffe0177be")
 
@@ -122,6 +124,21 @@ class FastSolverEquivalenceTest(unittest.TestCase):
         # 同构型第二场（仅种子不同）必须命中 setup 模板缓存
         self.assertGreaterEqual(fast_solver._TEMPLATE_STATS["hit"], 1,
                                 fast_solver._TEMPLATE_STATS)
+
+    def test_fast_team_bonus_cache(self):
+        def trial(bonus):
+            sp = make_specs(())
+            sp[0].team_bonus = {"speed": bonus}
+            return fast_solver.simulate_fast(
+                self.params, self.courses[10606], sp, seed=0,
+                skill_table=self.skills, green_fixes={"team_course_bonus"})["results"]
+        fast_solver._clear_template_cache()
+        no_bonus = trial(0)
+        warm = trial(100)
+        fast_solver._clear_template_cache()
+        cold = trial(100)
+        self.assertNotEqual(no_bonus, cold)
+        self.assertEqual(warm, cold)
 
     def test_golden_hash_27_races(self):
         fast_solver._clear_template_cache()
