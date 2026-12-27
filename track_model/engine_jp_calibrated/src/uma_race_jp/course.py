@@ -17,6 +17,9 @@ class Course:
         self.surface = row.get("surface", "")
         self.venue = row.get("venue", "")
         self.rotation = row.get("rotation", "")
+        # 小弯道标志 [实物] master race_course_set.tight_track
+        # 并入 courses.json（72/140 条=1，1000局发动实测闭合）
+        self.tight_track = int(row.get("tight_track", 0))
         self.segments = row.get("segments", [])
         self.corner_count = sum(1 for seg in self.segments
                                 if "コーナー" in seg["name"])

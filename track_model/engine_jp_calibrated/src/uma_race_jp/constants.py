@@ -205,3 +205,74 @@ COMPETE_BS_NEAR_PROBABILITY = (0.0, 0.2159, 0.2800, 0.2727, 0.3830, 0.4762)
 SECURE_LEAD_GATE_POINTS = ((0.0, 0.65), (1.5, 0.65), (1.6, 0.60),
                            (2.0, 0.25), (2.1, 0.15), (2.3, 0.05),
                            (2.6, 0.0))
+
+# ---- 条件键补全（2026-12-27 审计 50 未实装键接入）
+# change_order_onetime 符号 [验证] 1000局：master 负值组发动时名次
+# 前进 10946/后退 63，正值组后退 2752/前进 703，即游戏内
+# change_order_onetime = order - prev_order（负=超越、正=被超越），
+# 旧引擎 prev-order 恰好反了（审计报告 CONDITION-KEYS-AUDIT）。
+# is_behind_in [候选] 后一名存在且自己 lane-后一名 lane>阈值，
+# 审计几何：发动 300 条中 lane 差>0 占 296、>=0.05 占 285、
+# 中位 0.115；阈值精确值未核实，候选默认关消融定版。
+BEHIND_IN_LANE_GAP = 0.0
+# slope 取值 [候选] 0=平地 1=上坡 2=下坡（110602211 说明
+# 「发动技能时位于下坡」对应 slope==2；坡度表符号正=上坡）
+SLOPE_FLAT, SLOPE_UP, SLOPE_DOWN = 0, 1, 2
+# furlong [实物] 技能说明第2浪=furlong==1、第3浪==2、第4浪==3，
+# 1 浪=200m（英制单位定义），furlong=floor(pos_m/200)
+FURLONG_M = 200.0
+# 出闸判定 [候选] startDelayMax 均匀抽延迟；is_badstart/is_goodstart
+# 阈值未核实，候选默认关。占位阈值待真实包反推后替换。
+BADSTART_DELAY_S = 0.08  # [验证] ==1 组延迟 min0.081、==0 组 max0.0798，1000局分界锐利
+GOODSTART_DELAY_S = 0.04  # [候选] ==1 组 n=7 延迟 max0.0393，样本小
+# lane_type [候选] 0=内侧（弯里横说明「处于内侧」）；lane 归一化
+# 道宽阈值未核实，候选默认关。
+LANE_TYPE_INSIDE_MAX = 0.2  # [强候选] ==0 组 lane max0.206/中位0.053（n=707），阈值约0.2
+# visiblehorse [候选] 视野内马数（万彩说明「视野内有4人以上」）；
+# 视野纵向/横向范围未核实，候选默认关。
+VISIBLE_FRONT_M = 30.0  # [候选] n=4 前方30m 内>=4 全中、20m 3/4
+VISIBLE_LANE_GAP = 1.0  # [候选] 横向范围样本不足以定
+# straight_front_type [候选] 1=正面直道（直線1）2=对面直道
+# （直線2，胜利呐喊说明「看台对面直线」==2）0=弯道/其他
+STRAIGHT_FRONT_HOME, STRAIGHT_FRONT_BACK = 1, 2
+# lastspurt 状态枚举 [候选] 2=余力充足（24 技能说明统一口径）；
+# 候选实现：全开 extra_active 或冲刺规划体力充足时为 2，
+# 已进冲刺为 1，其余 0。推断未核实，候选默认关。
+LASTSPURT_FULL = 2
+# grade [实物] master grade==100 为 GⅠ（GⅠ苦手说明）；
+# 比赛等级由调用方传入，默认 0=未知/非 GⅠ 不猜。
+GRADE_G1 = 100
+# is_abroad [实物] 海外赛场 track_id 10201 隆尚/10202 圣安妮塔/
+# 10203 德尔马（courses.json venue 实读）
+ABROAD_TRACK_IDS = frozenset({10201, 10202, 10203})
+# is_tight_track 小回り [候选] 札幌/函館/福島/小倉为小回り赛场
+# （社区口径，未逐赛道核实），候选标注。
+TIGHT_TRACK_IDS = frozenset({10001, 10002, 10004, 10010})
+# remain_distance_viewer_id 哨兵：目标角色不在场时取 -1（条件
+# 800~850 恒假）；is_exist_chara_id==1002 为无声铃鹿（技能说明）
+VIEWER_ABSENT_REMAIN_M = -1.0
+VIEWER_CHARA_ID_SUZUKA = 1002  # [实物] 憧憬的应援说明：无声铃鹿
+# order_rate_*_continue 阈值表 [实物] master 键名内数值
+# (键, 是否 in 区间, order_rate 阈值%)；持续口径候选见 solver
+ORDER_RATE_CONTINUE_KEYS = (
+    ("order_rate_in20_continue", True, 20.0),
+    ("order_rate_in40_continue", True, 40.0),
+    ("order_rate_in50_continue", True, 50.0),
+    ("order_rate_in80_continue", True, 80.0),
+    ("order_rate_out20_continue", False, 20.0),
+    ("order_rate_out40_continue", False, 40.0),
+    ("order_rate_out50_continue", False, 50.0),
+    ("order_rate_out70_continue", False, 70.0),
+)
+# is_move_lane 方向编号 [候选] 1=lane 增大（向外）2=lane 减小
+# （向内），方向对应未核实
+MOVE_LANE_OUT, MOVE_LANE_IN = 1, 2
+# 他马优势技能触发窗口 [验证] 发动距他马同类型发动中位 0.07s、
+# max0.08（==9 n=139、==31 n=12）；人气1 同理中位 0.06s。
+# 非持续状态，窗口外 ctx 回 0。
+OTHER_ADVANTAGE_WINDOW_S = 0.15
+# order_rate_*_continue 锁存时长 [强候选] 连续满足达 T 秒后标志
+# 锁存（1000局方向实证、T 分不出来，上界约3s），候选 2s 消融定
+ORDER_RATE_CONTINUE_LATCH_S = 2.0
+# lastspurt==2 冲刺起点率上限 [强候选] ==2 组起点率>70% 仅0.11%
+LASTSPURT_FULL_START_RATE_MAX = 0.72

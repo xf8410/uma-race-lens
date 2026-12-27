@@ -44,7 +44,11 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              compete_before_spurt_formula="new",
              enable_secure_lead=False,
              secure_lead_formula="new",
-             course_type_bonus=None):
+             course_type_bonus=None,
+             # 条件键补全（2026-12-27 审计 50 键）：语义实证组
+             # 默认开、推断组候选默认关，见 skills 开关组与报告
+             condition_keys=skill_layer.CONDITION_KEYS_DEFAULT,
+             race_grade=0, is_dirtgrade=0):
     """原研究求解器 + 默认关闭的积蓄脚力、耐力胜负、变道独立开关。"""
     rng = Rng(seed)
     distance_m = course.distance_m
@@ -65,10 +69,21 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             skill_layer.prepare_horse(
                 params, state, course, skill_table,
                 base._static_ctx(state, course, ground_condition, season,
-                                 track_id, weather), rng, unknown_keys,
-                green_fixes=green_fixes)
+                                 track_id, weather,
+                                 condition_keys=condition_keys,
+                                 race_grade=race_grade,
+                                 is_dirtgrade=is_dirtgrade,
+                                 field_skill_ids=[sid for sp in specs
+                                                  for sid in sp.skill_ids],
+                                 field_chara_ids=[sp.chara_id
+                                                  for sp in specs
+                                                  if sp.chara_id]),
+                rng, unknown_keys,
+                green_fixes=green_fixes,
+                condition_keys=condition_keys)
         else:
             state.green_fixes = frozenset(green_fixes)
+            state.condition_keys = frozenset(condition_keys)
         if course_type_bonus:
             state.course_bonus = dict(course_type_bonus)
         if "ground_separate" in green_fixes:
@@ -99,7 +114,11 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         for rank, horse in enumerate(ranked, start=1):
             horse.prev_order = horse.order or rank
             horse.order = rank
-            horse.change_order_onetime = horse.prev_order - horse.order
+            if "change_order_sign" in condition_keys:
+                horse.change_order_onetime = horse.order - horse.prev_order
+            else:
+                horse.change_order_onetime = horse.prev_order - horse.order
+            base._update_condition_counters(horse, course, len(horses))
         active = []
         for horse in horses:
             if horse.finished:
@@ -130,7 +149,9 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             if skill_table and horse.spec.skill_ids:
                 ctx = base._skill_ctx(horse, horses, ranked, course, phase,
                                       section, time_s, ground_condition, season,
-                                      track_id, weather)
+                                      track_id, weather,
+                                      race_grade=race_grade,
+                                      is_dirtgrade=is_dirtgrade)
                 skill_layer.check_and_fire(
                     params, horse, horses, ctx, skill_table, distance_m,
                     time_s, rng, tick, events, unknown_keys,
@@ -214,12 +235,18 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                 lane_move.update(params, horse, horses, phase,
                                  distance_m, move_dt)
         ranked = sorted(horses, key=base._rank_key)
-        for rank, horse in enumerate(ranked, start=1):
-            horse.order = rank
+        # change_order_sign 开时不在 tick 末写 order：否则下 tick
+        # 开始 prev_order==order、change_order_onetime 恒 0
+        # （旧引擎实测 bug，fast 求解器只在 tick 开始赋值）。
+        # 关时复现旧口径供消融对照。采样名次用本地 ranked。
+        if "change_order_sign" not in condition_keys:
+            for rank, horse in enumerate(ranked, start=1):
+                horse.order = rank
         if sample:
             samples.append({"time_s": time_s, "horses": [
                 {"name": h.spec.name, "pos_m": h.pos_m,
-                 "velocity": h.velocity, "hp": h.hp, "order": h.order,
+                 "velocity": h.velocity, "hp": h.hp,
+                 "order": ranked.index(h) + 1,
                  "lane": h.lane}
                 for h in horses]})
     ranked = sorted(horses, key=base._rank_key)
@@ -237,6 +264,7 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         "wiz_limit_break_mode": wiz_limit_break_mode,
         "wiz_limit_break_alignment": wiz_limit_break_alignment,
         "green_fixes": sorted(green_fixes),
+        "condition_keys": sorted(condition_keys),
         "enable_compete_before_spurt": enable_compete_before_spurt,
         "compete_before_spurt_formula": compete_before_spurt_formula,
         "secure_lead_formula": secure_lead_formula,

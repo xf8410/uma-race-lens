@@ -41,6 +41,13 @@ class HorseSpec:
     # 数值来源（队伍等级表）未入仓，由调用方传入，默认 0（1000局 team 全0）
     team_bonus: dict = field(default_factory=dict)
     oonige: bool = False            # 大逃
+    # 条件键补全输入（默认未知不猜）：角色 id（is_exist_chara_id）、
+    # 粉丝数（fan_count）、队伍 id（activate_count_all_team，
+    # None/0=无队伍信息，计数恒 0）
+    chara_id: int = 0
+    fan_count: int = 0
+    team_id: object = None
+    is_player: bool = False  # 玩家马标记（viewer 键候选）
 
 
 @dataclass(slots=True)
@@ -174,6 +181,24 @@ class HorseState:
     behind_near_set1_time: float = 0.0
     overtake_time: float = 0.0
     change_order_onetime: int = 0
+    # 条件键补全状态（2026-12-27 审计 50 键接入，开关集见 skills）
+    condition_keys: frozenset = frozenset()
+    order_up_middle: int = 0        # 中盘累计超越次数（名次前进计数）
+    order_up_end_after: int = 0     # 终盘后累计超越
+    order_up_finalcorner_after: int = 0  # 最终弯后累计超越
+    order_rate_continue: dict = field(default_factory=dict)  # 键->已锁存
+    order_rate_continue_timer: dict = field(default_factory=dict)
+    last_straight_seen: bool = False
+    last_straight_onetime: bool = False
+    prev_lane: float = 0.0
+    move_lane_dir: int = 0          # 0 不变道 1/2 变道方向[候选]
+    overtake_no_order_up_time: float = 0.0  # 追前马未超越持续秒[候选]
+    other_advantage_type: int = 0   # 他马最近发动优势技能效果类型
+    other_advantage_time_s: float = -1.0
+    popularity_top_advantage: bool = False  # 人气1已发动优势技能
+    popularity_top_time_s: float = -1.0
+    finalcorner_seen: bool = False
+    param_skill_count: int = 0  # 持有属性类技能数[候选口径]
     # 结果
     _spatial: dict = field(default_factory=dict)
     _stats: dict = field(default_factory=dict)

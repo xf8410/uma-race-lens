@@ -73,9 +73,13 @@ class FastSolverEquivalenceTest(unittest.TestCase):
             for s in sp_py:
                 s.wisdom = 1700
             sp_fast = copy.deepcopy(sp_py)
+            # fast 未接入条件键新组（仅同步 change_order 符号），
+            # 等价对照把实验求解器条件键收窄到符号组
             r_py = exp_simulate(self.params, self.courses[10606], sp_py,
                                 seed=seed, skill_table=self.skills,
-                                enable_slope=True)
+                                enable_slope=True,
+                                condition_keys=frozenset(
+                                    {"change_order_sign"}))
             r_fast = fast_solver.simulate_fast(
                 self.params, self.courses[10606], sp_fast, seed=seed,
                 skill_table=self.skills, enable_slope=True)
@@ -99,7 +103,9 @@ class FastSolverEquivalenceTest(unittest.TestCase):
             # 关贤さ+绿空集：与基础 simulate 对账（旧口径复现）
             r_base = simulate(self.params, self.courses[10606],
                               make_specs(self.some), seed=seed,
-                              skill_table=self.skills, enable_slope=True)
+                              skill_table=self.skills, enable_slope=True,
+                              condition_keys=frozenset(
+                                  {"change_order_sign"}))
             r_off = fast_solver.simulate_fast(
                 self.params, self.courses[10606], make_specs(self.some),
                 seed=seed, skill_table=self.skills, enable_slope=True,

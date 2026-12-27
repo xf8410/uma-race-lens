@@ -25,8 +25,8 @@ from .constants import (ABILITY_ACCEL, ABILITY_CURRENT_SPEED,
                         SKILL_EFFECT_SLOTS, SKILL_TIME_DIVISOR,
                         SKILL_VALUE_DIVISOR, TARGET_SELF, TARGET_STYLE_MASK)
 
-_DATA = os.path.join(os.path.dirname(__file__), "..", "..", "..", "data",
-                     "master-cdn", "skill_data.json")  # 复用 lens 已有 master 技能表（blob 与 jp-sim 相同）
+_DATA = os.path.join(os.path.dirname(__file__), "..", "..", "data",
+                     "skill_data.json")
 _TERM = re.compile(r"^(!?)([a-z_0-9]+)(>=|<=|==|!=|>|<)(-?\d+(?:\.\d+)?)$")
 _PARSE_CACHE = {}
 
@@ -63,6 +63,71 @@ GREEN_FIXES_CANDIDATE = frozenset({
     "extra_power",
 })
 LOT_VARS = ("random_lot", "random_lot_shared")
+
+# 条件键补全开关组（2026-12-27 审计 50 未实装键 + 2 值域已死键）。
+# 每组可独立开关消融；空集=旧口径（键缺失登记未知判假、
+# change_order_onetime 旧符号）。语义实证组默认开、推断未核实组
+# 候选默认关，判定依据见 docs/CONDITION-KEYS-IMPL-20261227.md。
+CONDITION_KEY_GROUPS = {
+    # 符号修复 [验证] 1000局全量统计，见 constants 注释
+    "change_order_sign": ("change_order_onetime",),
+    # is_behind_in [候选] lane 差阈值未核实
+    "is_behind_in": ("is_behind_in",),
+    # 坡道三键：slope 状态 + 上/下坡随机区（官方坡段表已接入）
+    "slope_keys": ("slope", "down_slope_random", "up_slope_random",
+                   "up_slope_random_later_half"),
+    # lastspurt==2 [候选] 余力充足枚举推断未核实
+    "lastspurt_full": ("lastspurt",),
+    # 他马优势技能 [候选] 效果类型值域实读、持续窗口未核实
+    "other_advantage": (
+        "is_other_character_activate_advantage_skill",
+        "is_popularity_top_character_activate_advantage_skill"),
+    # 出闸判定 [候选] 延迟阈值未核实
+    "start_flags": ("is_badstart", "is_goodstart"),
+    # 计数类：累计超越/发动计数/已用技能/场内存在（语义实读）
+    "counters": ("change_order_up_middle", "change_order_up_end_after",
+                 "change_order_up_finalcorner_after",
+                 "activate_count_end_after",
+                 "activate_count_param_skill",
+                 "activate_count_all_team",
+                 "is_used_skill_id", "is_used_skill_id_with_detail_one",
+                 "is_exist_skill_id"),
+    # order_rate_*_continue [候选] 持续口径（自起跑未破）未核实
+    "order_rate_continue": (
+        "order_rate_in20_continue", "order_rate_in40_continue",
+        "order_rate_in50_continue", "order_rate_in80_continue",
+        "order_rate_out20_continue", "order_rate_out40_continue",
+        "order_rate_out50_continue", "order_rate_out70_continue"),
+    # 空间/状态直读：furlong/最终直道进入事件/全速/焦躁计数/
+    # 同跑法比例（语义实读）
+    "spatial_keys": ("furlong", "is_last_straight_onetime",
+                     "is_run_at_full_speed", "is_temptation",
+                     "temptation_opponent_count_behind",
+                     "temptation_opponent_count_infront",
+                     "running_style_temptation_opponent_count_nige",
+                     "running_style_temptation_opponent_count_senko",
+                     "running_style_temptation_opponent_count_sashi",
+                     "running_style_temptation_opponent_count_oikomi",
+                     "running_style_count_same_rate"),
+    # 车道/视野/直道类型 [候选] 阈值与编号推断未核实
+    "lane_vision": ("lane_type", "is_move_lane", "visiblehorse",
+                    "straight_front_type"),
+    # 追赶未超越计时 [候选] 口径未核实
+    "overtake_no_up": ("overtake_target_no_order_up_time",),
+    # 比赛/赛道元数据：等级/交流重赏/海外/小回り/粉丝/角色存在
+    # （数值由调用方/course 实读，默认未知不猜）
+    "course_meta": ("grade", "is_dirtgrade", "is_abroad",
+                    "is_tight_track", "fan_count",
+                    "is_exist_chara_id", "remain_distance_viewer_id"),
+}
+CONDITION_KEYS_ALL = frozenset(CONDITION_KEY_GROUPS)
+# 默认开：语义实证组。候选默认关：is_behind_in/lastspurt_full/
+# other_advantage/start_flags/order_rate_continue/lane_vision/
+# overtake_no_up（消融判定后再议升默认，见报告）。
+CONDITION_KEYS_DEFAULT = frozenset({
+    "change_order_sign", "slope_keys", "counters", "spatial_keys",
+    "course_meta",
+})
 
 
 def load_skills(path=None):
@@ -294,15 +359,35 @@ def _draw_zones(var, value, course, rng, horse, stream):
         return [_zone(rng, horse, stream, 1, x, y)]
     if var == "distance_rate_after_random":
         return [_zone(rng, horse, stream, 1, value / PERCENT * dist, dist)]
+    if var in SLOPE_RANDOM_VARS:
+        # 官方坡段表 course._slopes (start,end,per)，per 正=上坡、
+        # 负=下坡（slope.py 实读）；later_half 只取后半程坡段。
+        # 随机区口径与其它 *_random 一致：选一段内抽 10m 区。
+        want_up = var.startswith("up_")
+        segs = [(a, b) for a, b, per in course._slopes
+                if (per > 0) == want_up and per != 0]
+        if var == "up_slope_random_later_half":
+            half = dist / HALF
+            segs = [(max(a, half), b) for a, b in segs if b > half]
+        return pick(segs)
     return None
 
 
 def prepare_horse(params, horse, course, skills, static_ctx, rng,
-                  unknown_keys, green_fixes=frozenset()):
+                  unknown_keys, green_fixes=frozenset(),
+                  condition_keys=frozenset()):
     """开赛准备：绿结算、智力检定预抽、随机区预抽。
-    green_fixes 逐项开关（见 GREEN_FIXES_ALL）；空集复现旧口径。"""
+    green_fixes 逐项开关（见 GREEN_FIXES_ALL）；空集复现旧口径。
+    condition_keys 条件键补全开关组（见 CONDITION_KEY_GROUPS）；
+    slope_keys 开时坡道随机区按官方坡段表预抽，关时登记未知。"""
     horse.skill_prepared = True
     horse.green_fixes = frozenset(green_fixes)
+    horse.condition_keys = frozenset(condition_keys)
+    # activate_count_param_skill [候选口径] 持有属性类技能数
+    # （1000局与持有数相容、已发动日志口径基本排除，集合未定版）
+    horse.param_skill_count = sum(
+        1 for sid in horse.spec.skill_ids
+        if sid in skills and is_passive(skills[sid]))
     for skill_id in horse.spec.skill_ids:
         row = skills.get(skill_id)
         if row is None:
@@ -359,9 +444,11 @@ def prepare_horse(params, horse, course, skills, static_ctx, rng,
                          row.get(f"condition_{branch}", "")):
                 for terms in parse_condition(expr):
                     for _, key, op, value in terms:
-                        if key in SLOPE_RANDOM_VARS:
+                        if key in SLOPE_RANDOM_VARS \
+                                and "slope_keys" not in condition_keys:
                             unknown_keys.add(key)
-                        elif key in RANDOM_VARS \
+                        elif (key in RANDOM_VARS
+                              or key in SLOPE_RANDOM_VARS) \
                                 and key != "run_at_full_speed_random":
                             stream = f"skill_zone_{skill_id}_{branch}_{key}"
                             zones = _draw_zones(key, value, course, rng,
@@ -420,6 +507,9 @@ def prepare_horse(params, horse, course, skills, static_ctx, rng,
                     row.get(f"condition_{branch}", "") or "")
                 or (skill_id, branch) in horse.random_lot_values
                 or "is_activate_other_skill_detail" in (
+                    (row.get(f"condition_{branch}", "") or "")
+                    + (row.get(f"precondition_{branch}", "") or ""))
+                or "is_used_skill_id" in (
                     (row.get(f"condition_{branch}", "") or "")
                     + (row.get(f"precondition_{branch}", "") or ""))))
         if branches:
@@ -522,6 +612,15 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
                     horse.random_lot_values.get((skill_id, branch), {}))
                 local["is_activate_other_skill_detail"] = frozenset(
                     horse.fired_branches.get(skill_id, ()))
+                if "counters" in horse.condition_keys:
+                    # is_used_skill_id==N：本马已发动过技能 N（集合
+                    # 成员判定）；with_detail_one==N [候选] 已发动
+                    # 技能 N 的分支1（detail=分支号推断未核实）
+                    local["is_used_skill_id"] = frozenset(
+                        horse.fired_skill_ids)
+                    local["is_used_skill_id_with_detail_one"] = frozenset(
+                        sid for sid, brs in horse.fired_branches.items()
+                        if 1 in brs)
             else:
                 local = ctx
             if zones or full_speed or same_skill:
@@ -571,6 +670,25 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
                     _apply(target, kind, applied, duration_s, time_s)
             horse.fired_skill_ids.add(skill_id)
             horse.fired_branches.setdefault(skill_id, set()).add(branch)
+            if "other_advantage" in horse.condition_keys:
+                # 他马优势技能记录 [候选]：优势效果类型（回复9/
+                # 当前速度22/目标速度27/加速31，技能说明实读对应）
+                # 发动时记到其余马；持续窗口未核实，现口径为
+                # 最近一次类型持续到被下一次覆盖。
+                adv = [kind for _, kind, value in effects
+                       if kind in (ABILITY_HP, ABILITY_CURRENT_SPEED,
+                                   ABILITY_CURRENT_SPEED_NATURAL,
+                                   ABILITY_TARGET_SPEED, ABILITY_ACCEL)
+                       and value > 0]
+                if adv:
+                    for other in horses:
+                        if other is not horse:
+                            other.other_advantage_type = adv[0]
+                            other.other_advantage_time_s = time_s
+                        # 人气1 含自己 [强候选] 34/35 在 0.1s 内
+                        if horse.spec.popularity == 1:
+                            other.popularity_top_advantage = True
+                            other.popularity_top_time_s = time_s
             horse.branch_cooldown_until[(skill_id, branch)] = time_s \
                 + cooldown_base * distance_m \
                 / params.num("Skill.CoolDownTimeDivideDistance")

@@ -463,7 +463,9 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                 prev = r + 1
             I[h, 5] = prev
             I[h, 4] = r + 1
-            I[h, 11] = prev - (r + 1)
+            # change_order_onetime 符号 [验证] order-prev_order
+            # （负=超越），2026-12-27 审计全量统计，旧符号反了
+            I[h, 11] = (r + 1) - prev
         leader = ranked[0]
         leader_pos = F[leader, 0]
         n_active = 0
