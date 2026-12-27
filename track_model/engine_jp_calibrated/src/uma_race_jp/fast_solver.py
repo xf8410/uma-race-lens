@@ -1398,7 +1398,36 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                             elif e_ttype[ei] == 18:
                                 if o == h or B[o, 0]:
                                     continue
-                                if (e_tvalue[ei] >> (I[o, 1] - 1)) & 1 == 0:
+                                if e_tvalue[ei] != I[o, 1]:
+                                    continue
+                                if I[h, 30] > 0 and I[h, 30] == I[o, 30]:
+                                    continue
+                            elif e_ttype[ei] == 9 or e_ttype[ei] == 10:
+                                if o == h or B[o, 0]:
+                                    continue
+                                gap_o = F[o, 0] - F[h, 0]
+                                if e_ttype[ei] == 9 and gap_o <= 0.0:
+                                    continue
+                                if e_ttype[ei] == 10 and gap_o >= 0.0:
+                                    continue
+                                if gap_o < 0.0:
+                                    gap_o = -gap_o
+                                nearer = 0
+                                for q in range(n):
+                                    if q == h or q == o or B[q, 0]:
+                                        continue
+                                    gap_q = F[q, 0] - F[h, 0]
+                                    if e_ttype[ei] == 9 and gap_q <= 0.0:
+                                        continue
+                                    if e_ttype[ei] == 10 and gap_q >= 0.0:
+                                        continue
+                                    if gap_q < 0.0:
+                                        gap_q = -gap_q
+                                    if gap_q < gap_o:
+                                        nearer += 1
+                                if nearer >= e_tvalue[ei]:
+                                    continue
+                                if I[h, 30] > 0 and I[h, 30] == I[o, 30]:
                                     continue
                             else:
                                 continue
@@ -1886,7 +1915,9 @@ def _spec_key(spec):
     return (spec.style, spec.speed, spec.stamina, spec.power, spec.guts,
             spec.wisdom, spec.distance_aptitude, spec.surface_aptitude,
             spec.style_aptitude, spec.motivation, spec.popularity,
-            tuple(spec.skill_ids), spec.oonige)
+            tuple(spec.skill_ids), spec.oonige, spec.team_id,
+            tuple(sorted(spec.team_bonus.items())), spec.chara_id,
+            spec.fan_count, spec.is_player)
 
 
 def _template_key(params, course, specs, skill_table, ground_condition,
@@ -1958,7 +1989,7 @@ def _build_template(params, course, specs, skill_table, ground_condition,
         horses.append(state)
     n = len(horses)
     F = np.zeros((n, 31), dtype=np.float64)
-    I = np.zeros((n, 30), dtype=np.int64)
+    I = np.zeros((n, 31), dtype=np.int64)
     B = np.zeros((n, 12), dtype=np.bool_)
     D = np.zeros((n, 51), dtype=np.float64)
     S = np.zeros((n, 10), dtype=np.float64)
@@ -1975,6 +2006,7 @@ def _build_template(params, course, specs, skill_table, ground_condition,
         I[h, 3] = st.spec.motivation
         I[h, 7] = -1
         I[h, 13] = st.succession_count
+        I[h, 30] = st.spec.team_id or 0
         I[h, 19] = -1   # SK 下一检查 tick
         I[h, 22] = -1   # type8 下一检查 tick（新公式）
         I[h, 27] = -1   # type10 下一检查 tick（新公式）
