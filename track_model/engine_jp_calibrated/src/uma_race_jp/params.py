@@ -18,6 +18,24 @@ class Params:
         self.source = source
         self.version = raw.get("paramDefineVersion", "unknown")
         self._num_cache = {}
+        # 提速: 加载时扁平化全部 dotted 路径, num/get 直绑 dict.__getitem__
+        flat, nums = {}, {}
+        def walk(node, prefix):
+            if prefix:
+                flat[prefix] = node
+                if isinstance(node, (int, float)) and not isinstance(node, bool):
+                    nums[prefix] = float(node)
+            if isinstance(node, dict):
+                for k, v in node.items():
+                    walk(v, f"{prefix}.{k}" if prefix else str(k))
+            elif isinstance(node, list):
+                for i, v in enumerate(node):
+                    walk(v, f"{prefix}.{i}")
+                    walk(v, f"{prefix}.Array.{i}")
+        walk(raw, "")
+        self._flat = flat
+        self.get = flat.__getitem__
+        self.num = nums.__getitem__
 
     @classmethod
     def load(cls, path=None):
@@ -29,27 +47,3 @@ class Params:
             raise ValueError(f"paramdefine 结构不符: {path}")
         return cls(raw, path)
 
-    def get(self, dotted_key):
-        node = self._raw
-        for part in dotted_key.split("."):
-            if part == "Array" and isinstance(node, list):
-                continue  # JP paramdefine 数组为裸列表，兼容 Array 写法
-            if isinstance(node, list) and part.isdigit():
-                node = node[int(part)]
-            elif isinstance(node, dict) and "Array" in node and part.isdigit():
-                node = node["Array"][int(part)]
-            elif isinstance(node, dict) and part in node:
-                node = node[part]
-            else:
-                raise KeyError(f"paramdefine 缺键: {dotted_key}")
-        return node
-
-    def num(self, dotted_key):
-        if dotted_key in self._num_cache:
-            return self._num_cache[dotted_key]
-        value = self.get(dotted_key)
-        if not isinstance(value, (int, float)):
-            raise TypeError(f"paramdefine 非数值: {dotted_key}={value!r}")
-        result = float(value)
-        self._num_cache[dotted_key] = result
-        return result

@@ -60,7 +60,7 @@ def _candidate_partners(params, horse, horses, course, field):
     return partners
 
 
-def update(params, horse, horses, course, time_s, events):
+def update(params, horse, horses, course, time_s, events, leader_pos=None):
     """每 tick 更新一匹的追比状态（候选计时 / 触发 / 退出）。"""
     field = len(horses)
     if horse.compete_active:
@@ -77,6 +77,9 @@ def update(params, horse, horses, course, time_s, events):
             horse.compete_timer_s = 0.0
         return
     if horse.compete_fight_count > 0:
+        return
+    if leader_pos is not None and leader_pos < course.final_straight_start_m():
+        horse.compete_timer_s = 0.0
         return
     if _candidate_partners(params, horse, horses, course, field):
         horse.compete_timer_s += TICK_SECONDS

@@ -12,7 +12,7 @@ from . import (block, compete_fight, physics, position_keep, slope,
 from .constants import (BASIS_DISTANCE_M, BASHIN_M, DISTANCE_TYPE_LIMITS,
                         DISTANCE_TYPE_LONG, EPS, GROUND_DIRT, GROUND_TURF,
                         HALF, LANE_SPACING, MAX_TIME_FACTOR,
-                        NO_HORSE_BASHIN, PHASE_LAST,
+                        NO_HORSE_BASHIN, PHASE_KEYS, PHASE_LAST,
                         ROTATION_LEFT, ROTATION_RIGHT, STYLE_NIGE,
                         STYLE_OIKOMI, STYLE_SASHI, STYLE_SENKO, OVERTAKE_GAP_MAX_M,
                         OVERTAKE_GAP_MIN_M, PERCENT, PHASE_BOUNDS, PHASE_END,
@@ -108,7 +108,13 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         state.succession_count = sum(
             1 for sid in spec.skill_ids if str(sid).startswith("9"))
         state.temptation_section = temptation.draw_section(params, state, rng)
+        state.freeze_stats()
+        state._derived = _derived_constants(params, state, base_ms)
         horses.append(state)
+    _lane_gap = params.num("Block.FrontBlockLaneGap")
+    for _h in horses:
+        _h._blocker_candidates = [o for o in horses if o is not _h
+                                  and abs(o.lane - _h.lane) <= _lane_gap]
     max_time_s = distance_m / base_ms * MAX_TIME_FACTOR
     tick = 0
     ranked = sorted(horses, key=_rank_key)
@@ -144,14 +150,15 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                     "BasetTargetSpeed.BaseTargetSpeedRandomMinusVal1") / PERCENT
                 horse.section_random_ms = base_ms * rng.uniform(
                     horse.index, "section_random", section, lo, hi)
-            _update_spatial(params, horse, horses, ranked)
+            if skill_table and horse.spec.skill_ids:
+                _update_spatial(params, horse, horses, ranked)
             temptation.update(params, horse, section, time_s, rng, tick,
                               events)
             position_keep.update(params, horse, horses, section, distance_m,
                                  time_s, rng, tick)
             if enable_compete_fight:
                 compete_fight.update(params, horse, horses, course, time_s,
-                                     events)
+                                     events, ranked[0].pos_m)
             if enable_slope:
                 horse.slope_per = course.slope_at(horse.pos_m)
                 slope.update_down_slope_mode(
@@ -179,12 +186,15 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             if enable_compete_fight:
                 speed_bonus += compete_fight.target_speed_bonus(params, horse)
                 accel_bonus += compete_fight.accel_bonus(params, horse)
-            if enable_slope:
+            if enable_slope and (horse.slope_per or horse.down_slope_mode):
                 speed_bonus += slope.target_speed_add(
                     params, horse, horse.slope_per)
             target = _target_speed(params, horse, base_ms, phase,
                                    speed_bonus)
-            blocker, gap_m = block.front_blocker(params, horse, horses)
+            if skill_table and horse.spec.skill_ids:
+                blocker, gap_m = horse._blocker, horse._blocker_gap
+            else:
+                blocker, gap_m = block.front_blocker(params, horse, horses, horse._blocker_candidates)
             horse.blocked_by = blocker.index if blocker else -1
             if blocker is not None:
                 target = min(target, block.speed_cap_ms(
@@ -261,11 +271,70 @@ def _update_extra(params, horse):
     horse.extra_active = True
 
 
+def _accel(params, horse, phase, upslope):
+    try:
+        return physics.acceleration(params, horse, phase, upslope=upslope)
+    except TypeError:
+        return physics.acceleration(params, horse, phase)
+
+
+def _derived_constants(params, horse, base_ms):
+    num = params.num
+    return {
+        "min_speed": physics.min_speed(params, horse, base_ms),
+        "style_coef": [physics.style_speed_coef(params, horse, ph)
+                       for ph in range(len(PHASE_KEYS))],
+        "end_base": physics.end_base_target(params, horse, base_ms),
+        "accel": [[_accel(params, horse, ph, up)
+                   for up in (False, True)] for ph in range(len(PHASE_KEYS))],
+        "decel": [physics.deceleration(params, horse, ph)
+                  for ph in range(len(PHASE_KEYS))],
+        "target_min": num("Speed.TargetSpeedMin"),
+        "min_rate_speed": num("Speed.MinSpeedRate") * base_ms,
+        "start_accel_add": num("StartAccelAdd"),
+        "hp_gap1": num("Hp.SpeedGapParam1"),
+        "hp_dec_base": num("Hp.HpDecBase"),
+        "hp_gap_pow": num("Hp.SpeedGapParam1Pow"),
+        "hp_tempt": num("Hp.HpDecRateBaseTemptation"),
+        "hp_pace_down": num("Hp.HpDecRateBasePositionKeepPaseDown"),
+        "hp_down_slope": num("Hp.HpDecRateMultiplyDownSlopeAccelMode"),
+        "hp_guts_factor": 1.0 + num("Hp.HpGutsCoef") / __import__("math").sqrt(
+            num("Hp.HpGutsCoefSqrt") * max(1.0, horse.stat("guts"))),
+    }
+
+
+def _hp_rate(params, horse, base_ms, phase):
+    d = horse._derived
+    if d is None:
+        return physics.hp_per_sec(params, horse, horse.velocity,
+                                  base_ms, phase)
+    gap = horse.velocity - base_ms + d["hp_gap1"]
+    rate = d["hp_dec_base"] * gap * gap / d["hp_gap_pow"]
+    if horse.temptation:
+        rate *= d["hp_tempt"]
+    if horse.pk_mode == "pace_down":
+        rate *= d["hp_pace_down"]
+    if horse.down_slope_mode:
+        rate *= d["hp_down_slope"]
+    if phase >= PHASE_END:
+        rate *= d["hp_guts_factor"]
+    return rate * horse.hp_sub_mult
+
+
 def _target_speed(params, horse, base_ms, phase, speed_bonus):
+    d = horse._derived
     if horse.hp <= 0:
-        return physics.min_speed(params, horse, base_ms)
+        return d["min_speed"] if d else physics.min_speed(
+            params, horse, base_ms)
     if horse.spurt_planned and horse.pos_m >= horse.spurt_start_m:
         target = horse.spurt_speed_ms + horse.extra_target_add
+    elif d:
+        if phase >= PHASE_END:
+            target = d["end_base"] + horse.section_random_ms
+        else:
+            target = base_ms * d["style_coef"][phase] \
+                + horse.section_random_ms
+        target *= position_keep.target_speed_multiplier(params, horse, phase)
     else:
         target = base_ms * physics.style_speed_coef(params, horse, phase) \
             + horse.section_random_ms
@@ -273,69 +342,105 @@ def _target_speed(params, horse, base_ms, phase, speed_bonus):
             target = physics.end_base_target(params, horse, base_ms) \
                 + horse.section_random_ms
         target *= position_keep.target_speed_multiplier(params, horse, phase)
-    return max(params.num("Speed.TargetSpeedMin"), target + speed_bonus)
+    return max(d["target_min"] if d else params.num("Speed.TargetSpeedMin"),
+               target + speed_bonus)
 
 
 def _integrate_velocity(params, horse, target_ms, phase, base_ms,
                         distance_m, accel_bonus, time_s, move_dt):
+    d = horse._derived
+    upslope = horse.slope_per > 0
     if horse.velocity < target_ms:
-        rate = physics.acceleration(
+        rate = (d["accel"][phase][upslope] if d else physics.acceleration(
             params, horse, phase,
-            **({"upslope": True} if horse.slope_per > 0 else {})) \
-            + accel_bonus
+            **({"upslope": True} if upslope else {}))) + accel_bonus
         if horse.extra_active and horse.velocity >= horse.spurt_speed_ms:
-            # 全开加速抑制 [候选]：力量来源加速度被压制
-            base_rate = physics.acceleration(
-                params, horse, phase,
-                **({"upslope": True} if horse.slope_per > 0 else {}))
+            base_rate = d["accel"][phase][upslope] if d else \
+                physics.acceleration(
+                    params, horse, phase,
+                    **({"upslope": True} if upslope else {}))
             rate = params.num("ExtraTargetSpeed.ExtraAccelSuppressCoef") \
                 * base_rate / (distance_m / params.num(
                     "Skill.AbilityTimeDivideDistance")) ** params.num(
                     "ExtraTargetSpeed.ExtraAccelExponent") + accel_bonus
-        if horse.velocity < params.num("Speed.MinSpeedRate") * base_ms:
-            rate += params.num("StartAccelAdd")  # 起跑冲刺补正
+        min_rate_speed = d["min_rate_speed"] if d else \
+            params.num("Speed.MinSpeedRate") * base_ms
+        if horse.velocity < min_rate_speed:
+            rate += d["start_accel_add"] if d else params.num("StartAccelAdd")
         horse.velocity = min(target_ms, horse.velocity + rate * move_dt)
     elif horse.velocity > target_ms:
-        rate = physics.deceleration(params, horse, phase)
+        if d and horse.pk_mode != "pace_down" and horse.hp > 0:
+            rate = d["decel"][phase]
+        else:
+            rate = physics.deceleration(params, horse, phase)
         horse.velocity = max(target_ms, horse.velocity - rate * move_dt)
-    # 最小速度地板（起跑冲刺结束后）
-    min_rate_speed = params.num("Speed.MinSpeedRate") * base_ms
+    min_rate_speed = d["min_rate_speed"] if d else \
+        params.num("Speed.MinSpeedRate") * base_ms
     if horse.velocity >= min_rate_speed or time_s > START_FLOOR_AFTER_S:
-        floor = physics.min_speed(params, horse, base_ms)
+        floor = d["min_speed"] if d else physics.min_speed(
+            params, horse, base_ms)
         horse.velocity = max(horse.velocity,
                              min(floor, target_ms) if horse.hp > 0 else floor)
 
 
 def _update_spatial(params, horse, horses, ranked):
-    """空间条件计时器：阈值取 paramdefine Block/Near/Skill 组
-    （归一化车道口径），条件不成立即清零，名次变更重置近邻计时。"""
-    others = [h for h in horses if h is not horse and not h.finished]
-    ahead = ranked[horse.order - 1 - 1] if horse.order > 1 else None
+    """空间条件计时器 (单趟扫描版, 语义与原版逐项一致)。"""
+    ahead = ranked[horse.order - 1 - 1] if horse.order > 1 else None  # order 为 1 起名次：先转 0 起下标，再取前一名
     behind = ranked[horse.order] if horse.order < len(ranked) else None
-    blocker, _ = block.front_blocker(params, horse, horses)
-    side = any(abs(o.pos_m - horse.pos_m)
-               < params.num("Block.SideBlockDistanceGap")
-               and 0 < abs(o.lane - horse.lane)
-               <= params.num("Block.SideBlockLaneGap") for o in others)
+    blocker, blocker_gap = block.front_blocker(params, horse, horses)
+    horse._blocker, horse._blocker_gap = blocker, blocker_gap
+    num = params.num
+    side_dist = num("Block.SideBlockDistanceGap")
+    side_lane = num("Block.SideBlockLaneGap")
+    near_dist = num("Near.DistanceThreshold")
+    near_lane = num("Near.LaneDistanceThreshold")
+    sur2 = num("Surrounded.DistanceGap2")
+    sur_lane2 = num("Surrounded.LaneGapAbs2")
+    sur1 = num("Surrounded.DistanceGapAbs1")
+    sur_lane1 = num("Surrounded.LaneGap1")
+    pos, lane = horse.pos_m, horse.lane
+    side = False
+    near_count = near_infront = 0
+    sur_front = sur_back = sur_side = False
+    for o in horses:
+        if o is horse or o.finished:
+            continue
+        d = o.pos_m - pos
+        ad = d if d >= 0 else -d
+        dl = o.lane - lane
+        adl = dl if dl >= 0 else -dl
+        if ad < side_dist and 0 < adl <= side_lane:
+            side = True
+        if ad < near_dist and adl < near_lane:
+            near_count += 1
+            if d > 0:
+                near_infront += 1
+        if adl < sur_lane2:
+            if 0 < d < sur2:
+                sur_front = True
+            elif 0 < -d < sur2:
+                sur_back = True
+        if ad < sur1 and 0 < dl < sur_lane1:
+            sur_side = True
     if horse.change_order_onetime != 0:
         horse.infront_near_time = horse.behind_near_time = 0.0
         horse.behind_near_set1_time = 0.0
     infront_near = bool(
-        ahead and 0 < ahead.pos_m - horse.pos_m
-        <= params.num("Skill.InfrontHorseNearDistance")
-        and abs(ahead.lane - horse.lane)
-        < params.num("Skill.InfrontHorseNearLaneDistance"))
+        ahead and 0 < ahead.pos_m - pos
+        <= num("Skill.InfrontHorseNearDistance")
+        and abs(ahead.lane - lane)
+        < num("Skill.InfrontHorseNearLaneDistance"))
     behind_near = bool(
-        behind and 0 < horse.pos_m - behind.pos_m
-        <= params.num("Skill.BehindHorseNearDistance")
-        and abs(behind.lane - horse.lane)
-        < params.num("Skill.BehindHorseNearLaneDistance"))
+        behind and 0 < pos - behind.pos_m
+        <= num("Skill.BehindHorseNearDistance")
+        and abs(behind.lane - lane)
+        < num("Skill.BehindHorseNearLaneDistance"))
     set1 = params.get("Skill.BehindNearParamArray.Array.0")
     behind_set1 = bool(
-        behind and 0 < horse.pos_m - behind.pos_m <= set1["Distance"]
-        and abs(behind.lane - horse.lane) < set1["LaneDistance"])
+        behind and 0 < pos - behind.pos_m <= set1["Distance"]
+        and abs(behind.lane - lane) < set1["LaneDistance"])
     overtake = bool(
-        ahead and OVERTAKE_GAP_MIN_M <= ahead.pos_m - horse.pos_m
+        ahead and OVERTAKE_GAP_MIN_M <= ahead.pos_m - pos
         <= OVERTAKE_GAP_MAX_M and ahead.velocity < horse.velocity)
     horse.blocked_front_time = horse.blocked_front_time + TICK_SECONDS \
         if blocker is not None else 0.0
@@ -358,32 +463,9 @@ def _update_spatial(params, horse, horses, ranked):
         "behind_near_lane_time_set1": horse.behind_near_set1_time,
         "is_overtake": 1 if overtake else 0,
         "overtake_target_time": horse.overtake_time,
-        "near_count": sum(
-            1 for o in others
-            if abs(o.pos_m - horse.pos_m)
-            < params.num("Near.DistanceThreshold")
-            and abs(o.lane - horse.lane)
-            < params.num("Near.LaneDistanceThreshold")),
-        "near_infront_count": sum(
-            1 for o in others
-            if 0 < o.pos_m - horse.pos_m
-            < params.num("Near.DistanceThreshold")
-            and abs(o.lane - horse.lane)
-            < params.num("Near.LaneDistanceThreshold")),
-        "is_surrounded": 1 if (
-            any(0 < o.pos_m - horse.pos_m
-                < params.num("Surrounded.DistanceGap2")
-                and abs(o.lane - horse.lane)
-                < params.num("Surrounded.LaneGapAbs2") for o in others)
-            and any(0 < horse.pos_m - o.pos_m
-                    < params.num("Surrounded.DistanceGap2")
-                    and abs(o.lane - horse.lane)
-                    < params.num("Surrounded.LaneGapAbs2") for o in others)
-            and any(abs(o.pos_m - horse.pos_m)
-                    < params.num("Surrounded.DistanceGapAbs1")
-                    and 0 < o.lane - horse.lane
-                    < params.num("Surrounded.LaneGap1")
-                    for o in others)) else 0,
+        "near_count": near_count,
+        "near_infront_count": near_infront,
+        "is_surrounded": 1 if (sur_front and sur_back and sur_side) else 0,
     }
 
 
@@ -395,7 +477,7 @@ def _skill_ctx(horse, horses, ranked, course, phase, section, time_s,
     behind = ranked[horse.order] if horse.order < len(ranked) else None
     frac = horse.pos_m / course.distance_m
     a, b = PHASE_BOUNDS[phase]
-    seg_name = course.segment_at(horse.pos_m)
+    seg_name, seg_corner, seg_straight = course.segment_flags(horse.pos_m)
     corner_no = 0
     if "コーナー" in seg_name:
         tail = seg_name[len("コーナー"):]
@@ -429,13 +511,13 @@ def _skill_ctx(horse, horses, ranked, course, phase, section, time_s,
         and horse.pos_m >= horse.spurt_start_m else 0,
         "lastspurt": 1 if horse.spurt_planned
         and horse.pos_m >= horse.spurt_start_m else 0,
-        "is_finalcorner": 1 if course.is_corner(horse.pos_m)
+        "is_finalcorner": 1 if seg_corner
         and frac >= PHASE_BOUNDS[PHASE_END][0] else 0,
-        "is_finalcorner_laterhalf": 1 if course.is_corner(horse.pos_m)
+        "is_finalcorner_laterhalf": 1 if seg_corner
         and frac >= (PHASE_BOUNDS[PHASE_END][0] + 1.0) / HALF else 0,
         "corner": corner_no,
         "corner_count": course.corner_count,
-        "is_last_straight": 1 if course.is_straight(horse.pos_m)
+        "is_last_straight": 1 if seg_straight
         and frac >= PHASE_BOUNDS[PHASE_END][0] else 0,
         "accumulatetime": time_s, "time": time_s,
         "distance_diff_top_float": leader.pos_m - horse.pos_m,
@@ -476,11 +558,15 @@ def _skill_ctx(horse, horses, ranked, course, phase, section, time_s,
         "base_wiz": horse.base_stat("wisdom"),
         "always": 1,
     }
-    for style, key in ((STYLE_NIGE, "nige"), (STYLE_SENKO, "senko"),
-                       (STYLE_SASHI, "sashi"), (STYLE_OIKOMI, "oikomi")):
-        ctx[f"running_style_count_{key}_otherself"] = sum(
-            1 for h in horses if h is not horse and h.spec.style == style)
-        ctx[f"running_style_count_{key}"] = sum(
-            1 for h in horses if h.spec.style == style)
-    ctx.update(getattr(horse, "_spatial", {}))
+    if horse._ctx_static is None:
+        static = {}
+        for style, key in ((STYLE_NIGE, "nige"), (STYLE_SENKO, "senko"),
+                           (STYLE_SASHI, "sashi"), (STYLE_OIKOMI, "oikomi")):
+            static[f"running_style_count_{key}_otherself"] = sum(
+                1 for h in horses if h is not horse and h.spec.style == style)
+            static[f"running_style_count_{key}"] = sum(
+                1 for h in horses if h.spec.style == style)
+        horse._ctx_static = static
+    ctx.update(horse._ctx_static)
+    ctx.update(horse._spatial)
     return ctx

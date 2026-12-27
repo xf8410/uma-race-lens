@@ -20,7 +20,7 @@ def effective_stat(raw):
     return STATUS_THRESHOLD + (raw - STATUS_THRESHOLD) * STATUS_OVERFLOW_RATE
 
 
-@dataclass
+@dataclass(slots=True)
 class HorseSpec:
     name: str
     style: int                      # 1逃 2先 3差 4追
@@ -38,7 +38,7 @@ class HorseSpec:
     oonige: bool = False            # 大逃
 
 
-@dataclass
+@dataclass(slots=True)
 class HorseState:
     spec: HorseSpec
     index: int
@@ -135,6 +135,15 @@ class HorseState:
     overtake_time: float = 0.0
     change_order_onetime: int = 0
     # 结果
+    _spatial: dict = field(default_factory=dict)
+    _stats: dict = field(default_factory=dict)
+    _base_stats: dict = field(default_factory=dict)
+    _mech_stats: dict = field(default_factory=dict)
+    _blocker: object = None
+    _blocker_gap: object = None
+    _derived: object = None
+    _ctx_static: object = None
+    _blocker_candidates: object = None
     finished: bool = False
     finish_time_s: float = 0.0
     blocked_by: int = -1
@@ -143,18 +152,36 @@ class HorseState:
         return MOTIVATION_RATE.get(self.spec.motivation, 1.0)
 
     def stat(self, name):
-        value = effective_stat(getattr(self.spec, name)) \
-            * self._motivation_rate() + self.stat_bonus.get(name, 0.0)
-        if name == "wisdom":
-            value *= APTITUDE_STYLE_WIZ[self.spec.style_aptitude]
+        cache = self._stats
+        value = cache.get(name)
+        if value is None:
+            value = effective_stat(getattr(self.spec, name)) \
+                * self._motivation_rate() + self.stat_bonus.get(name, 0.0)
+            if name == "wisdom":
+                value *= APTITUDE_STYLE_WIZ[self.spec.style_aptitude]
+            cache[name] = value
         return value
 
+    def freeze_stats(self):
+        """开赛结算后冻结属性缓存 (stat_bonus 此后不再变)。"""
+        self._stats.clear(); self._mech_stats.clear()
+        for name in STAT_NAMES:
+            self.stat(name); self.mech_stat(name); self.base_stat(name)
+
     def base_stat(self, name):
-        """base_* 条件口径：折半×干劲，不含绿增量/适性。"""
-        return effective_stat(getattr(self.spec, name)) \
-            * self._motivation_rate()
+        cache = self._base_stats
+        value = cache.get(name)
+        if value is None:
+            value = effective_stat(getattr(self.spec, name)) \
+                * self._motivation_rate()
+            cache[name] = value
+        return value
 
     def mech_stat(self, name):
-        """机制属性：面板×干劲+绿增量（全开 2000 阈值口径）。"""
-        return getattr(self.spec, name) * self._motivation_rate() \
-            + self.stat_bonus.get(name, 0.0)
+        cache = self._mech_stats
+        value = cache.get(name)
+        if value is None:
+            value = getattr(self.spec, name) * self._motivation_rate() \
+                + self.stat_bonus.get(name, 0.0)
+            cache[name] = value
+        return value

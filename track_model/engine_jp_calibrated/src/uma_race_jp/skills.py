@@ -392,9 +392,13 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
                 continue
             if zone_lo is not None and not zone_lo <= horse.pos_m <= zone_hi:
                 continue
-            local = dict(ctx)
-            local["is_activate_other_skill_detail"] = frozenset(
-                horse.fired_branches.get(skill_id, ()))
+            if zones or full_speed or same_skill or _uses_detail(
+                    pre_terms, cond_terms):
+                local = dict(ctx)
+                local["is_activate_other_skill_detail"] = frozenset(
+                    horse.fired_branches.get(skill_id, ()))
+            else:
+                local = ctx
             if zones or full_speed or same_skill:
                 local["same_skill_horse_count"] = sum(
                     1 for h in horses if h is not horse
@@ -435,12 +439,41 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
 def effect_totals(horse, time_s):
     """返回 (目标速度加成, 加速度加成)，过期效果清除。
     全开专用加速只在全开状态计入（候选口径）。"""
-    horse.active_effects = [e for e in horse.active_effects
-                            if e["until_s"] > time_s]
-    speed = sum(e["value"] for e in horse.active_effects
-                if e["kind"] == ABILITY_TARGET_SPEED)
-    accel = sum(e["value"] for e in horse.active_effects
-                if e["kind"] == ABILITY_ACCEL
-                or (e["kind"] == ABILITY_EXTRA_ACCEL
-                    and horse.extra_active))
+    effects = horse.active_effects
+    if not effects:
+        return 0.0, 0.0
+    effects = [e for e in effects if e["until_s"] > time_s]
+    horse.active_effects = effects
+    speed = accel = 0.0
+    extra = horse.extra_active
+    for e in effects:
+        kind = e["kind"]
+        if kind == ABILITY_TARGET_SPEED:
+            speed += e["value"]
+        elif kind == ABILITY_ACCEL or (kind == ABILITY_EXTRA_ACCEL and extra):
+            accel += e["value"]
     return speed, accel
+
+
+_DETAIL_CACHE = {}
+def _uses_detail(pre_terms, cond_terms):
+    key = (id(pre_terms), id(cond_terms))
+    hit = _DETAIL_CACHE.get(key)
+    if hit is None:
+        hit = any(k == "is_activate_other_skill_detail"
+                  for groups in (pre_terms, cond_terms)
+                  for terms in groups for _, k, _, _ in terms)
+        _DETAIL_CACHE[key] = hit
+    return hit
+
+
+_DETAIL_CACHE = {}
+def _uses_detail(pre_terms, cond_terms):
+    key = (id(pre_terms), id(cond_terms))
+    hit = _DETAIL_CACHE.get(key)
+    if hit is None:
+        hit = any(k == "is_activate_other_skill_detail"
+                  for groups in (pre_terms, cond_terms)
+                  for terms in groups for _, k, _, _ in terms)
+        _DETAIL_CACHE[key] = hit
+    return hit

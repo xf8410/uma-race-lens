@@ -20,35 +20,61 @@ class Course:
         self.segments = row.get("segments", [])
         self.corner_count = sum(1 for seg in self.segments
                                 if "コーナー" in seg["name"])
+        # 提速预计算: 分段可重叠(坡段附在直弯后), 原语义首匹配优先;
+        # 按全部边界切区间, 每区间预演首匹配, 查询 bisect 保持等价
+        bounds = sorted({0.0, self.distance_m} |
+                        {float(s["from_m"]) for s in self.segments} |
+                        {float(s["to_m"]) for s in self.segments})
+        self._bounds = bounds
+        self._iv_name, self._iv_corner, self._iv_straight = [], [], []
+        for a in bounds:
+            name = ""
+            for seg in self.segments:
+                if seg["from_m"] <= a < seg["to_m"]:
+                    name = seg["name"]; break
+            else:
+                name = self.segments[-1]["name"] if self.segments else ""
+            self._iv_name.append(name)
+            self._iv_corner.append("コーナー" in name)
+            self._iv_straight.append("直線" in name)
+        straights = [seg["from_m"] for seg in self.segments
+                     if "直線" in seg["name"]]
+        self._final_straight = float(max(straights)) if straights \
+            else self.distance_m
+        from .slope import load_slopes
+        self._slopes = load_slopes().get(self.course_id, ())
+
+    def _seg_index(self, pos_m):
+        import bisect
+        i = bisect.bisect_right(self._bounds, pos_m) - 1
+        return min(max(i, 0), len(self._bounds) - 1)
 
     def segment_at(self, pos_m):
-        for seg in self.segments:
-            if seg["from_m"] <= pos_m < seg["to_m"]:
-                return seg["name"]
-        return self.segments[-1]["name"] if self.segments else ""
+        if not self.segments:
+            return ""
+        return self._iv_name[self._seg_index(pos_m)]
 
     def is_corner(self, pos_m):
-        return "コーナー" in self.segment_at(pos_m)
+        return bool(self.segments) and self._iv_corner[self._seg_index(pos_m)]
 
     def is_straight(self, pos_m):
-        return "直線" in self.segment_at(pos_m)
+        return bool(self.segments) and self._iv_straight[self._seg_index(pos_m)]
+
+
+    def segment_flags(self, pos_m):
+        if not self.segments:
+            return "", False, False
+        i = self._seg_index(pos_m)
+        return self._iv_name[i], self._iv_corner[i], self._iv_straight[i]
 
     def final_straight_start_m(self):
-        """最终直道起点：最后一个直線段的 from_m（新潟1000m为0）。
-
-        追比触发条件 [验证] 日服1000包：主簇触发距离率中位0.84、
-        最小0.56，与各赛道最终直道起点分布一致；无直線段数据时
-        返回总距离（不触发，不猜）。"""
-        straights = [seg for seg in self.segments
-                     if "直線" in seg["name"]]
-        if not straights:
-            return self.distance_m
-        return float(max(seg["from_m"] for seg in straights))
+        return self._final_straight
 
     def slope_at(self, pos_m):
-        """坡度百分比（正上坡/负下坡）：官方 slope-table，单位推断。"""
-        from .slope import slope_per_at
-        return slope_per_at(self.course_id, pos_m)
+        for start, end, per in self._slopes:
+            if start <= pos_m < end:
+                return float(per)
+        return 0.0
 
 
 def load_courses(path=None):

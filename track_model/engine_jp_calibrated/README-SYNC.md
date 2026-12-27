@@ -43,3 +43,22 @@ PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
 ```
 旧引擎对照：`track_model/simulate.py` 与 `track_model/engine/` 保留原样，
 两引擎数值不得混比；新结论以校准引擎口径为准并注明开关状态。
+
+## 2026-12-27 提速版同步（main 合并后）
+
+- 来源：`xf8410/uma-race-jp-sim` main `0aa1fc079fc3`（提速分支
+  `perf/numba-20261227` @ `e00e99d1cf15` 经“结论合法才合并”判定合入，
+  基底校准线 `011631a346bb`）。
+- 同步范围：仅本镜像目录内提速相关文件（fast_solver.py 新增，
+  solver/block/compete_fight/course/horse/params/physics/skills/__init__
+  更新，tests/test_fast_solver.py 新增，tools_audit.py 豁免 fast_solver
+  并注明理由）；旧仓门面、旧引擎、视觉与 CI 未动。
+- 保留 lens 适配：数据路径指向 `track_model/data/`、校准求解器
+  积蓄/耐力/坡度候选默认开、CLI 入口不变。
+- 验证口径：黄金哈希 27 场 `e644462a…` 本地与 jp-sim CI 一致，
+  CI run 52035687186 双 job 全绿（50 测试 skipped=3 如实、
+  numba 4 测试 REQUIRE_NUMBA 防假绿）；无 numba 时 simulate_fast
+  懒加载回退纯 Python simulate。CI 实测东京2400坡度开：
+  1技能 2.00 / 28技能 4.32 / 无技能 1.36 ms/场。
+- 默认开关：基础 solver 追比开、全开开、坡度关（计时显式坡度开）；
+  候选机制未定版口径不变。

@@ -72,6 +72,19 @@ def hp_per_sec(params, horse, velocity_ms, base_ms, phase, *,
                include_transient=True):
     """体力消耗/秒。include_transient=False 用于冲刺规划：
     规划时不带入下坡/焦躁/放缓等临时状态（PR#1 修复口径）。"""
+    d = getattr(horse, "_derived", None)
+    if d is not None and include_transient:
+        gap = velocity_ms - base_ms + d["hp_gap1"]
+        rate = d["hp_dec_base"] * gap * gap / d["hp_gap_pow"]
+        if horse.temptation:
+            rate *= d["hp_tempt"]
+        if horse.pk_mode == "pace_down":
+            rate *= d["hp_pace_down"]
+        if horse.down_slope_mode:
+            rate *= d["hp_down_slope"]
+        if phase >= PHASE_END:
+            rate *= d["hp_guts_factor"]
+        return rate * horse.hp_sub_mult
     gap = velocity_ms - base_ms + params.num("Hp.SpeedGapParam1")
     rate = params.num("Hp.HpDecBase") * gap * gap \
         / params.num("Hp.SpeedGapParam1Pow")
