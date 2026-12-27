@@ -16,8 +16,8 @@ from .constants import (BASIS_DISTANCE_M, BASHIN_M, DISTANCE_TYPE_LIMITS,
                         ROTATION_LEFT, ROTATION_RIGHT, STYLE_NIGE,
                         STYLE_OIKOMI, STYLE_SASHI, STYLE_SENKO, OVERTAKE_GAP_MAX_M,
                         OVERTAKE_GAP_MIN_M, PERCENT, PHASE_BOUNDS, PHASE_END,
-                        SECTION_COUNT, START_FLOOR_AFTER_S, TICK_SECONDS,
-                        WISDOM_SECTION_DIVISOR)
+                        SECTION_COUNT, SQUARE_EXPONENT, START_FLOOR_AFTER_S,
+                        TICK_SECONDS, WISDOM_SECTION_DIVISOR)
 from .horse import HorseState
 from .rng import Rng
 
@@ -276,7 +276,8 @@ def _update_extra(params, horse):
         return
     eff_speed = mech_speed
     if "extra_power" in horse.green_fixes:
-        eff_speed += horse.mech_stat("power") ** 2 / params.num(
+        eff_speed += horse.mech_stat("power") ** SQUARE_EXPONENT \
+            / params.num(
             "ExtraTargetSpeed.ExtraPowerAdjustCoef")
     frac = (eff_speed - start_param) / max(
         1.0, params.num("ExtraTargetSpeed.ExtraTargetSpeedMaxParam")

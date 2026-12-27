@@ -122,6 +122,7 @@ BASHIN_M = 2.5
 BASIS_DISTANCE_M = 400
 
 HALF = 2.0  # [定义] 半程/中点
+SQUARE_EXPONENT = 2  # [定义] 平方指数（全开力量解放推断式 mech_power^2）
 QUARTER = 4.0  # [定义] 四分之一
 # 技能冷却 [实物] float_cooldown_time/10000 秒，缺失/0 按 500s
 # （lens 范式）；缩放距离 paramdefine Skill.CoolDownTimeDivideDistance
