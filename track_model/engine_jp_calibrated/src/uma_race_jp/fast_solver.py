@@ -1865,6 +1865,8 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
         "seed": seed, "params_version": tpl.params_version,
         "enable_compete_fight": enable_compete_fight,
         "enable_extra": enable_extra, "enable_slope": enable_slope,
+        # fast 路径未接入绿修复，恒空集（与基础 simulate 默认一致）
+        "green_fixes": [],
         "results": [{"order": rank, "name": specs[h].name,
                      "finish_time_s": float(F[h, 23]),
                      "hp_left": float(F[h, 4]),
