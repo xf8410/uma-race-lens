@@ -2157,7 +2157,10 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
     ev_time = np.empty(MAX_EVENTS, dtype=np.float64)
     ev_pos = np.empty(MAX_EVENTS, dtype=np.float64)
     ev_boost = np.zeros(MAX_EVENTS, dtype=np.float64)
-    ev_payload = np.empty((MAX_EVENTS, 4), dtype=np.float64)
+    # payload 只在积蓄/耐力开时写，关时给最小数组省分配
+    ev_payload = np.empty((MAX_EVENTS, 4), dtype=np.float64) \
+        if (enable_conserve_power or enable_stamina_limit) \
+        else np.empty((1, 4), dtype=np.float64)
     wiz_count = np.zeros(n, dtype=np.int64)
     wiz_total = np.zeros(n, dtype=np.float64)
     ev_n, overflow = _kernel(
