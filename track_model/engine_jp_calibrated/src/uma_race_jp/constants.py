@@ -97,7 +97,10 @@ FINISH_EPS_M = 1e-6
 SKILL_BRANCHES = (1, 2, 3)
 SKILL_EFFECT_SLOTS = (1, 2, 3)
 TARGET_SELF = 1
-TARGET_STYLE_MASK = 18
+TARGET_STYLE_ID = 18
+TARGET_STYLE_MASK = TARGET_STYLE_ID  # 兼容旧引用，target_value 实为单个跑法编号
+TARGET_AHEAD = 9   # [实证] 前方最近 target_value 匹（含队友占名额，队友免疫）
+TARGET_BEHIND = 10  # [实证] 后方最近 target_value 匹（含队友占名额，队友免疫）
 # ---- 距离分类上限 [实物] master：短/英/中/长
 DISTANCE_TYPE_LIMITS = ((1400, 1), (1800, 2), (2400, 3))
 DISTANCE_TYPE_LONG = 4
