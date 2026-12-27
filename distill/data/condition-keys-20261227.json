@@ -1,0 +1,95 @@
+{
+ "format": "uma-distilled/1",
+ "meta": {
+  "name": "condition-keys-20261227",
+  "mechanism_version": "jp-sim main 217ec39 / lens main 5b3ef88",
+  "switches": "实证组默认开(change_order_sign/slope_keys/counters/spatial_keys/course_meta)，候选组默认关",
+  "sample_source": "1000局真实包200场stride5子集，同种子配对，基准=现默认空集",
+  "note": "候选未定版，CI待补；全量1000场复跑后更新",
+  "rows_included": false
+ },
+ "sample": {
+  "n": 200,
+  "stride": 5
+ },
+ "modes": {
+  "base": {
+   "n": 200,
+   "winner_time_err_median": 0.7297,
+   "finish_mae_mean": 1.5184,
+   "spearman_median": 0.6333,
+   "winner_match": 90,
+   "skill_ev_precision": 0.8958,
+   "skill_ev_recall": 0.7296,
+   "sim_ev_total": 68594,
+   "real_ev_total": 81709,
+   "ms_per_race": 9122.0,
+   "unknown_keys_count": 52
+  },
+  "sign": {
+   "n": 200,
+   "winner_time_err_median": 0.6886,
+   "finish_mae_mean": 1.4773,
+   "spearman_median": 0.65,
+   "winner_match": 97,
+   "skill_ev_precision": 0.8907,
+   "skill_ev_recall": 0.754,
+   "sim_ev_total": 71178,
+   "real_ev_total": 81709,
+   "ms_per_race": 8547.6,
+   "paired_mae_diff_mean": -0.0411,
+   "paired_improved": 143,
+   "paired_worsened": 57,
+   "unknown_keys_count": 52
+  },
+  "sign_behind": {
+   "n": 200,
+   "winner_time_err_median": 0.6886,
+   "finish_mae_mean": 1.4772,
+   "spearman_median": 0.65,
+   "winner_match": 97,
+   "skill_ev_precision": 0.8904,
+   "skill_ev_recall": 0.7541,
+   "sim_ev_total": 71218,
+   "real_ev_total": 81709,
+   "ms_per_race": 8750.7,
+   "paired_mae_diff_mean": -0.0412,
+   "paired_improved": 143,
+   "paired_worsened": 57,
+   "unknown_keys_count": 51
+  },
+  "default": {
+   "n": 200,
+   "winner_time_err_median": 0.6425,
+   "finish_mae_mean": 1.4323,
+   "spearman_median": 0.65,
+   "winner_match": 97,
+   "skill_ev_precision": 0.8907,
+   "skill_ev_recall": 0.7801,
+   "sim_ev_total": 73651,
+   "real_ev_total": 81709,
+   "ms_per_race": 13472.1,
+   "paired_mae_diff_mean": -0.0862,
+   "paired_improved": 165,
+   "paired_worsened": 35,
+   "unknown_keys_count": 30
+  },
+  "all": {
+   "n": 200,
+   "winner_time_err_median": 0.5862,
+   "finish_mae_mean": 1.4131,
+   "spearman_median": 0.6333,
+   "winner_match": 101,
+   "skill_ev_precision": 0.8906,
+   "skill_ev_recall": 0.7827,
+   "sim_ev_total": 75389,
+   "real_ev_total": 81709,
+   "ms_per_race": 14071.1,
+   "paired_mae_diff_mean": -0.1053,
+   "paired_improved": 166,
+   "paired_worsened": 34,
+   "unknown_keys_count": 13
+  }
+ },
+ "sha256": "1968ce293ccaa23f06d05f880fa0340d57da99a8906953cd6babef6abfa8adda"
+}
