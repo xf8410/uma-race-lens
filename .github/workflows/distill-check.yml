@@ -1,0 +1,25 @@
+name: distill-check
+# 口径（2026-12-27 用户定）：跑局不在工作流里，工作流只跑蒸馏后的数据。
+# 本工作流只校验/汇总 distill/data/*.json 聚合指标，不跑任何比赛、
+# 不拉私有样本。跑局/消融在云电脑本地，蒸馏后同步进来。
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "distill/**"
+      - "tools/distill/**"
+      - ".github/workflows/distill-check.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            distill
+            tools/distill
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验蒸馏数据并汇总
+        run: python3 tools/distill/validate_distilled.py distill/data
