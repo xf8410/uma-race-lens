@@ -25,10 +25,11 @@ except ImportError:
         raise
     fast_solver = None
 
-# 默认口径（贤さ突破+绿候选子集候选默认开，2026-12-27 接入 fast）；
-# 关贤さ+绿空集复现旧哈希 e644462a…1777be（见等价测试 off 对照）
-GOLDEN_SHA256 = ("2ff7224a542da2ba85defa8887dfb55d6870f617446401ded613f"
-                 "2cd5c5b9ba4")
+# 默认口径（贤さ+绿候选子集+SK 两段式+type8 新候选默认开，
+# 2026-12-27 接入 fast；type10 默认关）；
+# 关贤さ+绿空集+SK/type8 关复现旧哈希 e644462a…1777be
+GOLDEN_SHA256 = ("1228479994f6f06e56bab961c6486fd3ccbba1f4ec87dd69463d65c1b"
+                 "0ce0965")
 GOLDEN_SHA256_OFF = ("e644462a456a9d237e71e869424a0cb95c0308dd7ad352a2685c"
                      "21cffe0177be")
 
@@ -66,20 +67,16 @@ class FastSolverEquivalenceTest(unittest.TestCase):
 
     def test_full_json_equality_and_template_hit(self):
         # 默认口径：fast 与实验求解器（积蓄/耐力/变道关、坡度开、
-        # 贤さ+绿候选子集默认开）逐场对账
+        # 贤さ+绿候选子集+SK+type8 新候选默认开、type10 关）逐场对账
         fast_solver._clear_template_cache()
         for seed in (0, 1):
             sp_py = make_specs(self.some)
             for s in sp_py:
                 s.wisdom = 1700
             sp_fast = copy.deepcopy(sp_py)
-            # fast 未接入条件键新组（仅同步 change_order 符号），
-            # 等价对照把实验求解器条件键收窄到符号组
             r_py = exp_simulate(self.params, self.courses[10606], sp_py,
                                 seed=seed, skill_table=self.skills,
-                                enable_slope=True,
-                                condition_keys=frozenset(
-                                    {"change_order_sign"}))
+                                enable_slope=True)
             r_fast = fast_solver.simulate_fast(
                 self.params, self.courses[10606], sp_fast, seed=seed,
                 skill_table=self.skills, enable_slope=True)
@@ -87,7 +84,9 @@ class FastSolverEquivalenceTest(unittest.TestCase):
                     "skills_fired", "passive_skills", "max_velocity",
                     "spurt_start_m", "extra_active", "compete_fight_count",
                     "wiz_limit_break_count", "wiz_limit_break_boost_total",
-                    "wiz_limit_break_input")
+                    "wiz_limit_break_input", "compete_bs_count",
+                    "compete_bs_sk_suppressed_checks", "secure_lead_count",
+                    "stamina_keep_count")
             self.assertEqual(
                 [{k: x[k] for k in keys} for x in r_py["results"]],
                 [{k: x[k] for k in keys} for x in r_fast["results"]],
@@ -98,18 +97,21 @@ class FastSolverEquivalenceTest(unittest.TestCase):
             self.assertEqual(r_fast["green_fixes"],
                              sorted(r_py["green_fixes"]))
             self.assertTrue(r_fast["enable_wiz_limit_break"])
+            self.assertTrue(r_fast["enable_stamina_keep"])
+            self.assertEqual(r_fast["compete_before_spurt_formula"], "new")
+            self.assertFalse(r_fast["enable_secure_lead"])
             self.assertEqual([s.oonige for s in sp_py],
                              [s.oonige for s in sp_fast])
             # 关贤さ+绿空集：与基础 simulate 对账（旧口径复现）
             r_base = simulate(self.params, self.courses[10606],
                               make_specs(self.some), seed=seed,
-                              skill_table=self.skills, enable_slope=True,
-                              condition_keys=frozenset(
-                                  {"change_order_sign"}))
+                              skill_table=self.skills, enable_slope=True)
             r_off = fast_solver.simulate_fast(
                 self.params, self.courses[10606], make_specs(self.some),
                 seed=seed, skill_table=self.skills, enable_slope=True,
-                enable_wiz_limit_break=False, green_fixes=frozenset())
+                enable_wiz_limit_break=False, green_fixes=frozenset(),
+                enable_stamina_keep=False,
+                enable_compete_before_spurt=False)
             self.assertEqual(
                 [(x["name"], x["finish_time_s"], x["hp_left"],
                   x["skills_fired"]) for x in r_base["results"]],

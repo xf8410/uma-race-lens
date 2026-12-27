@@ -19,6 +19,9 @@ mixed_green/ground_separate 在 setup 层生效，extra_power 在 kernel 全开
 段生效）；贤さ增幅按分支×阶段在模板预计算（入参智力开赛恒定），
 kernel 发动时对正值 27/22 效果乘 (1+boost)，与 skills.check_and_fire
 同式。积蓄/耐力/变道仍只在实验求解器，fast 不含（明示不一致面）。
+2026-12-27 接入 StaminaKeep 两段式 + 取位 type8 新公式（候选默认
+开）与领先 type10 新候选（默认关），开关/公式与实验求解器同名
+同默认，逐场对账见 FAST-SK-COMPETE-20261227.md。
 """
 import math
 from collections import OrderedDict
@@ -26,8 +29,10 @@ from collections import OrderedDict
 import numpy as np
 from numba import njit
 
-from . import (physics, skills as skill_layer, slope as slope_mod, spurt,
-               temptation, wiz_limit_break as wiz_mod)
+from . import (compete_before_spurt as cbs_mod, physics,
+               secure_lead as sl_mod, skills as skill_layer,
+               slope as slope_mod, spurt, temptation,
+               wiz_limit_break as wiz_mod)
 from .constants import (APTITUDE_SPEED, APTITUDE_STYLE_WIZ,
                         BASIS_DISTANCE_M, BASHIN_M, DISTANCE_TYPE_LIMITS,
                         DISTANCE_TYPE_LONG, EPS, GROUND_DIRT, GROUND_TURF,
@@ -35,6 +40,13 @@ from .constants import (APTITUDE_SPEED, APTITUDE_STYLE_WIZ,
                         PERCENT, PHASE_BOUNDS, PHASE_END, PHASE_LAST_INDEX,
                         QUARTER, RANDOM_ZONE_M, ROTATION_LEFT,
                         ROTATION_RIGHT, SECTION_COUNT,
+                        COMPETE_BS_FAR_PROBABILITY,
+                        COMPETE_BS_NEAR_PROBABILITY,
+                        SECURE_LEAD_GATE_POINTS,
+                        STAMINA_KEEP_COEF_CANDIDATE,
+                        STAMINA_KEEP_NOTICE_HIGH_WIZ,
+                        STAMINA_KEEP_NOTICE_LOW_WIZ,
+                        STAMINA_KEEP_WIZ_THRESHOLD,
                         TEMPTATION_VAL_DIVISOR, TICK_SECONDS,
                         WISDOM_LOG_COEF)
 from .horse import HorseState
@@ -129,12 +141,45 @@ _PARAM_KEYS = [
     "LastSpurtTargetSpeedGutsCoef1", "LastSpurtTargetSpeedGutsPow",
     "LastSpurtTargetSpeedGutsCoef2", "lastSpurtBaseTargetSpeedAddCoef",
     "baseTargetSpeedCoef", "AccelPowCoefSqrt", "addSpeedParamCoef",
+    # 87+ SK/type8/type10（2026-12-27 接入）
+    "Hp.SpeedGapParam1", "Hp.HpDecBase", "Hp.SpeedGapParam1Pow",
+    "Hp.HpGutsCoef", "Hp.HpGutsCoefSqrt",                       # 87-91
+    "CompeteBeforeSpurt.CompeteBeforeSpurtStartSection",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtEndSection",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtCheckIntervalSec",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtActiveSec",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtCoolDownSec",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtNearDistanceForward",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtNearDistanceBackward",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtCoefOfNearCharaNumCoef",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtStaminaKeepCheckNoticePerCoef",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtStaminaKeepWizDivisor",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtStaminaKeepWizExponent",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtStaminaKeepRandomRangeMin",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtStaminaKeepRandomRangeMax",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtSpeedUpCoef",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtSpeedUpPowDivisor",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtSpeedUpPowExponent",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtSpeedUpPowCoef",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtSpeedUpGutsDivisor",
+    "CompeteBeforeSpurt.CompeteBeforeSpurtSpeedUpGutsExponent",  # 92-110
+    "SecureLead.SecureLeadStartSection",
+    "SecureLead.SecureLeadEndSection",
+    "SecureLead.SecureLeadCheckIntervalSec",
+    "SecureLead.SecureLeadActiveSec",
+    "SecureLead.SecureLeadCoolDownSec",
+    "SecureLead.SecureLeadPerCoef",
+    "SecureLead.SecureLeadSpeedUpCoef",
+    "SecureLead.SecureLeadSpeedUpGutsDivisor",
+    "SecureLead.SecureLeadSpeedUpGutsExponent",                 # 111-119
 ]
 _OPS = {">=": 0, "<=": 1, "==": 2, "!=": 3, ">": 4, "<": 5}
 # term kind: 0 ctx / 1 unknown / 2 random zone / 3 full_speed / 4 const /
 # 5 detail 集合
 _PURPOSES = ["section_random", "temptation_style", "temptation_end",
-             "pk_pace", "down_slope_mode", "spurt_pick"]
+             "pk_pace", "down_slope_mode", "spurt_pick",
+             "stamina_keep_notice", "compete_bs_roll",
+             "compete_bs_stamina_keep", "secure_lead_roll"]
 _PURPOSE_BYTES = np.zeros((len(_PURPOSES), 24), dtype=np.uint8)
 _PURPOSE_LEN = np.zeros(len(_PURPOSES), dtype=np.int64)
 for _i, _p in enumerate(_PURPOSES):
@@ -409,6 +454,432 @@ def _front_blocker(h, cand_s, cand_e, cand, F, B, P):
     return best, best_gap
 
 
+@njit(cache=False, inline='never')
+def _sk_update(seed, h, n, section, tick, time_s, distance_m, base_ms,
+               P, F, I, B, D, sl_base, ev_type, ev_horse, ev_skill,
+               ev_branch, ev_time, ev_pos, ev_f, ev_i, ev_n, overflow,
+               purpose_bytes,
+               purpose_len, enable_sk, sk_coef, enable_t8, t8_new,
+               enable_t10, t10_new):
+    # StaminaKeep 两段式（stamina_keep.update 镜像）
+    if enable_sk:
+        healed = I[h, 16] > I[h, 20]
+        I[h, 20] = I[h, 16]
+        if B[h, 9] and healed:
+            B[h, 9] = False
+            if ev_n < ev_type.shape[0]:
+                ev_type[ev_n] = 5; ev_horse[ev_n] = h
+                ev_skill[ev_n] = 0; ev_branch[ev_n] = 0
+                ev_time[ev_n] = time_s; ev_pos[ev_n] = F[h, 0]
+                ev_n += 1
+            else:
+                overflow = True
+            if P[92] <= section <= P[93]:
+                I[h, 19] = tick
+        if not B[h, 9] and section >= P[92]:
+            if I[h, 19] < 0:
+                I[h, 19] = tick
+            if section <= P[93] and tick >= I[h, 19]:
+                I[h, 19] = tick + 31
+                I[h, 18] += 1
+                if not B[h, 10]:
+                    pos = F[h, 0]
+                    remain = distance_m - pos
+                    if remain < 0.0:
+                        remain = 0.0
+                    split_m = 2.0 / 3.0 * distance_m
+                    mid_end = pos + remain
+                    if mid_end > split_m:
+                        mid_end = split_m
+                    mid_m = mid_end - pos
+                    if mid_m < 0.0:
+                        mid_m = 0.0
+                    end_m = remain - mid_m
+                    mid_v = base_ms * D[h, 2]
+                    end_v = D[h, 41]
+                    need = 0.0
+                    if mid_m > 0.0:
+                        gap = mid_v - base_ms + P[87]
+                        rate = P[88] * gap * gap / P[89]
+                        need += mid_m * (rate * F[h, 6]) / mid_v
+                    if end_m > 0.0:
+                        gap = end_v - base_ms + P[87]
+                        rate = P[88] * gap * gap / P[89]
+                        guts = D[h, 31]
+                        if guts < 1.0:
+                            guts = 1.0
+                        rate *= 1.0 + P[90] / np.sqrt(
+                            P[91] * guts)
+                        need += end_m * (rate * F[h, 6]) / end_v
+                    q = F[h, 4] / need if need > 0.0 else 1e308
+                    if q < sk_coef:
+                        prob = P[142] if D[h, 32] < P[141] \
+                            else P[143]
+                        if _sha_random(seed, h, 6, tick,
+                                       purpose_bytes,
+                                       purpose_len) < prob:
+                            B[h, 9] = True
+                            I[h, 17] += 1
+                            if ev_n < ev_type.shape[0]:
+                                ev_type[ev_n] = 4
+                                ev_horse[ev_n] = h
+                                ev_skill[ev_n] = 0
+                                ev_branch[ev_n] = 0
+                                ev_time[ev_n] = time_s
+                                ev_pos[ev_n] = F[h, 0]
+                                ev_f[ev_n, 0] = q
+                                ev_f[ev_n, 1] = sk_coef
+                                ev_f[ev_n, 2] = prob
+                                ev_i[ev_n, 0] = section
+                                ev_n += 1
+                            else:
+                                overflow = True
+    return ev_n, overflow
+
+
+@njit(cache=False, inline='never')
+def _t8_update(seed, h, n, section, tick, time_s, distance_m, base_ms,
+               P, F, I, B, D, sl_base, ev_type, ev_horse, ev_skill,
+               ev_branch, ev_time, ev_pos, ev_f, ev_i, ev_n, overflow,
+               purpose_bytes,
+               purpose_len, enable_sk, sk_coef, enable_t8, t8_new,
+               enable_t10, t10_new):
+    # 取位 type8（compete_before_spurt.update 镜像）
+    if enable_t8:
+        if t8_new:
+            if B[h, 10] and tick >= I[h, 23]:
+                B[h, 10] = False
+            if P[92] <= section <= P[93]:
+                if I[h, 22] < 0:
+                    I[h, 22] = tick
+                if tick >= I[h, 22]:
+                    # 网格推进算术式：while 版触发本机 numba
+                    # LLVM __udivti3 段错误（2026-12-27 实测）
+                    I[h, 22] += (int((tick - I[h, 22]) / 31.0) + 1) * 31
+                    if tick >= I[h, 24]:
+                        if B[h, 9]:
+                            I[h, 25] += 1
+                        else:
+                            near = 0
+                            same = 0
+                            top_pos = F[h, 0]
+                            for o in range(n):
+                                if F[o, 0] > top_pos:
+                                    top_pos = F[o, 0]
+                                if o == h or B[o, 0]:
+                                    continue
+                                delta = F[o, 0] - F[h, 0]
+                                if -P[98] <= delta <= P[97]:
+                                    near += 1
+                                    if I[o, 1] == I[h, 1]:
+                                        same += 1
+                            gap_top = top_pos - F[h, 0]
+                            far = gap_top > D[h, 46]
+                            if far:
+                                prob = P[120]
+                            else:
+                                ni = near if near < 5 else 5
+                                prob = P[121 + ni]
+                            if prob > 0.0 and _sha_random(
+                                    seed, h, 7, tick,
+                                    purpose_bytes,
+                                    purpose_len) < prob:
+                                I[h, 23] = tick + 31
+                                I[h, 24] = tick + 46
+                                B[h, 10] = True
+                                I[h, 21] += 1
+                                power = D[h, 30]
+                                if power < 1.0:
+                                    power = 1.0
+                                guts = D[h, 31]
+                                if guts < 1.0:
+                                    guts = 1.0
+                                bonus = P[105] * (
+                                    (power / P[106]) ** P[107]
+                                    * P[108]
+                                    + (guts / P[109]) ** P[110]) \
+                                    * D[h, 47]
+                                F[h, 25] = bonus
+                                nv = F[h, 4] - D[h, 48]
+                                F[h, 4] = nv if nv > 0.0 else 0.0
+                                if ev_n < ev_type.shape[0]:
+                                    ev_type[ev_n] = 6
+                                    ev_horse[ev_n] = h
+                                    ev_time[ev_n] = time_s
+                                    ev_pos[ev_n] = F[h, 0]
+                                    ev_f[ev_n, 0] = bonus
+                                    ev_f[ev_n, 1] = D[h, 48]
+                                    ev_f[ev_n, 2] = prob
+                                    ev_f[ev_n, 3] = gap_top
+                                    rem = distance_m - F[h, 0]
+                                    if rem < 1e-9:
+                                        rem = 1e-9
+                                    ev_f[ev_n, 4] = F[h, 4] / rem
+                                    ev_i[ev_n, 0] = section
+                                    ev_i[ev_n, 1] = near
+                                    ev_i[ev_n, 2] = same
+                                    ev_i[ev_n, 3] = 1 if far else 2
+                                    ev_n += 1
+                                else:
+                                    overflow = True
+        else:
+            if B[h, 10] and time_s >= F[h, 28] - 1e-9:
+                B[h, 10] = False
+            if P[92] <= section <= P[93] \
+                    and time_s >= F[h, 27] - 1e-9:
+                F[h, 27] = time_s + P[94]
+                if not B[h, 9]:
+                    near = 0
+                    same = 0
+                    top_pos = F[h, 0]
+                    for o in range(n):
+                        if F[o, 0] > top_pos:
+                            top_pos = F[o, 0]
+                        if o == h or B[o, 0]:
+                            continue
+                        delta = F[o, 0] - F[h, 0]
+                        if -P[98] <= delta <= P[97]:
+                            near += 1
+                            if I[o, 1] == I[h, 1]:
+                                same += 1
+                    gap_top = top_pos - F[h, 0]
+                    far = gap_top > D[h, 46]
+                    if far or near > 0:
+                        wiz = D[h, 32]
+                        if wiz < 1.0:
+                            wiz = 1.0
+                        scale = (wiz / P[101]) ** P[102]
+                        roll = P[103] + (P[104] - P[103]) \
+                            * _sha_random(seed, h, 8, tick,
+                                          purpose_bytes,
+                                          purpose_len)
+                        threshold = P[100] * scale * roll
+                        hp_ok = True
+                        if F[h, 5] > 0.0:
+                            hp_ok = F[h, 4] / F[h, 5] * 100.0 \
+                                >= threshold
+                        prob = P[99] / 1000.0
+                        if prob > 1.0:
+                            prob = 1.0
+                        if hp_ok and _sha_random(
+                                seed, h, 7, tick, purpose_bytes,
+                                purpose_len) < prob:
+                            F[h, 28] = time_s + P[95]
+                            F[h, 27] = time_s + P[95] + P[96]
+                            B[h, 10] = True
+                            I[h, 21] += 1
+                            power = D[h, 30]
+                            if power < 1.0:
+                                power = 1.0
+                            guts = D[h, 31]
+                            if guts < 1.0:
+                                guts = 1.0
+                            bonus = P[105] * (
+                                (power / P[106]) ** P[107] * P[108]
+                                + (guts / P[109]) ** P[110]) \
+                                * D[h, 47]
+                            F[h, 25] = bonus
+                            nv = F[h, 4] - D[h, 48]
+                            F[h, 4] = nv if nv > 0.0 else 0.0
+                            if ev_n < ev_type.shape[0]:
+                                ev_type[ev_n] = 6
+                                ev_horse[ev_n] = h
+                                ev_time[ev_n] = time_s
+                                ev_pos[ev_n] = F[h, 0]
+                                ev_f[ev_n, 0] = bonus
+                                ev_f[ev_n, 1] = D[h, 48]
+                                ev_f[ev_n, 2] = prob
+                                ev_f[ev_n, 3] = gap_top
+                                rem = distance_m - F[h, 0]
+                                if rem < 1e-9:
+                                    rem = 1e-9
+                                ev_f[ev_n, 4] = F[h, 4] / rem
+                                ev_i[ev_n, 0] = section
+                                ev_i[ev_n, 1] = near
+                                ev_i[ev_n, 2] = same
+                                ev_i[ev_n, 3] = 0
+                                ev_n += 1
+                            else:
+                                overflow = True
+    return ev_n, overflow
+
+
+@njit(cache=False, inline='never')
+def _t10_update(seed, h, n, section, tick, time_s, distance_m, base_ms,
+               P, F, I, B, D, sl_base, ev_type, ev_horse, ev_skill,
+               ev_branch, ev_time, ev_pos, ev_f, ev_i, ev_n, overflow,
+               purpose_bytes,
+               purpose_len, enable_sk, sk_coef, enable_t8, t8_new,
+               enable_t10, t10_new):
+    # 领先确保 type10（secure_lead.update 镜像）
+    if enable_t10:
+        if t10_new:
+            if B[h, 11] and tick >= I[h, 28]:
+                B[h, 11] = False
+            if P[111] <= section <= P[112]:
+                if I[h, 27] < 0:
+                    I[h, 27] = tick
+                if tick >= I[h, 27]:
+                    I[h, 27] += (int((tick - I[h, 27]) / 31.0) + 1) * 31
+                    if tick >= I[h, 29]:
+                        best_ratio = -1.0
+                        best_gap = 0.0
+                        for o in range(n):
+                            if o == h or B[o, 0]:
+                                continue
+                            base = sl_base[h, o]
+                            if base <= 0.0:
+                                continue
+                            gap = F[h, 0] - F[o, 0]
+                            if gap < 0.0:
+                                gap = -gap
+                            ratio = gap / base
+                            if best_ratio < 0.0 \
+                                    or ratio < best_ratio:
+                                best_ratio = ratio
+                                best_gap = gap
+                        if best_ratio >= 0.0:
+                            prob = P[140]
+                            if best_ratio <= P[127]:
+                                prob = P[128]
+                            else:
+                                for gi in range(6):
+                                    x0 = P[127 + gi * 2]
+                                    y0 = P[128 + gi * 2]
+                                    x1 = P[129 + gi * 2]
+                                    y1 = P[130 + gi * 2]
+                                    if best_ratio <= x1:
+                                        prob = y0 + (y1 - y0) \
+                                            * (best_ratio - x0) \
+                                            / (x1 - x0)
+                                        break
+                            if prob > 0.0 and _sha_random(
+                                    seed, h, 9, tick,
+                                    purpose_bytes,
+                                    purpose_len) < prob:
+                                I[h, 28] = tick + 31
+                                I[h, 29] = tick + 46
+                                B[h, 11] = True
+                                I[h, 26] += 1
+                                guts = D[h, 31]
+                                if guts < 1.0:
+                                    guts = 1.0
+                                bonus = P[117] * (
+                                    guts / P[118]) ** P[119] \
+                                    * D[h, 49]
+                                F[h, 26] = bonus
+                                nv = F[h, 4] - D[h, 50]
+                                F[h, 4] = nv if nv > 0.0 else 0.0
+                                top_pos = F[h, 0]
+                                for o in range(n):
+                                    if F[o, 0] > top_pos:
+                                        top_pos = F[o, 0]
+                                if ev_n < ev_type.shape[0]:
+                                    ev_type[ev_n] = 7
+                                    ev_horse[ev_n] = h
+                                    ev_time[ev_n] = time_s
+                                    ev_pos[ev_n] = F[h, 0]
+                                    ev_f[ev_n, 0] = bonus
+                                    ev_f[ev_n, 1] = D[h, 50]
+                                    ev_f[ev_n, 2] = prob
+                                    ev_f[ev_n, 3] = top_pos \
+                                        - F[h, 0]
+                                    ev_f[ev_n, 4] = best_gap
+                                    ev_f[ev_n, 5] = best_ratio
+                                    ev_i[ev_n, 0] = section
+                                    ev_i[ev_n, 3] = 1
+                                    ev_i[ev_n, 1] = 1 if B[h, 9] else 0
+                                    ev_n += 1
+                                else:
+                                    overflow = True
+        else:
+            if B[h, 11] and time_s >= F[h, 30] - 1e-9:
+                B[h, 11] = False
+            if P[111] <= section <= P[112] \
+                    and time_s >= F[h, 29] - 1e-9:
+                F[h, 29] = time_s + P[113]
+                best_gap = -1.0
+                for o in range(n):
+                    if o == h or B[o, 0]:
+                        continue
+                    gap = F[h, 0] - F[o, 0]
+                    if gap <= 0.0:
+                        continue
+                    base = sl_base[h, o]
+                    if base <= 0.0:
+                        continue
+                    threshold = base + P[144] * (
+                        distance_m + P[145])
+                    if gap < threshold and (
+                            best_gap < 0.0 or gap < best_gap):
+                        best_gap = gap
+                prob = P[116] / 100.0
+                if prob > 1.0:
+                    prob = 1.0
+                if best_gap >= 0.0 and _sha_random(
+                        seed, h, 9, tick, purpose_bytes,
+                        purpose_len) < prob:
+                    F[h, 30] = time_s + P[114]
+                    F[h, 29] = time_s + P[114] + P[115]
+                    B[h, 11] = True
+                    I[h, 26] += 1
+                    guts = D[h, 31]
+                    if guts < 1.0:
+                        guts = 1.0
+                    bonus = P[117] * (guts / P[118]) ** P[119] \
+                        * D[h, 49]
+                    F[h, 26] = bonus
+                    nv = F[h, 4] - D[h, 50]
+                    F[h, 4] = nv if nv > 0.0 else 0.0
+                    top_pos = F[h, 0]
+                    for o in range(n):
+                        if F[o, 0] > top_pos:
+                            top_pos = F[o, 0]
+                    if ev_n < ev_type.shape[0]:
+                        ev_type[ev_n] = 7
+                        ev_horse[ev_n] = h
+                        ev_time[ev_n] = time_s
+                        ev_pos[ev_n] = F[h, 0]
+                        ev_f[ev_n, 0] = bonus
+                        ev_f[ev_n, 1] = D[h, 50]
+                        ev_f[ev_n, 2] = prob
+                        ev_f[ev_n, 3] = top_pos - F[h, 0]
+                        ev_f[ev_n, 4] = best_gap
+                        ev_f[ev_n, 5] = -1.0
+                        ev_i[ev_n, 0] = section
+                        ev_i[ev_n, 3] = 0
+                        ev_i[ev_n, 1] = 1 if B[h, 9] else 0
+                        ev_n += 1
+                    else:
+                        overflow = True
+    return ev_n, overflow
+
+
+@njit(cache=False, inline='never')
+def _sk_t8_t10(seed, h, n, section, tick, time_s, distance_m, base_ms,
+               P, F, I, B, D, sl_base, ev_type, ev_horse, ev_skill,
+               ev_branch, ev_time, ev_pos, ev_f, ev_i, ev_n, overflow,
+               purpose_bytes,
+               purpose_len, enable_sk, sk_coef, enable_t8, t8_new,
+               enable_t10, t10_new):
+    ev_n, overflow = _sk_update(
+        seed, h, n, section, tick, time_s, distance_m, base_ms, P, F, I,
+        B, D, sl_base, ev_type, ev_horse, ev_skill, ev_branch, ev_time,
+        ev_pos, ev_f, ev_i, ev_n, overflow, purpose_bytes, purpose_len,
+        enable_sk, sk_coef, enable_t8, t8_new, enable_t10, t10_new)
+    ev_n, overflow = _t8_update(
+        seed, h, n, section, tick, time_s, distance_m, base_ms, P, F, I,
+        B, D, sl_base, ev_type, ev_horse, ev_skill, ev_branch, ev_time,
+        ev_pos, ev_f, ev_i, ev_n, overflow, purpose_bytes, purpose_len,
+        enable_sk, sk_coef, enable_t8, t8_new, enable_t10, t10_new)
+    ev_n, overflow = _t10_update(
+        seed, h, n, section, tick, time_s, distance_m, base_ms, P, F, I,
+        B, D, sl_base, ev_type, ev_horse, ev_skill, ev_branch, ev_time,
+        ev_pos, ev_f, ev_i, ev_n, overflow, purpose_bytes, purpose_len,
+        enable_sk, sk_coef, enable_t8, t8_new, enable_t10, t10_new)
+    return ev_n, overflow
+
+
 @njit(cache=True)
 def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
             iv_corner_no, slopes, cand, cand_off, plan_off,
@@ -421,9 +892,11 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
             skill_mask, pre_latched, cooldown_until, unknown_flags,
             fired_by_phase, eff_kind, eff_value, eff_until, eff_count,
             ev_type, ev_horse, ev_skill, ev_branch, ev_time, ev_pos, ev_boost,
+            ev_f, ev_i, sl_base,
             b_boost, e_boostable, wiz_count, wiz_total,
             purpose_bytes, purpose_len, enable_compete, enable_extra,
-            enable_slope, enable_extra_power, wiz_apt_order):
+            enable_slope, enable_extra_power, wiz_apt_order,
+            enable_sk, sk_coef, enable_t8, t8_new, enable_t10, t10_new):
     n = F.shape[0]
     distance_m = G[0]
     base_ms = G[1]
@@ -994,6 +1467,13 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                     else:
                         overflow = True
                     cur_skill = b_skill_idx[bi]
+            ev_n, overflow = _sk_t8_t10(
+                seed, h, n, section, tick, time_s, distance_m, base_ms,
+                P, F, I, B, D, sl_base, ev_type, ev_horse, ev_skill,
+                ev_branch, ev_time, ev_pos, ev_f, ev_i, ev_n, overflow,
+                purpose_bytes,
+                purpose_len, enable_sk, sk_coef, enable_t8, t8_new,
+                enable_t10, t10_new)
             move_dt = tick_s
             remain_dt = time_s - F[h, 7]
             if remain_dt < move_dt:
@@ -1109,6 +1589,10 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
             if enable_compete and B[h, 5]:
                 speed_bonus += D[h, 39]
                 accel_bonus += D[h, 40]
+            if enable_t8 and B[h, 10]:
+                speed_bonus += F[h, 25]
+            if enable_t10 and B[h, 11]:
+                speed_bonus += F[h, 26]
             if enable_slope and (F[h, 12] != 0.0 or B[h, 4]):
                 if F[h, 12] > 0.0:
                     speed_bonus += -abs(F[h, 12]) * P[47] \
@@ -1230,6 +1714,16 @@ def _params_array(params):
     set1 = params.get("Skill.BehindNearParamArray.Array.0")
     vals[16] = float(set1["Distance"])
     vals[17] = float(set1["LaneDistance"])
+    # 120+ 候选经验常数（constants.py 单一事实源）
+    vals += [COMPETE_BS_FAR_PROBABILITY]                 # 120
+    vals += list(COMPETE_BS_NEAR_PROBABILITY)            # 121-126
+    for _x, _y in SECURE_LEAD_GATE_POINTS:               # 127-140
+        vals += [_x, _y]
+    vals += [STAMINA_KEEP_WIZ_THRESHOLD,
+             STAMINA_KEEP_NOTICE_LOW_WIZ,
+             STAMINA_KEEP_NOTICE_HIGH_WIZ]               # 141-143
+    vals += [params.num("SecureLead.SecureLeadSafetyLeadCoef"),
+             params.num("SecureLead.SecureLeadSafetyLeadAddend")]  # 144-145
     arr = np.array(vals, dtype=np.float64)
     _P_CACHE[id(params)] = (params, arr)
     return arr
@@ -1372,7 +1866,7 @@ class _Template:
         "start_delay_max", "tempt_start_per", "tempt_lo", "tempt_span",
         "lots", "lot_branches", "entries", "zone_branches", "nb",
         "b_boost", "e_boostable", "wiz_input", "green_fixes", "dyn_fallback",
-        "wiz_enabled", "wiz_mode", "wiz_alignment")
+        "wiz_enabled", "wiz_mode", "wiz_alignment", "sl_base")
 
 
 _TEMPLATE_CACHE = OrderedDict()
@@ -1463,10 +1957,10 @@ def _build_template(params, course, specs, skill_table, ground_condition,
         state._derived = _derived_constants(params, state, base_ms)
         horses.append(state)
     n = len(horses)
-    F = np.zeros((n, 25), dtype=np.float64)
-    I = np.zeros((n, 17), dtype=np.int64)
-    B = np.zeros((n, 9), dtype=np.bool_)
-    D = np.zeros((n, 46), dtype=np.float64)
+    F = np.zeros((n, 31), dtype=np.float64)
+    I = np.zeros((n, 30), dtype=np.int64)
+    B = np.zeros((n, 12), dtype=np.bool_)
+    D = np.zeros((n, 51), dtype=np.float64)
     S = np.zeros((n, 10), dtype=np.float64)
     for h, st in enumerate(horses):
         F[h, 1] = st.lane
@@ -1481,6 +1975,9 @@ def _build_template(params, course, specs, skill_table, ground_condition,
         I[h, 3] = st.spec.motivation
         I[h, 7] = -1
         I[h, 13] = st.succession_count
+        I[h, 19] = -1   # SK 下一检查 tick
+        I[h, 22] = -1   # type8 下一检查 tick（新公式）
+        I[h, 27] = -1   # type10 下一检查 tick（新公式）
         B[h, 7] = bool(skill_table and st.spec.skill_ids)
         d = st._derived
         D[h, 0] = d["min_speed"]
@@ -1517,6 +2014,25 @@ def _build_template(params, course, specs, skill_table, ground_condition,
         D[h, 43] = APTITUDE_SPEED[st.spec.distance_aptitude]
         D[h, 44] = physics.speed_stat_bonus(params, st)
         D[h, 45] = APTITUDE_STYLE_WIZ[st.spec.style_aptitude]
+        # SK/type8/type10 静态量（速度增量随动态属性在 kernel 算）
+        D[h, 46] = cbs_mod.far_from_top_threshold(params, st)
+        D[h, 47] = cbs_mod.style_coef(
+            params, "CompeteBeforeSpurtSpeedUpRunningStyleCoefArray", st)
+        D[h, 48] = params.num(
+            "CompeteBeforeSpurt.CompeteBeforeSpurtConsumeStaminaValue") \
+            * cbs_mod.distance_coef(params, distance_m) \
+            * cbs_mod.style_coef(
+                params,
+                "CompeteBeforeSpurtConsumeStaminaRunningStyleCoefArray",
+                st) * params.num(
+                    "CompeteBeforeSpurt.CompeteBeforeSpurtActiveSec")
+        D[h, 49] = sl_mod.style_coef(
+            params, "SecureLeadSpeedUpRunningStyleCoefArray", st)
+        D[h, 50] = params.num("SecureLead.SecureLeadConsumeStaminaValue") \
+            * sl_mod.distance_coef(params, distance_m) \
+            * sl_mod.style_coef(
+                params, "SecureLeadConsumeStaminaRunningStyleCoefArray",
+                st) * params.num("SecureLead.SecureLeadActiveSec")
         for j, style in enumerate((1, 2, 3, 4)):
             S[h, j * 2] = sum(1 for o in horses
                               if o is not st and o.spec.style == style)
@@ -1532,6 +2048,13 @@ def _build_template(params, course, specs, skill_table, ground_condition,
         cand += [o.index for o in horses if o is not st
                  and abs(o.lane - st.lane) <= lane_gap]
         cand_off.append(len(cand))
+    sl_base = np.zeros((n, n), dtype=np.float64)
+    for a, st in enumerate(horses):
+        for b, other in enumerate(horses):
+            base = sl_mod.safety_lead_base(
+                params, st.spec.style, st.spec.oonige,
+                other.spec.style, other.spec.oonige)
+            sl_base[a, b] = base if base else 0.0
     G = np.array([distance_m, base_ms, float(_ground_type(course)),
                   float(ground_condition),
                   float(_distance_type(distance_m)),
@@ -1840,6 +2363,7 @@ def _build_template(params, course, specs, skill_table, ground_condition,
                     seed_settle = True
     tpl.dyn_fallback = seed_settle or any(e[0] in (6, 10, 29)
                                           for e in effects)
+    tpl.sl_base = sl_base
     tpl.green_fixes = frozenset(green_fixes)
     tpl.wiz_enabled = bool(enable_wiz_limit_break)
     tpl.wiz_mode = wiz_limit_break_mode
@@ -1849,7 +2373,13 @@ def _build_template(params, course, specs, skill_table, ground_condition,
 
 def _run_template(tpl, params, course, specs, seed, skill_table,
                   ground_condition, season, track_id, weather,
-                  enable_compete_fight, enable_extra, enable_slope):
+                  enable_compete_fight, enable_extra, enable_slope,
+                  enable_stamina_keep=True,
+                  stamina_keep_coef=STAMINA_KEEP_COEF_CANDIDATE,
+                  enable_compete_before_spurt=True,
+                  compete_before_spurt_formula="new",
+                  enable_secure_lead=False,
+                  secure_lead_formula="new"):
     """模板命中路径：注入种子量 -> kernel -> 结果组装。"""
     rng = Rng(seed)
     n = tpl.n
@@ -1864,7 +2394,13 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
             enable_wiz_limit_break=tpl.wiz_enabled,
             wiz_limit_break_mode=tpl.wiz_mode,
             wiz_limit_break_alignment=tpl.wiz_alignment,
-            green_fixes=tpl.green_fixes)
+            green_fixes=tpl.green_fixes,
+            enable_stamina_keep=enable_stamina_keep,
+            stamina_keep_coef=stamina_keep_coef,
+            enable_compete_before_spurt=enable_compete_before_spurt,
+            compete_before_spurt_formula=compete_before_spurt_formula,
+            enable_secure_lead=enable_secure_lead,
+            secure_lead_formula=secure_lead_formula)
     for h in range(n):
         if tpl.oonige_after[h]:
             specs[h].oonige = True  # 与原路径绿结算副作用一致
@@ -1951,6 +2487,8 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
     ev_time = np.empty(MAX_EVENTS, dtype=np.float64)
     ev_pos = np.empty(MAX_EVENTS, dtype=np.float64)
     ev_boost = np.zeros(MAX_EVENTS, dtype=np.float64)
+    ev_f = np.zeros((MAX_EVENTS, 6), dtype=np.float64)
+    ev_i = np.zeros((MAX_EVENTS, 4), dtype=np.int64)
     wiz_count = np.zeros(n, dtype=np.int64)
     wiz_total = np.zeros(n, dtype=np.float64)
     ev_n, overflow = _kernel(
@@ -1972,11 +2510,16 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
         np.zeros(tpl.nb, dtype=np.float64), unknown_flags, fired_by_phase,
         eff_kind, eff_value, eff_until, eff_count,
         ev_type, ev_horse, ev_skill, ev_branch, ev_time, ev_pos, ev_boost,
+        ev_f, ev_i, tpl.sl_base,
         tpl.b_boost, tpl.e_boostable, wiz_count, wiz_total,
         _PURPOSE_BYTES, _PURPOSE_LEN,
         bool(enable_compete_fight), bool(enable_extra), bool(enable_slope),
         "extra_power" in tpl.green_fixes,
-        "wiz_aptitude_order" in tpl.green_fixes)
+        "wiz_aptitude_order" in tpl.green_fixes,
+        bool(enable_stamina_keep), float(stamina_keep_coef),
+        bool(enable_compete_before_spurt),
+        compete_before_spurt_formula == "new",
+        bool(enable_secure_lead), secure_lead_formula == "new")
     if overflow:
         from .experimental_conserve_solver import simulate as _simulate_exp
         return _simulate_exp(
@@ -1988,7 +2531,13 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
             enable_wiz_limit_break=tpl.wiz_enabled,
             wiz_limit_break_mode=tpl.wiz_mode,
             wiz_limit_break_alignment=tpl.wiz_alignment,
-            green_fixes=tpl.green_fixes)
+            green_fixes=tpl.green_fixes,
+            enable_stamina_keep=enable_stamina_keep,
+            stamina_keep_coef=stamina_keep_coef,
+            enable_compete_before_spurt=enable_compete_before_spurt,
+            compete_before_spurt_formula=compete_before_spurt_formula,
+            enable_secure_lead=enable_secure_lead,
+            secure_lead_formula=secure_lead_formula)
     events = []
     for i in range(ev_n):
         t, h = int(ev_type[i]), int(ev_horse[i])
@@ -2005,6 +2554,54 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
             events.append({"type": "compete_fight", "horse": h,
                            "time_s": float(ev_time[i]),
                            "pos_m": float(ev_pos[i])})
+        elif t == 4:
+            events.append({
+                "type": "stamina_keep", "horse": h,
+                "time_s": float(ev_time[i]), "pos_m": float(ev_pos[i]),
+                "section": int(ev_i[i, 0]),
+                "need_ratio": float(ev_f[i, 0]),
+                "coef": float(ev_f[i, 1]),
+                "notice_probability": float(ev_f[i, 2]),
+                "formula_status": "candidate_unverified_server_formula"})
+        elif t == 5:
+            events.append({
+                "type": "stamina_keep_end", "horse": h,
+                "time_s": float(ev_time[i]), "pos_m": float(ev_pos[i]),
+                "reason": "heal",
+                "formula_status": "candidate_unverified_server_formula"})
+        elif t == 6:
+            branch = {0: "old", 1: "far", 2: "near"}[int(ev_i[i, 3])]
+            events.append({
+                "type": "compete_before_spurt", "horse": h,
+                "time_s": float(ev_time[i]), "pos_m": float(ev_pos[i]),
+                "section": int(ev_i[i, 0]),
+                "bonus": float(ev_f[i, 0]), "hp_cost": float(ev_f[i, 1]),
+                "probability": float(ev_f[i, 2]), "branch": branch,
+                "near_count": int(ev_i[i, 1]),
+                "same_style_near_count": int(ev_i[i, 2]),
+                "gap_to_top_m": float(ev_f[i, 3]),
+                "hp_ratio": float(ev_f[i, 4]),
+                "stamina_keep_active": False,
+                "formula": compete_before_spurt_formula,
+                "formula_status": "candidate_empirical_20261227"
+                if compete_before_spurt_formula == "new"
+                else "falsified_old_candidate_ablation_only"})
+        elif t == 7:
+            events.append({
+                "type": "secure_lead", "horse": h,
+                "time_s": float(ev_time[i]), "pos_m": float(ev_pos[i]),
+                "section": int(ev_i[i, 0]),
+                "bonus": float(ev_f[i, 0]), "hp_cost": float(ev_f[i, 1]),
+                "probability": float(ev_f[i, 2]),
+                "gap_to_top_m": float(ev_f[i, 3]),
+                "trigger_gap_m": float(ev_f[i, 4]),
+                "distance_ratio": float(ev_f[i, 5])
+                if ev_f[i, 5] >= 0 else None,
+                "stamina_keep_active": bool(ev_i[i, 1]),
+                "formula": secure_lead_formula,
+                "formula_status": "candidate_empirical_20261227"
+                if secure_lead_formula == "new"
+                else "falsified_old_candidate_ablation_only"})
         else:
             events.append({"type": "temptation_start" if t == 1
                            else "temptation_end",
@@ -2030,6 +2627,12 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
         "wiz_limit_break_mode": tpl.wiz_mode,
         "wiz_limit_break_alignment": tpl.wiz_alignment,
         "green_fixes": sorted(tpl.green_fixes),
+        "enable_compete_before_spurt": enable_compete_before_spurt,
+        "compete_before_spurt_formula": compete_before_spurt_formula,
+        "enable_secure_lead": enable_secure_lead,
+        "secure_lead_formula": secure_lead_formula,
+        "enable_stamina_keep": enable_stamina_keep,
+        "stamina_keep_coef": stamina_keep_coef,
         "results": [{"order": rank, "name": specs[h].name,
                      "finish_time_s": float(F[h, 23]),
                      "hp_left": float(F[h, 4]),
@@ -2037,6 +2640,10 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
                      "spurt_start_m": float(F[h, 9]),
                      "extra_active": bool(B[h, 3]),
                      "compete_fight_count": int(I[h, 10]),
+                     "compete_bs_count": int(I[h, 21]),
+                     "compete_bs_sk_suppressed_checks": int(I[h, 25]),
+                     "secure_lead_count": int(I[h, 26]),
+                     "stamina_keep_count": int(I[h, 17]),
                      "wiz_limit_break_count": int(wiz_count[h]),
                      "wiz_limit_break_boost_total": float(wiz_total[h]),
                      "wiz_limit_break_input": float(tpl.wiz_input[h])
@@ -2058,7 +2665,15 @@ def simulate_fast(params, course, specs, seed=0, skill_table=None,
                   enable_wiz_limit_break=True,
                   wiz_limit_break_mode="raw",
                   wiz_limit_break_alignment="floor",
-                  green_fixes=skill_layer.GREEN_FIXES_CANDIDATE):
+                  green_fixes=skill_layer.GREEN_FIXES_CANDIDATE,
+                  # SK+type8 新候选默认开、type10 默认关，
+                  # 与实验求解器同名同默认【候选未定版】
+                  enable_stamina_keep=True,
+                  stamina_keep_coef=STAMINA_KEEP_COEF_CANDIDATE,
+                  enable_compete_before_spurt=True,
+                  compete_before_spurt_formula="new",
+                  enable_secure_lead=False,
+                  secure_lead_formula="new"):
     if sample or not isinstance(seed, int):
         from .experimental_conserve_solver import simulate as _simulate_exp
         return _simulate_exp(
@@ -2070,7 +2685,13 @@ def simulate_fast(params, course, specs, seed=0, skill_table=None,
             enable_wiz_limit_break=enable_wiz_limit_break,
             wiz_limit_break_mode=wiz_limit_break_mode,
             wiz_limit_break_alignment=wiz_limit_break_alignment,
-            green_fixes=green_fixes)
+            green_fixes=green_fixes,
+            enable_stamina_keep=enable_stamina_keep,
+            stamina_keep_coef=stamina_keep_coef,
+            enable_compete_before_spurt=enable_compete_before_spurt,
+            compete_before_spurt_formula=compete_before_spurt_formula,
+            enable_secure_lead=enable_secure_lead,
+            secure_lead_formula=secure_lead_formula)
     key = _template_key(params, course, specs, skill_table,
                         ground_condition, season, track_id, weather,
                         green_fixes, enable_wiz_limit_break,
@@ -2089,6 +2710,13 @@ def simulate_fast(params, course, specs, seed=0, skill_table=None,
     else:
         _TEMPLATE_STATS["hit"] += 1
         _TEMPLATE_CACHE.move_to_end(key)
-    return _run_template(tpl, params, course, specs, seed, skill_table,
-                         ground_condition, season, track_id, weather,
-                         enable_compete_fight, enable_extra, enable_slope)
+    return _run_template(
+        tpl, params, course, specs, seed, skill_table,
+        ground_condition, season, track_id, weather,
+        enable_compete_fight, enable_extra, enable_slope,
+        enable_stamina_keep=enable_stamina_keep,
+        stamina_keep_coef=stamina_keep_coef,
+        enable_compete_before_spurt=enable_compete_before_spurt,
+        compete_before_spurt_formula=compete_before_spurt_formula,
+        enable_secure_lead=enable_secure_lead,
+        secure_lead_formula=secure_lead_formula)
