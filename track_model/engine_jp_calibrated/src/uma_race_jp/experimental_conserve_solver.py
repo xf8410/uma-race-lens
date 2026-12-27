@@ -17,7 +17,11 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              enable_compete_fight=True, enable_extra=True,
              enable_conserve_power=True, enable_stamina_limit=True,
              enable_lane_move=False, enable_slope=True,
-             stamina_limit_trigger="max_spurt_speed"):
+             stamina_limit_trigger="max_spurt_speed",
+             # 贤さ突破候选默认开【候选未定版，2026-12-27 用户批准；
+             # 1000场消融 raw/floor MAE 1.5812→1.4917、命中407→415】
+             enable_wiz_limit_break=True, wiz_limit_break_mode="raw",
+             wiz_limit_break_alignment="floor"):
     """原研究求解器 + 默认关闭的积蓄脚力、耐力胜负、变道独立开关。"""
     rng = Rng(seed)
     distance_m = course.distance_m
@@ -96,7 +100,11 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                                       track_id, weather)
                 skill_layer.check_and_fire(
                     params, horse, horses, ctx, skill_table, distance_m,
-                    time_s, rng, tick, events, unknown_keys)
+                    time_s, rng, tick, events, unknown_keys,
+                    wiz_limit_break=(
+                        {"mode": wiz_limit_break_mode,
+                         "alignment": wiz_limit_break_alignment}
+                        if enable_wiz_limit_break else None))
             move_dt = min(TICK_SECONDS, time_s - horse.start_delay_s)
             if move_dt > 0:
                 if enable_conserve_power:
@@ -175,6 +183,9 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         "enable_lane_move": enable_lane_move,
         "enable_slope": enable_slope,
         "stamina_limit_trigger": stamina_limit_trigger,
+        "enable_wiz_limit_break": enable_wiz_limit_break,
+        "wiz_limit_break_mode": wiz_limit_break_mode,
+        "wiz_limit_break_alignment": wiz_limit_break_alignment,
         "results": [{"order": rank, "name": h.spec.name,
                      "finish_time_s": h.finish_time_s, "hp_left": h.hp,
                      "max_velocity": h.max_velocity,
@@ -190,6 +201,10 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                      "conserve_gauge": h.conserve_gauge,
                      "lane": h.lane, "blocked_ticks": h.blocked_ticks,
                      "down_slope_count": h.down_slope_count,
+                     "wiz_limit_break_count": h.wiz_limit_break_count,
+                     "wiz_limit_break_boost_total":
+                         h.wiz_limit_break_boost_total,
+                     "wiz_limit_break_input": h.wiz_limit_break_input,
                      "skills_fired": sorted(h.fired_skill_ids),
                      "passive_skills": sorted(h.passive_skill_ids)}
                     for rank, h in enumerate(ranked, start=1)],

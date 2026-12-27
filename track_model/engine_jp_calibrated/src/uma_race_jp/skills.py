@@ -380,7 +380,10 @@ def _fallback_plan(horse, skills):
 
 
 def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
-                   rng, tick, events, unknown_keys):
+                   rng, tick, events, unknown_keys, wiz_limit_break=None):
+    """wiz_limit_break=None（默认）完全不走贤さ突破，行为与旧版逐项一致；
+    传 dict(mode=raw/base, alignment=floor/ceil) 时按候选口径放大
+    固有/进化/金技能的正值 27/22 效果（见 wiz_limit_break 模块）。"""
     plan = horse.skill_plan if horse.skill_prepared \
         else _fallback_plan(horse, skills)
     for skill_id, row, branches in plan:
@@ -418,9 +421,32 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
                 continue
             duration_s = duration_base * distance_m \
                 / params.num("Skill.AbilityTimeDivideDistance")
+            boost = 0.0
+            target_types = ()
+            if wiz_limit_break is not None:
+                from . import wiz_limit_break as _wiz
+                tables = _wiz.load_tables(params)
+                target_types = tables["target_types"]
+                if _wiz.eligible(row, tables):
+                    boost = _wiz.boost_pct(
+                        params, horse, min(ctx.get("phase", 0),
+                                           PHASE_LAST_INDEX), distance_m,
+                        mode=wiz_limit_break.get("mode", "raw"),
+                        alignment=wiz_limit_break.get("alignment",
+                                                      "floor"))
+                    if boost > 0 and any(
+                            kind in target_types and value > 0
+                            for _, kind, value in effects):
+                        horse.wiz_limit_break_count += 1
+                        horse.wiz_limit_break_boost_total += boost
+                        horse.wiz_limit_break_input = _wiz.wiz_input(
+                            horse, wiz_limit_break.get("mode", "raw"))
             for slot, kind, value in effects:
+                applied = (value * (1.0 + boost)
+                           if boost > 0 and value > 0
+                           and kind in target_types else value)
                 for target in _targets(row, branch, slot, horse, horses):
-                    _apply(target, kind, value, duration_s, time_s)
+                    _apply(target, kind, applied, duration_s, time_s)
             horse.fired_skill_ids.add(skill_id)
             horse.fired_branches.setdefault(skill_id, set()).add(branch)
             horse.branch_cooldown_until[(skill_id, branch)] = time_s \
@@ -430,9 +456,12 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
             if any(kind == ABILITY_HP and value > 0
                    for _, kind, value in effects):
                 horse.fired_heal_count += 1
-            events.append({"type": "skill", "horse": horse.spec.name,
-                           "skill_id": skill_id, "branch": branch,
-                           "time_s": time_s, "pos_m": horse.pos_m})
+            event = {"type": "skill", "horse": horse.spec.name,
+                     "skill_id": skill_id, "branch": branch,
+                     "time_s": time_s, "pos_m": horse.pos_m}
+            if wiz_limit_break is not None:
+                event["wiz_boost_pct"] = boost
+            events.append(event)
             break
 
 

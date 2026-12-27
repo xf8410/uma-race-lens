@@ -118,6 +118,10 @@ class HorseState:
     pre_latched: set = field(default_factory=set)        # (skill,branch)
     fired_by_phase: list = field(default_factory=lambda: [0, 0, 0, 0])
     fired_heal_count: int = 0
+    # 贤さ突破（候选默认开、未定版）
+    wiz_limit_break_count: int = 0
+    wiz_limit_break_boost_total: float = 0.0
+    wiz_limit_break_input: float = 0.0
     # 变道（实验）
     lane_move_speed: float = 0.0
     blocked_ticks: int = 0

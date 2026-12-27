@@ -1,5 +1,9 @@
 # 缺口登记
-- 终盘机制群（全开 ExtraTargetSpeed / 贤さ WizLimitBreakBuff / 耐力
+- 贤さ WizLimitBreakBuff：2026-12-27 已接入并升候选默认开（未定版，
+  候选口径：入参原始侧 Raw×干劲+绿含绿不含适性、只放大固有/进化/金
+  正值 27/22），见 docs/WIZ-LIMIT-BREAK-20261227.md；1000 场消融
+  MAE 1.5812→1.4917、命中 407→415，用户批准候选默认开。
+- 终盘机制群（全开 ExtraTargetSpeed / 耐力
   StaminaLimitBreakBuff / 积蓄 ConservePower / 取位 CompeteBeforeSpurt /
   领先 SecureLead）：常数在 paramdefine，公式未接入，接入前逐项用日服1000包验证。
 - 坡度：courses.json 无坡度数值（官方 slope-table 231 段未入包），下坡模式未启用。

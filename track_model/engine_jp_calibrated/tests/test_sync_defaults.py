@@ -19,6 +19,8 @@ class TestSyncDefaults(unittest.TestCase):
         self.assertTrue(sig.parameters["enable_stamina_limit"].default)
         # 变道与封堵耦合净退化，默认关
         self.assertFalse(sig.parameters["enable_lane_move"].default)
+        # 贤さ突破候选默认开【候选未升定版，2026-12-27 用户批准】
+        self.assertTrue(sig.parameters["enable_wiz_limit_break"].default)
 
     def test_base_solver_defaults(self):
         sig = inspect.signature(base.simulate)

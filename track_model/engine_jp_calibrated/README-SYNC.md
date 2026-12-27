@@ -25,6 +25,7 @@
 | 积蓄脚力 conserve_power | 开 | 候选：身份精确率 98.4%，停积口径为外部观测 |
 | 耐力胜负 stamina_limit | 开 | 候选：身份精确率 99.97%，时机/随机表未定版 |
 | 变道 lane_move | **关** | 打开后与封堵限速耦合净退化（MAE 1.806→1.892 秒起） |
+| 贤さ突破 wiz_limit_break | 开 | 候选：原始侧含绿不含适性、只放大正值27/22，1000场 MAE 1.5812→1.4917、命中407→415，合成式未定版 |
 
 ## 四组数字来源（不在本仓重跑原始包）
 1000 场同输入同种子、按真实时间戳对齐的消融在 jp-sim 实验分支 +
@@ -62,3 +63,16 @@ PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
   1技能 2.00 / 28技能 4.32 / 无技能 1.36 ms/场。
 - 默认开关：基础 solver 追比开、全开开、坡度关（计时显式坡度开）；
   候选机制未定版口径不变。
+
+## 2026-12-27 贤さ突破候选默认开同步（main 合并后）
+
+- 来源：`xf8410/uma-race-jp-sim` 分支 `research/wiz-limit-break-20261227`
+  @ `e963759d159b`，经“结论合法才合并”判定合入 jp-sim main
+  `419d8dddddef`（只带贤さ两提交内容，不带取位/领先候选线）。
+- 同步范围：仅本镜像目录（wiz_limit_break.py 新增，skills/horse/
+  experimental_conserve_solver 更新，tests/test_wiz_limit_break.py 新增，
+  等价/同步守门测试与 docs/GAPS、WIZ 报告更新）；旧仓门面、旧引擎、
+  视觉与 CI 未动。
+- 保留 lens 适配：数据路径指向 `track_model/data/`、校准求解器
+  积蓄/耐力/坡度/贤さ候选默认开、CLI 入口不变。基础 solver 与
+  fast_solver 未接入贤さ（与积蓄/耐力同口径），黄金哈希不变。
