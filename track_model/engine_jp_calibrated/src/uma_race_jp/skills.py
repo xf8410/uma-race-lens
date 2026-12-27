@@ -23,7 +23,7 @@ from .constants import (ABILITY_ACCEL, ABILITY_CURRENT_SPEED,
                         QUARTER, RANDOM_ZONE_M, SKILL_BRANCHES,
                         SKILL_COOLDOWN_DEFAULT_RAW, SKILL_COOLDOWN_DIVISOR,
                         SKILL_EFFECT_SLOTS, SKILL_TIME_DIVISOR,
-                        SKILL_VALUE_DIVISOR, TARGET_SELF, TARGET_STYLE_MASK)
+                        SKILL_VALUE_DIVISOR, TARGET_SELF, TARGET_AHEAD, TARGET_BEHIND, TARGET_STYLE_ID)
 
 _DATA = os.path.join(os.path.dirname(__file__), "..", "..", "data",
                      "skill_data.json")
@@ -520,10 +520,24 @@ def _targets(row, branch, slot, horse, horses):
     target_type = row[f"target_type_{branch}_{slot}"]
     if target_type == TARGET_SELF:
         return [horse]
-    if target_type == TARGET_STYLE_MASK:  # [验证] 特定跑法全部对手
-        mask = row[f"target_value_{branch}_{slot}"]
+    if target_type == TARGET_STYLE_ID:  # 主表 12 条，跑法值为 1/2/3/4
+        style_id = row[f"target_value_{branch}_{slot}"]
         return [h for h in horses if h is not horse and not h.finished
-                and mask >> (h.spec.style - 1) & 1]
+                and h.spec.style == style_id]
+    if target_type in (TARGET_AHEAD, TARGET_BEHIND):
+        # [实证 2026-12-27 小黑板2266场] 9=前方、10=后方，target_value=
+        # 名额上限（18=全部）；候选按纵向距离最近取，队友占名额后免疫
+        # （免疫在效果写入处处理），故此处不排除队友。
+        limit = row[f"target_value_{branch}_{slot}"]
+        if target_type == TARGET_AHEAD:
+            cand = [h for h in horses if h is not horse and not h.finished
+                    and h.pos_m > horse.pos_m]
+            cand.sort(key=lambda h: h.pos_m - horse.pos_m)
+        else:
+            cand = [h for h in horses if h is not horse and not h.finished
+                    and h.pos_m < horse.pos_m]
+            cand.sort(key=lambda h: horse.pos_m - h.pos_m)
+        return cand[:limit]
     return []  # 其余目标类型未建模，登记缺口不猜
 
 
@@ -667,6 +681,12 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
                            if boost > 0 and value > 0
                            and kind in target_types else value)
                 for target in _targets(row, branch, slot, horse, horses):
+                    # 队友免疫 [实证 2026-12-27 小黑板38864条红技位图
+                    # 同队置位0]：只阻止效果写入，发动/候选/占名额保留。
+                    if (row[f"target_type_{branch}_{slot}"] != TARGET_SELF
+                            and horse.spec.team_id
+                            and target.spec.team_id == horse.spec.team_id):
+                        continue
                     _apply(target, kind, applied, duration_s, time_s)
             horse.fired_skill_ids.add(skill_id)
             horse.fired_branches.setdefault(skill_id, set()).add(branch)
