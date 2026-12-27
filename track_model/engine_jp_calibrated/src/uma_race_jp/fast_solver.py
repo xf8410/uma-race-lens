@@ -18,10 +18,18 @@ b_active 跳过，与分支不存在等价）、绿结算结果、未知键静�
 mixed_green/ground_separate 在 setup 层生效，extra_power 在 kernel 全开
 段生效）；贤さ增幅按分支×阶段在模板预计算（入参智力开赛恒定），
 kernel 发动时对正值 27/22 效果乘 (1+boost)，与 skills.check_and_fire
-同式。积蓄/耐力/变道仍只在实验求解器，fast 不含（明示不一致面）。
+同式。变道仍只在实验求解器（净退化默认关）。
 2026-12-27 接入 StaminaKeep 两段式 + 取位 type8 新公式（候选默认
 开）与领先 type10 新候选（默认关），开关/公式与实验求解器同名
 同默认，逐场对账见 FAST-SK-COMPETE-20261227.md。
+2026-12-27 接入积蓄 type6+耐力 type7（候选未定版，开关与实验
+求解器同名同默认关、显式同开逐场等价；系数模板预计算、kernel
+判定；分支 perf/fast-conserve-stamina-20261227 移植到 SK/type8
+口径，状态索引重映射 F31-41/I31-33/B12-20、事件 8/9）。
+条件键：fast 未接入实证组键，且 tick 末重写 order 使
+change_order_onetime 恒 0（既有不一致面，2026-12-27 对账实测：
+与实验求解器 condition_keys 空集逐场等价，与开符号组/默认组
+不等价；修复归条件键线，须删 tick 末重写并更新黄金哈希）。
 """
 import math
 from collections import OrderedDict
@@ -29,12 +37,18 @@ from collections import OrderedDict
 import numpy as np
 from numba import njit
 
-from . import (compete_before_spurt as cbs_mod, physics,
+from . import (compete_before_spurt as cbs_mod,
+               conserve_power as conserve_mod, physics,
                secure_lead as sl_mod, skills as skill_layer,
-               slope as slope_mod, spurt, temptation,
+               slope as slope_mod, spurt,
+               stamina_limit as stamina_mod, temptation,
                wiz_limit_break as wiz_mod)
 from .constants import (APTITUDE_SPEED, APTITUDE_STYLE_WIZ,
-                        BASIS_DISTANCE_M, BASHIN_M, DISTANCE_TYPE_LIMITS,
+                        BASIS_DISTANCE_M, BASHIN_M,
+                        CONSERVE_CUTOFF_SECTION, CONSERVE_GAIN_INTERVAL_S,
+                        CONSERVE_MODE_NORMAL, CONSERVE_MODE_PACE_DOWN,
+                        CONSERVE_MODE_RUSHING, CONSERVE_POWER_THRESHOLD,
+                        CONSERVE_SECTION_COUNT, DISTANCE_TYPE_LIMITS,
                         DISTANCE_TYPE_LONG, EPS, GROUND_DIRT, GROUND_TURF,
                         HALF, LANE_SPACING, MAX_TIME_FACTOR, NO_HORSE_BASHIN,
                         PERCENT, PHASE_BOUNDS, PHASE_END, PHASE_LAST_INDEX,
@@ -47,6 +61,9 @@ from .constants import (APTITUDE_SPEED, APTITUDE_STYLE_WIZ,
                         STAMINA_KEEP_NOTICE_HIGH_WIZ,
                         STAMINA_KEEP_NOTICE_LOW_WIZ,
                         STAMINA_KEEP_WIZ_THRESHOLD,
+                        STAMINA_LIMIT_PROBABILITY_SCALE,
+                        STAMINA_LIMIT_THRESHOLD,
+                        STAMINA_LIMIT_VALUE_SCALE,
                         TEMPTATION_VAL_DIVISOR, TICK_SECONDS,
                         WISDOM_LOG_COEF)
 from .horse import HorseState
@@ -179,7 +196,8 @@ _OPS = {">=": 0, "<=": 1, "==": 2, "!=": 3, ">": 4, "<": 5}
 _PURPOSES = ["section_random", "temptation_style", "temptation_end",
              "pk_pace", "down_slope_mode", "spurt_pick",
              "stamina_keep_notice", "compete_bs_roll",
-             "compete_bs_stamina_keep", "secure_lead_roll"]
+             "compete_bs_stamina_keep", "secure_lead_roll",
+             "stamina_limit_table", "stamina_limit_coef"]
 _PURPOSE_BYTES = np.zeros((len(_PURPOSES), 24), dtype=np.uint8)
 _PURPOSE_LEN = np.zeros(len(_PURPOSES), dtype=np.int64)
 for _i, _p in enumerate(_PURPOSES):
@@ -892,11 +910,12 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
             skill_mask, pre_latched, cooldown_until, unknown_flags,
             fired_by_phase, eff_kind, eff_value, eff_until, eff_count,
             ev_type, ev_horse, ev_skill, ev_branch, ev_time, ev_pos, ev_boost,
-            ev_f, ev_i, sl_base,
+            ev_f, ev_i, sl_base, mech_coef, st_cum, st_lo, st_hi, st_type,
             b_boost, e_boostable, wiz_count, wiz_total,
             purpose_bytes, purpose_len, enable_compete, enable_extra,
             enable_slope, enable_extra_power, wiz_apt_order,
-            enable_sk, sk_coef, enable_t8, t8_new, enable_t10, t10_new):
+            enable_sk, sk_coef, enable_t8, t8_new, enable_t10, t10_new,
+            enable_conserve, enable_stamina, stamina_trigger_code):
     n = F.shape[0]
     distance_m = G[0]
     base_ms = G[1]
@@ -1507,6 +1526,55 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
             remain_dt = time_s - F[h, 7]
             if remain_dt < move_dt:
                 move_dt = remain_dt
+            if enable_conserve and move_dt > 0.0:
+                # 积蓄 type6 台账（conserve_power.update 同式同序）：
+                # F31 gauge/32 gain_elapsed/33 gain_threshold/
+                # 34 initial_power/35 previous_rate；B12 has_threshold/
+                # 13 has_initial/14 was_blocked/15 was_rushing/
+                # 16 rushing_seen/17 cutoff_observed/18 unsupported/
+                # 19 released；G14 停积位置/15 焦躁衰减/16 通常增长/
+                # 17 放缓增长/18 冷却+间隔；mech_coef[h,0] 跑法系数
+                if not B[h, 19] and not B[h, 18] \
+                        and not (B[h, 2] and F[h, 0] >= F[h, 9]):
+                    if B[h, 12]:
+                        F[h, 32] += move_dt
+                    accumulating = F[h, 0] < G[14]
+                    cons_skip = False
+                    if accumulating:
+                        power_c = D[h, 42]
+                        if power_c <= G[29] or (B[h, 13]
+                                                and F[h, 34] != power_c):
+                            B[h, 18] = True
+                            cons_skip = True
+                        elif not B[h, 13]:
+                            F[h, 34] = power_c
+                            B[h, 13] = True
+                            F[h, 32] = 0.0
+                            F[h, 33] = G[31]
+                            B[h, 12] = True
+                    if not cons_skip:
+                        if not B[h, 17]:
+                            while B[h, 12] and F[h, 32] >= F[h, 33]:
+                                F[h, 31] += F[h, 35]
+                                F[h, 33] += G[31]
+                        if B[h, 1] and not B[h, 15]:
+                            F[h, 31] *= G[15]
+                            B[h, 16] = True
+                        B[h, 15] = B[h, 1]
+                        if not accumulating:
+                            B[h, 17] = True
+                            B[h, 12] = False
+                        else:
+                            mode_coef = G[17] if I[h, 14] == 1 else G[16]
+                            F[h, 35] = mode_coef * mech_coef[h, 0]
+                            if I[h, 14] not in (0, 1) or B[h, 1]:
+                                B[h, 12] = False
+                                B[h, 14] = True
+                            elif B[h, 14]:
+                                F[h, 32] = 0.0
+                                F[h, 33] = G[18]
+                                B[h, 12] = True
+                                B[h, 14] = False
             if move_dt > 0.0:
                 active[n_active] = h
                 active_phase[n_active] = phase
@@ -1584,6 +1652,76 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                 F[h, 9] = F[h, 0] + (budget_m - cand_m[pick]) \
                     if cand_m[pick] > 0.0 else distance_m
                 B[h, 2] = True
+            if enable_conserve and B[h, 2] and F[h, 0] >= F[h, 9] \
+                    and not B[h, 19]:
+                # 积蓄释放（conserve_power.release 同式）：F36 duration/
+                # 37 release_until/38 accel；G19 距离系数/20 活动系数/
+                # 21 时长门/22 加速系数/23 衰减系数/24 焦躁加速衰减/
+                # 25 sqrt(距离)；mech_coef[h,1] 跑法×距离系数
+                B[h, 19] = True
+                power_c = D[h, 42]
+                if B[h, 13] and not B[h, 18] and power_c > G[29]:
+                    duration_c = F[h, 31] * G[25] * G[19] / G[20]
+                    if duration_c >= G[21]:
+                        activity_c = 1.0
+                        if B[h, 16]:
+                            activity_c *= G[24]
+                        accel_c = G[22] * np.sqrt(
+                            max(0.0, power_c - G[29]) * G[23]) \
+                            * mech_coef[h, 1] * activity_c
+                        I[h, 31] = 1
+                        F[h, 36] = duration_c
+                        F[h, 37] = time_s + duration_c
+                        F[h, 38] = accel_c
+                        if ev_n < ev_type.shape[0]:
+                            ev_type[ev_n] = 8; ev_horse[ev_n] = h
+                            ev_skill[ev_n] = 0; ev_branch[ev_n] = 0
+                            ev_time[ev_n] = time_s; ev_pos[ev_n] = F[h, 0]
+                            ev_f[ev_n, 0] = duration_c
+                            ev_f[ev_n, 1] = F[h, 31]
+                            ev_f[ev_n, 2] = accel_c
+                            ev_n += 1
+                        else:
+                            overflow = True
+            if enable_stamina and not B[h, 20] and B[h, 2] \
+                    and F[h, 0] >= F[h, 9] \
+                    and not (stamina_trigger_code == 0
+                             and F[h, 2] < F[h, 10] - G[30]):
+                # 耐力 type7（stamina_limit.update 同式）：F39 add/
+                # 40 input/41 random_coef；G26 距离系数/27 耐力系数/
+                # 28 全体系数；随机表 st_cum/lo/hi/type 模板预计算
+                stamina_input = D[h, 29]
+                if stamina_input > G[29] and G[26] > 0.0:
+                    unit_s = _sha_random(seed, h, 10, 0,
+                                         purpose_bytes, purpose_len)
+                    row_s = st_cum.shape[0] - 1
+                    for ri in range(st_cum.shape[0]):
+                        if unit_s < st_cum[ri]:
+                            row_s = ri
+                            break
+                    random_coef = st_lo[row_s] + (st_hi[row_s]
+                                                  - st_lo[row_s]) \
+                        * _sha_random(seed, h, 11, 0,
+                                      purpose_bytes, purpose_len)
+                    target_add = np.sqrt(stamina_input - G[29]) \
+                        * G[27] * G[28] * G[26] * random_coef
+                    B[h, 20] = True
+                    I[h, 32] = 1
+                    I[h, 33] = st_type[row_s]
+                    F[h, 39] = target_add
+                    F[h, 40] = stamina_input
+                    F[h, 41] = random_coef
+                    if ev_n < ev_type.shape[0]:
+                        ev_type[ev_n] = 9; ev_horse[ev_n] = h
+                        ev_skill[ev_n] = 0; ev_branch[ev_n] = 0
+                        ev_time[ev_n] = time_s; ev_pos[ev_n] = F[h, 0]
+                        ev_f[ev_n, 0] = target_add
+                        ev_f[ev_n, 1] = stamina_input
+                        ev_f[ev_n, 2] = G[26]
+                        ev_f[ev_n, 3] = random_coef
+                        ev_n += 1
+                    else:
+                        overflow = True
             extra_start = P[72] if enable_extra_power else P[52]
             if enable_extra and not B[h, 3] and B[h, 2] \
                     and F[h, 0] >= F[h, 9] and F[h, 4] > 0.0 \
@@ -1622,6 +1760,10 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                 speed_bonus += F[h, 25]
             if enable_t10 and B[h, 11]:
                 speed_bonus += F[h, 26]
+            if enable_conserve and time_s < F[h, 37]:
+                accel_bonus += F[h, 38]
+            if enable_stamina and B[h, 20]:
+                speed_bonus += F[h, 39]
             if enable_slope and (F[h, 12] != 0.0 or B[h, 4]):
                 if F[h, 12] > 0.0:
                     speed_bonus += -abs(F[h, 12]) * P[47] \
@@ -1895,7 +2037,8 @@ class _Template:
         "start_delay_max", "tempt_start_per", "tempt_lo", "tempt_span",
         "lots", "lot_branches", "entries", "zone_branches", "nb",
         "b_boost", "e_boostable", "wiz_input", "green_fixes", "dyn_fallback",
-        "wiz_enabled", "wiz_mode", "wiz_alignment", "sl_base")
+        "wiz_enabled", "wiz_mode", "wiz_alignment", "sl_base",
+        "mech_coef", "stamina_table")
 
 
 _TEMPLATE_CACHE = OrderedDict()
@@ -1988,9 +2131,10 @@ def _build_template(params, course, specs, skill_table, ground_condition,
         state._derived = _derived_constants(params, state, base_ms)
         horses.append(state)
     n = len(horses)
-    F = np.zeros((n, 31), dtype=np.float64)
-    I = np.zeros((n, 31), dtype=np.int64)
-    B = np.zeros((n, 12), dtype=np.bool_)
+    # F31-41/I31-33/B12-20 为积蓄 type6+耐力 type7 状态（见 kernel 注释）
+    F = np.zeros((n, 42), dtype=np.float64)
+    I = np.zeros((n, 34), dtype=np.int64)
+    B = np.zeros((n, 21), dtype=np.bool_)
     D = np.zeros((n, 51), dtype=np.float64)
     S = np.zeros((n, 10), dtype=np.float64)
     for h, st in enumerate(horses):
@@ -2103,6 +2247,68 @@ def _build_template(params, course, specs, skill_table, ground_condition,
                       "Skill.AbilityTimeDivideDistance")) ** params.num(
                           "ExtraTargetSpeed.ExtraAccelExponent")],
                  dtype=np.float64)
+    # 积蓄 type6/耐力 type7 系数模板预计算（paramdefine 实物经原模块
+    # 同路径读取，kernel 只判定；两门同为 STATUS_THRESHOLD=1200）
+    assert CONSERVE_POWER_THRESHOLD == STAMINA_LIMIT_THRESHOLD
+    distance_type = _distance_type(distance_m)
+    G = np.concatenate([G, np.array([
+        math.floor(distance_m / CONSERVE_SECTION_COUNT)
+        * CONSERVE_CUTOFF_SECTION,                                   # 14
+        conserve_mod._row_coef(
+            params, "ConservePowerDecreaseCoefArray", "Mode",
+            CONSERVE_MODE_RUSHING),                                  # 15
+        conserve_mod._row_coef(
+            params, "ConservePowerIncreaseCoefArray", "Mode",
+            CONSERVE_MODE_NORMAL),                                   # 16
+        conserve_mod._row_coef(
+            params, "ConservePowerIncreaseCoefArray", "Mode",
+            CONSERVE_MODE_PACE_DOWN),                                # 17
+        params.num("ConservePower.ConservePowerDefaultCoolDownTime")
+        + CONSERVE_GAIN_INTERVAL_S,                                  # 18
+        conserve_mod._row_coef(
+            params,
+            "ReleaseConservePowerActivityTimeDistanceTypeCoefArray",
+            "DistanceType", distance_type),                          # 19
+        params.num("ConservePower.ReleaseConservePowerActivityTimeCoef"),
+        params.num(
+            "ConservePower.ConservePowerReleasableActivityTimeThreshold"),
+        params.num("ConservePower.ReleaseConservePowerAccelCoef"),   # 22
+        params.num("ConservePower.ReleaseConservePowerDeclCoef"),    # 23
+        conserve_mod._row_coef(
+            params, "ConservePowerDecreaseAccelCoefArray", "Mode",
+            CONSERVE_MODE_RUSHING),                                  # 24
+        math.sqrt(distance_m),                                       # 25
+        stamina_mod.distance_coef(params, distance_m),               # 26
+        params.num("StaminaLimitBreakBuff.TargetSpeedForStaminaCoef"),
+        params.num("StaminaLimitBreakBuff.TargetSpeedForWholeCoef"),  # 28
+        CONSERVE_POWER_THRESHOLD,                                    # 29
+        EPS,                                                         # 30
+        CONSERVE_GAIN_INTERVAL_S,                                    # 31
+    ], dtype=np.float64)])
+    mech_coef = np.zeros((n, 2), dtype=np.float64)
+    for h, st in enumerate(horses):
+        mech_coef[h, 0] = conserve_mod._row_coef(
+            params, "ConservePowerRunningStyleCoefArray",
+            "RunningStyle", st.spec.style)
+        mech_coef[h, 1] = conserve_mod._release_style_coef(
+            params, st.spec.style, distance_type)
+    _st_rows = params.get(
+        "StaminaLimitBreakBuff.TargetSpeedRandomTableArray.Array")
+    _st_cum, _st_lo, _st_hi, _st_type = [], [], [], []
+    _cum = 0.0
+    for _row in _st_rows:
+        _cum += float(_row["Probability"]) \
+            / STAMINA_LIMIT_PROBABILITY_SCALE
+        _st_cum.append(_cum)
+        _st_lo.append(float(_row["LowerLimit"])
+                      / STAMINA_LIMIT_VALUE_SCALE)
+        _st_hi.append(float(_row["UpperLimit"])
+                      / STAMINA_LIMIT_VALUE_SCALE)
+        _st_type.append(int(_row["TableType"]))
+    stamina_table = (np.array(_st_cum, dtype=np.float64),
+                     np.array(_st_lo, dtype=np.float64),
+                     np.array(_st_hi, dtype=np.float64),
+                     np.array(_st_type, dtype=np.int64))
     # ---- 技能计划（lot 无关全量）+ 字节码编译
     corners = skill_layer._segments(course, "コーナー")
     straights = skill_layer._segments(course, "直線")
@@ -2396,6 +2602,8 @@ def _build_template(params, course, specs, skill_table, ground_condition,
     tpl.dyn_fallback = seed_settle or any(e[0] in (6, 10, 29)
                                           for e in effects)
     tpl.sl_base = sl_base
+    tpl.mech_coef = mech_coef
+    tpl.stamina_table = stamina_table
     tpl.green_fixes = frozenset(green_fixes)
     tpl.wiz_enabled = bool(enable_wiz_limit_break)
     tpl.wiz_mode = wiz_limit_break_mode
@@ -2411,7 +2619,9 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
                   enable_compete_before_spurt=True,
                   compete_before_spurt_formula="new",
                   enable_secure_lead=False,
-                  secure_lead_formula="new"):
+                  secure_lead_formula="new",
+                  enable_conserve_power=False, enable_stamina_limit=False,
+                  stamina_limit_trigger="max_spurt_speed"):
     """模板命中路径：注入种子量 -> kernel -> 结果组装。"""
     rng = Rng(seed)
     n = tpl.n
@@ -2432,7 +2642,10 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
             enable_compete_before_spurt=enable_compete_before_spurt,
             compete_before_spurt_formula=compete_before_spurt_formula,
             enable_secure_lead=enable_secure_lead,
-            secure_lead_formula=secure_lead_formula)
+            secure_lead_formula=secure_lead_formula,
+            enable_conserve_power=enable_conserve_power,
+            enable_stamina_limit=enable_stamina_limit,
+            stamina_limit_trigger=stamina_limit_trigger)
     for h in range(n):
         if tpl.oonige_after[h]:
             specs[h].oonige = True  # 与原路径绿结算副作用一致
@@ -2542,7 +2755,8 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
         np.zeros(tpl.nb, dtype=np.float64), unknown_flags, fired_by_phase,
         eff_kind, eff_value, eff_until, eff_count,
         ev_type, ev_horse, ev_skill, ev_branch, ev_time, ev_pos, ev_boost,
-        ev_f, ev_i, tpl.sl_base,
+        ev_f, ev_i, tpl.sl_base, tpl.mech_coef, tpl.stamina_table[0],
+        tpl.stamina_table[1], tpl.stamina_table[2], tpl.stamina_table[3],
         tpl.b_boost, tpl.e_boostable, wiz_count, wiz_total,
         _PURPOSE_BYTES, _PURPOSE_LEN,
         bool(enable_compete_fight), bool(enable_extra), bool(enable_slope),
@@ -2551,7 +2765,9 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
         bool(enable_stamina_keep), float(stamina_keep_coef),
         bool(enable_compete_before_spurt),
         compete_before_spurt_formula == "new",
-        bool(enable_secure_lead), secure_lead_formula == "new")
+        bool(enable_secure_lead), secure_lead_formula == "new",
+        bool(enable_conserve_power), bool(enable_stamina_limit),
+        0 if stamina_limit_trigger == "max_spurt_speed" else 1)
     if overflow:
         from .experimental_conserve_solver import simulate as _simulate_exp
         return _simulate_exp(
@@ -2569,7 +2785,10 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
             enable_compete_before_spurt=enable_compete_before_spurt,
             compete_before_spurt_formula=compete_before_spurt_formula,
             enable_secure_lead=enable_secure_lead,
-            secure_lead_formula=secure_lead_formula)
+            secure_lead_formula=secure_lead_formula,
+            enable_conserve_power=enable_conserve_power,
+            enable_stamina_limit=enable_stamina_limit,
+            stamina_limit_trigger=stamina_limit_trigger)
     events = []
     for i in range(ev_n):
         t, h = int(ev_type[i]), int(ev_horse[i])
@@ -2634,6 +2853,26 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
                 "formula_status": "candidate_empirical_20261227"
                 if secure_lead_formula == "new"
                 else "falsified_old_candidate_ablation_only"})
+        elif t == 8:
+            events.append({"type": "release_conserve_power", "horse": h,
+                           "time_s": float(ev_time[i]),
+                           "pos_m": float(ev_pos[i]),
+                           "duration_s": float(ev_f[i, 0]),
+                           "gauge": float(ev_f[i, 1]),
+                           "accel": float(ev_f[i, 2])})
+        elif t == 9:
+            events.append({
+                "type": "stamina_limit_break", "horse": h,
+                "time_s": float(ev_time[i]),
+                "pos_m": float(ev_pos[i]),
+                "target_speed_add": float(ev_f[i, 0]),
+                "stamina_input": float(ev_f[i, 1]),
+                "distance_coef": float(ev_f[i, 2]),
+                "random_coef": float(ev_f[i, 3]),
+                "table_type": int(I[h, 33]),
+                "trigger": stamina_limit_trigger,
+                "formula_status": "candidate_unverified_server_formula",
+                "power_table_rule": "unmodelled_static_probabilities"})
         else:
             events.append({"type": "temptation_start" if t == 1
                            else "temptation_end",
@@ -2665,6 +2904,9 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
         "secure_lead_formula": secure_lead_formula,
         "enable_stamina_keep": enable_stamina_keep,
         "stamina_keep_coef": stamina_keep_coef,
+        "enable_conserve_power": enable_conserve_power,
+        "enable_stamina_limit": enable_stamina_limit,
+        "stamina_limit_trigger": stamina_limit_trigger,
         "results": [{"order": rank, "name": specs[h].name,
                      "finish_time_s": float(F[h, 23]),
                      "hp_left": float(F[h, 4]),
@@ -2676,6 +2918,13 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
                      "compete_bs_sk_suppressed_checks": int(I[h, 25]),
                      "secure_lead_count": int(I[h, 26]),
                      "stamina_keep_count": int(I[h, 17]),
+                     "stamina_limit_count": int(I[h, 32]),
+                     "stamina_limit_add": float(F[h, 39]),
+                     "stamina_limit_input": float(F[h, 40]),
+                     "stamina_limit_random_coef": float(F[h, 41]),
+                     "conserve_release_count": int(I[h, 31]),
+                     "conserve_duration_s": float(F[h, 36]),
+                     "conserve_gauge": float(F[h, 31]),
                      "wiz_limit_break_count": int(wiz_count[h]),
                      "wiz_limit_break_boost_total": float(wiz_total[h]),
                      "wiz_limit_break_input": float(tpl.wiz_input[h])
@@ -2691,7 +2940,7 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
 def simulate_fast(params, course, specs, seed=0, skill_table=None,
                   sample=False, ground_condition=1, season=1, track_id=None,
                   weather=1, enable_compete_fight=True, enable_extra=True,
-                  enable_slope=False,
+                  enable_slope=True,
                   # 贤さ突破+绿候选子集候选默认开【候选未定版】，
                   # 与实验求解器默认口径一致
                   enable_wiz_limit_break=True,
@@ -2705,7 +2954,16 @@ def simulate_fast(params, course, specs, seed=0, skill_table=None,
                   enable_compete_before_spurt=True,
                   compete_before_spurt_formula="new",
                   enable_secure_lead=False,
-                  secure_lead_formula="new"):
+                  secure_lead_formula="new",
+                  # 积蓄 type6/耐力 type7 候选未定版：lens 适配默认开
+                  # （与本仓实验求解器默认一致；jp-sim 默认关）；
+                  # 变道未接入 fast（净退化默认关）
+                  enable_conserve_power=True, enable_stamina_limit=True,
+                  stamina_limit_trigger="max_spurt_speed"):
+    if enable_stamina_limit and stamina_limit_trigger not in (
+            "max_spurt_speed", "spurt_start"):
+        raise ValueError(
+            f"unknown stamina-limit trigger: {stamina_limit_trigger}")
     if sample or not isinstance(seed, int):
         from .experimental_conserve_solver import simulate as _simulate_exp
         return _simulate_exp(
@@ -2723,7 +2981,10 @@ def simulate_fast(params, course, specs, seed=0, skill_table=None,
             enable_compete_before_spurt=enable_compete_before_spurt,
             compete_before_spurt_formula=compete_before_spurt_formula,
             enable_secure_lead=enable_secure_lead,
-            secure_lead_formula=secure_lead_formula)
+            secure_lead_formula=secure_lead_formula,
+            enable_conserve_power=enable_conserve_power,
+            enable_stamina_limit=enable_stamina_limit,
+            stamina_limit_trigger=stamina_limit_trigger)
     key = _template_key(params, course, specs, skill_table,
                         ground_condition, season, track_id, weather,
                         green_fixes, enable_wiz_limit_break,
@@ -2751,4 +3012,7 @@ def simulate_fast(params, course, specs, seed=0, skill_table=None,
         enable_compete_before_spurt=enable_compete_before_spurt,
         compete_before_spurt_formula=compete_before_spurt_formula,
         enable_secure_lead=enable_secure_lead,
-        secure_lead_formula=secure_lead_formula)
+        secure_lead_formula=secure_lead_formula,
+        enable_conserve_power=enable_conserve_power,
+        enable_stamina_limit=enable_stamina_limit,
+        stamina_limit_trigger=stamina_limit_trigger)

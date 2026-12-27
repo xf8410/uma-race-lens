@@ -107,3 +107,23 @@ PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
   activate_lot 种子相关赛前结算被模板烘焙，已修为整场回退实验
   求解器（全表仅 2 个此类技能），fuzz 复验 0 差；修复后 1000 场
   CI 复跑被账单限额挡，待恢复补跑。
+
+## 2026-12-27 fast 接入积蓄 type6+耐力 type7 同步（main 合并）
+
+- 来源：jp-sim 分支 `perf/fast-conserve-stamina-20261227`
+  （`ef90b0c`）三方移植到现 main 口径（含 SK 两段式+type8
+  新候选默认开、type10 默认关、白技类型18/9/10 修复），
+  等价 48+8 场全等（白技修复后 48 场复跑全等）、fuzz 30 场
+  2 差为条件键既有不一致面、1000 场真实包 A 组复现
+  MAE 1.4001/命中 412、C 组 fast 积蓄/耐力事件逐场全等
+  （白技修复前口径，合并后复跑待 2027-01-01 CI 补跑）。
+- fast 默认口径与本仓实验求解器一致：积蓄/耐力/坡度候选
+  默认开（jp-sim 默认关适配保留），SK/type8 新候选默认开、
+  type10 默认关；候选未定版口径不变。
+- 不一致面明示保留：条件键实证组未进 fast kernel、
+  `change_order_onetime` 恒 0（待条件键线修复）、变道只在
+  实验求解器。黄金哈希默认口径
+  `501048c469f3dab5dbf0b35890a8f8146b6049688b8f5a308db4f44441d7dc31`，
+  高面板积蓄+耐力同开
+  `86ef8bdbf2ce1e9e7603a25e58258c39c7ebae0ed790027b6142775f40ea8405`。
+  详见 `docs/FAST-CONSERVE-STAMINA-20261227.md`。
