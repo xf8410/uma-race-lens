@@ -111,6 +111,47 @@ class TickRegression(unittest.TestCase):
         self.assertEqual(events, [])
         self.assertFalse(h.fired_skill_ids)
 
+    def test_type18_style_and_friendly_immunity(self):
+        table = skills.load_skills()
+        for st, sid, key in ((1, 200831, "nige"), (2, 200861, "senko"),
+                             (3, 200891, "sashi"), (4, 200921, "oikomi")):
+            for team in (0, 1):
+                caster = HorseState(spec("caster", (sid,)), 0, 1)
+                caster.spec.team_id = team
+                other = [HorseState(spec(str(i)), i, i + 1, hp=1000, hp_max=1000)
+                         for i in range(1, 6)]
+                for i, h in enumerate(other):
+                    h.spec.style = i+1 if i<4 else st
+                    h.spec.team_id = team if i==4 else 2
+                keys = {f"running_style_count_{key}_otherself": 2,
+                        "phase_random": 0, "accumulatetime": 10}
+                events = []
+                skills.check_and_fire(self.params, caster, [caster]+other, keys,
+                                      table, 2400, 10.0, Rng(0), 0, events, set())
+                self.assertEqual(len(events), 1)
+                self.assertEqual([x.hp for x in other],
+                                 [990 if i==st else 1000 for i in range(1,5)]
+                                 + [1000 if team else 990])
+
+    def test_type9_10_nearest_limit_teammate_occupies(self):
+        # 独占力201151 type9 value18 / 201081 type10 value5 口径的合成版：
+        # 最近N匹含队友，队友占名额（免疫在写入处，此处验候选集）
+        caster = HorseState(spec("caster"), 0, 1, pos_m=100.0)
+        ahead = [HorseState(spec(f"a{i}"), i, i + 1, pos_m=100.0 + i)
+                 for i in range(1, 5)]
+        behind = [HorseState(spec(f"b{i}"), 10 + i, i + 1, pos_m=100.0 - i)
+                  for i in range(1, 5)]
+        horses = [caster] + ahead + behind
+        row = skill_row('')
+        row.update(target_type_1_1=9, target_value_1_1=2)
+        self.assertEqual(skills._targets(row, 1, 1, caster, horses),
+                         ahead[:2])
+        row.update(target_type_1_1=10, target_value_1_1=3)
+        self.assertEqual(skills._targets(row, 1, 1, caster, horses),
+                         behind[:3])
+        row.update(target_type_1_1=9, target_value_1_1=18)
+        self.assertEqual(skills._targets(row, 1, 1, caster, horses), ahead)
+
     def test_finished_opponent_is_not_a_target(self):
         h = HorseState(spec('A', (1,)), 0, 1)
         done = HorseState(spec('B'), 1, 2, finished=True)
