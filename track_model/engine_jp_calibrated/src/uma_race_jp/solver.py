@@ -429,6 +429,12 @@ def _skill_ctx(horse, horses, ranked, course, phase, section, time_s,
         tail = seg_name[len("コーナー"):]
         corner_no = int(tail) if tail.isdigit() else 1
     others_fired = any(h.fired_skill_ids for h in horses if h is not horse)
+    style_counts = getattr(horses[0], "_style_counts", None)
+    if style_counts is None:
+        style_counts = {}
+        for h in horses:
+            style_counts[h.spec.style] = style_counts.get(h.spec.style, 0) + 1
+        horses[0]._style_counts = style_counts
     ctx = {
         "phase": phase, "section": section,
         "phase_firsthalf": phase if frac < (a + b) / HALF else -1,
@@ -471,8 +477,7 @@ def _skill_ctx(horse, horses, ranked, course, phase, section, time_s,
         "is_activate_heal_skill": 1 if horse.fired_heal_count else 0,
         "is_activate_any_skill": 1 if horse.fired_skill_ids else 0,
         "succession_skill_count": horse.succession_count,
-        "running_style_count_same": sum(
-            1 for h in horses if h.spec.style == horse.spec.style),
+        "running_style_count_same": style_counts.get(horse.spec.style, 0),
         "running_style_equal_popularity_one": 1 if any(
             h.spec.popularity == 1 and h.spec.style == horse.spec.style
             for h in horses) else 0,
@@ -506,9 +511,9 @@ def _skill_ctx(horse, horses, ranked, course, phase, section, time_s,
     }
     for style, key in ((STYLE_NIGE, "nige"), (STYLE_SENKO, "senko"),
                        (STYLE_SASHI, "sashi"), (STYLE_OIKOMI, "oikomi")):
-        ctx[f"running_style_count_{key}_otherself"] = sum(
-            1 for h in horses if h is not horse and h.spec.style == style)
-        ctx[f"running_style_count_{key}"] = sum(
-            1 for h in horses if h.spec.style == style)
+        total = style_counts.get(style, 0)
+        ctx[f"running_style_count_{key}_otherself"] = total - (
+            1 if horse.spec.style == style else 0)
+        ctx[f"running_style_count_{key}"] = total
     ctx.update(getattr(horse, "_spatial", {}))
     return ctx

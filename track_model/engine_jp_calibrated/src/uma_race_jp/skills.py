@@ -113,12 +113,21 @@ def condition_ok_terms(groups, ctx, unknown_keys):
                 ok = False
                 break
             actual = ctx[key]
-            if isinstance(actual, (set, frozenset)):
-                # is_activate_other_skill_detail：本技能已发动分支号集合
+            if type(actual) is frozenset:
                 hit = value in actual if op == "==" else \
                     value not in actual if op == "!=" else False
+            elif op == ">=":
+                hit = actual >= value
+            elif op == "<=":
+                hit = actual <= value
+            elif op == "==":
+                hit = actual == value
+            elif op == "!=":
+                hit = actual != value
+            elif op == ">":
+                hit = actual > value
             else:
-                hit = _compare(actual, op, value)
+                hit = actual < value
             if neg:
                 hit = not hit
             if not hit:

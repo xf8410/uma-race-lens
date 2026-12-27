@@ -18,6 +18,7 @@ class Params:
         self.source = source
         self.version = raw.get("paramDefineVersion", "unknown")
         self._num_cache = {}
+        self._get_cache = {}
         # 等价提速：扁平化全部数值叶子，num 直绑 dict.__getitem__（C 实现），
         # 缺键仍 KeyError 不静默回退（perf-20261227 范式）
         self._flatten(raw, "")
@@ -44,6 +45,9 @@ class Params:
         return cls(raw, path)
 
     def get(self, dotted_key):
+        cached = self._get_cache.get(dotted_key)
+        if cached is not None:
+            return cached
         node = self._raw
         for part in dotted_key.split("."):
             if part == "Array" and isinstance(node, list):
@@ -56,5 +60,6 @@ class Params:
                 node = node[part]
             else:
                 raise KeyError(f"paramdefine 缺键: {dotted_key}")
+        self._get_cache[dotted_key] = node
         return node
 
