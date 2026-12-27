@@ -1,0 +1,37 @@
+{
+ "format": "uma-distilled/1",
+ "meta": {
+  "name": "lane-fix-20261228",
+  "mechanism_version": "jp-sim main 2f8f1d7 + research/lane-fix-20261228 8bbd237 / lens main 01efea1",
+  "switches": "cur=现默认(积蓄+耐力+坡度+贤さ+绿候选+SK+取位type8+条件键实证组,不变道);fix_block=名次错开0.111+前方1-4m预防外移+封堵限速同开",
+  "sample_source": "日服练习赛v5高面板1000场真实包,同输入同种子seed=场次序号,本地实跑",
+  "note": "候选未定版结论非法:MAE配对退化+0.0963(227改善/773变差),禁止合并main,开关默认关,代码留实验分支;记录基线1.3802/415为不含条件键默认组口径,现默认实跑cur MAE1.3035/命中419",
+  "rows_included": false
+ },
+ "sample": {
+  "n": 1000,
+  "stride": 1
+ },
+ "modes": {
+  "cur": {
+   "n": 1000,
+   "winner_time_err_median": 0.536,
+   "finish_mae_mean": 1.3035,
+   "spearman_median": 0.6333,
+   "winner_match": 419,
+   "ms_per_race": 1914.2
+  },
+  "fix_block": {
+   "n": 1000,
+   "winner_time_err_median": 0.6164,
+   "finish_mae_mean": 1.3999,
+   "spearman_median": 0.6167,
+   "winner_match": 426,
+   "ms_per_race": 2062.2,
+   "paired_mae_diff_mean": 0.0963,
+   "paired_improved": 227,
+   "paired_worsened": 773
+  }
+ },
+ "sha256": "6dfbbc8ee80c449611c55ecf6e37953a497a0d60bcf31db43b6fe227d293f867"
+}
