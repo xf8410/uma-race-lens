@@ -18,6 +18,20 @@ class Params:
         self.source = source
         self.version = raw.get("paramDefineVersion", "unknown")
         self._num_cache = {}
+        # 等价提速：扁平化全部数值叶子，num 直绑 dict.__getitem__（C 实现），
+        # 缺键仍 KeyError 不静默回退（perf-20261227 范式）
+        self._flatten(raw, "")
+        self.num = self._num_cache.__getitem__
+
+    def _flatten(self, node, prefix):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                self._flatten(value, f"{prefix}.{key}" if prefix else key)
+        elif isinstance(node, list):
+            for i, value in enumerate(node):
+                self._flatten(value, f"{prefix}.{i}")
+        elif isinstance(node, (int, float)) and not isinstance(node, bool):
+            self._num_cache[prefix] = float(node)
 
     @classmethod
     def load(cls, path=None):
@@ -44,12 +58,3 @@ class Params:
                 raise KeyError(f"paramdefine 缺键: {dotted_key}")
         return node
 
-    def num(self, dotted_key):
-        if dotted_key in self._num_cache:
-            return self._num_cache[dotted_key]
-        value = self.get(dotted_key)
-        if not isinstance(value, (int, float)):
-            raise TypeError(f"paramdefine 非数值: {dotted_key}={value!r}")
-        result = float(value)
-        self._num_cache[dotted_key] = result
-        return result

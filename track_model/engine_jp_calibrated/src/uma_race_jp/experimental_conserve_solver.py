@@ -55,6 +55,7 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             state.stat_bonus["power"] = state.stat_bonus.get("power", 0.0) \
                 + ground_mod["addPower"]
         state.hp_sub_mult = ground_mod["multiHpSub"]
+        state.freeze_stats()
         state.hp = state.hp_max = physics.initial_hp(params, state, distance_m)
         state.succession_count = sum(
             1 for sid in spec.skill_ids if str(sid).startswith("9"))

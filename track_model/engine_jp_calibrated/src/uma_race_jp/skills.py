@@ -405,7 +405,15 @@ def prepare_horse(params, horse, course, skills, static_ctx, rng,
                 "same_skill_horse_count" in (
                     row.get(f"condition_{branch}", "") or ""),
                 zone_lo if zone_required else None,
-                zone_hi if zone_required else None))
+                zone_hi if zone_required else None,
+                bool(zone_list) or "run_at_full_speed_random" in (
+                    row.get(f"condition_{branch}", "") or "")
+                or "same_skill_horse_count" in (
+                    row.get(f"condition_{branch}", "") or "")
+                or (skill_id, branch) in horse.random_lot_values
+                or "is_activate_other_skill_detail" in (
+                    (row.get(f"condition_{branch}", "") or "")
+                    + (row.get(f"precondition_{branch}", "") or ""))))
         if branches:
             horse.skill_plan.append((skill_id, row, branches))
 
@@ -432,9 +440,11 @@ def _apply(horse, kind, value, duration_s, time_s):
         # 符号定方向：正回复、负扣除，比例口径
         horse.hp = max(0.0, horse.hp + value * horse.hp_max)
     elif kind in ABILITY_STAT:
+        horse._frozen_stats = {}
         name = ABILITY_STAT[kind]
         horse.stat_bonus[name] = horse.stat_bonus.get(name, 0.0) + value
     elif kind == ABILITY_STAT_ALL:
+        horse._frozen_stats = {}
         for name in ABILITY_STAT.values():
             horse.stat_bonus[name] = horse.stat_bonus.get(name, 0.0) + value
     elif kind == ABILITY_OONIGE:
@@ -476,7 +486,7 @@ def _fallback_plan(horse, skills):
                 row[f"float_ability_time_{branch}"] / SKILL_TIME_DIVISOR,
                 (row.get(f"float_cooldown_time_{branch}")
                  or SKILL_COOLDOWN_DEFAULT_RAW) / SKILL_COOLDOWN_DIVISOR,
-                False, False, None, None))
+                False, False, None, None, True))
         if branches:
             plan.append((skill_id, row, branches))
     return plan
@@ -489,16 +499,20 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
     for skill_id, row, branches in plan:
         for branch, pre_terms, cond_terms, effects, zones, \
                 duration_base, cooldown_base, full_speed, same_skill, \
-                zone_lo, zone_hi in branches:
+                zone_lo, zone_hi, needs_local in branches:
             if time_s < horse.branch_cooldown_until.get(
                     (skill_id, branch), 0.0):
                 continue
             if zone_lo is not None and not zone_lo <= horse.pos_m <= zone_hi:
                 continue
-            local = dict(ctx)
-            local.update(horse.random_lot_values.get((skill_id, branch), {}))
-            local["is_activate_other_skill_detail"] = frozenset(
-                horse.fired_branches.get(skill_id, ()))
+            if needs_local:
+                local = dict(ctx)
+                local.update(
+                    horse.random_lot_values.get((skill_id, branch), {}))
+                local["is_activate_other_skill_detail"] = frozenset(
+                    horse.fired_branches.get(skill_id, ()))
+            else:
+                local = ctx
             if zones or full_speed or same_skill:
                 local["same_skill_horse_count"] = sum(
                     1 for h in horses if h is not horse
@@ -539,6 +553,8 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
 def effect_totals(horse, time_s):
     """返回 (目标速度加成, 加速度加成)，过期效果清除。
     全开专用加速只在全开状态计入（候选口径）。"""
+    if not horse.active_effects:
+        return 0.0, 0.0
     horse.active_effects = [e for e in horse.active_effects
                             if e["until_s"] > time_s]
     speed = sum(e["value"] for e in horse.active_effects
