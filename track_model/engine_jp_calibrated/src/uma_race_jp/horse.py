@@ -1,8 +1,10 @@
 """马匹状态。对照 GlobalSim horse_types + race_field 的状态划分。
 
 属性口径（722/旧引擎实读 + 日服1000包 HP 初值分层验证）：
-最终属性 = 折半(面板) × 干劲系数 + 绿技能增量（绿不折半）；
-智力再乘跑法适性。机制属性（全开阈值等）= 面板 × 干劲 + 绿增量。
+最终属性 = 折半(面板)(+队伍加成) × 干劲系数 + 赛道类型加成 + 绿技能增量
+（绿不折半）+ 地面修正；智力为 Base×跑法适性后再加其余（绿不乘适性，
+遗漏1修复开关 wiz_aptitude_order，关时旧口径）。机制属性（全开阈值等）
+= 面板 × 干劲 + 绿增量（地面/队伍/赛道加成不进，候选标注）。
 """
 from dataclasses import dataclass, field
 
@@ -35,6 +37,9 @@ class HorseSpec:
     motivation: int = MOTIVATION_DEFAULT   # 干劲 1..5
     popularity: int = 0                    # 人气 1..9，0=未知
     skill_ids: tuple = ()
+    # 队伍加成 singleModeTeamRank [722 Base 层]：half 后、干劲前加入；
+    # 数值来源（队伍等级表）未入仓，由调用方传入，默认 0（1000局 team 全0）
+    team_bonus: dict = field(default_factory=dict)
     oonige: bool = False            # 大逃
 
 
@@ -57,6 +62,12 @@ class HorseState:
     section_random_ms: float = 0.0
     # 绿技能属性增量（开赛结算）
     stat_bonus: dict = field(default_factory=dict)
+    # 地面状况修正（与绿分开记账，遗漏6）；赛道类型加成 addX（遗漏8，
+    # _baseAdjusted 层，智力在适性后加）；绿修复开关集（实验分支）
+    ground_bonus: dict = field(default_factory=dict)
+    course_bonus: dict = field(default_factory=dict)
+    green_fixes: frozenset = frozenset()
+    random_lot_values: dict = field(default_factory=dict)
     # 位置保持
     pk_mode: str = "none"           # none/speed_up/overtake/pace_up/pace_down
     pk_until_s: float = 0.0
@@ -106,6 +117,9 @@ class HorseState:
     # 技能
     active_effects: list = field(default_factory=list)   # dict(kind,value,until_s)
     fired_skill_ids: set = field(default_factory=set)
+    # 分支级冷却/发动史（lens 范式）：(skill_id, branch) -> 冷却结束时刻
+    branch_cooldown_until: dict = field(default_factory=dict)
+    fired_branches: dict = field(default_factory=dict)  # skill_id -> set(branch)
     passive_skill_ids: set = field(default_factory=set)
     skill_plan: list = field(default_factory=list)
     skill_prepared: bool = False
@@ -140,18 +154,36 @@ class HorseState:
         return MOTIVATION_RATE.get(self.spec.motivation, 1.0)
 
     def stat(self, name):
-        value = effective_stat(getattr(self.spec, name)) \
-            * self._motivation_rate() + self.stat_bonus.get(name, 0.0)
+        """最终属性。遗漏1修复（wiz_aptitude_order）：722 顺序为
+        BaseWiz×跑法适性+addWiz 后再加技能修正，绿智力不乘适性；
+        旧口径 (Base+绿)×适性 在适性≠A 时把绿打折/放大。
+        遗漏6/8：地面修正、赛道类型加成分开记账后在此汇总。"""
+        green = self.stat_bonus.get(name, 0.0)
+        ground = self.ground_bonus.get(name, 0.0) \
+            if "ground_separate" in self.green_fixes else 0.0
+        course = self.course_bonus.get(name, 0.0) \
+            if "team_course_bonus" in self.green_fixes else 0.0
+        if name == "wisdom" and "wiz_aptitude_order" in self.green_fixes:
+            return self.base_stat(name) \
+                * APTITUDE_STYLE_WIZ[self.spec.style_aptitude] \
+                + course + green + ground
+        value = self.base_stat(name) + course + green + ground
         if name == "wisdom":
             value *= APTITUDE_STYLE_WIZ[self.spec.style_aptitude]
         return value
 
     def base_stat(self, name):
-        """base_* 条件口径：折半×干劲，不含绿增量/适性。"""
-        return effective_stat(getattr(self.spec, name)) \
-            * self._motivation_rate()
+        """base_* 条件/发动率口径：折半(+队伍加成)×干劲，不含绿/适性。
+        遗漏7：队伍加成在 Base 层（half 后、干劲前，722 RaceParameter）。"""
+        value = effective_stat(getattr(self.spec, name))
+        if "team_course_bonus" in self.green_fixes:
+            value += self.spec.team_bonus.get(name, 0.0)
+        return value * self._motivation_rate()
 
     def mech_stat(self, name):
-        """机制属性：面板×干劲+绿增量（全开 2000 阈值口径）。"""
+        """机制属性：面板×干劲+绿增量（全开 2000 阈值口径，原始侧候选）。
+        遗漏6：ground_separate 开时地面修正不进 mech（旧口径混在
+        stat_bonus 里默认含，722 地面/赛道加成在 _baseAdjusted 层、
+        原始侧是否含未知，现标注为不含）；队伍/赛道加成同理不进。"""
         return getattr(self.spec, name) * self._motivation_rate() \
             + self.stat_bonus.get(name, 0.0)

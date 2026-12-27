@@ -1,4 +1,8 @@
-"""赛道层：日服 courses.json（140 条）+ 官方 slope-table 231 段。"""
+"""赛道层：日服 courses.json（140 条）+ 官方 slope-table 231 段。
+
+track_id 游戏值 = master race_course_set.race_track_id
+（10001..10203），courses.json 已逐条带入；旧版 course_id//100
+派生（101..117）全错位，2026-12-27 审计高危已删。"""
 import json
 
 from .params import DEFAULT_COURSES
@@ -7,6 +11,7 @@ from .params import DEFAULT_COURSES
 class Course:
     def __init__(self, row):
         self.course_id = row["course_id"]
+        self.track_id = int(row["race_track_id"])
         self.title = row.get("title", "")
         self.distance_m = float(row["distance_m"])
         self.surface = row.get("surface", "")

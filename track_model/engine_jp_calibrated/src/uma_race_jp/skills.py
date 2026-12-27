@@ -21,6 +21,7 @@ from .constants import (ABILITY_ACCEL, ABILITY_CURRENT_SPEED,
                         ABILITY_TEMPTATION_TIME, ABILITY_VISION, PERCENT,
                         HALF, PHASE_BOUNDS, PHASE_LAST_INDEX,
                         QUARTER, RANDOM_ZONE_M, SKILL_BRANCHES,
+                        SKILL_COOLDOWN_DEFAULT_RAW, SKILL_COOLDOWN_DIVISOR,
                         SKILL_EFFECT_SLOTS, SKILL_TIME_DIVISOR,
                         SKILL_VALUE_DIVISOR, TARGET_SELF, TARGET_STYLE_MASK)
 
@@ -43,6 +44,17 @@ SLOPE_RANDOM_VARS = {"down_slope_random", "up_slope_random",
 PASSIVE_TYPES = set(ABILITY_STAT) | {ABILITY_STAT_ALL, ABILITY_OONIGE,
                                      ABILITY_START_DELAY,
                                      ABILITY_TEMPTATION_RATE}
+# 绿修复开关集（实验分支，逐项消融用；空集=旧口径复现基准）
+GREEN_FIXES_ALL = frozenset({
+    "wiz_aptitude_order",   # 遗漏1 智力绿不乘跑法适性
+    "lot_green",            # 遗漏3 6个 activate_lot=1 属性技能过检定
+    "mixed_green",          # 遗漏4 20个混合技能属性部分赛前结算
+    "random_lot",           # 遗漏5 random_lot(_shared) 开赛预抽
+    "ground_separate",      # 遗漏6 地面修正与绿分开、mech 不含地面
+    "team_course_bonus",    # 遗漏7/8 队伍加成(Base层)/赛道类型加成
+    "extra_power",          # 遗漏9 全开力量解放候选式
+})
+LOT_VARS = ("random_lot", "random_lot_shared")
 
 
 def load_skills(path=None):
@@ -100,7 +112,13 @@ def condition_ok_terms(groups, ctx, unknown_keys):
                 unknown_keys.add(key)
                 ok = False
                 break
-            hit = _compare(ctx[key], op, value)
+            actual = ctx[key]
+            if isinstance(actual, (set, frozenset)):
+                # is_activate_other_skill_detail：本技能已发动分支号集合
+                hit = value in actual if op == "==" else \
+                    value not in actual if op == "!=" else False
+            else:
+                hit = _compare(actual, op, value)
             if neg:
                 hit = not hit
             if not hit:
@@ -135,15 +153,43 @@ def is_passive(row):
                 for _ in _branch_effects(row, branch))
 
 
-def settle_passive(horse, row, static_ctx, unknown_keys):
-    """绿技能开赛结算：首个静态条件成立的分支生效。返回是否结算。"""
+def _lot_values(row, branch, rolls):
+    """random_lot 语义[推断 S-23，lens 范式移植]：==N 为百分比概率门，
+    roll∈[0,100)、roll<N 时该 == 项成立；shared 全分支共享一抽、
+    random_lot 每分支独立一抽。以通过阈值集合暴露给条件判定。"""
+    out = {}
+    for var in LOT_VARS:
+        thresholds = set()
+        for expr in (row.get(f"condition_{branch}", ""),
+                     row.get(f"precondition_{branch}", "")):
+            for terms in parse_condition(expr):
+                for _, key, op, value in terms:
+                    if key == var and op == "==":
+                        thresholds.add(value)
+        if thresholds:
+            roll = rolls[(var, branch if var == "random_lot" else 0)]
+            out[var] = frozenset(v for v in thresholds if roll < v)
+    return out
+
+
+def settle_passive(horse, row, static_ctx, unknown_keys,
+                   passive_only=False, lot_ctx_by_branch=None):
+    """绿技能开赛结算：首个静态条件成立的分支生效。返回结算分支号或 0。
+    passive_only（遗漏4 混合技能）：只结算被动类效果，主动效果留给
+    发动计划；lot_ctx_by_branch（遗漏5）：random_lot 预抽值注入静态 ctx。"""
     for branch in SKILL_BRANCHES:
-        if not any(True for _ in _branch_effects(row, branch)):
+        effects = list(_branch_effects(row, branch))
+        if passive_only:
+            effects = [e for e in effects if e[1] in PASSIVE_TYPES]
+        if not effects:
             continue
+        ctx = static_ctx
+        if lot_ctx_by_branch and branch in lot_ctx_by_branch:
+            ctx = {**static_ctx, **lot_ctx_by_branch[branch]}
         if not condition_ok(row.get(f"condition_{branch}", ""),
-                            static_ctx, unknown_keys):
+                            ctx, unknown_keys):
             continue
-        for _, kind, value in _branch_effects(row, branch):
+        for _, kind, value in effects:
             if kind in ABILITY_STAT:
                 name = ABILITY_STAT[kind]
                 horse.stat_bonus[name] = horse.stat_bonus.get(name, 0.0) \
@@ -158,8 +204,8 @@ def settle_passive(horse, row, static_ctx, unknown_keys):
                 horse.start_delay_s *= value
             elif kind == ABILITY_TEMPTATION_RATE:
                 horse.temptation_rate_add += value
-        return True
-    return False
+        return branch
+    return 0
 
 
 def _segments(course, kind):
@@ -244,22 +290,60 @@ def _draw_zones(var, value, course, rng, horse, stream):
 
 
 def prepare_horse(params, horse, course, skills, static_ctx, rng,
-                  unknown_keys):
-    """开赛准备：绿结算、智力检定预抽、随机区预抽。"""
+                  unknown_keys, green_fixes=frozenset()):
+    """开赛准备：绿结算、智力检定预抽、随机区预抽。
+    green_fixes 逐项开关（见 GREEN_FIXES_ALL）；空集复现旧口径。"""
     horse.skill_prepared = True
+    horse.green_fixes = frozenset(green_fixes)
     for skill_id in horse.spec.skill_ids:
         row = skills.get(skill_id)
         if row is None:
             continue
-        if is_passive(row):
-            if settle_passive(horse, row, static_ctx, unknown_keys):
-                horse.passive_skill_ids.add(skill_id)
-            horse.lot_ok[skill_id] = False  # 被动不进发动判定
-            continue
-        if row.get("activate_lot"):
-            horse.lot_ok[skill_id] = rng.random(
+        # 遗漏5：random_lot(_shared) 开赛预抽（shared 一抽、分支独立抽）
+        lot_ctx = {}
+        if "random_lot" in green_fixes:
+            rolls = {}
+            for branch in SKILL_BRANCHES:
+                for var in LOT_VARS:
+                    key = (var, branch if var == "random_lot" else 0)
+                    if key not in rolls:
+                        rolls[key] = rng.random(
+                            horse.index,
+                            f"skill_{var}_{skill_id}_{key[1]}", 0) * PERCENT
+            for branch in SKILL_BRANCHES:
+                values = _lot_values(row, branch, rolls)
+                if values:
+                    lot_ctx[branch] = values
+                    horse.random_lot_values[(skill_id, branch)] = values
+        passive = is_passive(row)
+        has_passive = any(kind in PASSIVE_TYPES
+                          for branch in SKILL_BRANCHES
+                          for _, kind, _ in _branch_effects(row, branch))
+        mixed = has_passive and not passive
+        # 遗漏3：带 activate_lot 的属性/混合技能先过发动率检定再结算，
+        # 检定入参 base_stat 不含绿（鸡生蛋排除，顺序无碍）
+        lot_gate = None
+        if row.get("activate_lot") and (not passive or not mixed) \
+                and ("lot_green" in green_fixes or not passive):
+            lot_gate = rng.random(
                 horse.index, f"skill_lot_{skill_id}", 0) * PERCENT \
                 < activation_per(params, horse)
+        if passive or (mixed and "mixed_green" in green_fixes):
+            if lot_gate is not False:
+                settled = settle_passive(
+                    horse, row, static_ctx, unknown_keys,
+                    passive_only=mixed,
+                    lot_ctx_by_branch=lot_ctx or None)
+                if settled:
+                    horse.passive_skill_ids.add(skill_id)
+            if passive:
+                horse.lot_ok[skill_id] = False  # 纯被动不进发动判定
+                continue
+            # 混合技能：属性部分已赛前结算，主动部分继续走发动计划；
+            # 检定未过则整技能不发动
+            horse.lot_ok[skill_id] = lot_gate is not False
+        elif row.get("activate_lot"):
+            horse.lot_ok[skill_id] = bool(lot_gate)
         else:
             horse.lot_ok[skill_id] = True
         for branch in SKILL_BRANCHES:
@@ -288,6 +372,13 @@ def prepare_horse(params, horse, course, skills, static_ctx, rng,
         branches = []
         for branch in SKILL_BRANCHES:
             effects = list(_branch_effects(row, branch))
+            if "mixed_green" in green_fixes \
+                    and skill_id in horse.passive_skill_ids:
+                # 已赛前结算的分支只留主动效果；其余分支（条件互斥的
+                # 备选分支）被动效果一并剔除防双计，动态分支属性
+                # 结算形态未知、登记为候选缺口不猜
+                effects = [e for e in effects
+                           if e[1] not in PASSIVE_TYPES]
             if not effects:
                 continue
             cond_groups = parse_condition(
@@ -307,6 +398,8 @@ def prepare_horse(params, horse, course, skills, static_ctx, rng,
                 effects,
                 horse.random_zones.get((skill_id, branch), ()),
                 row[f"float_ability_time_{branch}"] / SKILL_TIME_DIVISOR,
+                (row.get(f"float_cooldown_time_{branch}")
+                 or SKILL_COOLDOWN_DEFAULT_RAW) / SKILL_COOLDOWN_DIVISOR,
                 "run_at_full_speed_random" in (
                     row.get(f"condition_{branch}", "") or ""),
                 "same_skill_horse_count" in (
@@ -338,6 +431,18 @@ def _apply(horse, kind, value, duration_s, time_s):
     elif kind == ABILITY_HP:
         # 符号定方向：正回复、负扣除，比例口径
         horse.hp = max(0.0, horse.hp + value * horse.hp_max)
+    elif kind in ABILITY_STAT:
+        name = ABILITY_STAT[kind]
+        horse.stat_bonus[name] = horse.stat_bonus.get(name, 0.0) + value
+    elif kind == ABILITY_STAT_ALL:
+        for name in ABILITY_STAT.values():
+            horse.stat_bonus[name] = horse.stat_bonus.get(name, 0.0) + value
+    elif kind == ABILITY_OONIGE:
+        horse.spec.oonige = True
+    elif kind == ABILITY_START_DELAY:
+        horse.start_delay_s *= value
+    elif kind == ABILITY_TEMPTATION_RATE:
+        horse.temptation_rate_add += value
     elif kind == ABILITY_TEMPTATION_TIME:
         if horse.temptation:
             horse.temptation_deadline_s += value
@@ -354,6 +459,13 @@ def _fallback_plan(horse, skills):
         branches = []
         for branch in SKILL_BRANCHES:
             effects = list(_branch_effects(row, branch))
+            if "mixed_green" in horse.green_fixes \
+                    and skill_id in horse.passive_skill_ids:
+                # 已赛前结算的分支只留主动效果；其余分支（条件互斥的
+                # 备选分支）被动效果一并剔除防双计，动态分支属性
+                # 结算形态未知、登记为候选缺口不猜
+                effects = [e for e in effects
+                           if e[1] not in PASSIVE_TYPES]
             if not effects:
                 continue
             branches.append((
@@ -362,6 +474,8 @@ def _fallback_plan(horse, skills):
                 parse_condition(row.get(f"condition_{branch}", "")),
                 effects, (),
                 row[f"float_ability_time_{branch}"] / SKILL_TIME_DIVISOR,
+                (row.get(f"float_cooldown_time_{branch}")
+                 or SKILL_COOLDOWN_DEFAULT_RAW) / SKILL_COOLDOWN_DIVISOR,
                 False, False, None, None))
         if branches:
             plan.append((skill_id, row, branches))
@@ -373,15 +487,19 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
     plan = horse.skill_plan if horse.skill_prepared \
         else _fallback_plan(horse, skills)
     for skill_id, row, branches in plan:
-        if skill_id in horse.fired_skill_ids:
-            continue
         for branch, pre_terms, cond_terms, effects, zones, \
-                duration_base, full_speed, same_skill, \
+                duration_base, cooldown_base, full_speed, same_skill, \
                 zone_lo, zone_hi in branches:
+            if time_s < horse.branch_cooldown_until.get(
+                    (skill_id, branch), 0.0):
+                continue
             if zone_lo is not None and not zone_lo <= horse.pos_m <= zone_hi:
                 continue
+            local = dict(ctx)
+            local.update(horse.random_lot_values.get((skill_id, branch), {}))
+            local["is_activate_other_skill_detail"] = frozenset(
+                horse.fired_branches.get(skill_id, ()))
             if zones or full_speed or same_skill:
-                local = dict(ctx)
                 local["same_skill_horse_count"] = sum(
                     1 for h in horses if h is not horse
                     and skill_id in h.spec.skill_ids)
@@ -391,8 +509,6 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
                 if full_speed:
                     local["run_at_full_speed_random"] = \
                         1 if horse.extra_active else -1
-            else:
-                local = ctx
             if pre_terms and (skill_id, branch) not in horse.pre_latched:
                 if condition_ok_terms(pre_terms, local, unknown_keys):
                     horse.pre_latched.add((skill_id, branch))
@@ -406,6 +522,10 @@ def check_and_fire(params, horse, horses, ctx, skills, distance_m, time_s,
                 for target in _targets(row, branch, slot, horse, horses):
                     _apply(target, kind, value, duration_s, time_s)
             horse.fired_skill_ids.add(skill_id)
+            horse.fired_branches.setdefault(skill_id, set()).add(branch)
+            horse.branch_cooldown_until[(skill_id, branch)] = time_s \
+                + cooldown_base * distance_m \
+                / params.num("Skill.CoolDownTimeDivideDistance")
             horse.fired_by_phase[min(ctx.get("phase", 0), PHASE_LAST_INDEX)] += 1
             if any(kind == ABILITY_HP and value > 0
                    for _, kind, value in effects):

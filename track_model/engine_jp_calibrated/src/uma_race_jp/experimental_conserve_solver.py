@@ -17,7 +17,9 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              enable_compete_fight=True, enable_extra=True,
              enable_conserve_power=True, enable_stamina_limit=True,
              enable_lane_move=False, enable_slope=True,
-             stamina_limit_trigger="max_spurt_speed"):
+             stamina_limit_trigger="max_spurt_speed",
+             green_fixes=skill_layer.GREEN_FIXES_ALL,
+             course_type_bonus=None):
     """原研究求解器 + 默认关闭的积蓄脚力、耐力胜负、变道独立开关。"""
     rng = Rng(seed)
     distance_m = course.distance_m
@@ -38,11 +40,20 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             skill_layer.prepare_horse(
                 params, state, course, skill_table,
                 base._static_ctx(state, course, ground_condition, season,
-                                 track_id, weather), rng, unknown_keys)
-        state.stat_bonus["speed"] = state.stat_bonus.get("speed", 0.0) \
-            + ground_mod["addSpeed"]
-        state.stat_bonus["power"] = state.stat_bonus.get("power", 0.0) \
-            + ground_mod["addPower"]
+                                 track_id, weather), rng, unknown_keys,
+                green_fixes=green_fixes)
+        else:
+            state.green_fixes = frozenset(green_fixes)
+        if course_type_bonus:
+            state.course_bonus = dict(course_type_bonus)
+        if "ground_separate" in green_fixes:
+            state.ground_bonus["speed"] = ground_mod["addSpeed"]
+            state.ground_bonus["power"] = ground_mod["addPower"]
+        else:
+            state.stat_bonus["speed"] = state.stat_bonus.get("speed", 0.0) \
+                + ground_mod["addSpeed"]
+            state.stat_bonus["power"] = state.stat_bonus.get("power", 0.0) \
+                + ground_mod["addPower"]
         state.hp_sub_mult = ground_mod["multiHpSub"]
         state.hp = state.hp_max = physics.initial_hp(params, state, distance_m)
         state.succession_count = sum(
@@ -175,6 +186,7 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         "enable_lane_move": enable_lane_move,
         "enable_slope": enable_slope,
         "stamina_limit_trigger": stamina_limit_trigger,
+        "green_fixes": sorted(green_fixes),
         "results": [{"order": rank, "name": h.spec.name,
                      "finish_time_s": h.finish_time_s, "hp_left": h.hp,
                      "max_velocity": h.max_velocity,

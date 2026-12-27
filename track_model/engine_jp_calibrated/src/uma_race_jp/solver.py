@@ -17,7 +17,7 @@ from .constants import (BASIS_DISTANCE_M, BASHIN_M, DISTANCE_TYPE_LIMITS,
                         STYLE_OIKOMI, STYLE_SASHI, STYLE_SENKO, OVERTAKE_GAP_MAX_M,
                         OVERTAKE_GAP_MIN_M, PERCENT, PHASE_BOUNDS, PHASE_END,
                         SECTION_COUNT, START_FLOOR_AFTER_S, TICK_SECONDS,
-                        TRACK_ID_DIVISOR, WISDOM_SECTION_DIVISOR)
+                        WISDOM_SECTION_DIVISOR)
 from .horse import HorseState
 from .rng import Rng
 
@@ -51,7 +51,7 @@ def _static_ctx(horse, course, ground_condition, season, track_id=None,
         "ground_condition": ground_condition,
         "distance_type": _distance_type(course.distance_m),
         "track_id": track_id if track_id is not None
-        else course.course_id // TRACK_ID_DIVISOR,
+        else course.track_id,
         "season": season, "weather": weather,
         "post_number": horse.gate, "popularity": horse.spec.popularity,
         "rotation": ROTATION_RIGHT if course.rotation.startswith("右")
@@ -70,7 +70,8 @@ def _static_ctx(horse, course, ground_condition, season, track_id=None,
 
 def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              ground_condition=1, season=1, track_id=None, weather=1,
-             enable_compete_fight=True, enable_extra=True, enable_slope=False):
+             enable_compete_fight=True, enable_extra=True, enable_slope=False,
+             green_fixes=frozenset(), course_type_bonus=None):
     """enable_compete_fight / enable_extra 为机制消融实验开关。
 
     默认双开，与 2026-12-26 校准版输出一致；关闭追比时不更新追比
@@ -97,12 +98,24 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
                 params, state, course, skill_table,
                 _static_ctx(state, course, ground_condition, season,
                             track_id, weather),
-                rng, unknown_keys)
-        # 地面状况修正（paramdefine 实物）：速度/力量增减、体力消耗倍率
-        state.stat_bonus["speed"] = state.stat_bonus.get("speed", 0.0) \
-            + ground_mod["addSpeed"]
-        state.stat_bonus["power"] = state.stat_bonus.get("power", 0.0) \
-            + ground_mod["addPower"]
+                rng, unknown_keys, green_fixes=green_fixes)
+        else:
+            state.green_fixes = frozenset(green_fixes)
+        # 遗漏8：赛道类型加成 addX（_baseAdjusted 层）由调用方传入，
+        # GetRaceTypeAdjust 数值表未入仓，默认无（不猜）
+        if course_type_bonus:
+            state.course_bonus = dict(course_type_bonus)
+        # 地面状况修正（paramdefine 实物）：速度/力量增减、体力消耗倍率。
+        # 遗漏6：ground_separate 开时与绿分开记账、mech_stat 不含地面；
+        # 关时旧口径混入 stat_bonus（全开/积蓄默认吃地面修正）
+        if "ground_separate" in green_fixes:
+            state.ground_bonus["speed"] = ground_mod["addSpeed"]
+            state.ground_bonus["power"] = ground_mod["addPower"]
+        else:
+            state.stat_bonus["speed"] = state.stat_bonus.get("speed", 0.0) \
+                + ground_mod["addSpeed"]
+            state.stat_bonus["power"] = state.stat_bonus.get("power", 0.0) \
+                + ground_mod["addPower"]
         state.hp_sub_mult = ground_mod["multiHpSub"]
         state.hp = state.hp_max = physics.initial_hp(params, state, distance_m)
         state.succession_count = sum(
@@ -224,6 +237,7 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
         "enable_compete_fight": enable_compete_fight,
         "enable_extra": enable_extra,
         "enable_slope": enable_slope,
+        "green_fixes": sorted(green_fixes),
         "results": [{"order": rank, "name": h.spec.name,
                      "finish_time_s": h.finish_time_s, "hp_left": h.hp,
                      "max_velocity": h.max_velocity,
@@ -247,10 +261,23 @@ def _update_extra(params, horse):
     if horse.velocity < horse.spurt_speed_ms - EPS:
         return
     mech_speed = horse.mech_stat("speed")
-    start_param = params.num("ExtraTargetSpeed.ExtraTargetSpeedStartParam")
+    # 遗漏9：extra_power 开时门槛读 ExtraTargetRawSpeedParam（原始侧
+    # 2001，与 StartParam 同值），解放量插值入参加力量项
+    # mech_power^2/ExtraPowerAdjustCoef（力量2000→等效+40 点→约
+    # +0.04m/s）[推断式，官方只公布"力量越高解放越大"，未定版]
+    if "extra_power" in horse.green_fixes:
+        start_param = params.num(
+            "ExtraTargetSpeed.ExtraTargetRawSpeedParam")
+    else:
+        start_param = params.num(
+            "ExtraTargetSpeed.ExtraTargetSpeedStartParam")
     if mech_speed <= start_param:
         return
-    frac = (mech_speed - start_param) / max(
+    eff_speed = mech_speed
+    if "extra_power" in horse.green_fixes:
+        eff_speed += horse.mech_stat("power") ** 2 / params.num(
+            "ExtraTargetSpeed.ExtraPowerAdjustCoef")
+    frac = (eff_speed - start_param) / max(
         1.0, params.num("ExtraTargetSpeed.ExtraTargetSpeedMaxParam")
         - start_param)
     horse.extra_target_add = params.num(
@@ -417,7 +444,7 @@ def _skill_ctx(horse, horses, ranked, course, phase, section, time_s,
         "ground_condition": ground_condition,
         "distance_type": _distance_type(course.distance_m),
         "track_id": track_id if track_id is not None
-        else course.course_id // TRACK_ID_DIVISOR,
+        else course.track_id,
         "season": season, "weather": weather,
         "post_number": horse.gate, "popularity": horse.spec.popularity,
         "rotation": ROTATION_RIGHT if course.rotation.startswith("右")

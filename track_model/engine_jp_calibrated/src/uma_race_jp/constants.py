@@ -123,7 +123,10 @@ BASIS_DISTANCE_M = 400
 
 HALF = 2.0  # [定义] 半程/中点
 QUARTER = 4.0  # [定义] 四分之一
-TRACK_ID_DIVISOR = 100  # [实物] course_id 前三位为赛场 id
+# 技能冷却 [实物] float_cooldown_time/10000 秒，缺失/0 按 500s
+# （lens 范式）；缩放距离 paramdefine Skill.CoolDownTimeDivideDistance
+SKILL_COOLDOWN_DIVISOR = 10000.0
+SKILL_COOLDOWN_DEFAULT_RAW = 5000000
 START_FLOOR_AFTER_S = 2.0  # [社区] 起跑后最小速度地板生效时刻
 NO_HORSE_BASHIN = 99  # [社区] 无前后马时 bashin_diff 哨兵
 PHASE_LAST_INDEX = 3  # [定义] 阶段编号上限
