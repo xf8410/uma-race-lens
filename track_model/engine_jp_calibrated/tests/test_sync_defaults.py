@@ -27,6 +27,19 @@ class TestSyncDefaults(unittest.TestCase):
             frozenset({"wiz_aptitude_order", "mixed_green",
                        "ground_separate", "extra_power"}))
 
+    def test_fast_solver_defaults(self):
+        # fast 与实验求解器同默认（积蓄/耐力/坡度候选默认开）；
+        # 无 numba 环境 fast_solver 导入失败则如实 skip
+        try:
+            from uma_race_jp import fast_solver
+        except ImportError:
+            self.skipTest("numba/numpy 未安装")
+        sig = inspect.signature(fast_solver.simulate_fast)
+        self.assertTrue(sig.parameters["enable_conserve_power"].default)
+        self.assertTrue(sig.parameters["enable_stamina_limit"].default)
+        self.assertTrue(sig.parameters["enable_slope"].default)
+        self.assertTrue(sig.parameters["enable_wiz_limit_break"].default)
+
     def test_base_solver_defaults(self):
         sig = inspect.signature(base.simulate)
         self.assertTrue(sig.parameters["enable_compete_fight"].default)

@@ -142,6 +142,64 @@ class FastSolverEquivalenceTest(unittest.TestCase):
         self.assertEqual(n, 27)
         self.assertEqual(digest, GOLDEN_SHA256)
 
+    def test_conserve_stamina_equivalence(self):
+        # 积蓄 type6+耐力 type7 接入 fast（2026-12-27）：高力量/高耐力
+        # 面板、长距离（>2100 耐力距离系数非零）与中距离、两种
+        # trigger，fast 与实验求解器逐场全等（results 含积蓄/耐力
+        # 字段、events 含 release_conserve_power/stamina_limit_break）
+        def hi_specs(sids):
+            sp = [HorseSpec(name="焦点", style=2, speed=1850, stamina=1700,
+                            power=1750, guts=1000, wisdom=1700,
+                            skill_ids=sids)]
+            sp += [HorseSpec(name=f"对手{i}", style=st, speed=1750,
+                             stamina=1600, power=1650, guts=900,
+                             wisdom=1600,
+                             skill_ids=sids if i % 3 == 0 else ())
+                   for i, st in enumerate((1, 2, 2, 3, 3, 3, 4, 4))]
+            return sp
+        keys = ("name", "finish_time_s", "hp_left", "order",
+                "skills_fired", "passive_skills", "max_velocity",
+                "spurt_start_m", "extra_active", "compete_fight_count",
+                "wiz_limit_break_count", "stamina_limit_count",
+                "stamina_limit_add", "stamina_limit_input",
+                "stamina_limit_random_coef", "conserve_release_count",
+                "conserve_duration_s", "conserve_gauge")
+        cons_ev = stam_ev = 0
+        for cid in (10606, 10811):
+            for kw in (dict(enable_conserve_power=True,
+                            enable_stamina_limit=True),
+                       dict(enable_conserve_power=True,
+                            enable_stamina_limit=True,
+                            stamina_limit_trigger="spurt_start")):
+                r_py = exp_simulate(self.params, self.courses[cid],
+                                    hi_specs(self.some), seed=0,
+                                    skill_table=self.skills,
+                                    enable_slope=True, **kw)
+                r_fast = fast_solver.simulate_fast(
+                    self.params, self.courses[cid], hi_specs(self.some),
+                    seed=0, skill_table=self.skills, enable_slope=True,
+                    **kw)
+                self.assertEqual(
+                    [{k: x[k] for k in keys} for x in r_py["results"]],
+                    [{k: x[k] for k in keys} for x in r_fast["results"]],
+                    f"cid={cid} kw={kw} results 不一致")
+                self.assertEqual(r_py["events"], r_fast["events"],
+                                 f"cid={cid} kw={kw} events 不一致")
+                self.assertTrue(r_fast["enable_conserve_power"])
+                self.assertTrue(r_fast["enable_stamina_limit"])
+                cons_ev += sum(1 for e in r_fast["events"]
+                               if e["type"] == "release_conserve_power")
+                stam_ev += sum(1 for e in r_fast["events"]
+                               if e["type"] == "stamina_limit_break")
+        # 两机制必须真触发（防假绿：开关开了但没发动等于没测）
+        self.assertGreater(cons_ev, 0)
+        self.assertGreater(stam_ev, 0)
+        with self.assertRaises(ValueError):
+            fast_solver.simulate_fast(
+                self.params, self.courses[10606], hi_specs(()), seed=0,
+                skill_table=self.skills, enable_stamina_limit=True,
+                stamina_limit_trigger="bogus")
+
     def test_timing_report_only(self):
         # 只报数不断言（CI 机器负载波动）：东京2400、坡度开、模板命中稳态
         for label, sids, races in (("批次1技能", (120611,), 200),

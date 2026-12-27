@@ -107,3 +107,14 @@ PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
   activate_lot 种子相关赛前结算被模板烘焙，已修为整场回退实验
   求解器（全表仅 2 个此类技能），fuzz 复验 0 差；修复后 1000 场
   CI 复跑被账单限额挡，待恢复补跑。
+
+## 2026-12-27 fast 接入积蓄 type6+耐力 type7 同步
+
+- 来源：jp-sim 分支 `perf/fast-conserve-stamina-20261227`（本地实跑：
+  等价 48 场全等、fuzz 30 场 0 差、全套 66 测试 OK、黄金哈希默认
+  口径 `2ff7224a…` 不变；CI 被账单限额挡待 2027-01-01 补跑，
+  1000 场真实包逐场对账待补跑）。
+- fast 开关与本仓实验求解器同默认：积蓄/耐力/坡度候选默认开
+  （jp-sim 默认关，lens 适配保留）；变道仍只在实验求解器
+  （净退化默认关），不一致面仅剩变道。
+- 详见 `docs/FAST-CONSERVE-STAMINA-20261227.md`。
