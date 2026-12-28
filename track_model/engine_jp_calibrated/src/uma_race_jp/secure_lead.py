@@ -26,9 +26,15 @@ secure_lead_formula 开关切换新旧公式）：
 未接入（语义未证实，不猜）：PerCoef=20 的确切语义、MinorBonus*、
 SafetyLeadCoef/Addend 在新式中的位置（旧式已证伪，新式不用）。
 """
-from .constants import (COMPETE_LEAD_ACTIVE_TICKS, COMPETE_LEAD_CHECK_TICKS,
-                        COMPETE_LEAD_COOLDOWN_TICKS, EPS, PERCENT, STAT_MIN,
-                        STYLE_NIGE, SECURE_LEAD_GATE_POINTS)
+from math import exp
+
+from .constants import (
+    COMPETE_LEAD_ACTIVE_TICKS, COMPETE_LEAD_CHECK_TICKS,
+    COMPETE_LEAD_COOLDOWN_TICKS, EPS, PERCENT, STAT_MIN,
+    STYLE_NIGE, SECURE_LEAD_GATE_POINTS,
+    SECURE_LEAD_TRIGGER_P0, SECURE_LEAD_BEHIND_BASE_MULT,
+    SECURE_LEAD_BEHIND_COEF_MULT, SECURE_LEAD_BEHIND_OFFSET_M,
+    SECURE_LEAD_BEHIND_SIGMOID_WIDTH_M)
 
 GROUP = "SecureLead"
 
@@ -96,6 +102,51 @@ def gate_probability(ratio):
     return points[-1][1]
 
 
+def trigger_probability_new(params, horse, horses, distance_m):
+    """[2026-12-28 新结构候选] 方向非对称的触发概率。
+
+    返回 (probability, abs_gap_m, ratio, opponent_ahead, base_m,
+    opp_style)；无任何适用对手返回 None。前方适用对手无论距离均
+    取平台概率 p0；仅后方对手时取 sigmoid 衰减的最大者。
+    """
+    p0 = SECURE_LEAD_TRIGGER_P0
+    coef = params.num(f"{GROUP}.SecureLeadSafetyLeadCoef") * (
+        distance_m + params.num(f"{GROUP}.SecureLeadSafetyLeadAddend"))
+    best_ahead = None
+    best_behind = None
+    for other in horses:
+        if other is horse or other.finished:
+            continue
+        base = safety_lead_base(params, horse.spec.style, horse.spec.oonige,
+                                other.spec.style, other.spec.oonige)
+        if base is None:
+            continue
+        signed_gap = horse.pos_m - other.pos_m  # <0 表示对手在前方
+        if signed_gap < 0:
+            cand = (abs(signed_gap), abs(signed_gap) / base, base,
+                    other.spec.style)
+            if best_ahead is None or cand[0] < best_ahead[0]:
+                best_ahead = cand
+        else:
+            threshold = SECURE_LEAD_BEHIND_BASE_MULT * base \
+                + SECURE_LEAD_BEHIND_COEF_MULT * coef \
+                + SECURE_LEAD_BEHIND_OFFSET_M
+            z = (threshold - signed_gap) / SECURE_LEAD_BEHIND_SIGMOID_WIDTH_M
+            z = max(-30.0, min(30.0, z))
+            probability = p0 / (1.0 + exp(-z))
+            cand = (probability, signed_gap, signed_gap / base, base,
+                    other.spec.style)
+            if best_behind is None or cand[0] > best_behind[0]:
+                best_behind = cand
+    if best_ahead is not None:
+        gap, ratio, base, style = best_ahead
+        return p0, gap, ratio, True, base, style
+    if best_behind is not None:
+        probability, gap, ratio, base, style = best_behind
+        return probability, gap, ratio, False, base, style
+    return None
+
+
 def condition_met_old(params, horse, horses, distance_m):
     """[已证伪] 后方对手间距小于旧安全领先距离；返回最小间距或 None。"""
     best = None
@@ -144,10 +195,10 @@ def speed_bonus(params, horse):
 
 
 def _fire(params, horse, horses, distance_m, section, time_s, events,
-          probability, trigger_gap, ratio, formula):
-    active_sec = params.num(f"{GROUP}.SecureLeadActiveSec")
+          probability, trigger_gap, ratio, formula, opponent_ahead=None,
+          trigger_base=None):
     bonus = speed_bonus(params, horse)
-    # 单次定额：不乘 active_sec（2026-12-28 全量1000场消融判定）
+    # 单次定额：不乘 ActiveSec=2 乘数（2026-12-28 全量1000场消融判定，HP减半）
     cost = params.num(f"{GROUP}.SecureLeadConsumeStaminaValue") \
         * distance_coef(params, distance_m) \
         * style_coef(params, "SecureLeadConsumeStaminaRunningStyleCoefArray",
@@ -162,9 +213,11 @@ def _fire(params, horse, horses, distance_m, section, time_s, events,
         "hp_cost": cost, "probability": probability,
         "gap_to_top_m": max(h.pos_m for h in horses) - horse.pos_m,
         "trigger_gap_m": trigger_gap, "distance_ratio": ratio,
+        "opponent_ahead": opponent_ahead,
+        "trigger_base_m": trigger_base,
         "stamina_keep_active": horse.stamina_keep_active,
         "formula": formula,
-        "formula_status": "candidate_empirical_20261227"
+        "formula_status": "candidate_empirical_20261228"
         if formula == "new" else "falsified_old_candidate_ablation_only",
     })
 
@@ -186,11 +239,10 @@ def _update_new(params, horse, horses, distance_m, section, time_s, tick,
     if tick < horse.secure_lead_cooldown_until_tick:
         return
     # StaminaKeep 不抑制 type10 [验证]，此处不读 stamina_keep_active。
-    found = min_distance_ratio(params, horse, horses)
+    found = trigger_probability_new(params, horse, horses, distance_m)
     if found is None:
         return
-    ratio, gap, _opp_style = found
-    probability = gate_probability(ratio)
+    probability, gap, ratio, ahead, base, _opp_style = found
     if probability <= 0:
         return
     if rng.random(horse.index, "secure_lead_roll", tick) >= probability:
@@ -199,7 +251,8 @@ def _update_new(params, horse, horses, distance_m, section, time_s, tick,
     horse.secure_lead_cooldown_until_tick = \
         tick + COMPETE_LEAD_ACTIVE_TICKS + COMPETE_LEAD_COOLDOWN_TICKS
     _fire(params, horse, horses, distance_m, section, time_s, events,
-          probability, gap, ratio, "new")
+          probability, gap, ratio, "new", opponent_ahead=ahead,
+          trigger_base=base)
 
 
 def _update_old(params, horse, horses, distance_m, section, time_s, tick,

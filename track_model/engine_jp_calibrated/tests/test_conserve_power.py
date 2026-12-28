@@ -66,8 +66,12 @@ class ConservePowerTest(unittest.TestCase):
         disabled = experiment.simulate(
             self.params, self.course, specs, seed=7, sample=True,
             enable_conserve_power=False, enable_stamina_limit=False,
-            enable_slope=False,
-            enable_compete_before_spurt=False, enable_stamina_keep=False)
+            enable_slope=False, enable_wiz_limit_break=False,
+            green_fixes=frozenset(),
+            enable_compete_before_spurt=False, enable_stamina_keep=False,
+            enable_secure_lead=False,
+            enable_pm_speedup=False, enable_pm_overtake=False,
+            pm_latch_down=None)
         self.assertEqual(original["events"], disabled["events"])
         self.assertEqual(original["samples"], disabled["samples"])
         self.assertEqual(

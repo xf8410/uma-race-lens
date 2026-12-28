@@ -208,6 +208,21 @@ COMPETE_BS_NEAR_PROBABILITY = (0.0, 0.2159, 0.2800, 0.2727, 0.3830, 0.4762)
 SECURE_LEAD_GATE_POINTS = ((0.0, 0.65), (1.5, 0.65), (1.6, 0.60),
                            (2.0, 0.25), (2.1, 0.15), (2.3, 0.05),
                            (2.6, 0.0))
+# [验证-新结构+经验拟合 2026-12-28] type10 触发条件不是 |间距| 对称门：
+# (1) 任一适用“后追跑法”对手在本马前方（无论多远）→ 条件恒成立，
+#     首次触发率≈0.625（style1/2/3：0.632/0.615/0.642，n=340/384/734）；
+# (2) 全部适用对手都在后方时，条件按后方最近间距平滑衰减：
+#     T = 1.55×base + 3×SafetyLeadCoef×(D+Addend) - 1.0 m，
+#     P = 0.625 × sigmoid((T - gap_behind) / 0.3 m)；
+# (3) 全场无适用对手→严格不触发（首检 0/887+76 例，全事件 0）。
+# 奇偶场留出验证（奇数场 3611 行）：logloss 0.7024→0.4335、Brier
+# 0.1676→0.1458、P>=0.3 召回 0.9031→0.9884。仍是拟合候选，非官方公式；
+# 0.625 可能对应 PerCoef=20 的某种缩放，但语义未证实。
+SECURE_LEAD_TRIGGER_P0 = 0.625
+SECURE_LEAD_BEHIND_BASE_MULT = 1.55
+SECURE_LEAD_BEHIND_COEF_MULT = 3.0
+SECURE_LEAD_BEHIND_OFFSET_M = -1.0
+SECURE_LEAD_BEHIND_SIGMOID_WIDTH_M = 0.3
 
 # ---- 条件键补全（2026-12-27 审计 50 未实装键接入）
 # change_order_onetime 符号 [验证] 1000局：master 负值组发动时名次

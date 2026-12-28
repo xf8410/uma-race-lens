@@ -30,7 +30,10 @@ class TestSyncDefaults(unittest.TestCase):
         # MAE 1.4470→1.4001】；领先 type10 MAE 退化默认关
         self.assertEqual(
             sig.parameters["compete_before_spurt_formula"].default, "new")
-        self.assertFalse(sig.parameters["enable_secure_lead"].default)
+        self.assertTrue(sig.parameters["enable_secure_lead"].default)
+        self.assertTrue(sig.parameters["enable_pm_speedup"].default)
+        self.assertTrue(sig.parameters["enable_pm_overtake"].default)
+        self.assertEqual(sig.parameters["pm_latch_down"].default, "continue")
         # 绿修复候选子集默认开【候选未定版】，其余三项保持关
         self.assertEqual(
             sig.parameters["green_fixes"].default,
@@ -55,7 +58,10 @@ class TestSyncDefaults(unittest.TestCase):
             sig.parameters["enable_compete_before_spurt"].default)
         self.assertEqual(
             sig.parameters["compete_before_spurt_formula"].default, "new")
-        self.assertFalse(sig.parameters["enable_secure_lead"].default)
+        self.assertTrue(sig.parameters["enable_secure_lead"].default)
+        self.assertTrue(sig.parameters["enable_pm_speedup"].default)
+        self.assertTrue(sig.parameters["enable_pm_overtake"].default)
+        self.assertEqual(sig.parameters["pm_latch_down"].default, "continue")
 
     def test_base_solver_defaults(self):
         sig = inspect.signature(base.simulate)

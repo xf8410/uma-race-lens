@@ -127,3 +127,23 @@ PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
   高面板积蓄+耐力同开
   `86ef8bdbf2ce1e9e7603a25e58258c39c7ebae0ed790027b6142775f40ea8405`。
   详见 `docs/FAST-CONSERVE-STAMINA-20261227.md`。
+## 2026-12-28 新口径+位置保持+type10 新触发同步（jp-sim main 0e623d3）
+
+- 来源：`xf8410/uma-race-jp-sim` main `0e623d3`（含 SecureLead HP 单次定额
+  HP 减半提交）。
+- 同步范围：`constants.py`/`secure_lead.py`/`fast_solver.py` 同步新口径
+  （条件键五组、位置保持纵向修正、type10/SecureLead 单次定额 HP、
+  新触发结构）；新增 `tests/test_position_keep.py`、
+  `tests/test_secure_lead_trigger_20261228.py`、
+  `tests/test_secure_lead_hp_single_20261228.py`；适配更新
+  fast/conserve/stamina/equivalence/lane_move/sync_defaults 测试；
+  恢复 `skills.py` lens 数据路径并补齐 `courses.json` 的 `tight_track`
+  实物字段（jp-sim 已有，lens 缺列导致条件键被动测试失败）。
+- 保留 lens 适配：`params.py` 数据路径、`cli.py` 实验求解器入口、
+  `experimental_conserve_solver.py` 积蓄/耐力/坡度候选默认开；
+  `fast_solver.simulate_fast` 的 `enable_slope=True`、
+  `enable_conserve_power=True`、`enable_stamina_limit=True` 保留，
+  其余新开关默认与 jp-sim main `0e623d3` 一致（SecureLead/PM 默认开）。
+- 验证：本机 106 tests OK（31.979s）；黄金哈希 27 场与新口径一致
+  `30aefc471eee43d978c1d8a7202d18153cfbe1741287f288d157de9a9ec322a5`
+  （lens 默认积蓄/耐力开在该 27 场未触发，哈希与 jp-sim main 同值）。

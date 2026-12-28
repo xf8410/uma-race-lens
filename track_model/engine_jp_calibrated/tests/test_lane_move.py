@@ -25,7 +25,11 @@ class LaneMoveTest(unittest.TestCase):
     def test_lane_move_changes_lane_and_block_can_trigger(self):
         course = self.courses[10602]  # 东京 1600
         exp = experiment.simulate(self.params, course, specs(), seed=7,
-                                  sample=True, enable_lane_move=True)
+                                  sample=True, enable_lane_move=True,
+                                  enable_secure_lead=False,
+                                  enable_pm_speedup=False,
+                                  enable_pm_overtake=False,
+                                  pm_latch_down=None)
         lanes = [h["lane"] for s in exp["samples"] for h in s["horses"]]
         self.assertGreater(max(lanes) - min(lanes), 0.1)
         # 终盘外道马 lane 应明显大于序盘收束后的最小值

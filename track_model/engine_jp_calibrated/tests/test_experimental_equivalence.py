@@ -31,7 +31,11 @@ class ExperimentalEquivalenceTest(unittest.TestCase):
                                   enable_wiz_limit_break=False,
                                   green_fixes=frozenset(),
                                   enable_compete_before_spurt=False,
-                                  enable_stamina_keep=False)
+                                  enable_stamina_keep=False,
+                                  enable_secure_lead=False,
+                                  enable_pm_speedup=False,
+                                  enable_pm_overtake=False,
+                                  pm_latch_down=None)
         self.assertEqual(
             [(r["name"], r["finish_time_s"], r["order"])
              for r in base["results"]],

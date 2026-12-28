@@ -25,8 +25,8 @@ from .constants import (ABILITY_ACCEL, ABILITY_CURRENT_SPEED,
                         SKILL_EFFECT_SLOTS, SKILL_TIME_DIVISOR,
                         SKILL_VALUE_DIVISOR, TARGET_SELF, TARGET_AHEAD, TARGET_BEHIND, TARGET_STYLE_ID)
 
-_DATA = os.path.join(os.path.dirname(__file__), "..", "..", "data",
-                     "skill_data.json")
+_DATA = os.path.join(os.path.dirname(__file__), "..", "..", "..", "data",
+                     "master-cdn", "skill_data.json")  # lens 适配：复用 track_model/data/master-cdn/skill_data.json
 _TERM = re.compile(r"^(!?)([a-z_0-9]+)(>=|<=|==|!=|>|<)(-?\d+(?:\.\d+)?)$")
 _PARSE_CACHE = {}
 

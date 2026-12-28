@@ -25,14 +25,14 @@ except ImportError:
         raise
     fast_solver = None
 
-# 默认口径（贤さ+绿候选子集+SK 两段式+type8 新候选默认开，
-# 2026-12-27 接入 fast；type10/积蓄type6/耐力type7 默认关，
-# 后两者同日接入 fast、默认关不改变本哈希）；
+# 默认口径（lens 适配：贤さ+绿候选子集+SK 两段式+type8 新候选+
+# 积蓄type6/耐力type7/坡度候选默认开；type10 新触发结构默认开，
+# 与 jp-sim main 0e623d3 同口径但保留 lens 开关默认开适配）；
 # 关贤さ+绿空集+SK/type8 关复现旧哈希 e644462a…1777be
-# 2026-12-27 类型18跑法编号修正+类型9/10目标接入，黄金哈希变更
-# 12284799…→501048c4…（机制变更非回归；积蓄/耐力默认关不改变）
-GOLDEN_SHA256 = ("501048c469f3dab5dbf0b35890a8f8146b6049688b8f5a308db4f44441"
-                 "d7dc31")
+# 2026-12-28 新口径：条件键五组+位置保持纵向修正+type10 新触发结构
+# （单次定额 HP）默认接入 fast；哈希随口径变更，勿与旧值混比
+GOLDEN_SHA256 = ("30aefc471eee43d978c1d8a7202d18153cfbe1741287f288"
+                 "d157de9a9ec322a5")
 GOLDEN_SHA256_OFF = ("e644462a456a9d237e71e869424a0cb95c0308dd7ad352a2685c"
                      "21cffe0177be")
 
@@ -82,8 +82,7 @@ class FastSolverEquivalenceTest(unittest.TestCase):
             sp_fast = copy.deepcopy(sp_py)
             r_py = exp_simulate(self.params, self.courses[10606], sp_py,
                                 seed=seed, skill_table=self.skills,
-                                enable_slope=True,
-                                condition_keys=frozenset())
+                                enable_slope=True)
             r_fast = fast_solver.simulate_fast(
                 self.params, self.courses[10606], sp_fast, seed=seed,
                 skill_table=self.skills, enable_slope=True)
@@ -106,7 +105,7 @@ class FastSolverEquivalenceTest(unittest.TestCase):
             self.assertTrue(r_fast["enable_wiz_limit_break"])
             self.assertTrue(r_fast["enable_stamina_keep"])
             self.assertEqual(r_fast["compete_before_spurt_formula"], "new")
-            self.assertFalse(r_fast["enable_secure_lead"])
+            self.assertTrue(r_fast["enable_secure_lead"])
             self.assertEqual([s.oonige for s in sp_py],
                              [s.oonige for s in sp_fast])
             # 关贤さ+绿空集：与基础 simulate 对账（旧口径复现；
@@ -120,7 +119,11 @@ class FastSolverEquivalenceTest(unittest.TestCase):
                 seed=seed, skill_table=self.skills, enable_slope=True,
                 enable_wiz_limit_break=False, green_fixes=frozenset(),
                 enable_stamina_keep=False,
-                enable_compete_before_spurt=False)
+                enable_compete_before_spurt=False,
+                enable_conserve_power=False, enable_stamina_limit=False,
+                condition_keys=frozenset(), enable_secure_lead=False,
+                enable_pm_speedup=False, enable_pm_overtake=False,
+                pm_latch_down=None)
             self.assertEqual(
                 [(x["name"], x["finish_time_s"], x["hp_left"],
                   x["skills_fired"]) for x in r_base["results"]],
@@ -211,8 +214,7 @@ class FastSolverEquivalenceTest(unittest.TestCase):
                 r_py = exp_simulate(self.params, self.courses[cid],
                                     hi_specs(self.some), seed=0,
                                     skill_table=self.skills,
-                                    enable_slope=True,
-                                    condition_keys=frozenset(), **kw)
+                                    enable_slope=True, **kw)
                 r_fast = fast_solver.simulate_fast(
                     self.params, self.courses[cid], hi_specs(self.some),
                     seed=0, skill_table=self.skills, enable_slope=True,
