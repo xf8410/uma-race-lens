@@ -59,8 +59,9 @@ class ConditionKeysTest(unittest.TestCase):
                  if e["type"] == "skill"]
         self.assertIn(201581, fired)   # 登山家 上坡随机
         self.assertIn(101201, fired)   # 一线生路 furlong
-        # 候选组默认关：is_behind_in 仍登记未知
-        self.assertIn("is_behind_in", r["unknown_condition_keys"])
+        # 五候选组2026-12-28升候选默认开：is_behind_in不再未知；
+        # lane_vision/overtake_no_up仍默认关
+        self.assertNotIn("is_behind_in", r["unknown_condition_keys"])
         self.assertNotIn("down_slope_random",
                          r["unknown_condition_keys"])
         self.assertNotIn("furlong", r["unknown_condition_keys"])

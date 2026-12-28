@@ -121,12 +121,15 @@ CONDITION_KEY_GROUPS = {
                     "is_exist_chara_id", "remain_distance_viewer_id"),
 }
 CONDITION_KEYS_ALL = frozenset(CONDITION_KEY_GROUPS)
-# 默认开：语义实证组。候选默认关：is_behind_in/lastspurt_full/
-# other_advantage/start_flags/order_rate_continue/lane_vision/
-# overtake_no_up（消融判定后再议升默认，见报告）。
+# 默认开：语义实证组 + 2026-12-28 全量1000场逐组消融合法升候选
+# 默认开五组（is_behind_in/lastspurt_full/other_advantage/
+# start_flags/order_rate_continue，语义未定版、候选口径）。
+# 候选默认关：lane_vision（is_move_lane方向符号未定）、
+# overtake_no_up（全量零效应）。
 CONDITION_KEYS_DEFAULT = frozenset({
     "change_order_sign", "slope_keys", "counters", "spatial_keys",
-    "course_meta",
+    "course_meta", "is_behind_in", "lastspurt_full",
+    "other_advantage", "start_flags", "order_rate_continue",
 })
 
 

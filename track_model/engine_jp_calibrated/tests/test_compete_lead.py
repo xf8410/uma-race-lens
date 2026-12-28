@@ -129,15 +129,15 @@ class SolverSwitchTest(unittest.TestCase):
         return [spec(1 + i % 4, str(i)) for i in range(9)]
 
     def test_default_is_current_candidate(self):
-        # 现默认：SK+type8 新候选默认开、formula=new、type10 关
-        # （type10 消融 MAE 退化，禁止升默认）。
+        # 现默认：SK+type8 新候选+type10定额候选默认开、formula=new
+        # （2026-12-28全量消融合法，未定版）。
         res = experiment.simulate(self.params, self.course, self._specs(),
                                   seed=1)
         types = {e["type"] for e in res["events"]}
-        self.assertNotIn("secure_lead", types)
+        self.assertIn("secure_lead", types)
         self.assertTrue(res["enable_compete_before_spurt"])
         self.assertTrue(res["enable_stamina_keep"])
-        self.assertFalse(res["enable_secure_lead"])
+        self.assertTrue(res["enable_secure_lead"])  # 候选默认开2026-12-28
         self.assertEqual(res["compete_before_spurt_formula"], "new")
         self.assertEqual(res["secure_lead_formula"], "new")
         for e in res["events"]:

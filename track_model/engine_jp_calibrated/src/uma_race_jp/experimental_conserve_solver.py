@@ -42,7 +42,7 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              # 领先确保 type10 新候选 MAE 退化（长距离显著），
              # 开关默认关禁止升默认。fast 未接入三机制。
              compete_before_spurt_formula="new",
-             enable_secure_lead=False,
+             enable_secure_lead=True,  # 候选默认开（定额消耗，2026-12-28全量消融合法，未定版）
              secure_lead_formula="new",
              course_type_bonus=None,
              # 条件键补全（2026-12-27 审计 50 键）：语义实证组

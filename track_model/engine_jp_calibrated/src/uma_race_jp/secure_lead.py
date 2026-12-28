@@ -16,7 +16,9 @@ secure_lead_formula 开关切换新旧公式）：
   r = min_opponent |纵向间距| / base（前后都算、base 为安全领先
   距离表原值，不加 SafetyLeadCoef 项）；发动概率为 r 的分段线性
   连续门（constants.SECURE_LEAD_GATE_POINTS，经验拟合）。
-  速度增量与体力消耗沿用旧候选结构，未定版。
+  速度增量沿用旧候选结构；体力消耗2026-12-28全量消融证实为单次
+  定额（不乘持续2s，现结构长距离退化+0.204、定额全距离-0.035），
+  候选默认开、未定版，事件过发+16%未修。
 - [已证伪] formula="old" 保留旧候选（仅后方 base+add、固定 0.20、
   非网格时序）仅供同口径消融对照，禁止升默认。
   详见 docs/COMPETE-LEAD-1000-20261227.md。
@@ -145,10 +147,11 @@ def _fire(params, horse, horses, distance_m, section, time_s, events,
           probability, trigger_gap, ratio, formula):
     active_sec = params.num(f"{GROUP}.SecureLeadActiveSec")
     bonus = speed_bonus(params, horse)
+    # 单次定额：不乘 active_sec（2026-12-28 全量1000场消融判定）
     cost = params.num(f"{GROUP}.SecureLeadConsumeStaminaValue") \
         * distance_coef(params, distance_m) \
         * style_coef(params, "SecureLeadConsumeStaminaRunningStyleCoefArray",
-                     horse) * active_sec
+                     horse)
     horse.secure_lead_active = True
     horse.secure_lead_count += 1
     horse.secure_lead_bonus = bonus
