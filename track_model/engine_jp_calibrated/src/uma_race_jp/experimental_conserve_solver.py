@@ -48,9 +48,20 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
              # 条件键补全（2026-12-27 审计 50 键）：语义实证组
              # 默认开、推断组候选默认关，见 skills 开关组与报告
              condition_keys=skill_layer.CONDITION_KEYS_DEFAULT,
+             # 位置保持纵向修正候选默认开【未定版，2026-12-28
+             # 40场间距门全过+全量1000场配对-0.0251/命中432；
+             # pace_up锁存间距崩塌保持关，fast未接入】：
+             # 逃SpeedUp/Overtake + pace_down锁存(continue读法)
+             enable_pm_speedup=True, enable_pm_overtake=True,
+             pm_latch_down="continue",
              race_grade=0, is_dirtgrade=0):
     """原研究求解器 + 默认关闭的积蓄脚力、耐力胜负、变道独立开关。"""
     rng = Rng(seed)
+    _pm_flags = dict(speedup=enable_pm_speedup,
+                     overtake=enable_pm_overtake,
+                     latch_down=pm_latch_down is not None,
+                     latch_up=False,
+                     latch_mode=pm_latch_down or "exit")
     distance_m = course.distance_m
     distance_type = base._distance_type(distance_m)
     base_ms = physics.base_speed(params, distance_m)
@@ -139,7 +150,7 @@ def simulate(params, course, specs, seed=0, skill_table=None, sample=False,
             base._update_spatial(params, horse, horses, ranked)
             temptation.update(params, horse, section, time_s, rng, tick, events)
             position_keep.update(params, horse, horses, section, distance_m,
-                                 time_s, rng, tick)
+                                 time_s, rng, tick, flags=_pm_flags)
             if enable_compete_fight:
                 compete_fight.update(params, horse, horses, course, time_s, events)
             if enable_slope:
