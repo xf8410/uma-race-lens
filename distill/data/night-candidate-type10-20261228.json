@@ -1,0 +1,148 @@
+{
+ "format": "uma-distilled/1",
+ "meta": {
+  "name": "night-candidate-type10-20261228",
+  "mechanism_version": "jp-sim main d8e1fc3 / lens main d90dfd7",
+  "switches": "现默认+条件键五候选组+type10定额候选默认开；lane_vision/overtake关",
+  "sample_source": "日服练习赛1000场真实包全量同种子配对，本地实跑",
+  "note": "候选未定版：组合配对-0.055/命中420合法升候选默认开；type10现结构与lane_vision/overtake不升",
+  "rows_included": false
+ },
+ "sample": {
+  "n": 1000,
+  "stride": null
+ },
+ "modes": {
+  "default": {
+   "n": 1000,
+   "finish_mae_mean": 1.3035,
+   "spearman_median": 0.6333,
+   "winner_match": 419,
+   "skill_ev_precision": 0.8904,
+   "skill_ev_recall": 0.7824,
+   "sim_ev_total": 370609,
+   "ms_per_race": 10498
+  },
+  "+is_behind_in": {
+   "n": 1000,
+   "finish_mae_mean": 1.3032,
+   "spearman_median": 0.6417,
+   "winner_match": 418,
+   "skill_ev_precision": 0.8901,
+   "skill_ev_recall": 0.7826,
+   "sim_ev_total": 370808,
+   "ms_per_race": 10448
+  },
+  "+lastspurt_full": {
+   "n": 1000,
+   "finish_mae_mean": 1.2941,
+   "spearman_median": 0.6333,
+   "winner_match": 407,
+   "skill_ev_precision": 0.8904,
+   "skill_ev_recall": 0.7837,
+   "sim_ev_total": 378039,
+   "ms_per_race": 10437
+  },
+  "+other_advantage": {
+   "n": 1000,
+   "finish_mae_mean": 1.3032,
+   "spearman_median": 0.6333,
+   "winner_match": 417,
+   "skill_ev_precision": 0.8904,
+   "skill_ev_recall": 0.7828,
+   "sim_ev_total": 370883,
+   "ms_per_race": 10516
+  },
+  "+start_flags": {
+   "n": 1000,
+   "finish_mae_mean": 1.297,
+   "spearman_median": 0.65,
+   "winner_match": 427,
+   "skill_ev_precision": 0.8906,
+   "skill_ev_recall": 0.7828,
+   "sim_ev_total": 371247,
+   "ms_per_race": 10440
+  },
+  "+order_rate_continue": {
+   "n": 1000,
+   "finish_mae_mean": 1.3009,
+   "spearman_median": 0.6417,
+   "winner_match": 416,
+   "skill_ev_precision": 0.8903,
+   "skill_ev_recall": 0.7828,
+   "sim_ev_total": 371074,
+   "ms_per_race": 10710
+  },
+  "+lane_vision": {
+   "n": 1000,
+   "finish_mae_mean": 1.2993,
+   "spearman_median": 0.6333,
+   "winner_match": 409,
+   "skill_ev_precision": 0.8905,
+   "skill_ev_recall": 0.7837,
+   "sim_ev_total": 371180,
+   "ms_per_race": 10693
+  },
+  "+overtake_no_up": {
+   "n": 1000,
+   "finish_mae_mean": 1.3035,
+   "spearman_median": 0.6333,
+   "winner_match": 419,
+   "skill_ev_precision": 0.8903,
+   "skill_ev_recall": 0.7825,
+   "sim_ev_total": 370633,
+   "ms_per_race": 10552
+  },
+  "all": {
+   "n": 1000,
+   "finish_mae_mean": 1.2796,
+   "spearman_median": 0.6333,
+   "winner_match": 428,
+   "skill_ev_precision": 0.8904,
+   "skill_ev_recall": 0.7863,
+   "sim_ev_total": 380275,
+   "ms_per_race": 11099
+  },
+  "type10": {
+   "n": 1000,
+   "finish_mae_mean": 1.3078,
+   "spearman_median": 0.65,
+   "winner_match": 404,
+   "skill_ev_precision": 0.8907,
+   "skill_ev_recall": 0.7832,
+   "sim_ev_total": 370919,
+   "ms_per_race": 10578
+  },
+  "type10_cost05": {
+   "n": 1000,
+   "finish_mae_mean": 1.269,
+   "spearman_median": 0.65,
+   "winner_match": 408,
+   "skill_ev_precision": 0.8907,
+   "skill_ev_recall": 0.7835,
+   "sim_ev_total": 371004,
+   "ms_per_race": 10581
+  },
+  "combo5": {
+   "n": 1000,
+   "finish_mae_mean": 1.2838,
+   "spearman_median": 0.6333,
+   "winner_match": 428,
+   "skill_ev_precision": 0.8904,
+   "skill_ev_recall": 0.785,
+   "sim_ev_total": 379692,
+   "ms_per_race": 6343
+  },
+  "combo5_type10cost05": {
+   "n": 1000,
+   "finish_mae_mean": 1.2485,
+   "spearman_median": 0.65,
+   "winner_match": 420,
+   "skill_ev_precision": 0.8908,
+   "skill_ev_recall": 0.786,
+   "sim_ev_total": 380026,
+   "ms_per_race": 6367
+  }
+ },
+ "sha256": "69ab15fa91d659c44200f8fc42692f7b6a58f18ffd4758d153520436b9497a17"
+}
