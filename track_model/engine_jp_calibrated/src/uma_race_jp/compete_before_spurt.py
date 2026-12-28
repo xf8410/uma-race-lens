@@ -96,11 +96,14 @@ def gap_to_top(horse, horses):
     return top - horse.pos_m
 
 
-def condition_met(params, horse, horses):
-    """far（距领头超跑法阈值）或 near>0；返回 (far, near, same, gap)。"""
+def condition_met(params, horse, horses, distance_m=None):
+    """far/near判定；长距离far=0仅为单点实验候选，非官方公式。"""
     near, same = near_counts(params, horse, horses)
     gap = gap_to_top(horse, horses)
-    return gap > far_from_top_threshold(params, horse), near, same, gap
+    threshold = far_from_top_threshold(params, horse)
+    if distance_m is not None and distance_m > 2400.0:
+        threshold = 0.0
+    return gap > threshold, near, same, gap
 
 
 def activation_probability(far, near):
@@ -176,7 +179,7 @@ def _update_new(params, horse, horses, distance_m, section, time_s, tick,
     if suppressed or horse.stamina_keep_active:
         horse.compete_bs_sk_suppressed_checks += 1
         return  # [验证] SK active 硬抑制，首次触发 0/904
-    far, near, same, gap = condition_met(params, horse, horses)
+    far, near, same, gap = condition_met(params, horse, horses, distance_m)
     probability = activation_probability(far, near)
     if probability <= 0:
         return

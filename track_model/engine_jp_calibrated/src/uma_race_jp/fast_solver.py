@@ -58,6 +58,7 @@ from .constants import (APTITUDE_SPEED, APTITUDE_STYLE_WIZ,
                         ROTATION_RIGHT, SECTION_COUNT,
                         COMPETE_BS_FAR_PROBABILITY,
                         COMPETE_BS_NEAR_PROBABILITY,
+                        COMPETE_LEAD_CHECK_TICKS,
                         SECURE_LEAD_GATE_POINTS,
                         SECURE_LEAD_TRIGGER_P0,
                         SECURE_LEAD_BEHIND_BASE_MULT,
@@ -620,6 +621,7 @@ def _t8_update(seed, h, n, section, tick, time_s, distance_m, base_ms,
                 B[h, 10] = False
             if P[92] <= section <= P[93]:
                 if I[h, 22] < 0:
+                    I[h, 40] = tick  # 诊断：进入11段的31-tick网格锚点
                     I[h, 22] = tick
                 if tick >= I[h, 22]:
                     # 网格推进算术式：while 版触发本机 numba
@@ -643,7 +645,9 @@ def _t8_update(seed, h, n, section, tick, time_s, distance_m, base_ms,
                                     if I[o, 1] == I[h, 1]:
                                         same += 1
                             gap_top = top_pos - F[h, 0]
-                            far = gap_top > D[h, 46]
+                            # [单点候选] 长距离far阈值统一为0；非官方公式
+                            threshold = 0.0 if distance_m > 2400.0 else D[h, 46]
+                            far = gap_top > threshold
                             if far:
                                 prob = P[120]
                             else:
@@ -2503,7 +2507,7 @@ def _build_template(params, course, specs, skill_table, ground_condition,
     n = len(horses)
     # F31-41/I31-33/B12-20 为积蓄 type6+耐力 type7 状态（见 kernel 注释）
     F = np.zeros((n, 62), dtype=np.float64)
-    I = np.zeros((n, 40), dtype=np.int64)
+    I = np.zeros((n, 41), dtype=np.int64)
     B = np.zeros((n, 21), dtype=np.bool_)
     D = np.zeros((n, 55), dtype=np.float64)
     S = np.zeros((n, 10), dtype=np.float64)
@@ -3068,7 +3072,7 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
                   condition_keys=skill_layer.CONDITION_KEYS_DEFAULT,
                   enable_pm_speedup=True, enable_pm_overtake=True,
                   pm_latch_down="continue",
-                  race_grade=0, is_dirtgrade=0):
+                  race_grade=0, is_dirtgrade=0, trace_type8=False):
     """模板命中路径：注入种子量 -> kernel -> 结果组装。"""
     rng = Rng(seed)
     n = tpl.n
@@ -3306,7 +3310,7 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
                 "formula_status": "candidate_unverified_server_formula"})
         elif t == 6:
             branch = {0: "old", 1: "far", 2: "near"}[int(ev_i[i, 3])]
-            events.append({
+            event = {
                 "type": "compete_before_spurt", "horse": h,
                 "time_s": float(ev_time[i]), "pos_m": float(ev_pos[i]),
                 "section": int(ev_i[i, 0]),
@@ -3320,7 +3324,13 @@ def _run_template(tpl, params, course, specs, seed, skill_table,
                 "formula": compete_before_spurt_formula,
                 "formula_status": "candidate_empirical_20261227"
                 if compete_before_spurt_formula == "new"
-                else "falsified_old_candidate_ablation_only"})
+                else "falsified_old_candidate_ablation_only"}
+            if trace_type8:
+                tick = int(round(float(ev_time[i]) / TICK_SECONDS))
+                event["tick"] = tick
+                event["check_index"] = 1 + int(round(
+                    (tick - int(I[h, 40])) / COMPETE_LEAD_CHECK_TICKS))
+            events.append(event)
         elif t == 7:
             events.append({
                 "type": "secure_lead", "horse": h,
@@ -3454,7 +3464,7 @@ def simulate_fast(params, course, specs, seed=0, skill_table=None,
                   condition_keys=skill_layer.CONDITION_KEYS_DEFAULT,
                   enable_pm_speedup=True, enable_pm_overtake=True,
                   pm_latch_down="continue",
-                  race_grade=0, is_dirtgrade=0):
+                  race_grade=0, is_dirtgrade=0, trace_type8=False):
     if enable_stamina_limit and stamina_limit_trigger not in (
             "max_spurt_speed", "spurt_start"):
         raise ValueError(
@@ -3525,4 +3535,4 @@ def simulate_fast(params, course, specs, seed=0, skill_table=None,
         is_dirtgrade=is_dirtgrade,
         enable_pm_speedup=enable_pm_speedup,
         enable_pm_overtake=enable_pm_overtake,
-        pm_latch_down=pm_latch_down)
+        pm_latch_down=pm_latch_down, trace_type8=trace_type8)

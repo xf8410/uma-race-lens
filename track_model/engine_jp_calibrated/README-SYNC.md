@@ -147,3 +147,15 @@ PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
 - 验证：本机 106 tests OK（31.979s）；黄金哈希 27 场与新口径一致
   `30aefc471eee43d978c1d8a7202d18153cfbe1741287f288d157de9a9ec322a5`
   （lens 默认积蓄/耐力开在该 27 场未触发，哈希与 jp-sim main 同值）。
+
+## 2026-12-29 长距离 type8 far0 经验候选同步（jp-sim main 2c66a43）
+
+- 来源：`xf8410/uma-race-jp-sim` main `2c66a43`；相对上次同步仅包含
+  `compete_before_spurt.py`、`fast_solver.py` 与
+  `docs/TYPE8-LONG-FAR0-20261228.md` 的变更。
+- `distance_m>2400` 时 far 阈值统一取0是经验拟合候选，不是官方公式；
+  其他距离、概率、冷却、SK 与坡度口径不变。
+- 保留 lens 适配：`params.py` 数据路径、`cli.py` 实验求解器入口、
+  `experimental_conserve_solver.py` 以及 `fast_solver.simulate_fast` 的
+  积蓄/耐力/坡度候选默认开均不变；诊断 trace 默认关闭。
+- 验证：本机 106 tests OK（89.206s）。
