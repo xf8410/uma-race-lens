@@ -1280,7 +1280,14 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
                     else:
                         overflow = True
             # 位置保持（镜像 position_keep.update；纵向修正候选默认开）
-            if not (P[24] <= section <= P[25]):
+            # 无逃子集单点盲测：没有逃马时关闭位置保持。
+            n_nige_total = 0
+            for o in range(n):
+                if I[o, 1] == 1:
+                    n_nige_total += 1
+            if n_nige_total == 0:
+                I[h, 14] = 0
+            elif not (P[24] <= section <= P[25]):
                 I[h, 14] = 0
             elif time_s >= F[h, 13]:
                 F[h, 13] = time_s + P[26]

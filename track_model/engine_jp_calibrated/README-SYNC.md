@@ -159,3 +159,15 @@ PYTHONPATH=src python3 -m uma_race_jp.cli --course 10602 --seed 42
   `experimental_conserve_solver.py` 以及 `fast_solver.simulate_fast` 的
   积蓄/耐力/坡度候选默认开均不变；诊断 trace 默认关闭。
 - 验证：本机 106 tests OK（89.206s）。
+
+
+## 2026-12-29 无逃子集关闭位置保持同步（jp-sim main 4f5138d）
+
+- 来源：`xf8410/uma-race-jp-sim` main `4f5138d`；仅改
+  `position_keep.py` 与 `fast_solver.py`：整场9匹均无逃马时关闭位置保持，
+  有逃比赛逻辑不变。
+- 1000场同种子配对验收（sl_on、enable_slope=True）：MAE
+  `1.222776→1.210735`，改善95% CI `[+0.008080,+0.016283]`，冠军
+  `427→431`（McNemar p=0.387695），rank MAE `1.637111→1.634444`；
+  56场无逃子集零变化以外逐场恰好56场变化，944场有逃对照零变化。
+- 保留 lens 适配不变；无逃子集关闭位置保持是经验候选，不是官方公式。

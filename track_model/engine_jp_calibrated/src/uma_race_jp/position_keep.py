@@ -81,6 +81,10 @@ def update(params, horse, horses, section, distance_m, time_s, rng, tick,
            flags=None):
     if flags is None:
         flags = FLAGS
+    # 无逃子集单点盲测：不启用位置保持，非逃最前方马不再充当标杆。
+    if not any(h.spec.style == STYLE_NIGE for h in horses):
+        horse.pk_mode = "none"
+        return
     pk = "PositionKeep."
     if not (params.num(pk + "PositionKeepStartSection") <= section
             <= params.num(pk + "PositionKeepEndSection")):
