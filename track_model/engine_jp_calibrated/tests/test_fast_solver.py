@@ -31,8 +31,10 @@ except ImportError:
 # 关贤さ+绿空集+SK/type8 关复现旧哈希 e644462a…1777be
 # 2026-12-28 新口径：条件键五组+位置保持纵向修正+type10 新触发结构
 # （单次定额 HP）默认接入 fast；哈希随口径变更，勿与旧值混比
-GOLDEN_SHA256 = ("30aefc471eee43d978c1d8a7202d18153cfbe1741287f288"
-                 "d157de9a9ec322a5")
+# 2026-12-30 同步 jp-sim 151dd21：关闭上坡目标速度惩罚（fast/实验同步，
+# 1000场配对MAE 1.210735→1.154851，CI[+0.048299,+0.063408]，冠军431→443）
+GOLDEN_SHA256 = ("d8c62a4701bf89f27d6b3a42541ca48e4bfca3939ea6ffc4012c53edfd948be4"
+                 "")
 GOLDEN_SHA256_OFF = ("e644462a456a9d237e71e869424a0cb95c0308dd7ad352a2685c"
                      "21cffe0177be")
 
