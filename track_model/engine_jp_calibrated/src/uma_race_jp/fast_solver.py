@@ -2145,7 +2145,7 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
             move_dt = active_dt[ai]
             target = targets[h]
             accel_bonus = accel_bonuses[h]
-            upslope = 1 if F[h, 12] > 0.0 else 0
+            upslope = 0 if phase >= 2 else (1 if F[h, 12] > 0.0 else 0)  # [单点消融] 终盘/末段关闭上坡加速度系数选择
             if F[h, 2] < target:
                 rate = D[h, 6 + phase * 2 + upslope] + accel_bonus
                 if B[h, 3] and F[h, 2] >= F[h, 10]:

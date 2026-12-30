@@ -444,7 +444,7 @@ def _target_speed(params, horse, base_ms, phase, speed_bonus):
 def _integrate_velocity(params, horse, target_ms, phase, base_ms,
                         distance_m, accel_bonus, time_s, move_dt):
     d = horse._derived
-    upslope = horse.slope_per > 0
+    upslope = False if phase >= 2 else horse.slope_per > 0  # [单点消融] 终盘/末段关闭上坡加速度系数选择
     if horse.velocity < target_ms:
         rate = (d["accel"][phase][upslope] if d else physics.acceleration(
             params, horse, phase,
