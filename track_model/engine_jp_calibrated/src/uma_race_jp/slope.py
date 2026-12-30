@@ -90,7 +90,8 @@ def update_down_slope_mode(params, horse, slope_per, time_s, rng):
 
 
 def target_speed_add(params, horse, slope_per):
-    add = up_slope_add_speed(params, horse.stat("power"), slope_per)
+    # [单点消融] 关闭上坡目标速度惩罚，仅保留已激活的下坡加速模式奖励。
+    add = 0.0
     if horse.down_slope_mode:
         add += down_slope_add_speed(params, slope_per)
     return add

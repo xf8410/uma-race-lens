@@ -2100,7 +2100,7 @@ def _kernel(seed, P, G, F, I, B, D, S, bounds, iv_corner, iv_straight,
             if enable_stamina and B[h, 20]:
                 speed_bonus += F[h, 39]
             if enable_slope and (F[h, 12] != 0.0 or B[h, 4]):
-                if F[h, 12] > 0.0:
+                if False and F[h, 12] > 0.0:  # [单点消融] 关闭上坡目标速度惩罚
                     speed_bonus += -abs(F[h, 12]) * P[47] \
                         / max(1.0, D[h, 30])
                 if B[h, 4] and F[h, 12] < 0.0:
