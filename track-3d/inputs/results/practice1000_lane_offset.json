@@ -1,0 +1,50 @@
+{
+  "course": 10301,
+  "races": 33,
+  "samples": 27819,
+  "errors": [],
+  "master_float_lane_max": 23500,
+  "master_run_outside": 1,
+  "global_sim_lane_max": 13500,
+  "master_vs_global_sim_equal": false,
+  "min": 9365,
+  "max": 22944,
+  "span": 13579,
+  "span_over_master_lane_max": 0.5778297872340425,
+  "beyond_master_lane_max": 0,
+  "beyond_global_sim_lane_max": 27544,
+  "gate_lanes_example": [
+    18500,
+    19055,
+    19611,
+    20166,
+    20722,
+    21277,
+    21833,
+    22388,
+    22944
+  ],
+  "gate_spacing_median": 555.5,
+  "expected_outer_gate_by_calc_initial_lane": [
+    18500,
+    19056,
+    19611,
+    20167,
+    20722,
+    21278,
+    21833,
+    22389,
+    22944
+  ],
+  "observed_gate_minus_expected": [
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    0
+  ]
+}
