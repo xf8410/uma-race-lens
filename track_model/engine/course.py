@@ -165,7 +165,18 @@ class Course:
 
 def load_course(config):
     """config: {course_id} 或 {distance, venue?} 或 {course:{...}} 或 {}。
-    返回 Course；找不到几何 -> STUB 东京1600（距离按 config.distance 缩放分段）。"""
+    返回 Course；找不到几何 -> STUB 东京1600（距离按 config.distance 缩放分段）。
+    trusted_course_manifest 为显式 opt-in；启用后禁止内联覆盖和任何回退。"""
+    if "trusted_course_manifest" in config:
+        if isinstance(config.get("course"), dict):
+            raise ValueError("trusted_course_manifest and config.course are mutually exclusive")
+        manifest_path = config.get("trusted_course_manifest")
+        if not manifest_path:
+            raise ValueError("trusted_course_manifest must be a non-empty path")
+        if config.get("course_id") is None:
+            raise ValueError("trusted_course_manifest requires course_id")
+        from .trusted_course import load_trusted_course
+        return load_trusted_course(manifest_path, int(config["course_id"]))
     if isinstance(config.get("course"), dict):
         return Course(config["course"], "config.course(inline)")
     rows = None

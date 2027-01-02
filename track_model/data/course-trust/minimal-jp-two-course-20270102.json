@@ -1,0 +1,680 @@
+{
+  "schema": "jp-minimal-trusted-course-v1",
+  "scope": "JP only; two courses; P0/P1 data trust; no physical mechanism promotion",
+  "client_geometry_evidence": "JP Android versionCode 722 / 2.34.0; master version identified by SHA only",
+  "source_files": {
+    "master": {
+      "path": "data/master-cdn/race_course_set.json",
+      "bytes": 50875,
+      "sha256": "aaa3146f64a0fdbaecc438e24d8b8980e6a19e909d5c7f92a3635b6c95ef7de0"
+    },
+    "official_segments": {
+      "path": "data/course-official/course-segments.json",
+      "bytes": 635063,
+      "sha256": "4080720a69ef4244e85a4e0a70b727b9f643f0dc20a6c88ef6c63b74282af77e"
+    },
+    "resource_map_722": {
+      "path": "analysis/course722/course-resource-map722.json",
+      "bytes": 56735,
+      "sha256": "c5293913ca3f6a7698b3275b322191f71cc5e4bd8fe145a72d6edef0354b5989"
+    },
+    "guide_display_only": {
+      "path": "data/courses.json",
+      "bytes": 291630,
+      "sha256": "097ad299e385e0a368da9541b354e1f0bccf7f3319d952a353f1e64708d03f88"
+    }
+  },
+  "policies": {
+    "guide": "display title and human-readable venue only; never override official segments",
+    "distance": "logical Distance and sampled polyline arc length are different quantities",
+    "slope_percent": "slope_raw/10000 is a candidate, not an official unit conclusion",
+    "lane_width": "float_lane_max is preserved raw; no universal metres-per-raw-unit is asserted",
+    "missing_data": "fail explicitly; no silent guide, visual-geometry or built-in STUB fallback"
+  },
+  "courses": [
+    {
+      "course_id": 10602,
+      "identity": {
+        "id": 10602,
+        "race_track_id": 10006,
+        "distance": 1600,
+        "ground": 1,
+        "inout": 1,
+        "turn": 2,
+        "tight_track": 0,
+        "run_outside": 0,
+        "ex_camera": 0,
+        "run_up": 0,
+        "fence_set": 10602,
+        "float_lane_max": 15000,
+        "course_set_status_id": 8,
+        "finish_time_min": 908000,
+        "finish_time_min_random_range": 10000,
+        "finish_time_max": 950000,
+        "finish_time_max_random_range": 10000
+      },
+      "display": {
+        "title": "東京レース場 1600m（芝）",
+        "venue": "東京",
+        "surface": "芝",
+        "rotation": "左回り",
+        "source": "courses.json display only"
+      },
+      "official_segments": {
+        "corners": [
+          {
+            "corner_no": 3,
+            "from_m": 550,
+            "to_m": 825,
+            "length_m": 275
+          },
+          {
+            "corner_no": 4,
+            "from_m": 825,
+            "to_m": 1075,
+            "length_m": 250
+          }
+        ],
+        "straights": [
+          {
+            "from_m": 0,
+            "to_m": 550,
+            "front_type": 2,
+            "source_param_type": 2
+          },
+          {
+            "from_m": 1075,
+            "to_m": 1600,
+            "front_type": 1,
+            "source_param_type": 2
+          }
+        ],
+        "slopes": [
+          {
+            "from_m": 325,
+            "to_m": 400,
+            "slope_raw": 20000,
+            "direction": "up",
+            "slope_percent_candidate": 2.0,
+            "unit_status": "candidate_not_official_unit",
+            "source_param_type": 11
+          },
+          {
+            "from_m": 450,
+            "to_m": 700,
+            "slope_raw": -15000,
+            "direction": "down",
+            "slope_percent_candidate": -1.5,
+            "unit_status": "candidate_not_official_unit",
+            "source_param_type": 11
+          },
+          {
+            "from_m": 1150,
+            "to_m": 1300,
+            "slope_raw": 15000,
+            "direction": "up",
+            "slope_percent_candidate": 1.5,
+            "unit_status": "candidate_not_official_unit",
+            "source_param_type": 11
+          }
+        ],
+        "other_params": [
+          {
+            "param_type": 4,
+            "distance": 900,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 5,
+            "distance": 910,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 8,
+            "distance": 950,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 9,
+            "distance": 960,
+            "distance_offset_per_lane": 0,
+            "values": []
+          }
+        ],
+        "raw_course_params": [
+          {
+            "param_type": 0,
+            "distance": 550,
+            "distance_offset_per_lane": 0,
+            "values": [
+              3,
+              275
+            ]
+          },
+          {
+            "param_type": 0,
+            "distance": 825,
+            "distance_offset_per_lane": 0,
+            "values": [
+              4,
+              250
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 0,
+            "distance_offset_per_lane": 0,
+            "values": [
+              1,
+              2
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 550,
+            "distance_offset_per_lane": 0,
+            "values": [
+              2,
+              2
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 1075,
+            "distance_offset_per_lane": 0,
+            "values": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 1600,
+            "distance_offset_per_lane": 0,
+            "values": [
+              2,
+              1
+            ]
+          },
+          {
+            "param_type": 4,
+            "distance": 900,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 5,
+            "distance": 910,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 8,
+            "distance": 950,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 9,
+            "distance": 960,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 11,
+            "distance": 450,
+            "distance_offset_per_lane": 0,
+            "values": [
+              -15000,
+              250
+            ]
+          },
+          {
+            "param_type": 11,
+            "distance": 325,
+            "distance_offset_per_lane": 0,
+            "values": [
+              20000,
+              75
+            ]
+          },
+          {
+            "param_type": 11,
+            "distance": 1150,
+            "distance_offset_per_lane": 0,
+            "values": [
+              15000,
+              150
+            ]
+          }
+        ]
+      },
+      "centerline": {
+        "mapping_722": {
+          "course_id": 10602,
+          "track_id": 10006,
+          "distance": 1600,
+          "ground": 1,
+          "ground_name": "Turf",
+          "around": 1,
+          "around_name": "None",
+          "normal_resource": "an_pos_race10006_00_1600_00_0_0",
+          "normal_resource_in_index": true,
+          "overrun_resource": "an_pos_race10006_01_0000_00_0_0",
+          "overrun_resource_in_index": true
+        },
+        "normal": {
+          "resource_name": "an_pos_race10006_00_1600_00_0_0",
+          "raw_json": {
+            "path": "data/course-official/raw-json/an_pos/an_pos_race10006_00_1600_00_0_0.json",
+            "bytes": 240437,
+            "sha256": "1efd2c5895400a3092c5d9eee86ec4bfe7571907269a6c500a02451cbef9b456"
+          },
+          "distance_internal": 1600,
+          "sample_count": 1001,
+          "length_animation_seconds_raw": 33.333335876464844,
+          "official_source": {
+            "name": "an_pos_race10006_00_1600_00_0_0",
+            "official_archive_repo": "xf8410/uma-android-assets-06",
+            "release": "assets-v1",
+            "volume": "android-029-race.tar",
+            "archive_path": "bundles/4B/4BMF6VXCZFDEM5CHVFRX5AY4AURSVXUP",
+            "encrypted_size": 30208,
+            "encrypted_sha256": "4a08330d204ac225e7d70d40c4b2422371d108705d320664a80ababbdbbd810e",
+            "decrypted_size": 30208,
+            "decrypted_sha256": "106a10ec6a6e2fda4e45196b05855c5e2a9bb85d84a0ca9dfebae69fe3f722f5",
+            "unity_version": "2022.3.62f2",
+            "serialized_file_version": 22,
+            "type_tree": "present; decoded with a2u_parse.js and official common strings"
+          }
+        },
+        "overrun": {
+          "resource_name": "an_pos_race10006_01_0000_00_0_0",
+          "raw_json": {
+            "path": "data/course-official/raw-json/an_pos/an_pos_race10006_01_0000_00_0_0.json",
+            "bytes": 241540,
+            "sha256": "2a2feb0716f57026ffc09c21401c8e0a0d64294285514eb23f5bb2b510b3658f"
+          },
+          "distance_internal": 2095,
+          "sample_count": 1001,
+          "length_animation_seconds_raw": 33.333335876464844,
+          "official_source": {
+            "name": "an_pos_race10006_01_0000_00_0_0",
+            "official_archive_repo": "xf8410/uma-android-assets-06",
+            "release": "assets-v1",
+            "volume": "android-029-race.tar",
+            "archive_path": "bundles/VP/VPBXGQH4K6MVGPXMQBVA7Y6CR2LYAIR3",
+            "encrypted_size": 30198,
+            "encrypted_sha256": "1f0ed293e2b82f8caf878fce4c06b8643d4f231b2ea30cf8a49dbdd2145a68ba",
+            "decrypted_size": 30198,
+            "decrypted_sha256": "de7da82f1690c2dfd681d10224b2939adc7a27ff75137ae952b93e5a4a61668c",
+            "unity_version": "2022.3.62f2",
+            "serialized_file_version": 22,
+            "type_tree": "present; decoded with a2u_parse.js and official common strings"
+          }
+        },
+        "coordinate_policy": "official samples retained; no forced scaling to logical Distance"
+      },
+      "candidates": {
+        "slope_percent_formula": "slope_raw / 10000",
+        "slope_percent_status": "candidate_not_promoted",
+        "lane_max_raw": 15000,
+        "metres_per_lane_raw_unit": null,
+        "lane_scale_status": "unresolved; engine proxy values are not official course data"
+      }
+    },
+    {
+      "course_id": 10809,
+      "identity": {
+        "id": 10809,
+        "race_track_id": 10008,
+        "distance": 2400,
+        "ground": 1,
+        "inout": 3,
+        "turn": 1,
+        "tight_track": 0,
+        "run_outside": 0,
+        "ex_camera": 0,
+        "run_up": 0,
+        "fence_set": 10809,
+        "float_lane_max": 14100,
+        "course_set_status_id": 3,
+        "finish_time_min": 1416000,
+        "finish_time_min_random_range": 10000,
+        "finish_time_max": 1490000,
+        "finish_time_max_random_range": 10000
+      },
+      "display": {
+        "title": "京都レース場 2400m（芝）",
+        "venue": "京都",
+        "surface": "芝",
+        "rotation": "右回り（外）",
+        "source": "courses.json display only"
+      },
+      "official_segments": {
+        "corners": [
+          {
+            "corner_no": 1,
+            "from_m": 600,
+            "to_m": 800,
+            "length_m": 200
+          },
+          {
+            "corner_no": 2,
+            "from_m": 800,
+            "to_m": 1000,
+            "length_m": 200
+          },
+          {
+            "corner_no": 3,
+            "from_m": 1500,
+            "to_m": 1750,
+            "length_m": 250
+          },
+          {
+            "corner_no": 4,
+            "from_m": 1750,
+            "to_m": 1997,
+            "length_m": 247
+          }
+        ],
+        "straights": [
+          {
+            "from_m": 0,
+            "to_m": 600,
+            "front_type": 1,
+            "source_param_type": 2
+          },
+          {
+            "from_m": 1000,
+            "to_m": 1500,
+            "front_type": 2,
+            "source_param_type": 2
+          },
+          {
+            "from_m": 1997,
+            "to_m": 2400,
+            "front_type": 1,
+            "source_param_type": 2
+          }
+        ],
+        "slopes": [
+          {
+            "from_m": 1250,
+            "to_m": 1350,
+            "slope_raw": 20000,
+            "direction": "up",
+            "slope_percent_candidate": 2.0,
+            "unit_status": "candidate_not_official_unit",
+            "source_param_type": 11
+          },
+          {
+            "from_m": 1350,
+            "to_m": 1575,
+            "slope_raw": 10000,
+            "direction": "up",
+            "slope_percent_candidate": 1.0,
+            "unit_status": "candidate_not_official_unit",
+            "source_param_type": 11
+          },
+          {
+            "from_m": 1575,
+            "to_m": 1725,
+            "slope_raw": -20000,
+            "direction": "down",
+            "slope_percent_candidate": -2.0,
+            "unit_status": "candidate_not_official_unit",
+            "source_param_type": 11
+          }
+        ],
+        "other_params": [
+          {
+            "param_type": 4,
+            "distance": 1825,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 5,
+            "distance": 1835,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 8,
+            "distance": 1825,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 9,
+            "distance": 1835,
+            "distance_offset_per_lane": 0,
+            "values": []
+          }
+        ],
+        "raw_course_params": [
+          {
+            "param_type": 0,
+            "distance": 600,
+            "distance_offset_per_lane": 0,
+            "values": [
+              1,
+              200
+            ]
+          },
+          {
+            "param_type": 0,
+            "distance": 800,
+            "distance_offset_per_lane": 0,
+            "values": [
+              2,
+              200
+            ]
+          },
+          {
+            "param_type": 0,
+            "distance": 1500,
+            "distance_offset_per_lane": 0,
+            "values": [
+              3,
+              250
+            ]
+          },
+          {
+            "param_type": 0,
+            "distance": 1750,
+            "distance_offset_per_lane": 0,
+            "values": [
+              4,
+              247
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 0,
+            "distance_offset_per_lane": 0,
+            "values": [
+              1,
+              1
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 600,
+            "distance_offset_per_lane": 0,
+            "values": [
+              2,
+              1
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 1000,
+            "distance_offset_per_lane": 0,
+            "values": [
+              1,
+              2
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 1500,
+            "distance_offset_per_lane": 0,
+            "values": [
+              2,
+              2
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 1997,
+            "distance_offset_per_lane": 0,
+            "values": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "param_type": 2,
+            "distance": 2400,
+            "distance_offset_per_lane": 0,
+            "values": [
+              2,
+              1
+            ]
+          },
+          {
+            "param_type": 4,
+            "distance": 1825,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 5,
+            "distance": 1835,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 8,
+            "distance": 1825,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 9,
+            "distance": 1835,
+            "distance_offset_per_lane": 0,
+            "values": []
+          },
+          {
+            "param_type": 11,
+            "distance": 1350,
+            "distance_offset_per_lane": 0,
+            "values": [
+              10000,
+              225
+            ]
+          },
+          {
+            "param_type": 11,
+            "distance": 1250,
+            "distance_offset_per_lane": 0,
+            "values": [
+              20000,
+              100
+            ]
+          },
+          {
+            "param_type": 11,
+            "distance": 1575,
+            "distance_offset_per_lane": 0,
+            "values": [
+              -20000,
+              150
+            ]
+          }
+        ]
+      },
+      "centerline": {
+        "mapping_722": {
+          "course_id": 10809,
+          "track_id": 10008,
+          "distance": 2400,
+          "ground": 1,
+          "ground_name": "Turf",
+          "around": 3,
+          "around_name": "Outer",
+          "normal_resource": "an_pos_race10008_00_2400_00_2_0",
+          "normal_resource_in_index": true,
+          "overrun_resource": "an_pos_race10008_01_0000_00_0_0",
+          "overrun_resource_in_index": true
+        },
+        "normal": {
+          "resource_name": "an_pos_race10008_00_2400_00_2_0",
+          "raw_json": {
+            "path": "data/course-official/raw-json/an_pos/an_pos_race10008_00_2400_00_2_0.json",
+            "bytes": 213561,
+            "sha256": "e9697654d0e9da36583f7fdbd2ab5d015f9a367adc31e1d40c952ec3b232590f"
+          },
+          "distance_internal": 2400,
+          "sample_count": 1001,
+          "length_animation_seconds_raw": 33.333335876464844,
+          "official_source": {
+            "name": "an_pos_race10008_00_2400_00_2_0",
+            "official_archive_repo": "xf8410/uma-android-assets-06",
+            "release": "assets-v1",
+            "volume": "android-029-race.tar",
+            "archive_path": "bundles/XV/XVXQJ3OXYH7YZYXCEJ6LAC6MEISQQLRW",
+            "encrypted_size": 25216,
+            "encrypted_sha256": "025b6ebece6e6e75632f61090cca7ef14c4daf622e68f624be7d45e15a976355",
+            "decrypted_size": 25216,
+            "decrypted_sha256": "a9baabb8dc969b6a3c82860e18151a4ca133c43f9907d6f6501c8bdcab6fe506",
+            "unity_version": "2022.3.62f2",
+            "serialized_file_version": 22,
+            "type_tree": "present; decoded with a2u_parse.js and official common strings"
+          }
+        },
+        "overrun": {
+          "resource_name": "an_pos_race10008_01_0000_00_0_0",
+          "raw_json": {
+            "path": "data/course-official/raw-json/an_pos/an_pos_race10008_01_0000_00_0_0.json",
+            "bytes": 237394,
+            "sha256": "c8d418caa9d27498234a0f7062c7a142f64840de483d45ad1323ab8a78c620bb"
+          },
+          "distance_internal": 1787,
+          "sample_count": 1001,
+          "length_animation_seconds_raw": 33.333335876464844,
+          "official_source": {
+            "name": "an_pos_race10008_01_0000_00_0_0",
+            "official_archive_repo": "xf8410/uma-android-assets-06",
+            "release": "assets-v1",
+            "volume": "android-029-race.tar",
+            "archive_path": "bundles/JS/JS2GBUNPFW7TZRACYIWTUWOXV3NEJB2I",
+            "encrypted_size": 29116,
+            "encrypted_sha256": "9822f38a22b721ab533e20a840d76fc6396a6993981a42ad25eb13c7aa065d8c",
+            "decrypted_size": 29116,
+            "decrypted_sha256": "f43b66fb79a5e451e390ffb0f77980562708cbdc5d6d52ba31147b95fbdbe5b7",
+            "unity_version": "2022.3.62f2",
+            "serialized_file_version": 22,
+            "type_tree": "present; decoded with a2u_parse.js and official common strings"
+          }
+        },
+        "coordinate_policy": "official samples retained; no forced scaling to logical Distance"
+      },
+      "candidates": {
+        "slope_percent_formula": "slope_raw / 10000",
+        "slope_percent_status": "candidate_not_promoted",
+        "lane_max_raw": 14100,
+        "metres_per_lane_raw_unit": null,
+        "lane_scale_status": "unresolved; engine proxy values are not official course data"
+      }
+    }
+  ]
+}

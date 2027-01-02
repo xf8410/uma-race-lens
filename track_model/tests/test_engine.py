@@ -916,6 +916,213 @@ def test_sample_order_after_finish():
             pos = [h["pos"] for h in sorted(s["horses"], key=lambda h: h["order"])]
             assert pos == sorted(pos, reverse=True)
 
+# ---------- 可信赛道最小输入层（research/jp-minimal-track-20270102） ----------
+# 显式 opt-in：trusted_course_manifest 指向的双赛道清单。默认路径（courses.json /
+# STUB 兜底）不变；启用后禁止内联覆盖与任何回退，坡度百分比与道宽换算仍为候选。
+_TRUSTED_REL = os.path.join("data", "course-trust", "minimal-jp-two-course-20270102.json")
+
+
+def _trusted_root():
+    return os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+
+def _trusted_manifest_path():
+    return os.path.join(_trusted_root(), _TRUSTED_REL)
+
+
+def _copy_trusted_fixture(mutate_manifest=None, tamper=None):
+    """把清单及其钉住的源文件复制到临时目录，返回 (tmpdir, manifest_path)。
+    用于篡改/提升测试，不触碰仓库内任何真实数据文件。"""
+    import json as _json
+    import shutil as _shutil
+    import tempfile as _tempfile
+    from pathlib import Path as _Path
+    root = _Path(_trusted_root())
+    src = _Path(_trusted_manifest_path())
+    manifest = _json.loads(src.read_text(encoding="utf-8-sig"))
+    tmp = _Path(_tempfile.mkdtemp(prefix="trusted-course-"))
+    rel_files = [rec["path"] for rec in manifest["source_files"].values()]
+    for course in manifest["courses"]:
+        for kind in ("normal", "overrun"):
+            rel_files.append(course["centerline"][kind]["raw_json"]["path"])
+    for rel in rel_files:
+        dst = tmp / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        _shutil.copy2(root / rel, dst)
+    if mutate_manifest is not None:
+        mutate_manifest(manifest)
+    mpath = tmp / "manifest.json"
+    mpath.write_text(_json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    if tamper is not None:
+        tamper(tmp, manifest)
+    return tmp, mpath
+
+
+def _expect_trusted_error(tmp, mpath, needle, course_id=10602):
+    from engine.trusted_course import load_trusted_course, TrustedCourseError
+    try:
+        load_trusted_course(mpath, course_id, track_root=tmp)
+    except TrustedCourseError as exc:
+        assert needle in str(exc), str(exc)
+    else:
+        raise AssertionError(f"expected TrustedCourseError containing {needle!r}")
+
+
+def test_trusted_course_manifest_structure():
+    """P0 结构验收：2 条赛道 / 17 个赛段 / 4 份中心线资源 / 4 份钉住源文件。"""
+    import json as _json
+    from engine.trusted_course import validate_manifest, SCHEMA
+    manifest = _json.load(open(_trusted_manifest_path(), encoding="utf-8-sig"))
+    assert manifest["schema"] == SCHEMA
+    assert manifest["scope"].startswith("JP only; two courses")
+    counts = validate_manifest(manifest)
+    assert counts == {"course_count": 2, "segment_count": 17,
+                      "centerline_resource_count": 4, "pinned_source_count": 4}, counts
+
+
+def test_trusted_course_explicit_load():
+    """显式开关加载两赛道：几何来自官方赛段，坡度/道宽状态不得被提升。"""
+    from engine.course import load_course
+    mpath = _trusted_manifest_path()
+    expect = {
+        10602: (1600.0, 10006, 15000, [2.0, -1.5, 1.5], [(350, 2.0), (500, -1.5), (1200, 1.5)]),
+        10809: (2400.0, 10008, 14100, [2.0, 1.0, -2.0], [(1300, 2.0), (1450, 1.0), (1700, -2.0)]),
+    }
+    for cid, (dist, track, lane, grades, probes) in expect.items():
+        c = load_course({"course_id": cid, "trusted_course_manifest": mpath})
+        assert c.source == f"trusted:jp-minimal-trusted-course-v1:{cid}"
+        assert c.course_id == cid and abs(c.distance - dist) < 1e-9
+        assert c.race_track_id == track and c.lane_max_raw == lane and c.stub is False
+        assert c.trust["slope_percent_status"] == "candidate_not_promoted"
+        assert c.trust["metric_lane_scale_status"] == "unresolved"
+        assert c.trust["validation"]["centerline_resource_count"] == 4
+        assert c.centerline["normal"]["sample_count"] == 1001
+        assert c.centerline["overrun"]["sample_count"] == 1001
+        assert [s[3] for s in c.slopes] == grades
+        for pos, grade in probes:
+            assert c.slope_grade_at(pos) == grade, (cid, pos, c.slope_grade_at(pos))
+
+
+def test_trusted_course_refuses_unlisted_and_bad_config():
+    """清单外赛道不得回退；开关与内联 course 互斥；缺路径/缺 course_id 直接报错。"""
+    from engine.course import load_course
+    from engine.trusted_course import TrustedCourseError
+    mpath = _trusted_manifest_path()
+    for cfg in ({"trusted_course_manifest": mpath},
+                {"trusted_course_manifest": ""},
+                {"trusted_course_manifest": None, "course_id": 10602},
+                {"trusted_course_manifest": mpath, "course_id": 10602,
+                 "course": {"distance_m": 1600, "segments": []}}):
+        try:
+            load_course(cfg)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"config should be rejected: {cfg}")
+    for cid in (10603, 10006, 0):
+        try:
+            load_course({"course_id": cid, "trusted_course_manifest": mpath})
+        except TrustedCourseError as exc:
+            assert "refusing fallback" in str(exc), str(exc)
+        else:
+            raise AssertionError(f"course {cid} should not fall back")
+
+
+def test_trusted_course_rejects_tampered_sources():
+    """源文件被改动/缺失时，加载必须在构造 Course 之前失败。"""
+    import shutil as _shutil
+
+    def append_byte(rel):
+        def tamper(tmp, manifest):
+            with open(tmp / rel, "ab") as fh:
+                fh.write(b" ")
+        return tamper
+
+    def remove(rel):
+        def tamper(tmp, manifest):
+            os.remove(tmp / rel)
+        return tamper
+
+    cases = []
+    # master 源文件追加 1 字节
+    cases.append((append_byte("data/master-cdn/race_course_set.json"),
+                  "hash/size mismatch for master"))
+    # 中心线 normal CourseLane raw_json 末尾追加 1 字节
+    cases.append((append_byte(
+        "data/course-official/raw-json/an_pos/an_pos_race10006_00_1600_00_0_0.json"),
+        "hash/size mismatch for normal CourseLane 10602"))
+    # 官方赛段源文件缺失
+    cases.append((remove("data/course-official/course-segments.json"),
+                  "Missing official_segments"))
+    for tamper, needle in cases:
+        tmp, mpath = _copy_trusted_fixture(tamper=tamper)
+        try:
+            _expect_trusted_error(tmp, mpath, needle)
+        finally:
+            _shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_trusted_course_rejects_manifest_promotions():
+    """清单内任何把候选值升格为定版/破坏约束的改动都必须被校验拒绝。"""
+    import copy as _copy
+    import shutil as _shutil
+    root_course = lambda m: m["courses"][0]
+
+    def promote_slope(m):
+        root_course(m)["official_segments"]["slopes"][0]["unit_status"] = "official"
+
+    def promote_lane(m):
+        root_course(m)["candidates"]["metres_per_lane_raw_unit"] = 20000
+
+    def bad_slope_percent(m):
+        root_course(m)["official_segments"]["slopes"][0]["slope_percent_candidate"] = 2.5
+
+    def duplicate_course(m):
+        m["courses"].append(_copy.deepcopy(root_course(m)))
+
+    def bad_schema(m):
+        m["schema"] = "jp-minimal-trusted-course-v1-draft"
+
+    def drop_kyoto(m):
+        m["courses"] = [c for c in m["courses"] if c["course_id"] != 10809]
+
+    cases = [
+        (promote_slope, "Slope candidate was improperly promoted", 10602),
+        (promote_lane, "Metric lane scale was improperly promoted", 10602),
+        (bad_slope_percent, "Slope candidate calculation mismatch", 10602),
+        (duplicate_course, "Duplicate course_id", 10602),
+        (bad_schema, "Unsupported schema", 10602),
+        (drop_kyoto, "refusing fallback", 10809),
+    ]
+    for mutate, needle, cid in cases:
+        tmp, mpath = _copy_trusted_fixture(mutate_manifest=mutate)
+        try:
+            _expect_trusted_error(tmp, mpath, needle, course_id=cid)
+        finally:
+            _shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_trusted_course_matches_baseline_paired():
+    """同种子配对：默认 courses.json 基线 vs 显式可信清单。初始仅结构等价，
+    不声称任何物理或成绩改善（结果逐字段相同，差异为 0）。"""
+    mpath = _trusted_manifest_path()
+    expect_meta = {10602: {"ground_type": 1, "distance_type": 2, "race_track_id": 10006},
+                   10809: {"ground_type": 1, "distance_type": 3, "race_track_id": 10008}}
+    for cid, meta in expect_meta.items():
+        for seed in (20270102, 20270103, 20270104):
+            base = simulate({"course_id": cid}, demo_horses(), seed=seed)
+            trust = simulate({"course_id": cid, "trusted_course_manifest": mpath},
+                             demo_horses(), seed=seed)
+            for key in ("rankings", "samples", "skill_events", "skill_report"):
+                assert base[key] == trust[key], (cid, seed, key)
+            for key, value in meta.items():
+                assert trust["meta"][key] == base["meta"][key] == value
+            assert trust["meta"]["course_source"].startswith("trusted:")
+            assert trust["meta"]["course_stub"] is False
+            assert trust["meta"]["base_speed"] == base["meta"]["base_speed"]
+            assert trust["meta"]["course_title"] == base["meta"]["course_title"]
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
